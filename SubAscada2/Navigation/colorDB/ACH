@@ -1,0 +1,32 @@
+31
+"ACH_buttonsEnalbled" N {183,187,189}
+"ACH_text" N {49,59,67}
+"ACH_textBackCol" N {232,233,234}
+"ACH_purple" N {210,50,140}
+"ACH_orange" N {235,102,8}
+"ACH_panelFont" N {255,255,255}
+"ACH_textBackColAlt" N {215,217,220}
+"ACH_buttonsPressed" N {49,59,67}
+"ACH_green" N {33,170,0}
+"ACH_grey" N {181,181,182}
+"ACH_red" N {213,57,67}
+"ACH_yellow" N {245,235,53}
+"ACH_blue" N {0,172,234}
+"ACH_boxText" N {49,59,67}
+"ACH_switcherBackCol" N {220,221,224}
+"ACH_darkBackground" N {0,0,0,60}
+"ACH_statusOff" N {183,187,189}
+"ACH_calendarBackCol" N {243,246,247}
+"ACH_trendBackCol" N {255,255,255}
+"ACH_sepBtn1" N {220,221,224}
+"ACH_sepBtn2" N {137,137,138}
+"ACH_sepBtnChild1" N {255,255,255}
+"ACH_sepBtnChild2" N {156,158,161}
+"ACH_Inf" N {0,153,153}
+"ACH_InfTransp" N {0,153,153,120}
+"ACH_Warn" N {245,235,53,120}
+"ACH_Error" N {213,57,67, 120}
+"ACH_warning" N <{245,235,53},2,{0,0,0,0},2>
+"ACH_warningWent" N <{245,235,53},4,{0,0,0,0},4>
+"ACH_alert" N <{213,57,67},2,{0,0,0,0},2>
+"ACH_alertWent" N <{213,57,67},4,{0,0,0,0},4>

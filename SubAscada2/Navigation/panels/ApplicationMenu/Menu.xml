@@ -1,0 +1,144 @@
+V 14
+2
+LANG:10027 4 MENU
+LANG:10001 0 
+PANEL,-1 -1 703 31 N "_3DFace" 2
+"$moduleRoot"
+"$panelRoot"
+"main()
+{
+  dyn_string exitButtonParameters = makeDynString(\"$moduleRoot:\" + $moduleRoot, \"$panelRoot:\" + $panelRoot);
+  RootPanelOnModule(\"ExitButton/ExitButton.xml\", \"ExitButton\", \"EXIT_BUTTON\", exitButtonParameters);
+
+  string cascadeName = \"CASCADE_BUTTON\";
+
+  for (int i = 0; i < mappinglen(NAVI_MENU); i++)
+  {
+    string title = NAVI_MENU.keyAt(i);
+    addSymbol(myModuleName(), myPanelName(), \"CascadeButton/ApplicationMenu\", cascadeName + i, i, \"LAYOUT_GROUP2\", makeDynString(\"$title:\" + title));
+  }
+}
+" 0
+ E E E E 1 -1 -1 0  65 15
+""0  1
+E "#uses \"Navi_conf.ctl\"
+shared_ptr<LoginFrameworkController> m_loginFrameworkController = LoginFrameworkController::getInstance();
+" 0
+ 6
+"CBRef" "1"
+"EClose" E
+"type" "menu"
+"dpi" "96"
+"pdpi" "127.628"
+"sizePolicy" "Minimum Minimum"
+1 1 0 0 0 0 1 0
+""
+DISPLAY_LAYER, 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+2
+LANG:10027 0 
+LANG:10001 0 
+32 20
+"SPACER1"
+""
+1 270 8.881784197001252e-16 E E E 1 E 1 E N {0,0,0} E N {255,255,255} E E
+ E E
+19 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"transparentForMouse" ""
+"sizePolicy" "Expanding Ignored"
+"layoutAlignment" "AlignNone"
+ 270 8.881784197001252e-16 320 24 1
+29 21
+"EMBEDDED_MODULE1"
+""
+1 425.2 -3.600000000000002 E E E 1 E 1 E N "_3DText" E N "_3DFace" E E
+ E E
+20 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+13
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string EXIT_BUTTON"
+"minimumSize" "31 31"
+"maximumSize" "31 31"
+"sizePolicy" "Fixed Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  425.2 -3.600000000000002 545.2 116.4
+15 Canvas.Canvas.1
+0
+E1 22 1 "" 1
+0
+0
+LAYER, 1 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 2 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 3 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 4 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 5 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 6 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 7 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+3 1 "PANEL_REF1" 0
+"layoutAlignment" "AlignNone"
+"" ""
+"CascadeButton/UserMenu.xml" 570 0.2000000000000011 T 21 U 
+2
+"$moduleRoot""$moduleRoot"
+"$panelRoot""$panelRoot"
+4 0 "LAYOUT_GROUP2" -1
+2 1 
+20 21 
+1 
+"S 20" "0 0 1 1"
+"S 21" "2 0 1 1"
+"G 1" "1 0 1 1"
+"" ""
+0 1 0 1 0
+0

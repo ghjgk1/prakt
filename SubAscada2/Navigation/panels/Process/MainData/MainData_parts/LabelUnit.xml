@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">155 116</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">Grid</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;Navi_Visualization_conf.ctl&quot;
+
+#property string label
+#property string unit
+string labelPart;
+string unitPart;
+
+public setLabel(string text)
+{
+  labelPart = text;
+
+  if (unitPart != &quot;&quot;)
+    LABEL_WITH_UNIT.text = labelPart + &quot; [&quot; + unitPart + &quot;]&quot;;
+  else LABEL_WITH_UNIT.text = labelPart;
+}
+
+public string getLabel()
+{
+  return labelPart;
+}
+
+public setUnit(string text)
+{
+  unitPart = text;
+  LABEL_WITH_UNIT.text = labelPart + &quot; [&quot; + unitPart + &quot;]&quot;;
+}
+
+public string getUnit()
+{
+  return unitPart;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (isDollarDefined(&quot;$label&quot;) &amp;&amp; $label != &quot;&quot;)
+    setLabel($label);
+
+  if (isDollarDefined(&quot;$unit&quot;) &amp;&amp; $unit != &quot;&quot;)
+    setUnit($unit);
+
+  dpConnect(&quot;changeValue&quot;, $sysName + $dpe);
+
+  if(isDollarDefined(&quot;$dpeError&quot;)&amp;&amp;$dpeError!=&quot;&quot;)
+    dpConnect(&quot;showError&quot;, $sysName + $dpeError);
+}
+
+void changeValue(string dpName, float dpValue)
+{
+  string format = dpGetFormat(dpName);
+  format = format == &quot;&quot; ? DEFAULT_FLOAT_FORMAT : format;
+  string formatedValue;
+  sprintf(formatedValue, format, dpValue);
+  formatedValue = strltrim(formatedValue);
+  VALUE.text = formatedValue;
+}
+
+void showError(string dpName, bool dpValue)
+{
+  string color = dpValue ? &quot;ASC_Red&quot; : &quot;ASC_LightGray&quot;;
+  RECTANGLE1.backCol = color;
+  LABEL_WITH_UNIT.color = color + &quot;_MainDataLabel_Font&quot;;
+  VALUE.color = color + &quot;_Font&quot;;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE1" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{177,177,177}</prop>
+    <prop name="BackColor">ASC_LightGray</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">8.200000000000001 0 0 2.8 -246 -56</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">30 20</prop>
+    <prop name="Size">51 51</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="LABEL_WITH_UNIT" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">48 2</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_LightGray_MainDataLabel_Font</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">3.130434782608696 0 0 1 19.73913043478261 18</prop>
+    <prop name="Location">48 2</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Label [unit]</prop>
+     <prop name="en_US.utf8">Label [unit]</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="VALUE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 40</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">3.789473684210526 0 0 1 8.421052631578949 20</prop>
+    <prop name="Location">40 40</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,45,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Value</prop>
+     <prop name="en_US.utf8">Value</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="1" Name="LAYOUT_GROUP6" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">1</prop>
+    <prop idx="1" name="shapeSerial">2</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">2</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP7" serial="1">
+   <properties>
+    <prop name="shapeSerial">3</prop>
+    <prop idx="0" name="groupSerial">0</prop>
+    <prop name="isContainerShape">True</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutLeftMargin">3</prop>
+    <prop name="layoutRightMargin">3</prop>
+    <prop name="layoutTopMargin">3</prop>
+    <prop name="layoutBottomMargin">3</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">327 272</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">10 2</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <shapes>
+  <shape Name="FRAME1" shapeType="FRAME" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">10 2</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">{0,0,0}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1 0 0 1.240384615384615 0 -0.4807692307692308</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Станция гидравлики UU40</prop>
+     <prop name="en_US.utf8">Frame Title</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">10 2</prop>
+    <prop name="Size">311 209</prop>
+   </properties>
+  </shape>
+  <shape Name="FRAME2" shapeType="FRAME" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 122</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">{0,0,0}</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.074074074074074 0 0 0.8823529411764707 -11.37222222222223 77.35294117647058</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Блокировки</prop>
+     <prop name="en_US.utf8">Frame Title</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">30 122</prop>
+    <prop name="Size">271 69</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">70 150</prop>
+    <prop name="Geometry">1 0 0 1 -3.650000000000027 55</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Блок. — Старт</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2" referenceId="1">
+   <properties>
+    <prop name="FileName">Status/StatusWithText.xml</prop>
+    <prop name="Location">20 30</prop>
+    <prop name="Geometry">1 0 0 1 2.924999999999969 2</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">Дистанц. режим</prop>
+     <prop type="ENUM" name="statusLocation">0</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF3" referenceId="2">
+   <properties>
+    <prop name="FileName">Status/StatusWithText.xml</prop>
+    <prop name="Location">20 30</prop>
+    <prop name="Geometry">1 0 0 1 3.22499999999998 27</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">Местный режим</prop>
+     <prop type="ENUM" name="statusLocation">0</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF4" referenceId="3">
+   <properties>
+    <prop name="FileName">Status/StatusWithText.xml</prop>
+    <prop name="Location">20 30</prop>
+    <prop name="Geometry">1 0 0 1 3.524999999999991 52</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">Готовность к включению</prop>
+     <prop type="ENUM" name="statusLocation">0</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF5" referenceId="4">
+   <properties>
+    <prop name="FileName">Status/StatusWithText.xml</prop>
+    <prop name="Location">20 30</prop>
+    <prop name="Geometry">1 0 0 1 3.374999999999957 77</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">В работе (мин. 1 насос)</prop>
+     <prop type="ENUM" name="statusLocation">0</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF6" referenceId="5">
+   <properties>
+    <prop name="FileName">Status/StatusWithText.xml</prop>
+    <prop name="Location">20 30</prop>
+    <prop name="Geometry">1 0 0 1 3.30000000000004 102</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">В работе</prop>
+     <prop type="ENUM" name="statusLocation">0</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF8" referenceId="6">
+   <properties>
+    <prop name="FileName">Status/StatusWithText.xml</prop>
+    <prop name="Location">20 30</prop>
+    <prop name="Geometry">1 0 0 1 4 127</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">Авария</prop>
+     <prop type="ENUM" name="statusLocation">0</prop>
+     <prop type="COLOR" name="ColorTrue">ASC_Red</prop>
+    </extended>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

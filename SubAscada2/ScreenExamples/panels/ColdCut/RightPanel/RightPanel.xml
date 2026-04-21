@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">333 770</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">17.45952380952383 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">right_panel</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">VBox</prop>
+ </properties>
+ <shapes>
+  <shape Name="SPACER1" shapeType="SPACER" layerId="0">
+   <properties>
+    <prop name="serialId">51</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">120 630</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="TransparentForMouse">True</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Ignored"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Location">120 630</prop>
+    <prop name="Size">31 151</prop>
+    <prop name="Orientation">vertical</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF5" referenceId="5">
+   <properties>
+    <prop name="FileName">ColdCut/RightPanel/Parts/RightPanel_part0.xml</prop>
+    <prop name="Location">8.999999999999943 4</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF6" referenceId="6">
+   <properties>
+    <prop name="FileName">ColdCut/RightPanel/Parts/RightPanel_part1.xml</prop>
+    <prop name="Location">8.999999999999943 265.9999999999999</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF7" referenceId="7">
+   <properties>
+    <prop name="FileName">ColdCut/RightPanel/Parts/RightPanel_part2.xml</prop>
+    <prop name="Location">10.99999999999994 365</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF8" referenceId="8">
+   <properties>
+    <prop name="FileName">ColdCut/RightPanel/Parts/RightPanel_part3.xml</prop>
+    <prop name="Location">12.99999999999994 516</prop>
+    <prop name="TabOrder">8</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="4">
+   <properties>
+    <prop idx="0" name="shapeSerial">51</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

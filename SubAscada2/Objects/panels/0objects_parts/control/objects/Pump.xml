@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">201 158</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">195 145</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">UP_ach</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string SystemName = $SystemName;
+string dp = $dp;
+
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+    EP_PumpInform();
+}
+
+
+void EP_PumpInform()
+{
+
+  dpConnect(&quot;EP_PumpInformOn&quot;, $SystemName + &quot;:&quot; + $dp + &quot;.Status.Select&quot;, $SystemName + &quot;:&quot; + $dp + &quot;.Status.Image&quot;);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;txt_header&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+  }
+}
+void EP_PumpInformOn(string dpe1, bool StSel,
+                     string dpe2, uint image)
+{
+  if (StSel == 0){
+  setValue(&quot;stSel&quot;,&quot;backCol&quot;,&quot;ACH_grey&quot;);
+}
+else {
+  setValue(&quot;stSel&quot;,&quot;backCol&quot;,&quot;S7_operatingCameAckn&quot;);
+}
+
+  bit32 ImageBit = image;
+
+  if (getBit(ImageBit, 7) == 1)
+  {
+    setValue(&quot;ellipse&quot;, &quot;backCol&quot;, &quot;stoerGingUnq&quot;);
+  }
+  else if (getBit(ImageBit, 4) == 1 || getBit(ImageBit, 5) == 1)
+  {
+    setValue(&quot;ellipse&quot;, &quot;backCol&quot;, &quot;S7_operatingCameAckn&quot;);
+  }
+
+  else if (getBit(ImageBit, 3) == 1)
+  {
+    setValue(&quot;ellipse&quot;, &quot;backCol&quot;, &quot;STD_value_bad&quot;);
+  }
+  else
+  {
+    setValue(&quot;ellipse&quot;, &quot;backCol&quot;, &quot;ACH_grey&quot;);
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="ellipse" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">13</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">185 145</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -75 -70</prop>
+    <prop name="Center">185 145</prop>
+    <prop name="X-Radius">35</prop>
+    <prop name="Y-Radius">35</prop>
+   </properties>
+  </shape>
+  <shape Name="POLYGON3" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">8</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">400 70</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">_WindowText</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.5 0 0 1.25 -490 -47.5</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">400 70</prop>
+     <prop name="Location">390 90</prop>
+     <prop name="Location">410 90</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="LINE5" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">9</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">110 40</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{106,106,106}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">8</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">110 40</prop>
+    <prop name="End">110 15</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE6" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">10</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">110 135</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{106,106,106}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">110 135</prop>
+    <prop name="End">110 110</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT2" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">12</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">68 144.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">11</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.64 0 0 1 50.48000000000002 -74.25</prop>
+    <prop name="Location">68 144.75</prop>
+    <prop name="Size">51 31</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,23,5,75,0,0,0,0,0,Narrow Bold</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">M</prop>
+     <prop name="en_US.utf8">M1</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string x = substr(dp, 4, 2);
+  this.text = &quot;M&quot; + x;
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="txt_name" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">17</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">5 112.3</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">16</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.180555555555556 0 0 1.12994350282486 1.736111111111077 -111.8926553672318</prop>
+    <prop name="Location">5 112.3</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,17,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Насос №</prop>
+     <prop name="en_US.utf8">Насос №</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string x = substr(dp, 4, 2);
+  this.text = &quot;Насос №&quot; + x;
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="RECTANGLE2" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">18</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">180 150</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">17</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.7000000000000001 0 0 0.6666666666666665 -85.99999999999997 -79.49999999999997</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">180 150</prop>
+    <prop name="Size">201 181</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main()
+{
+  //string db = &quot;System1:Pump1.Status&quot;;
+ // DebugN(dp);
+//   RootPanelOnModule(&quot;objects_parts/pump.xml&quot;,
+//                       &quot;pump1&quot;,&quot;Module&quot;,  makeDynString(&quot;$NUM:&quot;+ NUM));
+    ChildPanelOnCentral(&quot;objects_parts/layout.xml&quot;,
+                     &quot;pump&quot;,  makeDynString(&quot;$SystemName:&quot;+ SystemName,&quot;$dp:&quot;+ dp));
+  }
+]]></script>
+   </events>
+  </shape>
+  <shape Name="stSel" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">20</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">190 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">18</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9666666666666667 0 0 0.9166666666666666 -38.66666666666666 2.166666666666667</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">190 20</prop>
+    <prop name="Size">31 31</prop>
+    <prop name="CornerRadius">8</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string dp = &quot;System1:Pump&quot;+NUM;
+  string dpStSel = dp+&quot;.Status.Select&quot;;
+
+}]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

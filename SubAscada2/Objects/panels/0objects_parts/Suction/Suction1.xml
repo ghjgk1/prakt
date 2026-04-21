@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">132 60</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum dir {up, right};
+#property dir direction
+#property color colorForFalse
+#property color colorForTrue
+
+string colFalse = &quot;ACH_grey&quot;;
+string colTrue = &quot;ACH_green&quot;;
+string newDir;
+
+string sysName = $sysName;
+string dpe = $dpe;
+
+public string setDirection(string newDirection)
+{
+    if (newDirection == &quot;1&quot;){
+      setMultiValue(&quot;suction&quot;, &quot;rotation&quot;, 0);
+    }
+
+    else if (newDirection == &quot;0&quot;)
+    {
+        setMultiValue(&quot;suction&quot;, &quot;rotation&quot;, 270);
+    }
+    newDir = newDirection;
+   return newDir;
+}
+
+public setColorForFalse(string text)
+{
+  colFalse = text;
+  suction.backCol(colFalse);
+}
+
+public string getColorForFalse()
+{
+  return colFalse;
+}
+
+public setColorForTrue(string text)
+{
+  colTrue = text;
+}
+
+public string getColorForTrue()
+{
+  return colTrue;
+}
+
+void suctionState(string dp, bool alarm)
+{
+  string toolTip;
+  toolTip = dpGetDescription(dp);
+  string rot = setDirection(newDir);
+  if (alarm == 1)
+  {
+    suction.backCol(colTrue);
+    suction.toolTipText(toolTip + &quot;. Открыта&quot;);
+    suction.rotation = (rot==&quot;0&quot;) ? 90 : 0;
+  }
+  else if (alarm == 0)
+  {
+    suction.backCol(colFalse);
+    suction.toolTipText(toolTip + &quot;. Не открыта&quot;);
+    suction.rotation = (rot==&quot;0&quot;) ? 0 : 90;
+  }
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (checkDpExist(dpe))
+    dpConnect(&quot;suctionState&quot;, dpe);
+}
+
+private bool checkDpExist(string &amp;dpCheck)
+{
+  bool res = FALSE;
+  if (dpCheck == &quot;&quot;)
+    return res;
+  if (sysName != &quot;&quot;)
+    dpCheck = sysName + dpCheck;
+  res = dpExists(dpCheck);
+  return res;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="suction" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">120 80</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.99 4.115034523865299e-16 -4.17834274730938e-16 0.975 -68.79999999999997 -58.00000000000004</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">70 60</prop>
+     <prop name="Location">70 100</prop>
+     <prop name="Location">120 80</prop>
+     <prop name="Location">170 100</prop>
+     <prop name="Location">170 60</prop>
+     <prop name="Location">120 80</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="line_pos" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">120 80</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">120 80</prop>
+    <prop name="End">120 80</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

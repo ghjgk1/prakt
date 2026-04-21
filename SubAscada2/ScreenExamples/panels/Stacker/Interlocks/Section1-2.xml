@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1745 848</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">80 69</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <shapes>
+  <shape Name="FRAME1" shapeType="FRAME" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">80 69</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">{0,0,0}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.7096774193548389 0 0 0.9271523178807947 -26.77419354838711 -33.97350993377483</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Зона A1</prop>
+     <prop name="en_US.utf8">Frame Title</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">80 69</prop>
+    <prop name="Size">311 152</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -40.00000000000001 -10</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA1.CoopMode</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Совм. режим</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2" referenceId="1">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -40.00000000000001 25</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA1.AutoReady</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Авт.режим - Готовность</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF3" referenceId="2">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -40.00000000000001 60</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA1.StartConditions</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Авт.реж. - Усл.запуска</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="FRAME7" shapeType="FRAME" layerId="0">
+   <properties>
+    <prop name="serialId">68</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">80 69</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">{0,0,0}</prop>
+    <prop name="TabOrder">23</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.7096774193548389 0 0 0.7417218543046358 -26.77419354838711 128.8211920529801</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Зона A2</prop>
+     <prop name="en_US.utf8">Frame Title</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">80 69</prop>
+    <prop name="Size">311 152</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF16" referenceId="3">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -40.00000000000001 140</prop>
+    <prop name="TabOrder">20</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA2.CoopMode</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Совм. режим</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF17" referenceId="4">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -40.00000000000001 175</prop>
+    <prop name="TabOrder">21</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA2.AutoReady</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Авт.режим - Готовность</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="FRAME8" shapeType="FRAME" layerId="0">
+   <properties>
+    <prop name="serialId">81</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">80 69</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">{0,0,0}</prop>
+    <prop name="TabOrder">26</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.7096774193548389 0 0 0.9271523178807947 -26.77419354838711 246.0264900662252</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Зона A3</prop>
+     <prop name="en_US.utf8">Frame Title</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">80 69</prop>
+    <prop name="Size">311 152</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF19" referenceId="5">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -40 270</prop>
+    <prop name="TabOrder">24</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA3.CoopMode</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Совм. режим</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF20" referenceId="6">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -40 304</prop>
+    <prop name="TabOrder">25</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA3.AutoReady</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Авт.режим - Готовность</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF21" referenceId="7">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -40 340</prop>
+    <prop name="TabOrder">27</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA3.StartConditions</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Авт.режим - Усл.запуска</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="FRAME9" shapeType="FRAME" layerId="0">
+   <properties>
+    <prop name="serialId">94</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">80 69</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">{0,0,0}</prop>
+    <prop name="TabOrder">31</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.7096774193548389 0 0 1.006622516556291 -26.77419354838708 405.5430463576159</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Зона A4</prop>
+     <prop name="en_US.utf8">Frame Title</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">80 69</prop>
+    <prop name="Size">311 152</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF22" referenceId="8">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -39.99999999999997 435</prop>
+    <prop name="TabOrder">28</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA4.CoopMode</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Совм. режим</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF23" referenceId="9">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -39.99999999999997 469</prop>
+    <prop name="TabOrder">29</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA4.AutoReady</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Авт.режим - Готовность</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF24" referenceId="10">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -40 504</prop>
+    <prop name="TabOrder">30</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA4.StartConditions</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Авт.режим - Пуск</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="FRAME10" shapeType="FRAME" layerId="0">
+   <properties>
+    <prop name="serialId">107</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">80 69</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">{0,0,0}</prop>
+    <prop name="TabOrder">35</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.7096774193548389 0 0 0.7218543046357618 -26.77419354838705 581.1920529801323</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Зона A5</prop>
+     <prop name="en_US.utf8">Frame Title</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">80 69</prop>
+    <prop name="Size">311 152</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF25" referenceId="11">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -39.99999999999994 591</prop>
+    <prop name="TabOrder">32</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA5.CoopMode</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Совм. режим</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF26" referenceId="12">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">80 70</prop>
+    <prop name="Geometry">1 0 0 1 -39.99999999999994 625</prop>
+    <prop name="TabOrder">33</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value">500</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value">200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value">-200</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Stacker.Interlocks.Section1-2.ZoneA5.AutoReady</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">Авт.режим - Готовность</prop>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

@@ -1,0 +1,1161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1745 848</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">326.1270829234737 -134.2223634950898</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <shapes>
+  <reference parentSerial="-1" Name="PANEL_REF2" referenceId="1">
+   <properties>
+    <prop name="FileName">DrivesTable/TableColumn.xml</prop>
+    <prop name="Location">266.9392029705728 -0.4992175273868042</prop>
+    <prop name="Geometry">1 0 0 0.9999972886128095 234.0607970294271 112.5009189249702</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">МР20:&#xd;
+Подв.&#xd;
+упор&#xd;
+мерного&#xd;
+реза #2</prop>
+     <prop type="ENUM" name="Color">1</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="218" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.4934030337253422 0 0 0.1770401091035628 282.1032866107105 141.6067598218318</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF3" referenceId="2">
+   <properties>
+    <prop name="FileName">DrivesTable/TableColumn.xml</prop>
+    <prop name="Location">266.9392029705728 -0.4992175273868042</prop>
+    <prop name="Geometry">1 0 0 1.001760550572178 355.0607970294271 111.5000964250903</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">Секция&#xd;
+№1</prop>
+     <prop type="ENUM" name="Color">0</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="57" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 58.34862085486918 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="58" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376572 0 0 1 58.34862085486935 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="69" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376576 0 0 0.4750344352617064 58.3486208548692 118.6106065925783</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="73" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9215010831540338 0 0 1 48.87683726383932 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="218" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5126177437570368 0 0 0.2523001725129392 331.71848010991 158.1148409988616</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="299" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 58.34862085486895 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="300" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 58.34862085486918 8.526512829121202e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="301" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 58.34862085486895 2.842170943040401e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="302" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 0.9999999999999999 58.34862085486918 -2.842170943040401e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="303" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 58.3486208548693 -5.684341886080799e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="304" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 58.34862085486941 -5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="305" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 58.34862085486907 -5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="306" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 58.34862085486907 5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="307" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 58.34862085486924 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="308" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 58.34862085486913 4.03896783473158e-28</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="261" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9243807116619064 0 0 0.905174791807824 47.05804116352459 70.18067004682894</prop>
+    </properties>
+   </shape>
+  </reference>
+  <shape Name="RECTANGLE59" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">63</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">381.8864283571309 59.99586776859524</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">table_line</prop>
+    <prop name="BackColor">table_header_light</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.278207378739883 0 0 0.9916944964431099 133.8699494332954 112</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">381.8864283571309 59.99586776859524</prop>
+    <prop name="Size">439.1135716428691 -60.99586776859524</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF4" referenceId="3">
+   <properties>
+    <prop name="FileName">RectifierData/RectifierData.xml</prop>
+    <prop name="Location">50 120.0041322314048</prop>
+    <prop name="Geometry">1 0 0 1 -45 -8.004132231404796</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">Выпрямитель SB.N.01</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF5" referenceId="4">
+   <properties>
+    <prop name="FileName">DrivesTable/TableColumn.xml</prop>
+    <prop name="Location">266.9392029705728 -0.4992175273868042</prop>
+    <prop name="Geometry">1 0 0 1.001760563380282 467.0607970294272 111.5000964314843</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">Секция&#xd;
+№2</prop>
+     <prop type="ENUM" name="Color">1</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="57" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 68.84426715305172 7.105427357601002e-15</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="58" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376572 0 0 1 68.84426715305197 -1.4210854715202e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="69" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376575 0 0 0.4750344352617064 68.84426715305158 118.6106073640537</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="73" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9215010831540336 0 0 1 57.66871595058738 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="218" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5126177437570368 0 0 0.2523001725129392 386.3052928091223 158.1148419593175</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="299" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 68.8442671530516 2.842170943040401e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="300" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 68.84426715305176 2.842170943040401e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="301" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 68.8442671530516 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="302" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 68.84426715305165 2.8421709430404e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="303" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 0.9999999999999999 68.84426715305155 -8.526512829121197e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="304" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 68.84426715305193 -1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="305" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 68.84426715305143 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="306" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 68.84426715305153 5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="307" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 68.84426715305177 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="308" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 68.84426715305176 -5.68434188608061e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="261" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9243807116619064 0 0 0.905174791807824 55.52740145739136 70.1806708095545</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF6" referenceId="5">
+   <properties>
+    <prop name="FileName">DrivesTable/TableColumn.xml</prop>
+    <prop name="Location">266.9392029705728 -0.4992175273868042</prop>
+    <prop name="Geometry">1 0 0 1.001760563380282 579.0607970294271 111.5000964314843</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">Секция&#xd;
+№3</prop>
+     <prop type="ENUM" name="Color">0</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="57" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 79.33991345123417 -3.108624468950438e-15</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="58" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376572 0 0 1 79.33991345123434 -1.06581410364015e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="69" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 0.4750344352617064 79.33991345123384 118.6106073640537</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="73" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9215010831540338 0 0 1 66.46059463733548 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="218" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5126177437570368 0 0 0.2523001725129392 440.892105508334 158.1148419593175</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="299" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 79.33991345123383 -3.33066907387547e-15</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="300" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 79.339913451234 1.953992523340276e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="301" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 79.33991345123383 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="302" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 0.9999999999999999 79.33991345123411 2.248201624865929e-15</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="303" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 79.33991345123387 -1.20792265079217e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="304" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 79.33991345123439 -1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="305" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 79.33991345123366 -8.526512829121202e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="306" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 79.339913451234 5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="307" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 79.33991345123422 -5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="308" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 79.33991345123411 -5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="261" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9243807116619064 0 0 0.905174791807824 63.99676175125791 70.1806708095545</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF7" referenceId="6">
+   <properties>
+    <prop name="FileName">DrivesTable/TableColumn.xml</prop>
+    <prop name="Location">266.9392029705728 -0.4992175273868042</prop>
+    <prop name="Geometry">1 0 0 1.001760563380282 691.0607970294271 111.5000964314843</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">Секция&#xd;
+№4</prop>
+     <prop type="ENUM" name="Color">1</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="57" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 89.83555974941652 3.996802888650564e-15</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="58" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376572 0 0 1 89.83555974941669 -1.06581410364015e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="69" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 0.4750344352617064 89.83555974941636 118.6106073640537</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="73" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9215010831540338 0 0 1 75.25247332408378 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="218" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5126177437570368 0 0 0.2523001725129392 495.4789182075458 158.1148419593175</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="299" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 89.8355597494164 1.088018564132653e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="300" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 89.83555974941646 1.953992523340276e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="301" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 89.8355597494164 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="302" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 0.9999999999999999 89.83555974941635 3.066991105526997e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="303" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 89.83555974941632 -1.49213974509621e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="304" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 89.83555974941663 -1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="305" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 89.83555974941612 -8.526512829121202e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="306" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 89.83555974941635 5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="307" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 89.83555974941657 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="308" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 89.83555974941646 -5.684341886080605e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="261" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9243807116619064 0 0 0.905174791807824 72.46612204512422 70.1806708095545</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF8" referenceId="7">
+   <properties>
+    <prop name="FileName">DrivesTable/TableColumn.xml</prop>
+    <prop name="Location">266.9392029705728 -0.4992175273868042</prop>
+    <prop name="Geometry">1 0 0 1.001760563380282 803.0607970294272 111.5000964314843</prop>
+    <prop name="TabOrder">8</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">Секция&#xd;
+№5</prop>
+     <prop type="ENUM" name="Color">0</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="57" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 100.3312060475989 7.549516567451064e-15</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="58" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376572 0 0 1 100.3312060475993 -1.06581410364015e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="69" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 0.4750344352617064 100.3312060475987 118.6106073640537</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="73" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9215010831540338 0 0 1 84.04435201083186 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="218" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5126177437570368 0 0 0.2523001725129392 550.0657309067578 158.1148419593175</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="299" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 100.3312060475988 -3.33066907387547e-15</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="300" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 100.3312060475988 1.953992523340276e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="301" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 100.3312060475988 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="302" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 0.9999999999999999 100.3312060475988 3.066991105526996e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="303" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 100.3312060475986 -1.20792265079217e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="304" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 100.331206047599 -1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="305" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 100.3312060475985 -2.842170943040401e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="306" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 100.3312060475987 5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="307" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 100.3312060475989 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="308" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 100.3312060475988 -1.136868377216159e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="261" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9243807116619064 0 0 0.905174791807824 80.93548233899054 70.18067080955451</prop>
+    </properties>
+   </shape>
+  </reference>
+  <shape Name="PRIMITIVE_TEXT21" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">380</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">623.4733262358018 119.9958677685952</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.029629629629629 0 0 1.325 -21.94660997612162 -41.99452479338863</prop>
+    <prop name="Location">623.4733262358018 119.9958677685952</prop>
+    <prop name="Size">541 41</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,75,0,0,0,0,0,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">MR40: Отводящий рольганг
+дисковой пилы №1</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE60" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">381</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">381.8864283571309 59.99586776859524</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">table_line</prop>
+    <prop name="BackColor">table_header_dark</prop>
+    <prop name="TabOrder">10</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.022565902991907 0 0 1 791.495959546636 111.9999999999999</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">381.8864283571309 59.99586776859524</prop>
+    <prop name="Size">439.1135716428691 -60.99586776859524</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT22" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">382</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1291 130.0020661157024</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">11</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.825925925925926 0 0 1.350000000000001 113.7296296296296 -60.50278925619837</prop>
+    <prop name="Location">1291 130.0020661157024</prop>
+    <prop name="Size">541 41</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,75,0,0,0,0,0,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">MR40: Отводящий рольганг
+дисковой пилы №1</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF9" referenceId="8">
+   <properties>
+    <prop name="FileName">DrivesTable/TableColumn.xml</prop>
+    <prop name="Location">266.9392029705728 -0.4992175273868042</prop>
+    <prop name="Geometry">1 0 0 1.001760563380282 915.0607970294271 111.5000964314843</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">Секция&#xd;
+№1</prop>
+     <prop type="ENUM" name="Color">1</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="57" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376575 0 0 1 110.8268523457812 2.176037128265307e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="58" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 110.8268523457814 -9.769962616701378e-15</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="69" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376576 0 0 0.4750344352617064 110.826852345781 118.6106073640537</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="73" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9215010831540337 0 0 1 92.83623069758049 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="218" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5126177437570368 0 0 0.2523001725129392 604.6525436059695 158.1148419593175</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="299" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376575 0 0 1 110.8268523457811 -3.552713678800501e-15</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="300" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 110.8268523457809 7.815970093361102e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="301" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376575 0 0 1 110.8268523457811 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="302" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 0.9999999999999999 110.8268523457809 -2.43693953905222e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="303" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 110.8268523457813 -7.8159700933611e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="304" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 110.8268523457813 -1.70530256582424e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="305" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376575 0 0 1 110.8268523457808 -2.842170943040401e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="306" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 110.8268523457808 1.4210854715202e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="307" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376575 0 0 1 110.8268523457812 -5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="308" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 0.9999999999999999 110.826852345781 1.136868377216163e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="261" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9243807116619062 0 0 0.905174791807824 89.40484263285705 70.18067080955444</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF10" referenceId="9">
+   <properties>
+    <prop name="FileName">DrivesTable/TableColumn.xml</prop>
+    <prop name="Location">266.9392029705728 -0.4992175273868042</prop>
+    <prop name="Geometry">1 0 0 1.001760563380282 1027.060797029427 111.5000964314843</prop>
+    <prop name="TabOrder">13</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">Секция&#xd;
+№2</prop>
+     <prop type="ENUM" name="Color">0</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="57" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 121.3224986439636 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="58" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376572 0 0 1 121.3224986439639 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="69" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376575 0 0 0.4750344352617064 121.3224986439634 118.6106073640537</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="73" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9215010831540338 0 0 1 101.6281093843285 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="218" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5126177437570368 0 0 0.2523001725129392 659.2393563051816 158.1148419593175</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="299" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 121.3224986439636 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="300" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 121.3224986439633 5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="301" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 121.3224986439636 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="302" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 121.3224986439633 -5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="303" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376575 0 0 1 121.3224986439635 -1.136868377216162e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="304" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 121.3224986439637 -1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="305" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 121.3224986439631 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="306" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 121.3224986439631 5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="307" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 121.3224986439639 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="308" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 121.3224986439633 -1.136868377216151e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="261" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9243807116619064 0 0 0.905174791807824 97.87420292672351 70.18067080955447</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF11" referenceId="10">
+   <properties>
+    <prop name="FileName">DrivesTable/TableColumn.xml</prop>
+    <prop name="Location">266.9392029705728 -0.4992175273868042</prop>
+    <prop name="Geometry">1 0 0 1.001760563380282 1139.060797029427 111.5000964314843</prop>
+    <prop name="TabOrder">14</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">Секция&#xd;
+№3</prop>
+     <prop type="ENUM" name="Color">1</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="57" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 131.818144942146 -6.883382752675971e-15</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="58" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376572 0 0 1 131.8181449421463 -1.4210854715202e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="69" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 0.4750344352617064 131.8181449421457 118.6106073640537</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="73" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9215010831540338 0 0 1 110.4199880710765 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="218" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5126177437570368 0 0 0.2523001725129392 713.8261690043935 158.1148419593175</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="299" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 131.8181449421458 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="300" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 131.8181449421458 7.105427357601002e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="301" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 131.8181449421458 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="302" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 0.9999999999999999 131.8181449421458 -5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="303" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 1 131.8181449421458 -1.70530256582424e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="304" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 131.8181449421464 -1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="305" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 131.8181449421455 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="306" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 131.8181449421456 5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="307" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 131.8181449421461 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="308" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 131.8181449421458 -1.705302565824213e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="261" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9243807116619064 0 0 0.905174791807824 106.3435632205904 70.18067080955446</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF12" referenceId="11">
+   <properties>
+    <prop name="FileName">DrivesTable/TableColumn.xml</prop>
+    <prop name="Location">266.9392029705728 -0.4992175273868042</prop>
+    <prop name="Geometry">1 0 0 1.001760563380282 1251.060797029427 111.5000964314843</prop>
+    <prop name="TabOrder">15</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">Секция&#xd;
+№4</prop>
+     <prop type="ENUM" name="Color">0</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="57" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 142.3137912403283 4.440892098500626e-16</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="58" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376572 0 0 1 142.3137912403288 1.953992523340276e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="69" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376574 0 0 0.4750344352617064 142.313791240328 118.6106073640538</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="73" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9215010831540338 0 0 1 119.2118667578249 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="218" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5126177437570368 0 0 0.2523001725129392 768.4129817036053 158.1148419593175</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="299" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 142.313791240328 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="300" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 142.3137912403282 4.263256414560601e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="301" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 142.313791240328 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="302" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 0.9999999999999999 142.3137912403282 -7.105427357601002e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="303" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 142.3137912403282 -1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="304" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 142.3137912403286 -1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="305" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 142.313791240328 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="306" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 142.3137912403281 5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="307" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 142.3137912403286 -5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="308" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9062888723376573 0 0 1 142.3137912403282 -5.684341886080499e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="261" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9243807116619064 0 0 0.905174791807824 114.8129235144566 70.18067080955451</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF14" referenceId="12">
+   <properties>
+    <prop name="FileName">DrivesTable/TableParameters.xml</prop>
+    <prop name="Location">294.4114003900477 189.9979338842978</prop>
+    <prop name="Geometry">1 0 0 1 -56.41140039004773 -77.99793388429777</prop>
+    <prop name="TabOrder">17</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">146 292</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property string Title
+
+public void setTitle(string title)
+{
+  FRAME1.text = title;
+}
+
+public string getTitle()
+{
+  return FRAME1.text;
+}]]></script>
+ </events>
+ <shapes>
+  <shape Name="FRAME1" shapeType="FRAME" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">20 19</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">{0,0,0}</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.9214285714285714 0 0 2.522522522522523 -18.42857142857143 -47.92792792792794</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Рец.насос №1</prop>
+     <prop name="en_US.utf8">Frame Title</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">20 19</prop>
+    <prop name="Size">141 112</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF12" referenceId="0">
+   <properties>
+    <prop name="FileName">Button/StatusButton.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1.112359550561798 0 0 1 -29.49438202247186 -25.00000000000002</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeEnabled</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeCmd</prop>
+      <prop name="Value">$dpeCmd</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeStatus</prop>
+      <prop name="Value">$dpeStatus</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">Выбор</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF13" referenceId="1">
+   <properties>
+    <prop name="FileName">Button/StatusButton.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1.112359550561798 0 0 1 -29.49438202247186 9.999999999999979</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeEnabled</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeCmd</prop>
+      <prop name="Value">$dpeCmd</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeStatus</prop>
+      <prop name="Value">$dpeStatus</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">Резерв</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF15" referenceId="2">
+   <properties>
+    <prop name="FileName">Button/StatusButton.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1.112359550561798 0 0 1 -29.49438202247186 59.99999999999999</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeEnabled</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeCmd</prop>
+      <prop name="Value">$dpeCmd</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeStatus</prop>
+      <prop name="Value">$dpeStatus</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">Пуск</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF17" referenceId="3">
+   <properties>
+    <prop name="FileName">Button/CommandButton.xml</prop>
+    <prop name="Location">40 90</prop>
+    <prop name="Geometry">1.112359550561798 0 0 1 -29.49438202247186 54.99999999999999</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeEnabled</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeCmd</prop>
+      <prop name="Value">$dpeCmd</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">Стоп</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF18" referenceId="4">
+   <properties>
+    <prop name="FileName">Button/CommandButton.xml</prop>
+    <prop name="Location">40 90</prop>
+    <prop name="Geometry">1.112359550561798 0 0 1 -29.49438202247186 105</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeEnabled</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeCmd</prop>
+      <prop name="Value">$dpeCmd</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">Сброс часов</prop>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="PRIMITIVE_TEXT1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">12</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">99.50000000000001 239</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">99.50000000000001 239</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">ч</prop>
+     <prop name="en_US.utf8">ч</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignRight]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF19" referenceId="5">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">352.5 255</prop>
+    <prop name="Geometry">1 0 0 1 -337.5 -20.00000000000002</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="ENUM" name="DecimalPointsCount">-1</prop>
+    </extended>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

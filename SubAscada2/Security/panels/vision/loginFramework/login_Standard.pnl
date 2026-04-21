@@ -1,0 +1,708 @@
+V 14
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+PANEL,-1 -1 372 303 N "White" 0
+"
+main()
+{
+
+	m_ui = new OaAuthUI();
+//                                    m_ui.setUsername(\"guest\");
+// 	m_ui.setPassword(\"\");
+
+	shared_ptr<LoginFrameworkChildView> view = new LoginFrameworkLoginStd(
+			self, \"txt_username\", \"txt_password\", \"txt_domain\", \"chkBx_userLang\", \"chkBx_monitor\");
+
+	m_loginFrameworkController.setLoginFrameworkChildView(view);
+	///заглушка для языка
+	string lang;
+	paCfgReadValue(PROJ_PATH + \"config/config\", \"general\", \"lang\", lang);
+	if(lang != \"\")
+	{
+// 		setValue(this, \"appendItem\", lang);
+// 		DebugN(lang);
+		setValue(\"cmbBx_Language\", \"selectedText\", lang);
+		m_loginFrameworkController.setCmbBxLanguageChanged(lang);
+		m_loginFrameworkController.setLanguage();
+	}
+	////////////////////////////////////////////////////////////////////////
+	// if there is a system use notification after the login we need to handle the starting of the UI from the Controller
+	m_loginFrameworkController.setOaAuthUI(m_ui);
+
+	setFrameworkView();
+
+	txt_domain.text(m_ui.getDomainFromUser());
+	if (txt_domain.text() != \"\")
+	{
+		txt_domain.visible(TRUE);
+	}
+
+	m_loginFrameworkController.setUseUserLanguage(chkBx_userLang.state(0));
+	m_loginFrameworkController.setOpenMonitorConfiguration(chkBx_monitor.state(0));
+
+	m_isInitialized = TRUE;
+	txt_username.enabled(m_isInitialized);
+
+	if (! isUltralight())
+	{
+		// if SSO is enabled login should start immediately
+		m_loginFrameworkController.handleSSO();
+	}
+	else
+	{
+		int currentUserId = getUserId();
+
+		if (currentUserId > 0 && currentUserId != DEFAULT_USERID)
+		{
+			string currentUserName = getUserName(currentUserId);
+
+			m_ui.setUsername(currentUserName);
+			m_loginFrameworkController.startLogin();
+		}
+	}
+
+}
+" 0
+ E E E E 1 -1 -1 0  0 0
+""0  1
+E "#uses \"classes/loginFramework/LoginFrameworkLoginStd\"
+
+shared_ptr<OaAuthUI> m_ui;
+//initialize boolean
+bool m_isInitialized = FALSE;
+bool isChangeUserList = FALSE;
+dyn_string users, names;
+shared_ptr<LoginFrameworkController> m_loginFrameworkController = LoginFrameworkController::getInstance();
+
+public bool authenticate()
+{
+  OaAuthenticationError err = m_ui.login();
+
+  if(err != OaAuthenticationError::None)
+  {
+    string message = getCatStr(\"OaLogin\", OaAuthError::getErrorKeyword(err), m_loginFrameworkController.getLangIndex());
+    OaAuthError::throwAuthError(err);
+    m_loginFrameworkController.displayFailedLogin(message);
+    m_loginFrameworkController.setState(LoginFrameworkState::LOGIN); //rollback state in case of authentication error
+    txt_password.text(\"\");
+
+    return false;
+  }
+
+  return true;
+}
+
+void setFrameworkView()
+{
+	m_loginFrameworkController.setBtnAcceptEnabled(TRUE);
+	m_loginFrameworkController.setBtnAcceptVisible(TRUE);
+	m_loginFrameworkController.setBtnCancelVisible(TRUE);
+	m_loginFrameworkController.setBtnEnterAsGuestVisible(TRUE);
+//	m_loginFrameworkController.setTxtPlatformVisible(TRUE);
+//	m_loginFrameworkController.setTxtVersionVisible(TRUE);
+//	m_loginFrameworkController.setTxtWelcomeVisible(TRUE);
+}
+" 0
+ 5
+"CBRef" "1"
+"EClose" E
+"LangSwitchMode" "1"
+"dpi" "96"
+"pdpi" "96"
+2 1 11 11 11 11 1 0
+""
+DISPLAY_LAYER, 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+2
+LANG:10027 0 
+LANG:10001 0 
+14 16
+"txt_username"
+"login"
+1 530 350 E E E 0 E 0 E N {45,55,60} E N "_Window" E E
+ E E
+3 0 0 0 0 0
+E "main()
+{
+	m_ui.setUsername(this.text());
+}
+" 0
+ E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+1
+"layoutAlignment" "AlignNone"
+3
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10000 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+0  572.7080452993426 341.26 882.7080452993425 384.2600000000032
+3 "1000s" 1000 0 0 0 0 -1  E "main()
+{
+	this.placeholderText(getCatStr(\"general\", \"loginUsername\"));
+}
+" 0
+ "main()
+{
+	setInputFocus(myModuleName(), myPanelName(), txt_password.name());
+}
+" 0
+
+14 6
+"txt_domain"
+"UP_tmkSecur"
+1 173 48.82125000000002 E E E 0 E 0 E N {45,55,60} E N "WF_PanelBackground" E E
+ E E
+6 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"hoverbclr" "N \"WF_PanelBackground\""
+"minimumSize" "350 50"
+"sizePolicy" "Preferred Fixed"
+"layoutAlignment" "AlignNone"
+3
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10000 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+0  170.5620679490139 47.08125000000001 480.5620679490139 68.59145408163205
+2 "0s" 0 0 0 0 0 -1  E E E
+20 7
+"chkBx_userLang"
+"login"
+1 528.75 378.0075 E E E 0 E 0 E N {45,55,60} E N "_Transparent" E E
+ E E
+7 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+1
+"layoutAlignment" "AlignCenter"
+3
+LANG:10027 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10000 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+0  571.4580452993425 380.2575 884.4580452993425 423.2575
+1
+T 
+3
+LANG:10027 75 Загрузить пользовательский язык проекта
+LANG:10001 35 Load user-specific project language
+LANG:10000 40 Benutzerspezifische Projektsprache laden
+
+1 
+2
+LANG:10027 0 
+LANG:10001 0 
+E E
+0 0 0 0 0
+1
+E E
+E"main(int button, int state)
+{
+	m_loginFrameworkController.setUseUserLanguage(state);
+}
+" 0
+20 15
+"chkBx_monitor"
+"login"
+1 524.0147268469915 401.255 E E E 0 E 0 E N {45,55,60} E N "_Transparent" E E
+ E E
+15 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+1
+"layoutAlignment" "AlignCenter"
+3
+LANG:10027 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10000 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+0  571.2080452993425 403.255 915.2080452993425 447.255
+1
+T 
+3
+LANG:10027 74 Изменить мультимониторную конфигурацию
+LANG:10001 48 Change user-specific multi-monitor configuration
+LANG:10000 49 Benutzerspezifische Monitor-Konfiguration ändern
+
+0 
+2
+LANG:10027 0 
+LANG:10001 0 
+E E
+0 0 0 0 0
+1
+E E
+E"main(int button, int state)
+{
+	m_loginFrameworkController.setOpenMonitorConfiguration(state);
+}
+" 0
+14 17
+"txt_password"
+"input_field"
+1 172.7810339745068 148.1306944444444 E E E 1 E 1 E N "black" E N "_Window" E E
+ E E
+17 0 0 0 0 0
+E "main()
+{
+  //
+}
+" 0
+ "main(bool enter)
+{
+  setValue(this, \"cursor\", CURSOR_IBEAM );
+}" 0
+
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+5
+"minimumSize" "350 30"
+"maximumSize" "350 -1"
+"sizePolicy" "Expanding Fixed"
+"layoutAlignment" "AlignNone"
+"textChangedCB" "main(string newText)
+{
+	m_ui.setPassword(this.text());
+}
+"
+3
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10000 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+0  170.5620679490137 147.17875 480.5620679490138 173.17875
+3 "0S" 0 0 0 0 0 -1  E "main()
+{
+	this.placeholderText(getCatStr(\"general\", \"loginPassword\"));
+}
+" 0
+ "main()
+{
+	bool passOk = checkPassword(getUserId(txt_username.text()), txt_password.text());
+	if(passOk)
+		m_loginFrameworkController.doContinue();
+	else
+	{
+		dyn_string result;
+    	dyn_float fResult;
+		ChildPanelOnCentralModalReturn(\"vision/MessageWarning\", getCatStr(\"general\", \"warning\"), makeDynString(\"Ошибка авторизации\"), fResult, result);
+	}
+}
+" 0
+
+14 21
+"txt_user"
+"input_field"
+1 173 98 E E E 1 E 1 E N "black" E N "_Window" E E
+ E E
+21 0 0 0 0 0
+E "main()
+{
+  delay(1, 0); //необходимо для того, чтобы в работу было принято полностью введенное имя
+  string txtUserName = this.text();
+
+  for (int i = 1; i <= dynlen(users); i++)
+  {
+    if (users[i] == txtUserName)
+    {
+      setValue(\"txt_username\", \"text\", users[i]);
+      m_ui.setUsername(users[i]);
+      return;
+    }
+  }
+}
+" 0
+ "main(bool enter)
+{
+  setValue(this, \"cursor\", CURSOR_IBEAM );
+}
+" 0
+
+0
+3
+LANG:10027 24 Пользователь
+LANG:10001 0 
+LANG:10000 0 
+
+6
+"minimumSize" "100 30"
+"maximumSize" "350 -1"
+"sizePolicy" "Preferred Fixed"
+"layoutAlignment" "AlignNone"
+"focusPolicy" "StrongFocus"
+"textChangedCB" "/**
+  @brief Функции для описания работы поля ввода имени юзера
+  @details функции формируют список пользователей, определяют видимость списка и его длину при изменении введенного текста в поле.
+           Текстовое поле ввода необходимо ввиду отсутствия функций по изменению текста в обычном выпадющем списке
+  @author Кущенко А.А.
+  @date 20.02.2024
+*/
+main(string newText)
+{
+  if(isChangeUserList == true)
+  {
+    isChangeUserList = false;
+    return;
+  }
+
+  string txtUserName = this.text();
+  dyn_string listOfUsers;
+  int weightList;
+
+  setValue(\"user_list\", \"maximumSize\", 350, 86);
+
+	for (int i = 1; i <= dynlen(users); i++)
+	{
+		if(patternMatch(strtolower(txtUserName) + \"*\", strtolower(users[i])))
+		{
+      dynAppend(listOfUsers, users[i]);
+		}
+	}
+
+  setValue(\"user_list\", \"items\", listOfUsers);
+
+  for (int k = 1; k <= dynlen(listOfUsers); k++)
+	{
+		if(patternMatch(txtUserName, listOfUsers[k]))
+		{
+      setValue(\"user_list\", \"visible\", false);
+		}
+    else
+    {
+      setValue(\"user_list\", \"visible\", true);
+    }
+	}
+
+  if (dynlen(listOfUsers) == 1){
+    weightList = 24;}
+  else if (dynlen(listOfUsers) > 1){
+    weightList = (24 + (19 * (dynlen(listOfUsers)-1)));}
+
+  if (weightList <= 86){
+    setValue(\"user_list\", \"maximumSize\", 350, weightList);}
+
+}
+"
+3
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 34 Arial,-1,13,5,50,0,0,0,0,0,Regular
+LANG:10000 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+0  170.7810339745069 98.32533602539038 523.781033974507 112.6021389080029
+3 "0s" 0 0 0 0 0 -1  E "main()
+{
+  this.placeholderText(\"Пользователь\");
+  setInputFocus(myModuleName(), myPanelName(), \"txt_user\");
+}
+" 0
+ E
+6 23
+"RECTANGLE1"
+""
+1 180 200 E E E 1 E 1 E N {0,0,0} E N "_Transparent" E E
+ E E
+23 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"maximumSize" "-1 30"
+"sizePolicy" "Preferred Preferred"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E -1 1 3 2 1 E 1 0 1 -7.21896602549316 -1 1 E 180 200 529 240
+13 25
+"btn_togglePasswordVisible"
+"show_password"
+1 369 262.3000000000004 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+25 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "-1 30"
+"maximumSize" "30 -1"
+"layoutAlignment" "AlignVCenter"
+"isToggle" ""
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+0  367 253.3000000000004 401 287.3000000000004
+
+T 
+2
+LANG:10027 0 
+LANG:10001 12 PUSH_BUTTON1
+"main(mapping event)
+{
+  txt_password.format = this.toggleState ? \"[0s,,,AlignLeft]\" : \"[0S,,,AlignLeft]\";
+}" 0
+ E E E
+17 24
+"user_list"
+"UP_tmkSecur"
+1 11 213.0242091049371 E E E 1 E 0 E N "_WindowText" E N "white" E E
+ E E
+24 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"maximumSize" "350 86"
+"sizePolicy" "Expanding Maximum"
+"layoutAlignment" "AlignNone"
+"focusPolicy" "StrongFocus"
+2
+LANG:10027 34 Arial,-1,15,5,50,0,0,0,0,0,Regular
+LANG:10001 34 Arial,-1,15,5,50,0,0,0,0,0,Regular
+0  9.000000000000011 211.0242091049371 361.9999999999999 287.0242091049361
+0
+
+"/**
+  @brief Функции для описания работы листа списка юзеров
+  @details Лист списка необходим ввиду отсутствия функций по изменению текста в обычном выпадющем списке, как замена выпадающему списку.
+  @author Кущенко А.А.
+  @date 20.02.2024
+*/
+main()
+{
+	dyn_bool enabled;
+	int i;
+	dyn_string in_gr;
+	int gr_user, gr_curator_is;
+	dyn_string split1, split2;
+	dyn_uint usr_id;
+	dyn_string fullNames;
+	dpGet(\"_Users.FullName\"	,fullNames
+		,\"_Users.UserName\"	,users
+		,\"_Users.Enabled\"	,enabled
+		,\"_Users.GroupIds\"	,in_gr
+		,\"_Users.UserId\"	,usr_id
+		);
+	names = fullNames;
+	for(int u = dynlen(users); u > 0; u--)
+	{
+		if(!enabled[u] || usr_id[u] == 0)
+		{
+			dynRemove(names, u);
+			dynRemove(users, u);
+		}
+		else
+		{
+			if(names[u] == \"\")
+			names[u] = users[u];
+		}
+	}
+	dyn_dyn_anytype x = makeDynAnytype(names, users);
+	dynDynTurn(x);
+	dynDynSort(x, 1);
+	names = getDynString(x, 1);
+	users = getDynString(x, 2);
+	dynInsertAt(names, \"\", 1);
+	dynInsertAt(users, \"\", 1);
+	setValue(\"user_list\", \"items\", users);
+}
+" 0
+
+"main()
+{
+  isChangeUserList = TRUE;
+  string text_pos;
+  text_pos=user_list.selectedText();
+  m_ui.setUsername(text_pos);
+  dpSet(\"username.current:_original.._value\", text_pos);
+  setValue(\"txt_user\", \"text\", text_pos);
+  setValue(\"txt_username\", \"text\", text_pos);
+  setValue(\"user_list\", \"visible\", false);
+}
+" 0
+
+E
+
+0 0
+13 26
+"List_button"
+"ASC_button"
+1 250 92 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+26 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"minimumSize" "-1 30"
+"maximumSize" "30 30"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+0  248 78 292 122
+
+T 
+2
+LANG:10027 4 🡫
+LANG:10001 12 PUSH_BUTTON1
+"main(mapping event)
+{
+    int a;
+  getValue(\"user_list\", \"visible\", a);
+
+  if (a == true){
+    setValue(\"user_list\", \"visible\", false);}
+  else{
+    setValue(\"user_list\", \"visible\", true);}
+}" 0
+ E E E
+0
+LAYER, 1 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 2 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 3 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 4 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 5 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 6 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 7 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+4 3 "LAYOUT_GROUP9" 12
+3 0 
+16 7 15 
+
+"S 16" "0 0 1 1"
+"S 7" "1 0 1 1"
+"S 15" "2 0 1 1"
+"" ""
+0 2 0 0
+4 5 "LAYOUT_GROUP24" 9
+2 0 
+17 25 
+
+"S 17" "0 0 1 1"
+"S 25" "1 0 1 1"
+"" ""
+0 1 0 1 0
+4 7 "LAYOUT_GROUP3" 11
+2 0 
+21 26 
+
+"S 21" "0 0 1 1"
+"S 26" "1 0 1 1"
+"" ""
+0 1 0 1 0
+4 9 "LAYOUT_GROUP32" 10
+1 1 
+23 
+5 
+"S 23" "1 0 1 1"
+"G 5" "0 0 1 1"
+"" ""
+0 2 0 0
+4 10 "LAYOUT_GROUP35" 11
+0 1 
+
+9 
+"G 9" "0 0 2 1"
+"" ""
+0 3 0 1 0
+4 11 "LAYOUT_GROUP36" 12
+1 2 
+6 
+10 7 
+"S 6" "0 0 1 1"
+"G 10" "2 0 1 1"
+"G 7" "1 0 1 1"
+"" ""
+0 2 0 1 5
+4 12 "LAYOUT_GROUP37" 13
+0 2 
+
+3 11 
+"G 3" "1 0 1 1"
+"G 11" "0 0 1 1"
+"" ""
+0 2 0 0
+4 13 "LAYOUT_GROUP58" 14
+0 1 
+
+12 
+"G 12" "0 0 3 1"
+"" ""
+0 3 0 0
+4 14 "LAYOUT_GROUP59" 15
+0 1 
+
+13 
+"G 13" "0 0 1 1"
+"" ""
+0 2 0 0
+4 15 "LAYOUT_GROUP73" -1
+1 1 
+24 
+14 
+"S 24" "1 0 1 1"
+"G 14" "0 0 3 1"
+"" ""
+0 3 0 0
+0

@@ -1,0 +1,2299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1918 850</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">80 70</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <shapes>
+  <shape Name="RECTANGLE1" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">25</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">13</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">9.650000000000002 0 0 1 -9.791092853416659 -3.5</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0 10</prop>
+    <prop name="Size">201 31</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">23</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">11</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">30 0</prop>
+    <prop name="End">30 850</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">24</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">32 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">32 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">InputField</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 -1 28</prop>
+    <prop name="TabOrder">14</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">Black</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5555555555555556 0 0 1 17.33333333333334 1.4210854715202e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5555555555555556 0 0 1 17.33333333333334 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5555555555555556 0 0 1 17.33333333333334 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 -17.27777777777777 3.019806626980425e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2" referenceId="1">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 -1 52.00000000000001</prop>
+    <prop name="TabOrder">15</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">Black</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.7777777777777777 0 0 1 8.666666666666654 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.7777777777777777 0 0 1 8.666666666666652 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.7777777777777777 0 0 1 8.666666666666652 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 -7.388888888888893 3.552713678800501e-15</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF3" referenceId="2">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 -1 76.00000000000003</prop>
+    <prop name="TabOrder">16</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">Black</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF4" referenceId="3">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 -1 100</prop>
+    <prop name="TabOrder">17</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">Black</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.222222222222222 0 0 1 -8.666666666666675 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.222222222222222 0 0 1 -8.666666666666671 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.222222222222222 0 0 1 -8.666666666666671 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 10.27777777777777 0</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF5" referenceId="4">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 -1 124.0000000000001</prop>
+    <prop name="TabOrder">18</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">Black</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.444444444444444 0 0 1 -17.33333333333335 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.444444444444444 0 0 1 -17.33333333333335 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.444444444444444 0 0 1 -17.33333333333335 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 20.16666666666667 4.263256414560601e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF6" referenceId="5">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 -1 148.0000000000001</prop>
+    <prop name="TabOrder">19</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">Black</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.666666666666667 0 0 1 -25.99999999999998 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.666666666666667 0 0 1 -25.99999999999998 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.666666666666667 0 0 1 -25.99999999999998 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 32.16666666666667 4.263256414560601e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF7" referenceId="6">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 -1 172.0000000000001</prop>
+    <prop name="TabOrder">20</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">Black</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.888888888888889 0 0 1 -34.66666666666668 2.842170943040401e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.888888888888889 0 0 1 -34.66666666666666 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.888888888888889 0 0 1 -34.66666666666666 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 44.16666666666667 8.526512829121202e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF8" referenceId="7">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 -1 196.0000000000001</prop>
+    <prop name="TabOrder">21</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">Black</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">2.333333333333333 0 0 1 -52.00000000000001 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">2.333333333333333 0 0 1 -52.00000000000001 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">2.333333333333333 0 0 1 -52.00000000000001 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 54.05555555555554 1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+  </reference>
+  <shape Name="PRIMITIVE_TEXT2" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">59</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">37.38888888888889 46</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">22</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">37.38888888888889 46</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,1,0,0,0,0,Курсив</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Actual Value</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF9" referenceId="8">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 240 28</prop>
+    <prop name="TabOrder">23</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">ASC_Blue</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5555555555555556 0 0 1 124.4444444444445 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5555555555555556 0 0 1 124.4444444444445 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5555555555555556 0 0 1 124.4444444444445 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 -17.27777777777771 3.019806626980425e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF10" referenceId="9">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 240 52.00000000000001</prop>
+    <prop name="TabOrder">24</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">ASC_Blue</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.7777777777777777 0 0 1 62.2222222222222 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.7777777777777777 0 0 1 62.22222222222221 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.7777777777777777 0 0 1 62.22222222222221 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 -7.388888888888751 1.06581410364015e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF11" referenceId="10">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 240 76.00000000000006</prop>
+    <prop name="TabOrder">25</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">ASC_Blue</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF12" referenceId="11">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 240 100.0000000000001</prop>
+    <prop name="TabOrder">26</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">ASC_Blue</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.222222222222222 0 0 1 -62.22222222222223 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.222222222222222 0 0 1 -62.22222222222231 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.222222222222222 0 0 1 -62.22222222222231 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 10.27777777777794 0</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF13" referenceId="12">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 240 124.0000000000001</prop>
+    <prop name="TabOrder">27</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">ASC_Blue</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.444444444444444 0 0 1 -124.4444444444447 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.444444444444444 0 0 1 -124.4444444444447 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.444444444444444 0 0 1 -124.4444444444447 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 20.16666666666673 9.947598300641403e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF14" referenceId="13">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 240 148.0000000000001</prop>
+    <prop name="TabOrder">28</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">ASC_Blue</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.666666666666667 0 0 1 -186.6666666666668 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.666666666666667 0 0 1 -186.6666666666668 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.666666666666667 0 0 1 -186.6666666666668 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 32.16666666666673 4.263256414560601e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF15" referenceId="14">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 240 172.0000000000001</prop>
+    <prop name="TabOrder">29</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">ASC_Blue</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.888888888888889 0 0 1 -248.8888888888889 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.888888888888889 0 0 1 -248.8888888888889 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.888888888888889 0 0 1 -248.8888888888889 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 44.16666666666673 5.684341886080801e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF16" referenceId="15">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 240 196.0000000000001</prop>
+    <prop name="TabOrder">30</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="TextColor">ASC_Blue</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">2.333333333333333 0 0 1 -373.3333333333334 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">2.333333333333333 0 0 1 -373.3333333333334 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">2.333333333333333 0 0 1 -373.3333333333334 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 54.05555555555554 1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+  </reference>
+  <shape Name="PRIMITIVE_TEXT3" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">76</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">278.3888888888889 46</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">31</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">278.3888888888889 46</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,1,0,0,0,0,Курсив</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Reference Value</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE2" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">93</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">494 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">48</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">494 0</prop>
+    <prop name="End">494 850</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT4" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">94</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">496 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">49</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">496 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">OutputField</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT5" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">111</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">501.3888888888889 46</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">50</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">501.3888888888889 46</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,1,0,0,0,0,Курсив</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Actual Value</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT6" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">128</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">742.3888888888889 46</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">51</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">742.3888888888889 46</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,1,0,0,0,0,Курсив</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Reference Value</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE3" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">161</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">971 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">68</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">971 0</prop>
+    <prop name="End">971 850</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT7" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">162</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">973 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">69</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">973 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">StringInputField</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE4" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">229</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1438 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">88</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">1438 0</prop>
+    <prop name="End">1438 850</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT10" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">230</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1440 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">89</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">1440 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">StringOutputField</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF52" referenceId="32">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">0.6449704142011834 0 0 1 326.1775147928995 -27.99152542372882</prop>
+    <prop name="TabOrder">110</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.578947368421054 0 0 1.016949152542373 -591.9291497975717 -0.8221775351910352</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF53" referenceId="33">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">0.7633136094674556 0 0 1 206.1183431952662 1.5</prop>
+    <prop name="TabOrder">111</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.304347826086957 0 0 1.016949152542373 -313.5133779264215 -1.322033898305088</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF54" referenceId="34">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">0.8816568047337278 0 0 1 86.05917159763318 30.5</prop>
+    <prop name="TabOrder">112</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.153846153846154 0 0 1.016949152542373 -159.6627218934912 -1.813559322033922</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF55" referenceId="35">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">1 0 0 1 -34 59.5</prop>
+    <prop name="TabOrder">113</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.016949152542373 0 0 1.016949152542373 -17.72033898305092 -2.30508474576272</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF56" referenceId="36">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">1.118343195266272 0 0 1 -154.0591715976331 88.5</prop>
+    <prop name="TabOrder">114</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9090909090909092 0 0 1.016949152542373 95.7447552447555 -2.796610169491532</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF57" referenceId="37">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">1.236686390532544 0 0 1 -274.1183431952663 117.5</prop>
+    <prop name="TabOrder">115</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.8333333333333337 0 0 1.016949152542373 176.8141025641024 -3.28813559322033</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF58" referenceId="38">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">1.355029585798817 0 0 1 -394.1775147928994 146.5</prop>
+    <prop name="TabOrder">116</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.75 0 0 1.016949152542373 267.1442307692309 -3.779661016949199</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF59" referenceId="39">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">1.473372781065089 0 0 1 -514.2366863905324 175.5</prop>
+    <prop name="TabOrder">117</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.6976744186046512 0 0 1.016949152542373 325.3837209302323 -4.271186440677982</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF60" referenceId="40">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">0.6449704142011834 0 0 0.8275862068965517 330.6775147928994 236.6896551724138</prop>
+    <prop name="TabOrder">118</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">2.077562326869808 0 0 1.075553002010916 -1106.573620285533 -22.66590060327473</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF61" referenceId="41">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">0.7633136094674556 0 0 0.8275862068965517 210.6183431952662 261.0964348334307</prop>
+    <prop name="TabOrder">119</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.466657975360146 0 0 1.03418557885665 -482.8115206610745 -11.09003354773361</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF62" referenceId="42">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">0.8816568047337278 0 0 0.8275862068965517 90.55917159763317 284.2618351841029</prop>
+    <prop name="TabOrder">120</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.073678182859324 0 0 1.075553002010916 -76.79533674952617 -26.26012161536165</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF63" referenceId="43">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">1 0 0 0.8275862068965517 -29.5 308.66861484512</prop>
+    <prop name="TabOrder">121</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.8618213157138759 0 0 1.075553002010916 145.0876185004309 -28.10412708817059</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF64" referenceId="44">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">1.118343195266272 0 0 0.8275862068965517 -149.5591715976331 333.0753945061369</prop>
+    <prop name="TabOrder">122</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.6887052341597798 0 0 1.03418557885665 329.2540792540794 -13.55067594964459</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF65" referenceId="45">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">1.236686390532544 0 0 0.8275862068965517 -269.6183431952663 356.2407948568091</prop>
+    <prop name="TabOrder">123</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5600358422939072 0 0 1.075553002010916 468.731044940722 -31.69834810025742</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF66" referenceId="46">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">1.355029585798817 0 0 0.8275862068965517 -389.6775147928994 380.6475745178261</prop>
+    <prop name="TabOrder">124</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.4536290322580645 0 0 1.075553002010916 586.2980769230771 -33.54235357306634</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF67" referenceId="47">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">1014.5 77.99999999999997</prop>
+    <prop name="Geometry">1.473372781065089 0 0 0.8275862068965517 -509.7366863905324 405.0543541788431</prop>
+    <prop name="TabOrder">125</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.3925399954639824 0 0 1.03418557885665 656.5240818254651 -16.01131835155579</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF68" referenceId="48">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">0.6646341463414634 0 0 1 555.5731707317075 138.7749259527086</prop>
+    <prop name="TabOrder">125</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.470588235294118 0 0 0.9999999999999998 -705.5781922525106 0</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF69" referenceId="49">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">0.7865853658536586 0 0 1 391.1829268292685 162.7749259527086</prop>
+    <prop name="TabOrder">126</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.25 0 0 1 -377.0335365853654 0</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF70" referenceId="50">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">0.9085365853658537 0 0 1 226.7926829268295 186.7749259527086</prop>
+    <prop name="TabOrder">127</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.08695652173913 0 0 1 -131.9056203605513 0</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF71" referenceId="51">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">1.030487804878049 0 0 1 62.40243902439043 210.7749259527086</prop>
+    <prop name="TabOrder">128</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9999999999999999 0 0 1 2.27373675443232e-13 0</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF72" referenceId="52">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">1.152439024390244 0 0 1 -101.9878048780484 234.7749259527086</prop>
+    <prop name="TabOrder">129</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.8620689655172413 0 0 1 211.6518082422204 0</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF73" referenceId="53">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">1.274390243902439 0 0 1 -266.3780487804876 258.7749259527086</prop>
+    <prop name="TabOrder">130</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.78125 0 0 1 337.5872713414633 0</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF74" referenceId="54">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">1.396341463414634 0 0 1 -430.7682926829265 282.7749259527086</prop>
+    <prop name="TabOrder">131</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.7142857142857142 0 0 1 443.439024390244 0</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF75" referenceId="55">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">1.518292682926829 0 0 1 -595.1585365853657 306.7749259527086</prop>
+    <prop name="TabOrder">132</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.6756756756756755 0 0 1 506.2109426499673 0</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF76" referenceId="56">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">0.6646341463414634 0 0 1.208333333333333 555.5731707317073 -148.0042372881357</prop>
+    <prop name="TabOrder">133</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.764705882352941 0 0 1 -1146.564562410329 -4.996003610813203e-16</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF77" referenceId="57">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">0.7865853658536586 0 0 1.208333333333333 391.1829268292681 -119.0042372881356</prop>
+    <prop name="TabOrder">134</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.5 0 0 1 -754.0670731707312 2.220446049250313e-16</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF78" referenceId="58">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">0.9085365853658537 0 0 1.208333333333333 226.7926829268292 -90.0042372881356</prop>
+    <prop name="TabOrder">135</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.304347826086957 0 0 1 -461.6696712619301 -1.110223024625156e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF79" referenceId="59">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">1.030487804878049 0 0 1.208333333333333 62.40243902439043 -61.0042372881356</prop>
+    <prop name="TabOrder">136</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.2 0 0 1 -305.1390243902438 -3.552713678800501e-15</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF80" referenceId="60">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">1.152439024390244 0 0 1.208333333333333 -101.9878048780487 -32.0042372881356</prop>
+    <prop name="TabOrder">137</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.03448275862069 0 0 1 -52.91295206055491 0</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF81" referenceId="61">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">1.274390243902439 0 0 1.208333333333333 -266.3780487804878 -3.004237288135595</prop>
+    <prop name="TabOrder">138</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9375 0 0 0.9999999999999999 96.45350609756105 1.421085471520201e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF82" referenceId="62">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">1.396341463414634 0 0 1.208333333333333 -430.7682926829267 25.9957627118644</prop>
+    <prop name="TabOrder">139</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.857142857142857 0 0 1 221.7195121951219 -2.842170943040401e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF83" referenceId="63">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">1348 162.0000000000001</prop>
+    <prop name="Geometry">1.518292682926829 0 0 1.208333333333333 -595.1585365853657 54.99576271186441</prop>
+    <prop name="TabOrder">140</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.8108108108108107 0 0 1 295.289716545814 -4.263256414560601e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF19" referenceId="18">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 463 76.00000000000003</prop>
+    <prop name="TabOrder">34</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF27" referenceId="26">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 704 76.00000000000006</prop>
+    <prop name="TabOrder">42</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF17" referenceId="16">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 463 28</prop>
+    <prop name="TabOrder">32</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5555555555555555 0 0 1 223.5555555555555 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5555555555555556 0 0 1 223.5555555555555 4.2632564145606e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 -17.27777777777771 3.552713678800501e-15</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF18" referenceId="17">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 463 52.00000000000003</prop>
+    <prop name="TabOrder">33</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.7777777777777773 0 0 1 111.7777777777778 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.7777777777777777 0 0 1 111.7777777777777 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 -7.388888888888893 2.1316282072803e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF20" referenceId="19">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 463 100.0000000000001</prop>
+    <prop name="TabOrder">35</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.222222222222222 0 0 1 -111.7777777777778 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.222222222222222 0 0 1 -111.7777777777778 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 10.27777777777782 8.881784197001252e-16</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF21" referenceId="20">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 463 124.0000000000001</prop>
+    <prop name="TabOrder">36</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.444444444444444 0 0 1 -223.5555555555556 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.444444444444444 0 0 1 -223.5555555555558 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 20.16666666666667 1.49213974509621e-13</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF22" referenceId="21">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 463 148.0000000000001</prop>
+    <prop name="TabOrder">37</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.666666666666667 0 0 1 -335.3333333333333 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.666666666666667 0 0 1 -335.3333333333335 -8.526512829121202e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 32.16666666666661 1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF23" referenceId="22">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 463 172.0000000000001</prop>
+    <prop name="TabOrder">38</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.888888888888889 0 0 1 -447.1111111111115 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.88888888888889 0 0 1 -447.1111111111113 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 44.16666666666661 1.4210854715202e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF24" referenceId="23">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 463 196.0000000000001</prop>
+    <prop name="TabOrder">39</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">2.333333333333333 0 0 1 -670.6666666666665 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">2.333333333333333 0 0 1 -670.6666666666666 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 54.05555555555554 1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF25" referenceId="24">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 704 28</prop>
+    <prop name="TabOrder">40</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5555555555555555 0 0 1 330.6666666666666 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.5555555555555556 0 0 1 330.6666666666663 4.2632564145606e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 -17.27777777777771 3.552713678800501e-15</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF26" referenceId="25">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 704 52.00000000000003</prop>
+    <prop name="TabOrder">41</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.7777777777777773 0 0 1 165.3333333333333 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.7777777777777777 0 0 1 165.3333333333331 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 -7.388888888888381 2.1316282072803e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF28" referenceId="27">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 704 100.0000000000001</prop>
+    <prop name="TabOrder">43</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.222222222222222 0 0 1 -165.3333333333331 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.222222222222222 0 0 1 -165.3333333333334 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 10.27777777777785 4.440892098500626e-16</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF29" referenceId="28">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 704 124.0000000000001</prop>
+    <prop name="TabOrder">44</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.444444444444444 0 0 1 -330.6666666666661 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.444444444444444 0 0 1 -330.6666666666667 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 20.16666666666703 1.49213974509621e-13</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF30" referenceId="29">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 704 148.0000000000001</prop>
+    <prop name="TabOrder">45</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.666666666666667 0 0 1 -496 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.666666666666667 0 0 1 -496.0000000000001 -8.526512829121202e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 32.16666666666704 1.63424829224823e-13</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF31" referenceId="30">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 704 172.0000000000001</prop>
+    <prop name="TabOrder">46</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.888888888888889 0 0 1 -661.333333333333 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1.88888888888889 0 0 1 -661.3333333333343 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 44.16666666666694 -2.842170943040398e-14</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF32" referenceId="31">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Geometry">1 0 0 1 704 196.0000000000001</prop>
+    <prop name="TabOrder">47</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$_dpeHighlighting</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">2.333333333333333 0 0 1 -991.9999999999994 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">2.333333333333333 0 0 1 -992.0000000000008 0</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="2">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 54.05555555555588 1.13686837721616e-13</prop>
+    </properties>
+   </shape>
+  </reference>
+ </shapes>
+</panel>

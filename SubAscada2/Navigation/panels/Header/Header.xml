@@ -1,0 +1,139 @@
+V 14
+2
+LANG:10027 0 
+LANG:10001 0 
+PANEL,-1 -1 1614 87 N "_3DFace" 2
+"$dpe"
+"$sysName"
+E E E E E 1 -1 -1 0  100 60
+""0  1
+E E 5
+"CBRef" "1"
+"EClose" E
+"type" "header"
+"dpi" "96"
+"pdpi" "127.628"
+1 1 9 9 3 3 1 0
+""
+DISPLAY_LAYER, 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+2
+LANG:10027 0 
+LANG:10001 0 
+1 103 0 "" 2
+0
+32 102
+"SPACER1"
+""
+1 10 20 E E E 1 E 1 E N {0,0,0} E N {255,255,255} E E
+ E E
+27 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"transparentForMouse" ""
+"sizePolicy" "Expanding Ignored"
+"layoutAlignment" "AlignNone"
+ 10 20 60 70 1
+1 106 2 "" 1
+0
+1 136 3 "" 1
+0
+1 146 4 "" 1
+0
+1 164 5 "" 1
+0
+0
+LAYER, 1 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 2 
+2
+LANG:10027 0 
+LANG:10001 0 
+1 115 2 "0" 1
+0
+0
+LAYER, 3 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 4 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 5 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 6 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 7 
+2
+LANG:10027 0 
+LANG:10001 0 
+1 129 2 "0.0" 1
+0
+1 143 3 "0.0" 1
+0
+1 160 4 "0.0.0" 1
+0
+1 168 5 "0.0" 1
+0
+0
+3 0 "PANEL_REF1" 1
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignNone"
+"" ""
+"Header/Parts/Date.xml" 909 226 T 26 U 
+0
+3 2 "PANEL_REF2" 1
+"layoutAlignment" "AlignNone"
+"" ""
+"Header/Parts/FurnaceZones.xml" 300 6 T 28 U 
+2
+"$dpe""$dpe"
+"$sysName""$sysName"
+3 3 "PANEL_REF3" 1
+"layoutAlignment" "AlignNone"
+"" ""
+"Header/Parts/Production.xml" 439 7.00000000000108 T 29 U 
+1
+"$dpe""$dpe"
+3 4 "PANEL_REF4" 1
+"layoutAlignment" "AlignNone"
+"" ""
+"Header/Parts/IntervalBetweenBlanks.xml" 531.0000000000068 8.000000000000021 T 30 U 
+1
+"$dpe""$dpe"
+3 5 "PANEL_REF5" 1
+"layoutAlignment" "AlignNone"
+"" ""
+"Header/Parts/StandsLoadIn.xml" 915 9.666666666665378 T 30 U 
+1
+"$dpe""$dpe"
+4 1 "LAYOUT_GROUP1" -1
+1 5 
+102 
+0 2 3 4 5 
+"S 102" "0 0 1 1"
+"G 0" "5 0 1 1"
+"G 2" "1 0 1 1"
+"G 3" "2 0 1 1"
+"G 4" "3 0 1 1"
+"G 5" "4 0 1 1"
+"" ""
+0 1 0 0
+0

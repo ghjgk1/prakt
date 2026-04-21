@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">133 50</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">-130 74</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">breadcrumb</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">127.6278095701936</prop>
+  <prop name="layoutType">Grid</prop>
+  <prop name="layoutLeftMargin">5</prop>
+  <prop name="layoutRightMargin">5</prop>
+  <prop name="layoutTopMargin">5</prop>
+  <prop name="layoutBottomMargin">5</prop>
+  <prop name="layoutSpacing">0</prop>
+  <prop name="sizePolicy">
+   <sizePolicy vertical="Preferred" horizontal="Expanding"/>
+  </prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;Breadcrumb_conf.ctl&quot;
+
+const string INDICATOR_NAME = &quot;INDICATOR&quot;;
+const string INDICATORS_LAYOUT_NAME = &quot;LAYOUT_GROUP6&quot;;
+const string INDICATOR_PANEL_NAME = &quot;Breadcrumb/Indicator.xml&quot;;
+
+string breadcrumbTitle;
+string flyoutTitle;
+int flyoutWidth = 400;
+int flyoutOffsetX = 0;
+mapping dpNameToColors;
+int indicatorsCount;
+
+void handleClick()
+{
+  PanelOffPanel(flyoutTitle);
+
+  while (isPanelOpen(flyoutTitle))
+    delay(0, 50);
+
+  ChildPanelOn(&quot;FlyOut/StatusBarFlyOut.xml&quot;, flyoutTitle, makeDynString(&quot;$sysName:&quot; + $sysName, &quot;$title:&quot; + flyoutTitle, &quot;$width:&quot; + flyoutWidth, &quot;$moduleRoot:&quot; + myModuleName()), flyoutOffsetX, 50);
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  mapping properties = STATUS_BAR_NAME_TO_PROPERTIES[$title];
+  breadcrumbTitle = properties[&quot;BREADCRUMB_TITLE&quot;];
+  flyoutTitle = properties[&quot;FLYOUT_TITLE&quot;];
+  dyn_mapping states = properties[&quot;STATES&quot;];
+
+  if (isDollarDefined(&quot;$flyoutWidth&quot;) &amp;&amp; $flyoutWidth != &quot;&quot;)
+    flyoutWidth = $flyoutWidth;
+
+  if (isDollarDefined(&quot;$flyoutOffsetX&quot;) &amp;&amp; $flyoutOffsetX != &quot;&quot;)
+    flyoutOffsetX = $flyoutOffsetX;
+
+  TITLE.text = breadcrumbTitle;
+
+  indicatorsCount = dynlen(states);
+
+  setIndicators(states);
+  makeAllBarClickable();
+}
+
+void setIndicators(dyn_mapping states)
+{
+  for (int i = 0; i &lt; dynlen(states); i++)
+  {
+    mapping state = states.at(i);
+    string dpe = state[&quot;DPE&quot;];
+    string colors = state[&quot;COLORS&quot;];
+    addSymbol(myModuleName(), myPanelName(), INDICATOR_PANEL_NAME, INDICATOR_NAME + i, i, INDICATORS_LAYOUT_NAME, makeDynString(&quot;$sysName:&quot; + $sysName,
+              &quot;$dpe:&quot; + dpe, &quot;$colors:&quot; + colors,
+              &quot;$flyoutTitle:&quot; + flyoutTitle, &quot;$width:&quot; + flyoutWidth,
+              &quot;$moduleRoot:&quot; + myModuleName(), &quot;$flyoutOffsetX:&quot; + flyoutOffsetX));
+  }
+}
+
+private void makeAllBarClickable()
+{
+  dyn_string shapeNames = makeDynString(&quot;TITLE&quot;, &quot;TEXT_FIELD1&quot;, &quot;PUSH_BUTTON8&quot;);
+
+  for (int i = 0; i &lt; dynlen(shapeNames); i++)
+  {
+    string shapeName = shapeNames.at(i);
+    setValue(shapeName, &quot;script&quot;, &quot;leftClick&quot;, &quot;main(){handleClick();}&quot;);
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="TEXT_FIELD1" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">states</prop>
+    <prop name="RefPoint">29.99999999999999 40.55384615384615</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 40</prop>
+    <prop name="maximumSize">-1 40</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">30 44</prop>
+    <prop name="Size">341 57</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">False</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+  </shape>
+  <shape Name="TITLE" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">50.25 60</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">White</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 30</prop>
+    <prop name="maximumSize">140 30</prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">50.25 57.00000000000001</prop>
+    <prop name="Size">151 14</prop>
+    <prop name="BorderStyle">None</prop>
+    <prop name="Editable">False</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+  </shape>
+  <shape Name="PUSH_BUTTON8" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">10</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">496 185</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="maximumSize">20 20</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">338 62</prop>
+    <prop name="Size">20 15</prop>
+    <prop name="BorderStyle">None</prop>
+    <prop name="Image" SharedPixmap="1">
+     <prop name="BackgroundPixmap">arr.svg</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="SPACER1" shapeType="SPACER" layerId="0">
+   <properties>
+    <prop name="serialId">13</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">130 100</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">29</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="TransparentForMouse">True</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Ignored" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Location">130 100</prop>
+    <prop name="Size">31 11</prop>
+    <prop name="Orientation">horizontal</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="2" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">10</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutLeftMargin">5</prop>
+    <prop name="layoutRightMargin">5</prop>
+    <prop name="layoutTopMargin">7</prop>
+    <prop name="layoutBottomMargin">0</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="2" Name="LAYOUT_GROUP6" serial="4">
+   <properties>
+    <prop idx="0" name="shapeSerial">13</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutLeftMargin">0</prop>
+    <prop name="layoutRightMargin">0</prop>
+    <prop name="layoutTopMargin">5</prop>
+    <prop name="layoutBottomMargin">0</prop>
+    <prop name="layoutSpacing">3</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="3" Name="LAYOUT_GROUP3" serial="2">
+   <properties>
+    <prop idx="0" name="shapeSerial">2</prop>
+    <prop idx="2" name="groupSerial">0</prop>
+    <prop idx="1" name="groupSerial">4</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutLeftMargin">10</prop>
+    <prop name="layoutRightMargin">0</prop>
+    <prop name="layoutTopMargin">4</prop>
+    <prop name="layoutBottomMargin">0</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP4" serial="3">
+   <properties>
+    <prop name="shapeSerial" rowSpan="2" column="0" row="0" colSpan="2">1</prop>
+    <prop name="groupSerial" rowSpan="1" column="1" row="0" colSpan="1">2</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">Grid</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

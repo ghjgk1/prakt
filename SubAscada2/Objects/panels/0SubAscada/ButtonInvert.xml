@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">216 76</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property color ColorFalse
+#property color ColorTrue
+#property font PointSize
+#property string DescriptionFalse
+#property string DescriptionTrue
+#property bool InvertDpeStatus
+
+string falseColor = &quot;White&quot;;
+string trueColor = &quot;ASC_Green&quot;;
+string falseDescription;
+string trueDescription;
+bool invertDpeStatus = false;
+
+public void setColorFalse(string color)
+{
+  falseColor = color;
+  BUTTON_BACKGROUND.backCol = falseColor;
+  BUTTON.foreCol = falseColor + &quot;_Font&quot;;
+}
+
+public string getColorFalse()
+{
+  return falseColor;
+}
+
+public void setColorTrue(string color)
+{
+  trueColor = color;
+}
+
+public string getColorTrue()
+{
+  return trueColor;
+}
+
+public void setPointSize(string f)
+{
+  BUTTON.font = f;
+}
+
+public string getPointSize()
+{
+  return BUTTON.font;
+}
+
+public void setDescriptionFalse(string description)
+{
+  falseDescription = description;
+  BUTTON.text = description;
+}
+
+public string getDescriptionFalse()
+{
+  return falseDescription;
+}
+
+public void setDescriptionTrue(string description)
+{
+  trueDescription = description;
+}
+
+public string getDescriptionTrue()
+{
+  return trueDescription;
+}
+
+public void setInvertDpeStatus(bool value)
+{
+  invertDpeStatus = value;
+}
+
+public bool getInvertDpeStatus()
+{
+  return invertDpeStatus;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string dpeStatus = isDollarDefined(&quot;$dpeStatus&quot;) &amp;&amp; $dpeStatus != &quot;&quot; &amp;&amp; dpExists($dpeStatus) ? $sysName + $dpeStatus : $sysName + $dpe;
+  dpConnect(&quot;updateButton&quot;, dpeStatus);
+
+  if (isDollarDefined(&quot;$_dpeVisibility&quot;) &amp;&amp; dpExists($_dpeVisibility))
+    dpConnect(&quot;setVisibility&quot;, $sysName + $_dpeVisibility);
+
+  if (isDollarDefined(&quot;$_dpeActive&quot;) &amp;&amp; dpExists($_dpeActive))
+    dpConnect(&quot;setActive&quot;, $sysName + $_dpeActive);
+}
+
+void updateButton(string dpName, bool status)
+{
+  BUTTON_BACKGROUND.backCol = status ^ invertDpeStatus ? trueColor : falseColor;
+  BUTTON.foreCol = BUTTON_BACKGROUND.backCol + &quot;_Font&quot;;
+  BUTTON.toggleState = status ^ invertDpeStatus;
+}
+
+void setVisibility(string dpName, bool visible)
+{
+  BUTTON.visible = visible;
+  BUTTON_BACKGROUND.visible = visible;
+}
+
+void setActive(string dpName, bool enabled)
+{
+  BUTTON.enabled = enabled;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="BUTTON_BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.7407407407407405 0 0 0.8571428571428571 -29.62962962962963 -17.14285714285715</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">40 20</prop>
+    <prop name="Size">271 71</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">14</prop>
+    <prop name="Type">test</prop>
+    <prop name="RefPoint">0 21</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">201 61</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">PUSH_BUTTON1</prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  bool oldValue;
+  dpGet($sysName + $dpe, oldValue);
+  dpSet($sysName + $dpe, !oldValue);
+}]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

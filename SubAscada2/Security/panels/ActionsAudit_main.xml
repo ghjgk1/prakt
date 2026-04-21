@@ -1,0 +1,1766 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1368 484</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">5</prop>
+  <prop name="layoutRightMargin">5</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;classes/ActionsAudit/ActionsAudit_controller&quot;
+shared_ptr &lt;ActionsAudit_controller&gt; controller;
+void searchInTable()
+{
+  tbl_main.filterRows(makeDynString(&quot;ComputerName&quot;, &quot;EventCode&quot;, &quot;Description&quot;), makeDynString(&quot;*&quot; + comp_search.text + &quot;*&quot;, &quot;*&quot; + event_search.text + &quot;*&quot;, &quot;*&quot; + desc_search.text + &quot;*&quot;), TRUE);
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string showCategory = &quot;&quot;;
+  DebugN(isDollarDefined(&quot;$category&quot;));
+  if (isDollarDefined(&quot;$category&quot;) == TRUE)
+  {
+    showCategory = $category;
+  }
+  controller = new ActionsAudit_controller(self,showCategory);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="tbl_users" shapeType="TABLE" layerId="0">
+   <properties>
+    <prop name="serialId">28</prop>
+    <prop name="Type">UP_tablePlain</prop>
+    <prop name="RefPoint">209.8075865071203 38.51412335839261</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">24</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">200 141</prop>
+    <prop name="maximumSize">200 141</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Minimum" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">209.8075865071203 38.51412335839261</prop>
+    <prop name="Size">200 140</prop>
+    <prop name="ShowColumnHeader">False</prop>
+    <prop name="ShowRowHeader">False</prop>
+    <prop name="SortOnClick">True</prop>
+    <prop name="RowHeight">20</prop>
+    <prop name="RowHeaderWidth">0</prop>
+    <prop name="GridType">Cross</prop>
+    <prop name="VScrollBarMode">Auto</prop>
+    <prop name="HScrollBarMode">Auto</prop>
+    <prop name="Column">
+     <prop name="Name">Selector</prop>
+     <prop name="Width">40</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">True</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">User</prop>
+     <prop name="Width">60</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">#3</prop>
+      <prop name="en_US.utf8">#3</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="tbl_main" shapeType="TABLE" layerId="0">
+   <properties>
+    <prop name="serialId">17</prop>
+    <prop name="Type">UP_tablePlain</prop>
+    <prop name="RefPoint">16.77996125215968 235</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">13</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">16.77996125215968 235</prop>
+    <prop name="Size">1253 331</prop>
+    <prop name="ShowColumnHeader">True</prop>
+    <prop name="ShowRowHeader">False</prop>
+    <prop name="SortOnClick">True</prop>
+    <prop name="RowHeight">20</prop>
+    <prop name="RowHeaderWidth">0</prop>
+    <prop name="GridType">Cross</prop>
+    <prop name="VScrollBarMode">Auto</prop>
+    <prop name="HScrollBarMode">Auto</prop>
+    <prop name="Column">
+     <prop name="Name">RegistrationTime</prop>
+     <prop name="Width">120</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Время</prop>
+      <prop name="en_US.utf8">Timestamp</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ColumnFormat">[t,False,,AlignHCenter|AlignVCenter]</prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">CategoryIS</prop>
+     <prop name="Width">120</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Категория ИБ</prop>
+      <prop name="en_US.utf8">Category IS</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ColumnFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">EventPriority</prop>
+     <prop name="Width">120</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Приоритет</prop>
+      <prop name="en_US.utf8">Priority</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ColumnFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">User</prop>
+     <prop name="Width">120</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Пользователь</prop>
+      <prop name="en_US.utf8">User</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ColumnFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">SystemName</prop>
+     <prop name="Width">120</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Имя системы</prop>
+      <prop name="en_US.utf8">System name</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ColumnFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">ComputerName</prop>
+     <prop name="Width">120</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Имя компьютера</prop>
+      <prop name="en_US.utf8">Computer Name</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ColumnFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">DigitalModelObject</prop>
+     <prop name="Width">120</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Объект модели</prop>
+      <prop name="en_US.utf8">Model's object</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ColumnFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">ModuleName</prop>
+     <prop name="Width">120</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Имя модуля</prop>
+      <prop name="en_US.utf8">Module name</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ColumnFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">EventCode</prop>
+     <prop name="Width">120</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Код события</prop>
+      <prop name="en_US.utf8">Event code</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ColumnFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">Description</prop>
+     <prop name="Width">120</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Описание</prop>
+      <prop name="en_US.utf8">Description</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ColumnFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="START_TEXT" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">21</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">9 694</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">black</prop>
+    <prop name="BackColor">black</prop>
+    <prop name="TabOrder">17</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 24</prop>
+    <prop name="maximumSize">-1 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Maximum" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignTrailing|AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">True</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.7546726699184284 0 0 1.000000000000036 -6.785479866409222 -637.0000000000251</prop>
+    <prop name="Location">9 694</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">C:</prop>
+     <prop name="en_US.utf8">From:</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="dte_timeStart" shapeType="GENERIC" layerId="0">
+   <properties>
+    <prop name="serialId">24</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">28.78063773741638 50.05402139844314</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">20</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">170 24</prop>
+    <prop name="maximumSize">170 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Maximum" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignTrailing|AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">28.78063773741638 46.99999999999925</prop>
+    <prop name="Size">169 24</prop>
+    <prop name="ObjectType">DateTimeEdit.ewo</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="styleSheet"></prop>
+     <prop type="BOOL" name="calendarPopup">True</prop>
+     <prop type="BOOL" name="accelerated">True</prop>
+     <prop type="ENUM" name="buttonSymbols">0</prop>
+     <prop type="BOOL" name="frame">False</prop>
+     <prop type="ENUM" name="contextMenuPolicy">2</prop>
+     <prop type="ENUM" name="inputMethodHints">1</prop>
+    </extended>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.dateTime(getCurrentTime() - 86400);
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">26</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">9 694</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">black</prop>
+    <prop name="BackColor">black</prop>
+    <prop name="TabOrder">22</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 24</prop>
+    <prop name="maximumSize">-1 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Maximum" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">True</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.7546726699184284 0 0 1.000000000000036 11.57059881201079 -674.0000000000251</prop>
+    <prop name="Location">9 694</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Промежуток времени</prop>
+     <prop name="en_US.utf8">Time interval</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="tbl_categories" shapeType="TABLE" layerId="0">
+   <properties>
+    <prop name="serialId">29</prop>
+    <prop name="Type">UP_tablePlain</prop>
+    <prop name="RefPoint">619.6833333333334 36.76846494559274</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">25</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">240 141</prop>
+    <prop name="maximumSize">260 141</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Minimum" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">619.6833333333334 36.76846494559274</prop>
+    <prop name="Size">240 140</prop>
+    <prop name="ShowColumnHeader">False</prop>
+    <prop name="ShowRowHeader">False</prop>
+    <prop name="SortOnClick">True</prop>
+    <prop name="RowHeight">20</prop>
+    <prop name="RowHeaderWidth">0</prop>
+    <prop name="GridType">Cross</prop>
+    <prop name="VScrollBarMode">Auto</prop>
+    <prop name="HScrollBarMode">Auto</prop>
+    <prop name="Column">
+     <prop name="Name">Selector</prop>
+     <prop name="Width">40</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">True</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">Category</prop>
+     <prop name="Width">60</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">#3</prop>
+      <prop name="en_US.utf8">#3</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">ID</prop>
+     <prop name="Width">60</prop>
+     <prop name="Visible">False</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">#1</prop>
+      <prop name="en_US.utf8">#1</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT2" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">30</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">9 694</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">black</prop>
+    <prop name="BackColor">black</prop>
+    <prop name="TabOrder">26</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 24</prop>
+    <prop name="maximumSize">-1 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">True</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.9705882352941178 0 0 1.000000000000036 267.4313725490196 -672.5000000000254</prop>
+    <prop name="Location">9 694</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Пользователи:</prop>
+     <prop name="en_US.utf8">Users:</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT3" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">31</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">9 694</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">black</prop>
+    <prop name="BackColor">black</prop>
+    <prop name="TabOrder">27</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 24</prop>
+    <prop name="maximumSize">-1 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">True</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.9705882352941178 0 0 1.000000000000036 659.7058823529412 -671.1870850325614</prop>
+    <prop name="Location">9 694</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Категории:</prop>
+     <prop name="en_US.utf8">Categrories IS:</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT4" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">32</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">9 694</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">black</prop>
+    <prop name="BackColor">black</prop>
+    <prop name="TabOrder">28</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 24</prop>
+    <prop name="maximumSize">-1 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Maximum" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignTrailing|AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">True</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.7921747579973255 0 0 1.000000000000036 5.836026985944912 -598.0000000000251</prop>
+    <prop name="Location">9 694</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">До:</prop>
+     <prop name="en_US.utf8">To:</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="dte_timeEnd" shapeType="GENERIC" layerId="0">
+   <properties>
+    <prop name="serialId">33</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">35.77348494323297 85.99999999999964</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">29</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">170 24</prop>
+    <prop name="maximumSize">170 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Maximum" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignTrailing|AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">35.77348494323297 82.94597860155575</prop>
+    <prop name="Size">169 24</prop>
+    <prop name="ObjectType">DateTimeEdit.ewo</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="styleSheet"></prop>
+     <prop type="BOOL" name="calendarPopup">True</prop>
+     <prop type="BOOL" name="accelerated">True</prop>
+     <prop type="ENUM" name="buttonSymbols">0</prop>
+     <prop type="BOOL" name="frame">False</prop>
+     <prop type="ENUM" name="contextMenuPolicy">2</prop>
+     <prop type="ENUM" name="inputMethodHints">1</prop>
+    </extended>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.dateTime(getCurrentTime());
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="tbl_modules" shapeType="TABLE" layerId="0">
+   <properties>
+    <prop name="serialId">34</prop>
+    <prop name="Type">UP_tablePlain</prop>
+    <prop name="RefPoint">127.0542079892041 275.6430597400224</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">30</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">240 141</prop>
+    <prop name="maximumSize">240 141</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Minimum" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">866.5120581046001 35.64305974002252</prop>
+    <prop name="Size">192 141</prop>
+    <prop name="ShowColumnHeader">False</prop>
+    <prop name="ShowRowHeader">False</prop>
+    <prop name="SortOnClick">True</prop>
+    <prop name="RowHeight">20</prop>
+    <prop name="RowHeaderWidth">0</prop>
+    <prop name="GridType">Cross</prop>
+    <prop name="VScrollBarMode">Auto</prop>
+    <prop name="HScrollBarMode">Auto</prop>
+    <prop name="Column">
+     <prop name="Name">Selector</prop>
+     <prop name="Width">40</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">True</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">Module</prop>
+     <prop name="Width">60</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">#3</prop>
+      <prop name="en_US.utf8">#3</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">ID</prop>
+     <prop name="Width">60</prop>
+     <prop name="Visible">False</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">#1</prop>
+      <prop name="en_US.utf8">#1</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT5" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">35</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">9 694</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">black</prop>
+    <prop name="BackColor">black</prop>
+    <prop name="TabOrder">31</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 24</prop>
+    <prop name="maximumSize">-1 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">True</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.9345170440337036 0 0 1.000000000000036 917.6436856457619 -678.1067278953244</prop>
+    <prop name="Location">9 694</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Модули:</prop>
+     <prop name="en_US.utf8">Modules:</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="comp_search" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">43</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">1081.333333333333 53.28090360882541</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">39</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">208 24</prop>
+    <prop name="maximumSize">208 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">1081.469747431749 50.02573825100338</prop>
+    <prop name="Size">195 26</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+  </shape>
+  <shape Name="compbtn_search" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">44</prop>
+    <prop name="Type">UP_search</prop>
+    <prop name="RefPoint">1254.988885520639 52.63822312097757</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">40</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">24 24</prop>
+    <prop name="maximumSize">24 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">1251.934726948072 49.34245557623137</prop>
+    <prop name="Size">24 26</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  searchInTable();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="tbl_systems" shapeType="TABLE" layerId="0">
+   <properties>
+    <prop name="serialId">46</prop>
+    <prop name="Type">UP_tablePlain</prop>
+    <prop name="RefPoint">415.8333333333333 35.67347421182291</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">41</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">200 141</prop>
+    <prop name="maximumSize">200 141</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Minimum" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">415.8333333333333 35.67347421182291</prop>
+    <prop name="Size">200 141</prop>
+    <prop name="ShowColumnHeader">False</prop>
+    <prop name="ShowRowHeader">False</prop>
+    <prop name="SortOnClick">True</prop>
+    <prop name="RowHeight">20</prop>
+    <prop name="RowHeaderWidth">0</prop>
+    <prop name="GridType">Cross</prop>
+    <prop name="VScrollBarMode">Auto</prop>
+    <prop name="HScrollBarMode">Auto</prop>
+    <prop name="Column">
+     <prop name="Name">Selector</prop>
+     <prop name="Width">40</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">True</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">System</prop>
+     <prop name="Width">60</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">#3</prop>
+      <prop name="en_US.utf8">#3</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(int row, string column, string value)
+{
+  if (column != &quot;Selector&quot; || !((bool)value))
+    return;
+
+  int lineCnt;
+  getValue(this.name, &quot;lineCount&quot;, lineCnt);
+
+  for (int i = 0; i &lt; lineCnt; i++)
+    if (row != i)
+      setValue(this.name, &quot;cellValueRC&quot;, i, column, FALSE);
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT6" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">47</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">9 694</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">black</prop>
+    <prop name="BackColor">black</prop>
+    <prop name="TabOrder">42</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 24</prop>
+    <prop name="maximumSize">-1 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">True</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.9705882352941178 0 0 1.000000000000036 450.0980392156861 -668.7277536669667</prop>
+    <prop name="Location">9 694</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Имена систем:</prop>
+     <prop name="en_US.utf8">System names:</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="PUSH_BUTTON1" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">48</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">48.36265284127666 105.9999999999998</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">43</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 30</prop>
+    <prop name="maximumSize">-1 30</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Maximum" horizontal="Minimum"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">48.36265284127666 99.99999999999984</prop>
+    <prop name="Size">91 31</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Применить</prop>
+     <prop name="en_US.utf8">Apply</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  controller.ShowData();
+
+  comp_search.text = &quot;&quot;;
+  desc_search.text = &quot;&quot;;
+  event_search.text = &quot;&quot;;
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="event_search" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">52</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">1081.365969859297 97.08108304326061</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">45</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">208 24</prop>
+    <prop name="maximumSize">208 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">1081.502383957712 93.8259176854385</prop>
+    <prop name="Size">194 26</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+  </shape>
+  <shape Name="eventbtn_search" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">53</prop>
+    <prop name="Type">UP_search</prop>
+    <prop name="RefPoint">1255.021522046603 96.43840255541269</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">46</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">24 24</prop>
+    <prop name="maximumSize">24 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">1251.967363474036 93.14263501066651</prop>
+    <prop name="Size">24 26</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  searchInTable();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="desc_search" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">54</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">1081.365969859297 143.09978573843</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">47</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">208 24</prop>
+    <prop name="maximumSize">208 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">1081.502383957712 139.8446203806079</prop>
+    <prop name="Size">194 26</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+  </shape>
+  <shape Name="descbtn_search" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">55</prop>
+    <prop name="Type">UP_search</prop>
+    <prop name="RefPoint">1255.021522046603 142.4571052505821</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">48</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">24 24</prop>
+    <prop name="maximumSize">24 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">1251.967363474036 139.1613377058359</prop>
+    <prop name="Size">24 26</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  searchInTable();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT7" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">56</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">9 694</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">black</prop>
+    <prop name="BackColor">black</prop>
+    <prop name="TabOrder">49</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 24</prop>
+    <prop name="maximumSize">-1 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">True</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.7546726699184284 0 0 1.000000000000036 1082.285891691068 -661.8389353903301</prop>
+    <prop name="Location">9 694</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Имя компьютера</prop>
+     <prop name="en_US.utf8">Time interval</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT8" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">57</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">9 694</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">black</prop>
+    <prop name="BackColor">black</prop>
+    <prop name="TabOrder">50</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 24</prop>
+    <prop name="maximumSize">-1 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">True</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.7546726699184284 0 0 1.000000000000036 1080.776546351231 -611.0846448402335</prop>
+    <prop name="Location">9 694</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Код события</prop>
+     <prop name="en_US.utf8">Time interval</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT9" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">58</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">9 694</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">black</prop>
+    <prop name="BackColor">black</prop>
+    <prop name="TabOrder">51</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 24</prop>
+    <prop name="maximumSize">-1 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">True</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.7546726699184284 0 0 1.000000000000036 1079.267201011394 -567.9087633740522</prop>
+    <prop name="Location">9 694</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Описание</prop>
+     <prop name="en_US.utf8">Time interval</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="SPACER1" shapeType="SPACER" layerId="0">
+   <properties>
+    <prop name="serialId">60</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1290 80</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">52</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="TransparentForMouse">True</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Ignored" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Location">1290 80</prop>
+    <prop name="Size">51 51</prop>
+    <prop name="Orientation">horizontal</prop>
+   </properties>
+  </shape>
+  <shape Name="CHECK_BOX1" shapeType="CHECK_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">64</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">220.3304421006014 8.491626813928981</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">55</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="maximumSize">20 -1</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">220.3304421006014 8.491626813928981</prop>
+    <prop name="Size">45 25</prop>
+    <prop name="ShowBackground">False</prop>
+    <prop name="Listitems">
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8"></prop>
+       <prop name="en_US.utf8">выбрать всё</prop>
+      </prop>
+      <prop name="Select">True</prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(int button, int state)
+{
+  int lines;
+  getValue(&quot;tbl_users&quot;, &quot;lineCount&quot;, lines);
+  for (int i = 0; i &lt; lines; i++)
+  {
+    setValue(&quot;tbl_users&quot;, &quot;cellValueRC&quot;, i, &quot;Selector&quot;, (bool)state);
+  }
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="CHECK_BOX2" shapeType="CHECK_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">66</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">423.2152210503006 11.53367524700645</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">56</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="maximumSize">20 -1</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">423.2152210503006 11.53367524700645</prop>
+    <prop name="Size">21 25</prop>
+    <prop name="ShowBackground">False</prop>
+    <prop name="Listitems">
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8"></prop>
+       <prop name="en_US.utf8">выбрать всё</prop>
+      </prop>
+      <prop name="Select">True</prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(int button, int state)
+{
+  int lines;
+  getValue(&quot;tbl_systems&quot;, &quot;lineCount&quot;, lines);
+  for (int i = 0; i &lt; lines; i++)
+  {
+    setValue(&quot;tbl_systems&quot;, &quot;cellValueRC&quot;, i, &quot;Selector&quot;, (bool)state);
+  }
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="CHECK_BOX3" shapeType="CHECK_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">68</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">623.3137754339348 12.74924073677711</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">57</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="maximumSize">20 -1</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">623.3137754339348 12.74924073677711</prop>
+    <prop name="Size">45 25</prop>
+    <prop name="ShowBackground">False</prop>
+    <prop name="Listitems">
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8"></prop>
+       <prop name="en_US.utf8">выбрать всё</prop>
+      </prop>
+      <prop name="Select">True</prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(int button, int state)
+{
+  int lines;
+  getValue(&quot;tbl_categories&quot;, &quot;lineCount&quot;, lines);
+  for (int i = 0; i &lt; lines; i++)
+  {
+    setValue(&quot;tbl_categories&quot;, &quot;cellValueRC&quot;, i, &quot;Selector&quot;, (bool)state);
+  }
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="CHECK_BOX4" shapeType="CHECK_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">69</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">874.0971087672681 5.391879031344843</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">58</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="maximumSize">20 -1</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">874.0971087672681 5.391879031344843</prop>
+    <prop name="Size">45 25</prop>
+    <prop name="ShowBackground">False</prop>
+    <prop name="Listitems">
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8"></prop>
+       <prop name="en_US.utf8">выбрать всё</prop>
+      </prop>
+      <prop name="Select">True</prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(int button, int state)
+{
+  int lines;
+  getValue(&quot;tbl_modules&quot;, &quot;lineCount&quot;, lines);
+  for (int i = 0; i &lt; lines; i++)
+  {
+    setValue(&quot;tbl_modules&quot;, &quot;cellValueRC&quot;, i, &quot;Selector&quot;, (bool)state);
+  }
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="12" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">21</prop>
+    <prop idx="1" name="shapeSerial">24</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutSpacing">3</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="12" Name="LAYOUT_GROUP2" serial="1">
+   <properties>
+    <prop idx="0" name="shapeSerial">32</prop>
+    <prop idx="1" name="shapeSerial">33</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutSpacing">3</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="21" Name="LAYOUT_GROUP12" serial="9">
+   <properties>
+    <prop idx="0" name="shapeSerial">17</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="32" Name="LAYOUT_GROUP14" serial="12">
+   <properties>
+    <prop idx="0" name="shapeSerial">26</prop>
+    <prop idx="3" name="shapeSerial">48</prop>
+    <prop idx="1" name="groupSerial">0</prop>
+    <prop idx="2" name="groupSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">5</prop>
+   </properties>
+  </layout>
+  <group parentSerial="16" Name="SHAPE_GROUP1" serial="13">
+   <properties>
+    <prop name="shapeSerial">43</prop>
+    <prop name="shapeSerial">44</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </group>
+  <group parentSerial="17" Name="SHAPE_GROUP2" serial="14">
+   <properties>
+    <prop name="shapeSerial">52</prop>
+    <prop name="shapeSerial">53</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </group>
+  <group parentSerial="18" Name="SHAPE_GROUP3" serial="15">
+   <properties>
+    <prop name="shapeSerial">54</prop>
+    <prop name="shapeSerial">55</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </group>
+  <layout parentSerial="19" Name="LAYOUT_GROUP19" serial="16">
+   <properties>
+    <prop idx="0" name="shapeSerial">56</prop>
+    <prop idx="1" name="groupSerial">13</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="19" Name="LAYOUT_GROUP20" serial="17">
+   <properties>
+    <prop idx="0" name="shapeSerial">57</prop>
+    <prop idx="1" name="groupSerial">14</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="19" Name="LAYOUT_GROUP21" serial="18">
+   <properties>
+    <prop idx="0" name="shapeSerial">58</prop>
+    <prop idx="1" name="groupSerial">15</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="32" Name="LAYOUT_GROUP22" serial="19">
+   <properties>
+    <prop idx="0" name="groupSerial">16</prop>
+    <prop idx="1" name="groupSerial">17</prop>
+    <prop idx="2" name="groupSerial">18</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">3</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="25" Name="LAYOUT_GROUP24" serial="21">
+   <properties>
+    <prop idx="0" name="groupSerial">9</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="23" Name="LAYOUT_GROUP28" serial="22">
+   <properties>
+    <prop idx="0" name="shapeSerial">64</prop>
+    <prop idx="1" name="shapeSerial">30</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutLeftMargin">12</prop>
+    <prop name="layoutRightMargin">0</prop>
+    <prop name="layoutTopMargin">5</prop>
+    <prop name="layoutBottomMargin">0</prop>
+    <prop name="layoutSpacing">20</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="32" Name="LAYOUT_GROUP29" serial="23">
+   <properties>
+    <prop idx="1" name="shapeSerial">28</prop>
+    <prop idx="0" name="groupSerial">22</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="33" Name="LAYOUT_GROUP31" serial="25">
+   <properties>
+    <prop idx="0" name="groupSerial">21</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="27" Name="LAYOUT_GROUP32" serial="26">
+   <properties>
+    <prop idx="0" name="shapeSerial">66</prop>
+    <prop idx="1" name="shapeSerial">47</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutLeftMargin">12</prop>
+    <prop name="layoutRightMargin">0</prop>
+    <prop name="layoutTopMargin">5</prop>
+    <prop name="layoutBottomMargin">0</prop>
+    <prop name="layoutSpacing">20</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="32" Name="LAYOUT_GROUP33" serial="27">
+   <properties>
+    <prop idx="1" name="shapeSerial">46</prop>
+    <prop idx="0" name="groupSerial">26</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="29" Name="LAYOUT_GROUP34" serial="28">
+   <properties>
+    <prop idx="0" name="shapeSerial">69</prop>
+    <prop idx="1" name="shapeSerial">35</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutLeftMargin">12</prop>
+    <prop name="layoutRightMargin">0</prop>
+    <prop name="layoutTopMargin">5</prop>
+    <prop name="layoutBottomMargin">0</prop>
+    <prop name="layoutSpacing">20</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="32" Name="LAYOUT_GROUP35" serial="29">
+   <properties>
+    <prop idx="1" name="shapeSerial">34</prop>
+    <prop idx="0" name="groupSerial">28</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="31" Name="LAYOUT_GROUP41" serial="30">
+   <properties>
+    <prop idx="1" name="shapeSerial">31</prop>
+    <prop idx="0" name="shapeSerial">68</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutLeftMargin">12</prop>
+    <prop name="layoutRightMargin">0</prop>
+    <prop name="layoutTopMargin">5</prop>
+    <prop name="layoutBottomMargin">0</prop>
+    <prop name="layoutSpacing">20</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="32" Name="LAYOUT_GROUP42" serial="31">
+   <properties>
+    <prop idx="1" name="shapeSerial">29</prop>
+    <prop idx="0" name="groupSerial">30</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="33" Name="LAYOUT_GROUP48" serial="32">
+   <properties>
+    <prop idx="6" name="shapeSerial">60</prop>
+    <prop idx="3" name="groupSerial">31</prop>
+    <prop idx="4" name="groupSerial">29</prop>
+    <prop idx="2" name="groupSerial">27</prop>
+    <prop idx="1" name="groupSerial">23</prop>
+    <prop idx="5" name="groupSerial">19</prop>
+    <prop idx="0" name="groupSerial">12</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP50" serial="33">
+   <properties>
+    <prop idx="0" name="groupSerial">32</prop>
+    <prop idx="1" name="groupSerial">25</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

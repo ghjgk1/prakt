@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">38 40</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property color ColorFalse
+#property color ColorTrue
+#property bool VisibleBackground
+#property string ToolTip
+
+string falseColor = &quot;ASC_Gray&quot;;
+string trueColor = &quot;ASC_Green&quot;;
+bool visibleBackground = true;
+
+public setColorFalse(string col)
+{
+  falseColor = col;
+}
+
+public string getColorFalse()
+{
+  return falseColor;
+}
+
+public setColorTrue(string col)
+{
+  trueColor = col;
+}
+
+public string getColorTrue()
+{
+  return trueColor;
+}
+
+public setVisibleBackground(bool value)
+{
+  visibleBackground = value;
+  STATUS.foreCol = value ? &quot;Black&quot; : &quot;_Transparent&quot;;
+}
+
+public bool getVisibleBackground()
+{
+  return visibleBackground;
+}
+
+public void setToolTip(string toolTip)
+{
+  STATUS.toolTipText = toolTip;
+}
+
+public string getToolTip()
+{
+  return STATUS.toolTipText;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string dpe = $sysName + $dpe;
+
+  if (dpExists(dpe))
+    dpConnect(&quot;changeColor&quot;, dpe);
+  else
+  {
+    DebugTN(&quot;StatusSquare - dp not exist&quot;, dpe);
+    setValue(&quot;STATUS&quot;, &quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+
+  if (isDollarDefined(&quot;$_dpeVisibility&quot;) &amp;&amp; $_dpeVisibility != &quot;&quot;)
+  {
+      string dpeVisibility = $sysName + $_dpeVisibility;
+
+      if (dpExists(dpeVisibility))
+        dpConnect(&quot;changeVisibility&quot;, dpeVisibility);
+      else
+      {
+        DebugTN(&quot;StatusSquare - dp_visibility not exist&quot;, dpeVisibility);
+      }
+  }
+}
+
+void changeColor(string dpName, bool dpValue)
+{
+  STATUS.backCol = dpValue ? trueColor : falseColor;
+}
+
+void changeVisibility(string dpName, bool dpValue)
+{
+  STATUS.visible = dpValue;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="STATUS" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">20 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -20 -20</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">20 20</prop>
+    <prop name="Size">31 31</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">306 34</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+  <prop name="sizePolicy">
+   <sizePolicy vertical="Fixed" horizontal="Preferred"/>
+  </prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string dpeNormal = $dpeNormal;
+string dpeFast = $dpeFast;
+string dpeEmerg = $dpeEmerg;]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  EP_shutdown_Inform();
+}
+
+void EP_shutdown_Inform()
+{
+  dpConnect(&quot;EP_shutdown_InformOn&quot;,$sysName + dpeNormal, $sysName + dpeFast,$sysName + dpeEmerg);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;txt_emerg&quot;,&quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+    setValue(&quot;txt_norm&quot;,&quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+    setValue(&quot;txt_fast&quot;,&quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+void EP_shutdown_InformOn(string dpe1, bool norm,
+                      string dpe2, bool fast,
+                      string dpe3, bool emerg)
+{
+  if (emerg == 1){
+  setValue(&quot;txt_emerg&quot;,&quot;backCol&quot;, &quot;ACH_red&quot;, &quot;toolTipText&quot;, &quot;Аварийный останов&quot;);
+  setValue(&quot;txt_fast&quot;,&quot;backCol&quot;, &quot;ACH_grey&quot;);
+  setValue(&quot;txt_norm&quot;,&quot;backCol&quot;, &quot;ACH_grey&quot;);
+  }
+  else if (fast == 1){
+  setValue(&quot;txt_fast&quot;,&quot;backCol&quot;, &quot;ACH_yellow&quot;, &quot;toolTipText&quot;, &quot;Форсированный останов&quot;);
+  setValue(&quot;txt_emerg&quot;,&quot;backCol&quot;, &quot;ACH_grey&quot;);
+  setValue(&quot;txt_norm&quot;,&quot;backCol&quot;, &quot;ACH_grey&quot;);
+  }
+  else if (norm == 1){
+  setValue(&quot;txt_norm&quot;,&quot;backCol&quot;, &quot;ACH_green&quot;, &quot;toolTipText&quot;, &quot;Нормальный останов&quot;);
+  setValue(&quot;txt_fast&quot;,&quot;backCol&quot;, &quot;ACH_grey&quot;);
+  setValue(&quot;txt_emerg&quot;,&quot;backCol&quot;, &quot;ACH_grey&quot;);
+  }
+
+  else {
+  setValue(&quot;txt_emerg&quot;,&quot;backCol&quot;, &quot;ACH_grey&quot;, &quot;toolTipText&quot;, &quot;Режим останова не определен&quot;);
+  setValue(&quot;txt_norm&quot;,&quot;backCol&quot;, &quot;ACH_grey&quot;, &quot;toolTipText&quot;, &quot;Режим останова не определен&quot;);
+  setValue(&quot;txt_fast&quot;,&quot;backCol&quot;, &quot;ACH_grey&quot;, &quot;toolTipText&quot;, &quot;Режим останова не определен&quot;);
+}
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="txt_emerg" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">20 90</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">100 34</prop>
+    <prop name="maximumSize">100 34</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.99 0 0 0.9666666666666667 0.2000000000000002 2.999999999999999</prop>
+    <prop name="Location">20 90</prop>
+    <prop name="Size">101 31</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Regular</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">0</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.text = &quot;АВАР&quot;;
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="txt_norm" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">6</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">122 85</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">100 34</prop>
+    <prop name="maximumSize">100 34</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9 0 0 0.725 29.40000000000001 26.66500000000001</prop>
+    <prop name="Location">122 85</prop>
+    <prop name="Size">111 41</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Regular</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">0</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+    this.text = &quot;НОРМ&quot;;
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="txt_fast" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">255 88</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">100 34</prop>
+    <prop name="maximumSize">100 34</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.1 0 0 0.58 -25.50000000000002 36.96</prop>
+    <prop name="Location">255 88</prop>
+    <prop name="Size">91 51</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Regular</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">0</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+    this.text = &quot;ФОРС&quot;;
+}]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">5</prop>
+    <prop idx="1" name="shapeSerial">6</prop>
+    <prop idx="2" name="shapeSerial">7</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutSpacing">3</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

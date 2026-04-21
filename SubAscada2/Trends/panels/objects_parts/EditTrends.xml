@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8">Trend_config</prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1500 639</prop>
+  <prop name="BackColor">{141,113,109}</prop>
+  <prop name="RefPoint">0.046875 0.00390625</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">ContentWindow</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="connectorMargin">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;classes/Trend_configView&quot;
+#uses &quot;classes/Trend_view&quot;
+public shared_ptr &lt;Trend_configView&gt; configView;
+shared_ptr&lt;Trend_view&gt; view;
+
+string panelRoot = $panelRoot;
+string modulelRoot = $module;
+string cns_id = $cns_id;
+string panelConfig = myPanelName();
+string moduleConfig = &quot;moduleConfig&quot;;
+mapping configTrend;
+bool isConfigDisplayInPanels = TRUE;
+//для передачи объекта в панель конфигурации objects_parts\Trend_configPanels.xml
+public shared_ptr &lt;Trend_configView&gt; GetInstanceConfigView()
+{
+  return configView;
+}
+
+public void SwitchPanels(string buttonNameClicked)
+{
+  if (buttonNameClicked == &quot;btn_configJson&quot;)
+  {
+    invokeMethod(&quot;moduleConfig.Trend_panel_config:&quot;, &quot;SetConfigInView&quot;);
+    isConfigDisplayInPanels = FALSE;
+    configView.DisplayConfigJson();
+  }
+  else
+  {
+    isConfigDisplayInPanels = TRUE;
+    configView.DisplayConfigPanels();
+  }
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  setWindowTitle(myModuleName(), &quot;Редактор конфигурации тренда&quot;);
+  //Получение объекта из панели Trend_main.xml
+  view = invokeMethod(modulelRoot + &quot;.&quot; + panelRoot + &quot;:&quot;, &quot;GetTrendInstance&quot;);
+  configTrend = view.GetConfigTrend();
+  shape shpTrend = getShape(modulelRoot, panelRoot, &quot;shpTrend&quot;);
+  configView = new Trend_configView(configTrend, panelConfig, moduleConfig, cns_id, shpTrend);
+  SwitchPanels(&quot;btn_configPanel&quot;);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE6" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">34</prop>
+    <prop name="Type">titleContentWindow</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue_Gradient_1</prop>
+    <prop name="BackColor">ASC_Blue_Gradient_0</prop>
+    <prop name="TabOrder">17</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,5]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[gradient,[linear,pad,1.04,1.04,1.02,0,0,{0,53,114},0.5,{43,124,216}]]</prop>
+    <prop name="Geometry">4.166666666666667 0 0 0.9750000000000001 0 2.701838752727781e-15</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">361 41</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">ExitButton/CloseButton.xml</prop>
+    <prop name="Location">350 50</prop>
+    <prop name="Geometry">1 0 0 1 1099 -46</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="BackgroundColor">ASC_Blue_Gradient_1</prop>
+     <prop type="COLOR" name="CrossColor">white</prop>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="PRIMITIVE_TEXT2" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.111111111111111 0 0 0.2585034013605443 -20.61111111111108 9.282312925170061</prop>
+    <prop name="Location">30 20</prop>
+    <prop name="Size">271 71</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,75,0,0,0,0,0,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Редактор трендов</prop>
+     <prop name="en_US.utf8">Title</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="moduleConfig" shapeType="EMBEDDED_MODULE" layerId="0">
+   <properties>
+    <prop name="serialId">42</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">10.5 92.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">{232,233,234}</prop>
+    <prop name="TabOrder">19</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">910 -1</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">10.5 92.5</prop>
+    <prop name="Size">1470 501</prop>
+    <extended>
+     <prop type="INT" name="newPanelAnimDuration">0</prop>
+     <prop type="INT" name="oldPanelAnimDuration">0</prop>
+     <prop type="BOOL" name="newPanelAnimateOpacity">True</prop>
+     <prop type="BOOL" name="oldPanelAnimateOpacity">True</prop>
+     <prop type="BOOL" name="newPanelAnimateSize">True</prop>
+     <prop type="BOOL" name="oldPanelAnimateSize">True</prop>
+     <prop type="CHAR_STRING" name="newPanelAnimType">TopLeft</prop>
+     <prop type="CHAR_STRING" name="oldPanelAnimType">BottomRight</prop>
+     <prop type="CHAR_STRING" name="ModuleName">moduleConfig</prop>
+    </extended>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.ModuleName = moduleConfig;
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="btn_cancel" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">43</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">1382.250000000009 615.0000001422951</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">20</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Minimum"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">1381 603</prop>
+    <prop name="Size">100 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Отмена</prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  PanelOffReturn(makeDynFloat(0.0), makeDynString());
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="btn_ok" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">44</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">1251 615</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">21</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Minimum"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">1272 603</prop>
+    <prop name="Size">100 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Ок</prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  if (isConfigDisplayInPanels)
+  {
+    invokeMethod(&quot;moduleConfig.Trend_panel_config:&quot;, &quot;SetConfigInView&quot;);
+  }
+
+  mapping newConfig = configView.GetConfigTrend();
+  PanelOffReturn(makeDynFloat(1.0, configView.GetFlagChangedName(), configView.GetFlagChangedJson()), makeDynString(jsonEncode(newConfig)));
+}
+]]></script>
+   </events>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF2" referenceId="1">
+   <properties>
+    <prop name="FileName">Tab/HorizontalTab.xml</prop>
+    <prop name="Location">263 58.75</prop>
+    <prop name="Geometry">1 0 0 1 -252.5 -6.25</prop>
+    <prop name="TabOrder">25</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.sendClick(true);
+}]]></script>
+    <extended>
+     <prop type="CHAR_STRING" name="TabName">Тренд</prop>
+     <prop type="BOOL" name="ToggleState">False</prop>
+     <script name="Click" isEscaped="1"><![CDATA[void Click()
+{
+  PANEL_REF3.setToggleState(false);
+  SwitchPanels(&quot;btn_configPanel&quot;);
+}]]></script>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF3" referenceId="2">
+   <properties>
+    <prop name="FileName">Tab/HorizontalTab.xml</prop>
+    <prop name="Location">263 58.75</prop>
+    <prop name="Geometry">1 0 0 1 -171.5 -6.25</prop>
+    <prop name="TabOrder">26</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="TabName">JSON</prop>
+     <script name="Click" isEscaped="1"><![CDATA[void Click()
+{
+  PANEL_REF2.setToggleState(false);
+  SwitchPanels(&quot;btn_configJson&quot;);
+}]]></script>
+    </extended>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

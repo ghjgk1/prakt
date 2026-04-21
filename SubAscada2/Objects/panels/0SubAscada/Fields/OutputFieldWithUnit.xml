@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">153 100</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;Navi_Visualization_conf.ctl&quot;
+
+enum FontColor { Black, Blue };
+#property FontColor fontColor
+#property font Font
+enum DecimalPoints {Default = -1, Zero, One, Two, Three, Four, Five, Six};
+#property DecimalPoints DecimalPointsCount
+string decimalPointsCount = DecimalPoints::Default;
+dyn_string colors = makeDynString(&quot;font_black&quot;, &quot;font_blue&quot;);
+string currentFontColor;
+
+public setFontColor(string text)
+{
+  currentFontColor = colors.at(text);
+  PANEL_REF1.setFontColor(text);
+}
+
+public string getFontColor(string text)
+{
+  return currentFontColor;
+}
+
+public setFont(string value)
+{
+  PANEL_REF1.setFont(value);
+  UNIT_TEXT.font = value;
+  UNIT_TEXT.size(UNIT_BACKGROUND.sizeAsDyn()[1], UNIT_BACKGROUND.sizeAsDyn()[2]);
+}
+
+public string getFont()
+{
+  return UNIT_TEXT.font;
+}
+
+public setDecimalPointsCount(DecimalPoints value)
+{
+  string strCount = value;
+  int count = strCount;
+  PANEL_REF1.setDecimalPointsCount(count);
+}
+
+public string getDecimalPointsCount()
+{
+  return PANEL_REF1.getDecimalPointsCount();
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  dpConnect(&quot;update&quot;, $sysName + $dpe);
+  UNIT_BACKGROUND.size(UNIT_TEXT.sizeAsDyn[1] + 10, UNIT_BACKGROUND.sizeAsDyn[2]);
+  //UNIT_TEXT.position(UNIT_TEXT.positionAsDyn[1] + 10, UNIT_TEXT.positionAsDyn[2]);
+}
+
+void update(string dpName, float value)
+{
+  UNIT_TEXT.text = dpGetUnit(dpName);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="UNIT_BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">8</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">71 24</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{180,180,180}</prop>
+    <prop name="BackColor">{230,230,230}</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.077097089752999 0 0 1 -6.324223526534914 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">71 24</prop>
+    <prop name="Size">25 -25</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="UNIT_TEXT" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">9</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">73.5 3</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">Black</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.021276595744681 0 0 1.08641975308642 0.1173881144533571 8.74074074074074</prop>
+    <prop name="Location">73.5 3</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,75,0,0,0,0,0,Bold</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">U</prop>
+     <prop name="en_US.utf8">HH</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">Fields/OutputField.xml</prop>
+    <prop name="Location">10 10</prop>
+    <prop name="Geometry">1 0 0 1 -10 -10</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

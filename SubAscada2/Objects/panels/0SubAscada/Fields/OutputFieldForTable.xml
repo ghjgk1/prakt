@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">72 25</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">127.6278095701936</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum FontColor { Black, Blue };
+#property FontColor fontColor
+#property font Font
+enum DecimalPoints {Default = -1, Zero, One, Two, Three, Four, Five, Six};
+#property DecimalPoints DecimalPointsCount
+string decimalPointsCount = DecimalPoints::Default;
+dyn_string colors = makeDynString(&quot;font_black&quot;, &quot;font_blue&quot;);
+string currentFontColor;
+#property bool InvertVisibility
+bool invertVisibility = false;
+
+public setFontColor(string text)
+{
+  currentFontColor = colors.at(text);
+  VALUE.color = colors.at(text);
+}
+
+public string getFontColor()
+{
+  return currentFontColor;
+}
+
+public setFont(string value)
+{
+  VALUE.font = value;
+  VALUE.size(RECTANGLE1.sizeAsDyn()[1] - 5, RECTANGLE1.sizeAsDyn()[2]);
+}
+
+public string getFont()
+{
+  return VALUE.font;
+}
+
+public setDecimalPointsCount(DecimalPoints value)
+{
+  decimalPointsCount = value;
+}
+
+public string getDecimalPointsCount()
+{
+  return decimalPointsCount;
+}
+
+public setInvertVisibility(bool value)
+{
+  invertVisibility = value;
+}
+
+public bool getInvertVisibility()
+{
+  return invertVisibility;
+}
+
+
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string dpe = $sysName + $dpe;
+
+  if (dpExists(dpe))
+    dpConnect(&quot;setText&quot;, dpe);
+  else
+  {
+    DebugTN(&quot;OutputField - dp not exist&quot;, dpe);
+    RECTANGLE1.backCol = &quot;_dpdoesnotexist&quot;;
+  }
+
+  if (isDollarDefined(&quot;$_dpeVisibility&quot;) &amp;&amp; $_dpeVisibility != &quot;&quot;)
+  {
+      string dpeVisibility = $sysName + $_dpeVisibility;
+
+      if (dpExists(dpeVisibility))
+        dpConnect(&quot;setVisibility&quot;, dpeVisibility);
+      else
+      {
+        DebugTN(&quot;OutputField - dp_visibility not exist&quot;, dpeVisibility);
+      }
+  }
+}
+
+void setVisibility(string dpName, bool dpValue)
+{
+  //RECTANGLE1.visible = invertVisibility ^ dpValue;
+  VALUE.visible = invertVisibility ^ dpValue;
+}
+
+void setText(string dpName, anytype dpValue)
+{
+  if (getTypeName(dpValue) == &quot;string&quot;)
+  {
+    VALUE.text = dpValue;
+    return;
+  }
+
+  string format = dpGetFormat(dpName);
+  string formattedValue = dpValue;
+  formattedValue = getFormattedValue(dpValue, format);
+  VALUE.text = formattedValue;
+}
+
+string getFormattedValue(anytype value, string format)
+{
+  if (decimalPointsCount == DecimalPoints::Default)
+  {
+    mapping defaultFormat = makeMapping(&quot;float&quot;, DEFAULT_FLOAT_FORMAT, &quot;int&quot;, DEFAULT_INT_FORMAT, &quot;uint&quot;, DEFAULT_INT_FORMAT);
+    string type = getTypeName(value);
+    format = format == &quot;&quot; ? defaultFormat[getTypeName(value)] : format;
+  }
+  else
+    format = &quot;%15.&quot; + decimalPointsCount + &quot;f&quot;;
+
+  string formatted;
+  sprintf(formatted, format, value);
+  formatted = strltrim(formatted);
+  return formatted;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE1" shapeType="RECTANGLE" layerId="2">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 120</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{180,180,180}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -30 -120</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">30 120</prop>
+    <prop name="Size">72 25</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="VALUE" shapeType="PRIMITIVE_TEXT" layerId="2">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">67 3</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignTop</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">2.161290322580645 0 0 0.8888888888888888 -78.12903225806451 9.333333333333334</prop>
+    <prop name="Location">67 3</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">0.00</prop>
+     <prop name="en_US.utf8">0.00</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignRight|AlignVCenter]</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

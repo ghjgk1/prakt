@@ -1,0 +1,1108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">518 845</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">19 37.25000000000001</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">test</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;CheckTableElementSkip.ctl&quot;
+
+enum ColumnHeaderColor { Light, Dark };
+#property ColumnHeaderColor Color
+dyn_string columnHeaderColors = makeDynString(&quot;table_header_light&quot;, &quot;table_header_dark&quot;);
+string color;
+#property string Title
+#property string SubTitle
+
+bool f;
+
+public setColor(string text)
+{
+  COLUMN_HEADER.backCol = columnHeaderColors.at(text);
+  color = columnHeaderColors.at(text);
+}
+
+public string getColor()
+{
+  return color;
+}
+
+public setTitle(string text)
+{
+  TITLE.text = text;
+}
+
+public string getTitle()
+{
+  return TITLE.text;
+}
+
+public setSubTitle(string text)
+{
+  SubTITLE.text = text;
+}
+
+public string getSubTitle()
+{
+  return SubTITLE.text;
+}
+
+
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE46" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">203</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">263.9999999999999 121</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">table_item_light</prop>
+    <prop name="TabOrder">75</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -261.9999999999999 96.50000000000045</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">263.9999999999999 121</prop>
+    <prop name="Size">141.0000000000001 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE40" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">134</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">263.9999999999999 121</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">table_item_light</prop>
+    <prop name="TabOrder">66</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -263.972043010752 411.0000000000005</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">263.9999999999999 121</prop>
+    <prop name="Size">141.0000000000001 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE28" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">57</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">263.9999999999999 121</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">table_item_dark</prop>
+    <prop name="TabOrder">44</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -261.9999999999999 61.50000000000045</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">263.9999999999999 121</prop>
+    <prop name="Size">141.0000000000001 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE31" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">60</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">263.9999999999999 121</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">table_item_dark</prop>
+    <prop name="TabOrder">47</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1.942857142857143 -263.972043010752 18.91428571428597</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">263.9999999999999 121</prop>
+    <prop name="Size">141.0000000000001 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE34" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">63</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">263.9999999999999 121</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">table_item_light</prop>
+    <prop name="TabOrder">50</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -263.972043010752 201.0000000000002</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">263.9999999999999 121</prop>
+    <prop name="Size">141.0000000000001 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE35" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">64</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">263.9999999999999 121</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">table_item_dark</prop>
+    <prop name="TabOrder">51</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -263.972043010752 236.0000000000002</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">263.9999999999999 121</prop>
+    <prop name="Size">141.0000000000001 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE36" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">65</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">263.9999999999999 121</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">table_item_light</prop>
+    <prop name="TabOrder">52</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -263.972043010752 271.0000000000005</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">263.9999999999999 121</prop>
+    <prop name="Size">141.0000000000001 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE37" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">66</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">263.9999999999999 121</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">table_item_dark</prop>
+    <prop name="TabOrder">53</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -263.972043010752 306.0000000000005</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">263.9999999999999 121</prop>
+    <prop name="Size">141.0000000000001 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE38" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">67</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">263.9999999999999 121</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">table_item_light</prop>
+    <prop name="TabOrder">54</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -263.972043010752 341.0000000000005</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">263.9999999999999 121</prop>
+    <prop name="Size">141.0000000000001 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE39" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">68</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">263.9999999999999 121</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">table_item_dark</prop>
+    <prop name="TabOrder">55</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -263.972043010752 376.0000000000005</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">263.9999999999999 121</prop>
+    <prop name="Size">141.0000000000001 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="COLUMN_HEADER" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">69</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">263.9999999999999 121</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">table_header_light</prop>
+    <prop name="TabOrder">56</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 0.9916666666666667 -263.4194577352471 -0.4916666666664673</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">263.9999999999999 121</prop>
+    <prop name="Size">141.0000000000001 -121</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE16" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">73</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.5805422647528076 119.5000000000002</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">table_line</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">60</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,3]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">0.5805422647528076 119.5000000000002</prop>
+    <prop name="End">140.5805422647528 119.5000000000002</prop>
+   </properties>
+  </shape>
+  <shape Name="TITLE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">45 3.250000000000011</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">4.375000000000001 0 0 6.666666666666666 -126.2944577352472 39.50000000000017</prop>
+    <prop name="Location">45 3.250000000000011</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Title</prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="SubTITLE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">133</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">27 146</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">64</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">121 38</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">3.157894736842105 0 0 2.846153846153845 -15.26315789473685 -343.5384615384614</prop>
+    <prop name="Location">27 146</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,11,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">SubTitle</prop>
+     <prop name="en_US.utf8">Привод вкл.</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignTop]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF218" referenceId="20">
+   <properties>
+    <prop name="FileName">FlyOut/Parts/State.xml</prop>
+    <prop name="Location">235 114.6923076923077</prop>
+    <prop name="Geometry">0.6088185927303371 0 0 1.059322033898302 -142.4918270268764 -1.996088657105004</prop>
+    <prop name="TabOrder">73</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$conf</prop>
+      <prop name="Value">MOTOR</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp + ".Status.Image"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="RECTANGLE47" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">239</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">263.9999999999999 121</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">table_item_light</prop>
+    <prop name="TabOrder">76</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 2.571428571428572 -263.6817718783755 255.3571428571433</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">263.9999999999999 121</prop>
+    <prop name="Size">141.0000000000001 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF17" referenceId="16">
+   <properties>
+    <prop name="FileName">Status/StatusRound.xml</prop>
+    <prop name="Location">63.97204301075269 127.8</prop>
+    <prop name="Geometry">1 0 0 1 -9.972043010752245 61.20000000000047</prop>
+    <prop name="TabOrder">67</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp+.Status.On</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (skipTableElement($sysName, $dp + &quot;.Status.On&quot;))
+    this.visible = false;
+}]]></script>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF219" referenceId="21">
+   <properties>
+    <prop name="FileName">Status/StatusRound.xml</prop>
+    <prop name="Location">63.97204301075269 127.8</prop>
+    <prop name="Geometry">1 0 0 1 -10 96.20000000000047</prop>
+    <prop name="TabOrder">74</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp+.Status.Select</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (skipTableElement($sysName, $dp + &quot;.Status.Select&quot;))
+    this.visible = false;
+}]]></script>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2528" referenceId="22">
+   <properties>
+    <prop name="FileName">objects_parts/Button/ButtonGrey.xml</prop>
+    <prop name="Location">1540 70</prop>
+    <prop name="Geometry">0.9276205766272002 0 0 0.7213114754098362 -1428.535688005888 515.788294057377</prop>
+    <prop name="TabOrder">77</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp + ".Cmd.Assemble"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeStatus</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (skipTableElement($sysName, $dp + &quot;.Cmd.Assemble&quot;))
+    this.visible = false;
+}
+]]></script>
+    <extended>
+     <prop type="CHAR_STRING" name="Description">Собрать</prop>
+     <prop type="FONT" name="pointSize">
+      <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,14,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2529" referenceId="23">
+   <properties>
+    <prop name="FileName">objects_parts/Button/ButtonGrey.xml</prop>
+    <prop name="Location">1540 70</prop>
+    <prop name="Geometry">0.9276205766272 0 0 0.7213114754098362 -1428.535688005888 560.5081967213115</prop>
+    <prop name="TabOrder">78</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp + ".Cmd.Disassemble"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeStatus</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (skipTableElement($sysName, $dp + &quot;.Cmd.Disassemble&quot;))
+    this.visible = false;
+}]]></script>
+    <extended>
+     <prop type="CHAR_STRING" name="Description">Разобрать</prop>
+     <prop type="FONT" name="pointSize">
+      <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,14,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="V_OUT" referenceId="3">
+   <properties>
+    <prop name="FileName">Fields/OutputField.xml</prop>
+    <prop name="Location">61.29999999999991 463.9999999999995</prop>
+    <prop name="Geometry">1 0 0 1 -31.63870967741872 -204.9999999999993</prop>
+    <prop name="TabOrder">11</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp+.OUT.Np_ref</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="ENUM" name="fontColor">1</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="V_IN" referenceId="4">
+   <properties>
+    <prop name="FileName">Fields/OutputField.xml</prop>
+    <prop name="Location">61.09999999999813 509.2000000000002</prop>
+    <prop name="Geometry">1 0 0 1 -31.43870967741694 -221.1999999999999</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp+".IN.Np"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF10" referenceId="9">
+   <properties>
+    <prop name="FileName">Fields/OutputField.xml</prop>
+    <prop name="Location">62.5 685</prop>
+    <prop name="Geometry">1 0 0 1 -32.83870967741881 -358.9999999999998</prop>
+    <prop name="TabOrder">31</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp+".IN.N"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF11" referenceId="10">
+   <properties>
+    <prop name="FileName">Fields/OutputField.xml</prop>
+    <prop name="Location">62.5 685</prop>
+    <prop name="Geometry">1 0 0 1 -32.83870967741881 -321.9999999999998</prop>
+    <prop name="TabOrder">32</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp+".IN.Mp"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF12" referenceId="11">
+   <properties>
+    <prop name="FileName">Fields/OutputField.xml</prop>
+    <prop name="Location">62.5 685</prop>
+    <prop name="Geometry">1 0 0 1 -32.83870967741881 -285.9999999999998</prop>
+    <prop name="TabOrder">33</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp+".IN.M"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF13" referenceId="12">
+   <properties>
+    <prop name="FileName">Fields/OutputField.xml</prop>
+    <prop name="Location">62.5 685</prop>
+    <prop name="Geometry">1 0 0 1 -32.83870967741881 -251.9999999999998</prop>
+    <prop name="TabOrder">34</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp+".IN.Ip"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF14" referenceId="13">
+   <properties>
+    <prop name="FileName">Fields/OutputField.xml</prop>
+    <prop name="Location">62.5 685</prop>
+    <prop name="Geometry">1 0 0 1 -32.83870967741881 -215.9999999999998</prop>
+    <prop name="TabOrder">35</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp+".IN.I"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF15" referenceId="14">
+   <properties>
+    <prop name="FileName">Fields/OutputField.xml</prop>
+    <prop name="Location">62.5 685</prop>
+    <prop name="Geometry">1 0 0 1 -32.83870967741881 -180.9999999999998</prop>
+    <prop name="TabOrder">36</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$dp + ".Table.HighlightField.Warn"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp+".IN.Warn_Num"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (!isDollarDefined(&quot;$catName&quot;) || $catName == &quot;&quot;)
+    this.visible = false;
+}]]></script>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF16" referenceId="15">
+   <properties>
+    <prop name="FileName">Fields/OutputField.xml</prop>
+    <prop name="Location">62.5 685</prop>
+    <prop name="Geometry">1 0 0 1 -32.83870967741881 -145.9999999999998</prop>
+    <prop name="TabOrder">65</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value">$dp + ".Table.HighlightField.Fault"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp+".IN.Fault_Num"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (!isDollarDefined(&quot;$catName&quot;) || $catName == &quot;&quot;)
+    this.visible = false;
+}]]></script>
+    <extended>
+     <prop type="COLOR" name="HighlightColor">ASC_Red</prop>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="RECTANGLE48" shapeType="RECTANGLE" layerId="6">
+   <properties>
+    <prop name="serialId">279</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">140.9983276473343 655.7213114754098</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">table_line</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">79</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,3]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 0.9996624915622886 3.410605131648481e-13 0.5000000000002274</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">140.9983276473343 655.7213114754098</prop>
+    <prop name="Size">-141.9983276473343 -656.7213114754098</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="WARNING_FLYOUT" referenceId="17">
+   <properties>
+    <prop name="FileName">Table/Parts/FaultFlyOut.xml</prop>
+    <prop name="Location">29.63333333333337 344.5000000000001</prop>
+    <prop name="Geometry">1 0 0 1 -174.6333333333334 85.50000000000011</prop>
+    <prop name="TabOrder">67</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$catName</prop>
+      <prop name="Value">$catName</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$color</prop>
+      <prop name="Value">ASC_Yellow</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp + ".IN.Warn_Num"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$title</prop>
+      <prop name="Value">Предупреждение</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="ALERT_FLYOUT" referenceId="18">
+   <properties>
+    <prop name="FileName">Table/Parts/FaultFlyOut.xml</prop>
+    <prop name="Location">29.63333333333337 344.5000000000001</prop>
+    <prop name="Geometry">1 0 0 1 -174.6333333333334 120.5000000000001</prop>
+    <prop name="TabOrder">69</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$catName</prop>
+      <prop name="Value">$catName</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$color</prop>
+      <prop name="Value">ASC_Red</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dp + ".IN.Fault_Num"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$title</prop>
+      <prop name="Value">Авария</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="RECTANGLE44" shapeType="RECTANGLE" layerId="7">
+   <properties>
+    <prop name="serialId">168</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.5805422647528076 664.0000000000001</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">71</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -0.2623141431284921 -97.49999999999966</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0.5805422647528076 664.0000000000001</prop>
+    <prop name="Size">140.4194577352472 -35.00000000000011</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  WARNING_FLYOUT.hide();
+  ALERT_FLYOUT.show();
+}
+]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (!isDollarDefined(&quot;$catName&quot;) || $catName == &quot;&quot;)
+    this.visible = false;
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="RECTANGLE45" shapeType="RECTANGLE" layerId="7">
+   <properties>
+    <prop name="serialId">167</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.5805422647528076 664.0000000000001</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">70</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -0.2623141431284921 -131.9999999999997</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0.5805422647528076 664.0000000000001</prop>
+    <prop name="Size">140.4194577352472 -35.00000000000011</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  ALERT_FLYOUT.hide();
+  WARNING_FLYOUT.show();
+}
+]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (!isDollarDefined(&quot;$catName&quot;) || $catName == &quot;&quot;)
+    this.visible = false;
+}]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

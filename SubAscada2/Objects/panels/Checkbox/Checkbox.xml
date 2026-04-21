@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">100 30</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[bool enabled = true;
+
+string disabledForeCol = &quot;{195,195,195}&quot;;
+string disabledBackol = &quot;{249,249,249}&quot;;
+
+string enabledForeCol = &quot;Black&quot;;
+string enabledBackCol = &quot;White&quot;;
+
+void click()
+{
+  if (!enabled)
+    return;
+
+  bool oldDpValue;
+  dpGet($dpe, oldDpValue);
+  bool dpValue = !oldDpValue;
+  dpSet($dpe, dpValue);
+  CHECKMARK_LINE1.visible = dpValue;
+  CHECKMARK_LINE2.visible = dpValue;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (!dpExists($dpe))
+  {
+    BACKGROUND.backCol = &quot;_dpdoesnotexist&quot;;
+    return;
+  }
+
+  dpConnect(&quot;update&quot;, $dpe);
+
+  if (isDollarDefined(&quot;$_dpeEnabled&quot;) &amp;&amp; $_dpeEnabled != &quot;&quot;)
+    if (dpExists($_dpeEnabled))
+      dpConnect(&quot;updateEnabled&quot;, $_dpeEnabled);
+}
+
+private void update(string dpName, bool dpValue)
+{
+  CHECKMARK_LINE1.visible = dpValue;
+  CHECKMARK_LINE2.visible = dpValue;
+}
+
+private void updateEnabled(string dpName, bool enabled)
+{
+  this.enabled = enabled;
+  BACKGROUND.foreCol = enabled ? enabledForeCol : disabledForeCol;
+  BACKGROUND.backCol = enabled ? enabledBackCol : disabledBackol;
+  CHECKMARK_LINE1.foreCol = enabled ? &quot;Black&quot; : &quot;ASC_DarkGray&quot;;
+  CHECKMARK_LINE2.foreCol = enabled ? &quot;Black&quot; : &quot;ASC_DarkGray&quot;;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">370 100</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -370 -100</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">370 100</prop>
+    <prop name="Size">20 20</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  click();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="CHECKMARK_LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">4.5 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,3]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">4.5 10</prop>
+    <prop name="End">9.5 15</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  click();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="CHECKMARK_LINE2" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">9.499999999999986 15</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,3]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">9.499999999999986 15</prop>
+    <prop name="End">14.49999999999999 4</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  click();
+}
+]]></script>
+   </events>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">InvalidBitIcon/InvalidBitIcon.xml</prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Geometry">0.95 0 0 0.95 0 0</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

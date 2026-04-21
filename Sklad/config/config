@@ -1,0 +1,16 @@
+[general]
+pvss_path = "C:/Siemens/Automation/WinCC_OA/3.20"
+proj_path = "C:\WinCC_OA_Proj\SubAscada2\Trends"
+proj_path = "C:\WinCC_OA_Proj\SubAscada2\Templates"
+proj_path = "C:\WinCC_OA_Proj\SubAscada2\Security"
+proj_path = "C:\WinCC_OA_Proj\SubAscada2\ScreenExamples"
+proj_path = "C:\WinCC_OA_Proj\SubAscada2\Objects"
+proj_path = "C:\WinCC_OA_Proj\SubAscada2\Navigation"
+proj_path = "C:\WinCC_OA_Proj\SubAscada2\Messages"
+proj_path = "C:\WinCC_OA_Proj\Sklad"
+proj_version = "3.20"
+useNGA = 0
+useSQLite = 1
+langs = "ru_RU.utf8"
+[ui]
+defaultFont = "Noto Sans"

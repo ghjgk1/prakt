@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">70 25</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">127.6278095701936</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property font Font
+#property color FontColor
+enum DecimalPoints {Default = -1, Zero, One, Two, Three, Four, Five, Six};
+#property DecimalPoints DecimalPointsCount
+string decimalPointsCount = DecimalPoints::Default;
+string currentFontColor;
+#property bool InvertVisibility
+bool invertVisibility = false;
+#property color HighlightColor
+string highlightColor = &quot;ASC_Yellow&quot;;
+string usualBackgroundColor = &quot;{230,230,230}&quot;;
+
+public setFontColor(string color)
+{
+  VALUE.foreCol = color;
+}
+
+public string getFontColor()
+{
+  return VALUE.foreCol;
+}
+
+public setFont(string value)
+{
+  VALUE.font = value;
+  VALUE.size(RECTANGLE1.sizeAsDyn()[1] - 5, RECTANGLE1.sizeAsDyn()[2]);
+}
+
+public string getFont()
+{
+  return VALUE.font;
+}
+
+public setDecimalPointsCount(DecimalPoints value)
+{
+  decimalPointsCount = value;
+}
+
+public string getDecimalPointsCount()
+{
+  return decimalPointsCount;
+}
+
+public setInvertVisibility(bool value)
+{
+  invertVisibility = value;
+}
+
+public bool getInvertVisibility()
+{
+  return invertVisibility;
+}
+
+#property color Background
+
+public void setBackground(string color)
+{
+  RECTANGLE1.backCol = color;
+}
+
+public string getBackground()
+{
+  return RECTANGLE1.backCol;
+}
+
+public void setHighlightColor(string color)
+{
+  highlightColor = color;
+}
+
+public string getHighlightColor()
+{
+  return highlightColor;
+}
+
+public int height()
+{
+  return RECTANGLE1.sizeAsDyn[2];
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string dpe = $sysName + $dpe;
+
+  if (dpExists(dpe))
+    dpConnect(&quot;setText&quot;, dpe);
+  else
+  {
+    DebugTN(&quot;OutputField - dp not exist&quot;, dpe);
+    RECTANGLE1.backCol = &quot;_dpdoesnotexist&quot;;
+  }
+
+  if (isDollarDefined(&quot;$_dpeVisibility&quot;) &amp;&amp; $_dpeVisibility != &quot;&quot;)
+  {
+    string dpeVisibility = $sysName + $_dpeVisibility;
+
+    if (dpExists(dpeVisibility))
+      dpConnect(&quot;setVisibility&quot;, dpeVisibility);
+    else
+    {
+      DebugTN(&quot;OutputField - dp_visibility not exist&quot;, dpeVisibility);
+    }
+  }
+
+  if (isDollarDefined(&quot;$_dpeHighlighting&quot;) &amp;&amp; $_dpeHighlighting != &quot;&quot;)
+  {
+    string dpeHighlighting = $sysName + $_dpeHighlighting;
+
+    if (dpExists(dpeHighlighting))
+      dpConnect(&quot;highlight&quot;, dpeHighlighting);
+    else
+    {
+      DebugTN(&quot;OutputField - dp_highlighting not exist&quot;, dpeHighlighting);
+    }
+  }
+}
+
+void highlight(string dpName, bool needHighlight)
+{
+  RECTANGLE1.backCol = needHighlight ? highlightColor : usualBackgroundColor;
+}
+
+void setVisibility(string dpName, bool dpValue)
+{
+  RECTANGLE1.visible = invertVisibility ^ dpValue;
+  VALUE.visible = invertVisibility ^ dpValue;
+}
+
+void setText(string dpName, anytype dpValue)
+{
+  if (getTypeName(dpValue) == &quot;string&quot;)
+  {
+    VALUE.text = dpValue;
+    return;
+  }
+
+  string format = dpGetFormat(dpName);
+  string formattedValue = dpValue;
+  formattedValue = getFormattedValue(dpValue, format);
+  VALUE.text = formattedValue;
+
+  string comment = dpGetComment(dpName);
+  setToolTipText(comment);
+}
+
+private void setToolTipText(string comment)
+{
+  RECTANGLE1.toolTipText(comment);
+  VALUE.toolTipText(comment);
+}
+
+string getFormattedValue(anytype value, string format)
+{
+  if (decimalPointsCount == DecimalPoints::Default)
+  {
+    mapping defaultFormat = makeMapping(&quot;float&quot;, DEFAULT_FLOAT_FORMAT, &quot;int&quot;, DEFAULT_INT_FORMAT, &quot;uint&quot;, DEFAULT_INT_FORMAT, &quot;string&quot;, &quot;%0s&quot;);
+    string type = getTypeName(value);
+    format = format == &quot;&quot; ? defaultFormat[getTypeName(value)] : format;
+  }
+  else
+    format = &quot;%15.&quot; + decimalPointsCount + &quot;f&quot;;
+
+  string formatted;
+  sprintf(formatted, format, value);
+  formatted = strltrim(formatted);
+  return formatted;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE1" shapeType="RECTANGLE" layerId="2">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 120</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{180,180,180}</prop>
+    <prop name="BackColor">ASC_LightGray</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.971830985915493 0 0 1 -29.15492957746479 -120</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">30 120</prop>
+    <prop name="Size">72 25</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="VALUE" shapeType="PRIMITIVE_TEXT" layerId="2">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">67 3</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignTop</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">2.161290322580645 0 0 0.8888888888888885 -80.1290322580645 9.333333333333332</prop>
+    <prop name="Location">67 3</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">0.00</prop>
+     <prop name="en_US.utf8">0.00</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignRight|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">InvalidBitIcon/InvalidBitIcon.xml</prop>
+    <prop name="Location">18.75 -2.131628207280301e-14</prop>
+    <prop name="Geometry">1.2 0 0 1.2 -1.999999999999999 -4.618527782440654e-15</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

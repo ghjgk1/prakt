@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 25.4.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 73.71 73.71" style="enable-background:new 0 0 73.71 73.71;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#313B43;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+	
+		.st1{fill-rule:evenodd;clip-rule:evenodd;fill:none;stroke:#313B43;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+	.st2{opacity:0.07;fill:#313B43;}
+	.st3{fill:none;stroke:#929EA5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+	
+		.st4{fill-rule:evenodd;clip-rule:evenodd;fill:none;stroke:#929EA5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+	.st5{fill:none;stroke:#EB6608;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+	
+		.st6{fill-rule:evenodd;clip-rule:evenodd;fill:none;stroke:#EB6608;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+	.st7{fill:#EB6608;}
+	.st8{fill:none;stroke:#FFFFFF;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+	.st9{fill:#313B43;}
+	.st10{fill:#929EA5;}
+</style>
+<g>
+	<g>
+		<g>
+			<path class="st0" d="M14.5,0.5c-7.7,0-14,6.3-14,14v44.71c0,7.7,6.3,14,14,14h44.71c7.7,0,14-6.3,14-14V14.5c0-7.7-6.3-14-14-14
+				H14.5z"/>
+		</g>
+	</g>
+	<g>
+		<path class="st9" d="M26.16,53.83h1.04v5.41c0,2.15-1.06,2.81-2.45,2.81c-0.38,0-0.85-0.08-1.12-0.19L23.8,61
+			c0.22,0.08,0.53,0.16,0.88,0.16c0.94,0,1.49-0.42,1.49-2V53.83z"/>
+		<path class="st9" d="M28.8,60.64c0.47,0.29,1.15,0.53,1.87,0.53c1.07,0,1.69-0.56,1.69-1.38c0-0.75-0.43-1.19-1.52-1.61
+			c-1.32-0.47-2.13-1.15-2.13-2.29c0-1.26,1.04-2.2,2.61-2.2c0.83,0,1.43,0.19,1.79,0.4l-0.29,0.85c-0.26-0.14-0.8-0.38-1.54-0.38
+			c-1.1,0-1.52,0.66-1.52,1.21c0,0.76,0.49,1.13,1.61,1.56c1.37,0.53,2.06,1.19,2.06,2.37c0,1.25-0.92,2.33-2.83,2.33
+			c-0.78,0-1.63-0.23-2.06-0.52L28.8,60.64z"/>
+		<path class="st9" d="M41.77,57.78c0,2.78-1.69,4.26-3.75,4.26c-2.13,0-3.63-1.66-3.63-4.1c0-2.57,1.6-4.25,3.75-4.25
+			C40.34,53.69,41.77,55.39,41.77,57.78z M35.5,57.92c0,1.73,0.94,3.27,2.58,3.27c1.66,0,2.59-1.52,2.59-3.36
+			c0-1.61-0.84-3.29-2.58-3.29C36.36,54.55,35.5,56.14,35.5,57.92z"/>
+		<path class="st9" d="M43.13,61.91v-8.08h1.14l2.59,4.09c0.6,0.95,1.07,1.8,1.45,2.63l0.02-0.01c-0.1-1.08-0.12-2.06-0.12-3.32
+			v-3.38h0.98v8.08h-1.06l-2.57-4.1c-0.56-0.9-1.1-1.82-1.51-2.7l-0.04,0.01c0.06,1.02,0.08,1.99,0.08,3.33v3.45H43.13z"/>
+	</g>
+	<g>
+		<polyline class="st0" points="18.95,16.98 54.76,16.98 54.76,44.78 18.95,44.78 18.95,22.27 		"/>
+		<g>
+			<line class="st0" x1="24.53" y1="22.27" x2="34.86" y2="22.27"/>
+			<line class="st0" x1="24.53" y1="28.01" x2="34.86" y2="28.01"/>
+			<line class="st0" x1="24.53" y1="33.75" x2="34.86" y2="33.75"/>
+			<line class="st0" x1="24.53" y1="39.49" x2="34.86" y2="39.49"/>
+			<line class="st0" x1="38.85" y1="22.27" x2="49.18" y2="22.27"/>
+			<line class="st0" x1="38.85" y1="28.01" x2="49.18" y2="28.01"/>
+			<line class="st0" x1="38.85" y1="33.75" x2="49.18" y2="33.75"/>
+		</g>
+	</g>
+</g>
+</svg>

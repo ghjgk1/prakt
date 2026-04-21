@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">62 54</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property color colorBackground
+#property font pointSize
+#property bool CornerRadius
+#property string Description
+#property bool VisibleBackgroung
+#property int numSelect
+
+bool status, selectZone;
+int select;
+
+string sysName = $sysName;
+string dpeSelected = $dpeSelected;
+
+public setNumSelect(int s)
+{
+  select = s;
+}
+public string getNumSelect()
+{
+  return 0;
+}
+
+public setColorBackground(string s)
+{
+  btn_flatness.backCol = s;
+}
+
+public string getColorBackground()
+{
+  return btn_flatness.backCol;
+}
+
+public setPointSize(string s)
+{
+  text_flatness.font = s;
+}
+public string getPointSize()
+{
+  return text_flatness.font;
+}
+
+public string setCornerRadius(bool existRadius)
+{
+   if (existRadius == true)
+    btn_flatness.cornerRadius(4);
+  else btn_flatness.cornerRadius(0);
+}
+public string getCornerRadius()
+{
+    bool existRadius;
+  int cornerRadius = btn_flatness.cornerRadius;
+  if (cornerRadius == 0)
+    existRadius = false;
+  else existRadius = true;
+
+  return existRadius;
+}
+
+public string setDescription(string text)
+{
+  text_flatness.text(text);
+}
+public string getDescription()
+{
+  return &quot;&quot;;
+}
+
+public string setVisibleBackgroung(bool backVisible)
+{
+ if (backVisible == true)
+    btn_flatness.foreCol(&quot;ACH_text&quot;);
+  else btn_flatness.foreCol(&quot;_Transparent&quot;);
+}
+public string getVisibleBackgroung()
+{
+  bool backVisible;
+  string foreCol = btn_flatness.foreCol;
+  if (foreCol == &quot;_Transparent&quot;)
+    backVisible = false;
+  else backVisible = true;
+
+  return backVisible;
+}
+
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="text_flatness" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">11 18.75000000000001</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_text</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">11 10.00000000000001</prop>
+    <prop name="Size">35 36</prop>
+    <prop name="BorderStyle">None</prop>
+    <prop name="Editable">False</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignTop]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+//   dyn_bool dval;
+//   dval[48] = false;
+//   dval[select] = true;
+//   dpSet(sysName+dpeSelected, dval);
+
+  dyn_bool dval;
+   dpGet(sysName+dpeSelected, dval);
+//   dval[select]=!dval[select];
+   dval[select]=1;
+//   dval[48] = false;
+//   dval[select] = true;
+   dpSet(sysName+dpeSelected, dval);
+
+//     dpGet(sysName+dpeSelected, dval);
+//     if (dval==0)
+//     {
+//     dval[select]=1;
+//     }
+//
+    dpGet(sysName+dpeSelected, dval);
+    if (dval==1)
+    {
+    dval[select]=0;
+    }
+
+  dpSet(sysName+dpeSelected, dval);
+
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="btn_flatness" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">50 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinRound,CapRound,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.75 0 0 1.75 -77.5 -77.49999999999999</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">50 50</prop>
+    <prop name="Size">21 21</prop>
+    <prop name="CornerRadius">6</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name"><prop name="ru_RU.utf8">Заголовок</prop></prop>
+  <prop name="Size">1920 50</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="sizePolicy"><sizePolicy vertical="Fixed" horizontal="Expanding"/></prop>
+ </properties>
+ <events>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  // Обновление времени каждую секунду
+  startTimer();
+  updateAlarmCount();
+  // Подписка на алармы для счётчика
+  dpConnect("onAlarmC1", "System1:Conveyor1.status.errorActive");
+  dpConnect("onAlarmC2", "System1:Conveyor2.status.errorActive");
+}
+
+void startTimer()
+{
+  while (true)
+  {
+    time now = getCurrentTime();
+    string timeStr = formatTime("%d.%m.%Y  %H:%M:%S", now);
+    DATETIME_TXT.text = timeStr;
+    delay(1);
+  }
+}
+
+void updateAlarmCount()
+{
+  // Счётчик активных алармов
+  bool e1, e2;
+  dpGet("System1:Conveyor1.status.errorActive", e1,
+        "System1:Conveyor2.status.errorActive", e2);
+  int cnt = (e1 ? 1 : 0) + (e2 ? 1 : 0);
+  ALARM_COUNT_TXT.text  = cnt;
+  ALARM_COUNT_TXT.foreCol = cnt > 0 ? "red" : "ASC_Green";
+  ALARM_COUNT_LED.backCol = cnt > 0 ? "ASC_Red" : "ASC_Green";
+}
+
+void onAlarmC1(string dp, bool val) { updateAlarmCount(); }
+void onAlarmC2(string dp, bool val) { updateAlarmCount(); }
+]]></script>
+ </events>
+ <shapes>
+  <!-- Фон хедера -->
+  <shape Name="HDR_BG" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop><prop name="Visible">True</prop>
+    <prop name="ForeColor">{30,30,30}</prop><prop name="BackColor">{30,30,30}</prop>
+    <prop name="TabOrder">0</prop><prop name="layoutAlignment">AlignNone</prop>
+    <prop name="DashBackColor">_Transparent</prop><prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Location">0 0</prop><prop name="Size">1920 50</prop>
+    <prop name="CornerRadius">0</prop>
+   </properties>
+  </shape>
+  <!-- Логотип / название -->
+  <shape Name="LOGO_TXT" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="RefPoint">14 8</prop>
+    <prop name="Enable">True</prop><prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop><prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">1</prop><prop name="layoutAlignment">AlignNone</prop>
+    <prop name="DashBackColor">_Transparent</prop><prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop><prop name="FillType">[outline]</prop>
+    <prop name="Location">14 10</prop>
+    <prop name="Font"><prop name="ru_RU.utf8">Arial,-1,20,5,75,0,0,0,0,0,Полужирный</prop></prop>
+    <prop name="Text"><prop name="ru_RU.utf8">СКЛАД — Система управления конвейерами</prop></prop>
+    <prop name="BorderOffset">2</prop><prop name="Bordered">False</prop><prop name="Fit">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <!-- Разделитель -->
+  <shape Name="HDR_SEP" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="RefPoint">0 49</prop>
+    <prop name="Enable">True</prop><prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,100,200}</prop><prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">2</prop><prop name="layoutAlignment">AlignNone</prop>
+    <prop name="DashBackColor">_Transparent</prop><prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,3]</prop>
+    <prop name="Start">0 49</prop><prop name="End">1920 49</prop>
+   </properties>
+  </shape>
+  <!-- LED аларм -->
+  <shape Name="ALARM_COUNT_LED" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="RefPoint">1700 17</prop>
+    <prop name="Enable">True</prop><prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Green</prop><prop name="BackColor">ASC_Green</prop>
+    <prop name="TabOrder">3</prop><prop name="layoutAlignment">AlignNone</prop>
+    <prop name="DashBackColor">_Transparent</prop><prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Location">1700 17</prop><prop name="Size">14 14</prop>
+    <prop name="CornerRadius">7</prop>
+   </properties>
+  </shape>
+  <!-- Счётчик алармов -->
+  <shape Name="ALARM_LBL" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="RefPoint">1722 10</prop>
+    <prop name="Enable">True</prop><prop name="Visible">True</prop>
+    <prop name="ForeColor">{150,150,150}</prop><prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">4</prop><prop name="layoutAlignment">AlignNone</prop>
+    <prop name="DashBackColor">_Transparent</prop><prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop><prop name="FillType">[outline]</prop>
+    <prop name="Location">1722 12</prop>
+    <prop name="Font"><prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop></prop>
+    <prop name="Text"><prop name="ru_RU.utf8">Алармы:</prop></prop>
+    <prop name="BorderOffset">2</prop><prop name="Bordered">False</prop><prop name="Fit">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="ALARM_COUNT_TXT" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">6</prop>
+    <prop name="RefPoint">1790 10</prop>
+    <prop name="Enable">True</prop><prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Green</prop><prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">5</prop><prop name="layoutAlignment">AlignNone</prop>
+    <prop name="DashBackColor">_Transparent</prop><prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop><prop name="FillType">[outline]</prop>
+    <prop name="Location">1790 10</prop>
+    <prop name="Font"><prop name="ru_RU.utf8">Arial,-1,16,5,75,0,0,0,0,0,Полужирный</prop></prop>
+    <prop name="Text"><prop name="ru_RU.utf8">0</prop></prop>
+    <prop name="BorderOffset">2</prop><prop name="Bordered">False</prop><prop name="Fit">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <!-- Дата и время -->
+  <shape Name="DATETIME_TXT" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="RefPoint">1830 10</prop>
+    <prop name="Enable">True</prop><prop name="Visible">True</prop>
+    <prop name="ForeColor">{180,180,180}</prop><prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">6</prop><prop name="layoutAlignment">AlignNone</prop>
+    <prop name="DashBackColor">_Transparent</prop><prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop><prop name="FillType">[outline]</prop>
+    <prop name="Location">1830 12</prop>
+    <prop name="Font"><prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop></prop>
+    <prop name="Text"><prop name="ru_RU.utf8">--.--.----  --:--:--</prop></prop>
+    <prop name="BorderOffset">2</prop><prop name="Bordered">False</prop><prop name="Fit">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

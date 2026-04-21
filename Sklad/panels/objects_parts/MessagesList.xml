@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">400 400</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">80 60</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">Grid</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;MessagesList.ctl&quot;
+
+const string PANEL = &quot;MS_main.pnl&quot;;
+const string MODULE = &quot;NAVI_MODULENAME_MESSAGES&quot;;
+mapping idToMessage = makeMapping();
+
+void startMessageGroup(string id)
+{
+  mapping message = idToMessage[id];
+  dyn_string filters = message[&quot;FILTERS&quot;];
+  string parameter = &quot;$dp:&quot; + filters.at(0);
+  RootPanelOnModule(PANEL, PANEL, MODULE, makeDynString(parameter, &quot;$moduleRoot:&quot; + $moduleRoot));
+}
+
+void setMessagesGroup(string id)
+{
+  mapping message = idToMessage[id];
+  dyn_string filters = message[&quot;FILTERS&quot;];
+  string dp = filters.at(0);
+  invokeMethod(MODULE + &quot;.&quot; + PANEL + &quot;:&quot;, &quot;setNewDp&quot;, dp, false, &quot;&quot;);
+}
+]]></script>
+  <script name="Terminate" isEscaped="1"><![CDATA[main()
+{
+  TREE.clear();
+}]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  TREE.addColumn(&quot;Аварии&quot;);
+  TREE.addColumn(&quot;Аварии&quot;);
+  TREE.headerHidden(true);
+
+  for (int i = 0; i &lt; dynlen(MESSAGES); i++)
+  {
+    mapping message = MESSAGES.at(i);
+    TREE.appendItemNC(message[&quot;PARENT_ID&quot;], message[&quot;ID&quot;], message[&quot;NAME&quot;]);
+    string id = message[&quot;ID&quot;];
+    idToMessage[id] = message;
+  }
+  setFirstMessagesGroupSelected();
+  TREE.horizontalScrollBarPolicy(&quot;ScrollBarAlwaysOff&quot;);
+}
+
+private void setFirstMessagesGroupSelected()
+{
+  mapping firstMessagesGroup = MESSAGES.at(0);
+  TREE.setSelectedItem(firstMessagesGroup[&quot;ID&quot;]);
+  startMessageGroup(firstMessagesGroup[&quot;ID&quot;]);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="TREE" shapeType="TREE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">tree_view</prop>
+    <prop name="RefPoint">80 60</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">80 60</prop>
+    <prop name="Size">121 121</prop>
+    <extended>
+     <script name="clicked" isEscaped="1"><![CDATA[clicked(string id, int column)
+{
+  if (id == &quot;&quot;)
+    return;
+
+  setMessagesGroup(id);
+}
+]]></script>
+    </extended>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop name="shapeSerial" rowSpan="1" column="0" row="0" colSpan="1">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">Grid</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

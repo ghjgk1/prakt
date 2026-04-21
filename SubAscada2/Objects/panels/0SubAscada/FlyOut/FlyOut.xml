@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">403 409</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">-10 60</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">flyout</prop>
+  <prop name="DPI">120</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">9</prop>
+  <prop name="layoutRightMargin">9</prop>
+  <prop name="layoutTopMargin">9</prop>
+  <prop name="layoutBottomMargin">9</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;DataForFlyOuts.ctl&quot;
+
+int width = 800;
+int height = 400;
+int exitButtonWidth = 40;
+
+public void close()
+{
+  PanelOff();
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.windowFlags(&quot;CustomizeWindowHint|WindowTitleHint|WindowCloseButtonHint&quot;);
+
+  if (isDollarDefined(&quot;$width&quot;) &amp;&amp; $width != &quot;&quot;)
+    width = $width;
+
+  if (isDollarDefined(&quot;$height&quot;) &amp;&amp; $height != &quot;&quot;)
+    height = $height;
+
+  TITLE.size(width, 24);
+  TITLE.position(20, 20);
+  TITLE.text = $title;
+
+  int x = 25;
+  int y = 55;
+
+  if (isDollarDefined(&quot;$subtitle&quot;) &amp;&amp; $subtitle != &quot;&quot;)
+  {
+    SUBTITLE.visible = true;
+    SUBTITLE.text = $subtitle;
+    y = 80;
+  }
+
+  addSymbol(myModuleName(), myPanelName(), $panelData, &quot;DATA&quot;, makeDynString(&quot;$sysName:&quot; + $sysName), x, y);
+
+  RECTANGLE1.size(width - 20, height - 30);
+  TITLE_RECTANGLE.size(width - 2, 40);
+  this.size(width, height + 20);
+
+  placeExitButton();
+}
+
+private void placeExitButton()
+{
+  PANEL_REF2.position(width - exitButtonWidth, 0);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="TITLE_RECTANGLE" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[gradient,[linear,pad,1.01,-0.482,1.01,0.988,0.00336,White,0.99,{191,191,191}]]</prop>
+    <prop name="Geometry">8 0 0 0.8 -319 -16</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">40 20</prop>
+    <prop name="Size">51 51</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="TITLE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">12 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">9.499999999999998 0 0 0.9999999999999999 -104.5 7.999999999999995</prop>
+    <prop name="Location">12 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,20,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Title</prop>
+     <prop name="en_US.utf8">Title</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE1" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">20 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_FlyoutBackground</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.052777777777777 0 0 1.060606060606061 -11.05555555555555 -13.03030303030302</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">20 50</prop>
+    <prop name="Size">361 331</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF2" referenceId="0">
+   <properties>
+    <prop name="FileName">ExitButton/ExitButtonWithoutBorders.xml</prop>
+    <prop name="Location">287 170.5</prop>
+    <prop name="Geometry">0.2063492063492063 0 0 0.2052631578947368 302.7777777777779 -34.49736842105261</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$moduleRoot</prop>
+      <prop name="Value">$moduleRoot</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$panelRoot</prop>
+      <prop name="Value">$title</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="SUBTITLE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">11</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">12 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">8.061114115738237 0 0 0.9999999999999999 -76.23336938885885 49</prop>
+    <prop name="Location">12 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Bold</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,20,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Subtitle</prop>
+     <prop name="en_US.utf8">Title</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">218 35</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.585</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property string title
+#property color ColorFalse
+#property color ColorTrue
+#property font Font
+
+int flyoutWidth = 800;
+
+public void setColorFalse(string falseColor)
+{
+  PANEL_REF1.setColorFalse(falseColor);
+}
+
+public string getColorFalse()
+{
+  return PANEL_REF1.getColorFalse();
+}
+
+public void setColorTrue(string trueColor)
+{
+  PANEL_REF1.setColorTrue(trueColor);
+}
+
+public string getColorTrue()
+{
+  return PANEL_REF1.getColorTrue();
+}
+
+public setTitle(string text)
+{
+  TITLE.text = text;
+}
+
+public string getTitle()
+{
+  return TITLE.text;
+}
+
+public void setFont(string font)
+{
+  TITLE.font = font;
+}
+
+public string getFont()
+{
+  return TITLE.font;
+}
+
+public void openFlyOut()
+{
+  string title = dpGetComment($sysName + $dpe);
+  dyn_string parameters = makeDynString(&quot;$title:&quot; + title, &quot;$width:&quot; + flyoutWidth, &quot;$sysName:&quot; + $sysName, &quot;$dpe:&quot; + $dpe, &quot;$moduleRoot:&quot; + myModuleName());
+  int offsetX, offsetY;
+
+  if (isDollarDefined(&quot;$_offsetX&quot;) &amp;&amp; $_offsetX != &quot;&quot;)
+    offsetX = $_offsetX;
+
+  if (isDollarDefined(&quot;$_offsetY&quot;) &amp;&amp; $_offsetY != &quot;&quot;)
+    offsetY = $_offsetY;
+
+  ChildPanelOnRelativ(&quot;FlyOut/InterlocksFlyOut.xml&quot;, title, parameters, offsetX, offsetY);
+}
+]]></script>
+  <script name="Clicked" isEscaped="1"><![CDATA[main(int x, int y, mapping event)
+{
+  openFlyOut();
+}]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (isDollarDefined(&quot;$_flyoutWidth&quot;) &amp;&amp; $_flyoutWidth != &quot;&quot;)
+    flyoutWidth = $_flyoutWidth;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE1" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 70</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_Gray</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 40</prop>
+    <prop name="maximumSize">-1 40</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[gradient,[linear,pad,0.0361,-0.482,0.0361,1.51,0,{237,237,237},0.99,{200,200,200}]]</prop>
+    <prop name="Geometry">0.7107142857142859 0 0 0.5800000000000001 -21.32142857142859 -40.6</prop>
+    <prop name="BorderStyle">Raised</prop>
+    <prop name="Location">30 70</prop>
+    <prop name="Size">281 51</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  openFlyOut();
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="POLYGON3" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">11</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">280 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">Black</prop>
+    <prop name="TabOrder">8</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.4 0 0 0.5 75.88571428571424 4.50000000000003</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">280 10</prop>
+     <prop name="Location">280 30</prop>
+     <prop name="Location">290 20</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="TITLE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">14</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">10 6.250000000000012</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">10 6.250000000000012</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Title</prop>
+     <prop name="en_US.utf8">Title</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  openFlyOut();
+}]]></script>
+   </events>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">Status/StatusRound.xml</prop>
+    <prop name="Location">229 12.5</prop>
+    <prop name="Geometry">0.75 0 0 0.75 -6.309523809523796 -3.124999999999991</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe + ".OK"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="minimumSize">21 21</prop>
+    <prop name="maximumSize">25 25</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

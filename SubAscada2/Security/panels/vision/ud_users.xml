@@ -1,0 +1,2112 @@
+V 14
+3
+LANG:10027 0 
+LANG:10001 20 User characteristics
+LANG:10000 21 Benutzereigenschaften
+PANEL,-1 -1 436 758 N "TMK_panelFont" 2
+"$1"
+"$2"
+"private populateLanguageBomboBox()
+{
+  dyn_string languages;
+
+  for (int i = 1; i <= getNoOfLangs(); i++)
+  {
+    languages[i] = getLocale(i - 1);
+  }
+
+  setValue(\"LanguageComboBox\", \"items\", languages);
+	if(dynContains(languages, \"ru_RU.utf8\") > 0)
+	{
+		setValue(\"LanguageComboBox\", \"selectedText\", \"ru_RU.utf8\");
+	}
+}
+
+private populateNotMemberOfListBox()
+{
+  dyn_anytype allGroups = g_um.getAllGroups();
+
+  for (int i = 1; i <= dynlen(allGroups); i++)
+  {
+    shared_ptr<UserManagementGroup> group = allGroups[i];
+    NotMemberOfListBox.appendItem(group.getName());
+  }
+}
+
+private void loadLanguage(shape comboBox, string language)
+{
+  for (int i = 1; i <= comboBox.itemCount(); i++)
+  {
+    string language_i = comboBox.items[i];
+
+    if (language_i == language)
+    {
+      LanguageComboBox.selectedPos(i);
+      return;
+    }
+  }
+}
+
+private void loadGroups()
+{
+  if (g_user == nullptr)
+    return; // new user has no groups assiciated yet
+
+  dyn_anytype groups = g_user.getGroups(g_um);
+
+  for (int i = 1; i <= dynlen(groups); i++)
+  {
+    shared_ptr<UserManagementGroup> group = groups[i];
+    string groupName = group.getName();
+
+    // add group to MemberOfListBox
+    MemberOfListBox.appendItem(groupName);
+
+    // remove from NotMemberOfListBox
+    for (int j = 1; j <= NotMemberOfListBox.itemCount(); j++)
+    {
+      if (NotMemberOfListBox.items[j] == groupName)
+      {
+        NotMemberOfListBox.deletePos(j);
+        break;
+      }
+    }
+  }
+}
+
+private bool loadValues(bool createUser, string userName)
+{
+  populateLanguageBomboBox();
+  populateNotMemberOfListBox();
+
+  g_user = nullptr;
+
+  if (!createUser)
+  {
+    if(userName == \"\")
+    {
+      return false;
+    }
+
+    g_user = g_um.getUserByName(userName);
+
+    if(g_user == nullptr)
+    {
+      return false;
+    }
+
+    UserNameTextBox.text = g_user.getName();
+
+    txt_password.text = \"********\";
+    txt_password.enabled(false);
+    btn_generatePassword.enabled(false);
+    btn_togglePasswordVisible.enabled(false);
+
+    FullNameTextBox.text = g_user.getFullName();
+    CommentTextBox.text = g_user.getComment();
+    loadLanguage(getShape(\"LanguageComboBox\"), g_user.getLanguage());
+    loadGroups();
+  }
+
+  return true;
+}
+
+private ChangePasswordButtonInit()
+{
+  mixed auth;
+  bool enable = FALSE;
+  int userid = getUserId();
+  OaAuthFactory factory;
+
+  auth = factory.getAuth();
+
+  string osId;
+  shared_ptr<UserManagementUser> user = g_um.getUserByName($1);
+  if (user != nullptr)
+  {
+    osId = user.getOSID();
+  }
+
+  if(auth.passwordResetEnabled() || (userid == 0 && $1 == \"root\") ) // password change should only be possible for root user on root user
+  {
+    enable = TRUE;
+  }
+  else if (((userid == 0) || (userid == getUserId($1))) && (osId == \"\")) // root or self can change the fallback user's password
+  {
+    enable = TRUE;
+  }
+
+  ChangePasswordButton.enabled(enable);
+}
+
+
+// $1 user name, \"\" if creating new user
+// $2 mod == modify, new == creating new user
+void main()
+{
+  this.windowFlags(\"CustomizeWindowHint | WindowTitleHint\");
+  if($2 == \"mod\")
+  {
+    g_CreatingNewUser = false;
+  }
+  else if($2 == \"new\")
+  {
+    g_CreatingNewUser = true;
+  }
+  else
+  {
+    string errMsg = getCatStr(\"userMan\", \"userPanelWrongParam\");
+    strreplace(errMsg, \"$2\", $2);
+
+    ChildPanelOnCentralModal(
+          \"vision/MessageWarning\",
+          getCatStr(\"general\", \"warning\"),
+          makeDynString(errMsg));
+
+    return;
+  }
+
+  g_um = nullptr;
+  g_um = UserManagement::getInstance();
+
+  if(!loadValues(g_CreatingNewUser, $1))
+  {
+    OkayButton.enabled(false); // enure that user can't corrupt user DP
+    ChildPanelOnCentralModal(
+          \"vision/MessageWarning\",
+          getCatStr(\"general\", \"warning\"),
+          makeDynString(getCatStr(\"userMan\", \"userLoadError\")));
+    return;
+  }
+
+  if(g_CreatingNewUser)
+  {
+    setInputFocus(myModuleName(), myPanelName(), \"UserNameTextBox\");
+	txtFld_pwdExpirationDay.text(PASSWORD_EXPIRATION/(60*60*24));
+	checkBox_properties.state(0, TRUE);
+	checkBox_properties.state(1, FALSE);
+	checkBox_properties.state(2, TRUE);
+	checkBox_timeInterval.state(0, FALSE);
+	checkBox_timeInterval.state(1, FALSE);
+  }
+  else
+  {
+    setInputFocus(myModuleName(), myPanelName(), \"FullNameTextBox\");
+    UserNameTextBox.enabled(false);
+    ChangePasswordButton.visible(true);
+	CheckUserDefinedSettings();
+  }
+
+  ChangePasswordButtonInit();
+}
+/////////////////////////////////////переопределено
+private CheckUserDefinedSettings()
+{
+	Secur_UserDefinedSettings userDefinedSettings = new Secur_UserDefinedSettings(g_user.getName());
+	bool unlimitedPwd = userDefinedSettings.GetUserSettingBool(\"unlimitedPwd\");
+	bool userEnabled = g_user.getEnabled();
+	bool mustChangePwd = userDefinedSettings.GetUserSettingBool(\"mustChangePwd\");
+	float pwdExpiration = userDefinedSettings.GetUserPwdExpiration();
+  string email= userDefinedSettings.GetUserSettingString(\"Email\");
+	Secur_TimeIntervalSettings timeIntervalSettings = userDefinedSettings.GetTimeIntervalData();
+	if(timeIntervalSettings.IsStartBoundActive)
+	{
+		checkBox_timeInterval.state(0, TRUE);
+		dte_startTime.enabled(TRUE);
+		dte_startTime.dateTime(timeIntervalSettings.StartTimeBound);
+	}
+	if(timeIntervalSettings.IsEndBoundActive)
+	{
+		checkBox_timeInterval.state(1, TRUE);
+		dte_endTime.enabled(TRUE);
+		dte_endTime.dateTime(timeIntervalSettings.EndTimeBound);
+	}
+	checkBox_properties.state(0, mustChangePwd);
+	checkBox_properties.state(1, unlimitedPwd);
+	checkBox_properties.state(2, userEnabled);
+	txtFld_pwdExpirationDay.text(pwdExpiration);
+  UserEmail.text(email);
+	if(g_user.getDomain() != \"\")
+	{
+		checkBox_properties.itemEnabled(0, FALSE);
+		checkBox_properties.itemEnabled(1, FALSE);
+		txtFld_pwdExpirationDay.enabled(FALSE);
+	}
+}
+" 0
+ E E E E 1 -1 -1 0  10 20
+"refFileName"0  1
+E "#uses \"classes/userManagement/UserManagement\"
+#uses \"classes/userManagement/UserManagementHooks\"
+#uses \"classes/Secur_UserDefinedSettings\"
+#uses \"classes/userManagement/PasswordPolicyConfig\"
+shared_ptr<UserManagement> g_um;
+shared_ptr<UserManagementUser> g_user;
+bool g_CreatingNewUser;
+time ts, te;
+
+void cmdClose()
+{
+  PanelOff();
+}
+
+bool userExistsInAD(string userName)
+{
+  OaAuthFactory factory;
+  mixed authMethod = factory.getAuth();
+  bool isOSAuthentication = authMethod.getAuthType() == OaAuthenticationType::AD;
+
+  if (! isOSAuthentication)
+    return false;
+
+  // we just need to know if there is an AD user with that name (getOSUserInfo() is much slower)
+  string userID = getOSUserID(userName, \"\", true);
+
+  return userID != \"\";
+}
+
+void checkTime()
+{
+  string errMsg = \"\";
+  bool checkStart = checkBox_timeInterval.state(0);
+  bool checkEnd = checkBox_timeInterval.state(1);
+
+  if (checkStart && checkEnd)
+  {
+    if (!UserManagementHooks::checkTimeQuality(ts, te, errMsg))
+    {
+      dte_startTime.toolTipText(errMsg);
+      dte_startTime.styleSheet(\"QDateTimeEdit{background-color: rgb(255, 134, 125);}\");
+      dte_endTime.toolTipText(errMsg);
+      dte_endTime.styleSheet(\"QDateTimeEdit{background-color: rgb(255, 134, 125);}\");
+    }
+    else
+    {
+      dte_startTime.toolTipText(\"\");
+      dte_startTime.styleSheet(\"QDateTimeEdit{background-color: rgb(181, 208, 132);}\");
+      dte_endTime.toolTipText(\"\");
+      dte_endTime.styleSheet(\"QDateTimeEdit{background-color: rgb(181, 208, 132);}\");
+    }
+  }
+  else
+  {
+    dte_startTime.toolTipText(\"\");
+    dte_endTime.toolTipText(\"\");
+    dte_startTime.styleSheet(\"\");
+    dte_endTime.styleSheet(\"\");
+  }
+}
+" 0
+ 5
+"CBRef" "0"
+"EClose" "main()
+{
+  cmdClose();
+}" 0
+
+"type" "UP_tmk"
+"dpi" "96"
+"pdpi" "96"
+4 0 0
+""
+NC
+DISPLAY_LAYER, 1 0 1 0 0 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+1
+LANG:10027 6 Layer1
+6 89
+"rect_BtnBottomBar"
+""
+1 0 520 E E E 1 E 1 E N {0,0,0} E N "white" E E
+ E E
+48 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+5
+"sizePolicy" "Preferred Preferred"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E -1 1 3 2 1 E 1.042105263157895 0 13.22238226782425 4.624637681159555 -6876.757892659821 1 E 0 520 380 570
+2 87
+"txt_userProperties"
+"UP_tmk"
+1 10 9 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+46 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignLeft|AlignLeading"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 12 10 178 26
+0 2 2 "0s" 0 0 0 192 0 0  12 10 1
+3
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 41 Свойства пользователя
+LANG:10001 15 User properties
+LANG:10000 21 Benutzereigenschaften
+2 1
+"UserNameLabel"
+"UP_tmk"
+1 11.06304347826097 40.5 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+14 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 13.06304347826097 41.5 102 57
+0 2 2 "0s" 0 0 0 192 0 0  13.06304347826097 41.5 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 25 Пользователь:
+LANG:10001 10 User name:
+LANG:10000 13 Benutzername:
+2 3
+"LanguageLabel"
+"UP_tmk"
+1 15.56449275362337 290.0235464351488 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+15 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignLeading|AlignVCenter"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 17.56449275362337 291.0235464351488 53 306
+0 2 2 "0s" 0 0 0 192 0 0  17.56449275362337 291.0235464351488 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 9 Язык:
+LANG:10001 9 Language:
+LANG:10000 8 Sprache:
+2 21
+"FullNameLabel"
+"UP_tmk"
+1 12.06304347826097 138.5 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+21 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 14.06304347826097 139.5 91 155
+0 2 2 "0s" 0 0 0 192 0 0  14.06304347826097 139.5 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 20 Полное имя:
+LANG:10001 10 Full name:
+LANG:10000 20 Vollständiger Name:
+2 23
+"CommentLabel"
+"UP_tmk"
+1 15.56449275362337 241.0235464351488 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+22 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 17.56449275362337 242.0235464351488 82 257
+0 2 2 "0s" 0 0 0 192 0 0  17.56449275362337 242.0235464351488 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 17 Описание:
+LANG:10001 12 Description:
+LANG:10000 10 Kommentar:
+14 22
+"FullNameTextBox"
+"UP_tmk"
+1 14.06304347826097 149.9026380561897 E E E 1 E 1 E N "WF_Text" E N "_Window" E E
+ E E
+4 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+3
+"minimumSize" "-1 26"
+"maximumSize" "400 -1"
+"layoutAlignment" "AlignVCenter"
+3
+LANG:10027 26 arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0  12.06304347826097 149.8189253413816 386.0603407755582 177.7725164062807
+3 "0s" 0 0 0 0 0 -1  E E E
+22 5
+"LanguageComboBox"
+"UP_tmk"
+1 15.56449275362337 252.9256405023991 E E E 1 E 1 E N "WF_Text" E N "_Window" E E
+ E E
+6 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+3
+"minimumSize" "150 -1"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignVCenter"
+3
+LANG:10027 26 arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0  13.56449275362337 293.0839607766214 177.5644927536234 319.1212645563286
+0
+
+E
+"main()
+{
+  setInputFocus(myModuleName(), myPanelName(), \"NotMemberOfListBox\");
+}" 0
+
+E
+ 0 0
+14 24
+"CommentTextBox"
+"UP_tmk"
+1 17.56449275362337 248.1349222894193 E E E 1 E 1 E N "WF_Text" E N "_Window" E E
+ E E
+5 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+3
+"minimumSize" "-1 26"
+"maximumSize" "400 -1"
+"layoutAlignment" "AlignVCenter"
+3
+LANG:10027 26 arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0  15.56449275362337 248.0512095746113 389.5617900509206 276.0048006395103
+3 "0s" 0 0 0 0 0 -1  E E E
+13 8
+"ChangePasswordButton"
+"UP_tmk"
+1 -154.6749154263171 682.2382267824271 E E E 1 E 0 E N "_ButtonText" E N "_Button" E E
+ E E
+11 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 27 Сменить пароль
+LANG:10001 27 Сменить пароль
+LANG:10000 16 Paßwort ändern
+
+3
+"minimumSize" "80 24"
+"maximumSize" "80 24"
+"layoutAlignment" "AlignTrailing|AlignVCenter"
+3
+LANG:10027 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 26 Arial,-1,13,5,50,0,0,0,0,0
+0  123.2415067872077 680.7617732175759 212.125909191309 708.7617732175759
+
+T 
+3
+LANG:10027 12 Пароль
+LANG:10001 8 Password
+LANG:10000 8 Passwort
+"main(mapping event)
+{
+  // IM 103973 mjeidler - change password via changePassword.pnl
+  dyn_string ds;
+  dyn_float df;
+
+  // IM 104994 the chg password panel needs the user name
+  ChildPanelOnCentralModalReturn(
+      \"vision/changePassword.pnl\",
+      getCatStr(\"STD\", \"changepassword\"),
+      makeDynString(\"$username:\" + UserNameTextBox.text), df, ds);
+}" 0
+ E E "main()
+{
+}
+" 0
+
+14 0
+"UserNameTextBox"
+"UP_tmk"
+1 19.6240190880171 56.0045610817855 E E E 1 E 1 E N "WF_Text" E N "_Window" E E
+ E E
+1 0 0 0 0 0
+E "main()
+{
+  string username = this.text();
+  string errMsg = getCatStr(\"userMan\", \"invalidUserName\");
+
+  if (! UserManagementHooks::checkUserName(username, errMsg))
+  {
+    this.toolTipText(errMsg);
+    this.backCol(\"WF_Error\");
+  }
+  else
+  {
+    // TFS 124643: ensure that created user does not exist in AD
+    if (userExistsInAD(username))
+    {
+      this.toolTipText(getCatStr(\"userMan\", \"usernameExistsInAD\"));
+      this.backCol(\"WF_Error\");
+    }
+    else
+    {
+      this.toolTipText(\"\");
+      this.backCol(\"WF_Info\");
+    }
+  }
+}" 0
+ E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"minimumSize" "-1 26"
+"maximumSize" "400 -1"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignVCenter"
+3
+LANG:10027 26 arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0  12.563043478261 55.92084836697743 390.063043478261 83.87443943187647
+3 "0s" 0 0 0 0 0 -1  E E "main()
+{
+  setInputFocus(myModuleName(), myPanelName(), \"FullNameTextBox\");
+}
+" 0
+
+13 15
+"CancelButton"
+"UP_tmk"
+1 407.1789862008301 690.7617732175759 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+36 0 0 0 27 0
+E E E
+0
+3
+LANG:10027 42 Закрыть без сохранения
+LANG:10001 42 Закрыть без сохранения
+LANG:10000 25 Schließen ohne speichern
+
+3
+"minimumSize" "80 24"
+"maximumSize" "80 24"
+"layoutAlignment" "AlignVCenter"
+3
+LANG:10027 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 26 Arial,-1,13,5,50,0,0,0,0,0
+0  303.1155975958985 680.7617732175759 392 708.7617732175759
+
+T 
+3
+LANG:10027 16 Отменить
+LANG:10001 6 Cancel
+LANG:10000 9 Abbrechen
+"main()
+{
+  cmdClose();
+}
+" 0
+ E E E
+13 16
+"OkayButton"
+"UP_tmk"
+1 223.2627809919437 690.7617732175759 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+12 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 40 Закрыть с сохранением
+LANG:10001 40 Закрыть с сохранением
+LANG:10000 24 Speichern und schließen
+
+3
+"minimumSize" "80 24"
+"maximumSize" "80 24"
+"layoutAlignment" "AlignVCenter"
+3
+LANG:10027 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 26 Arial,-1,13,5,50,0,0,0,0,0
+0  213.1785521915531 680.7617732175759 302.0629545956544 708.7617732175759
+
+T 
+3
+LANG:10027 2 OK
+LANG:10001 2 OK
+LANG:10000 2 OK
+"
+
+private int saveValues(bool createUser, string userName, string password, string mail)
+{
+  string message;
+  if(createUser)
+  {
+     int error = UserManagementHooks::verUserName(userName);
+
+    if(error == -1)
+    {
+      message = getCatStr(\"userMan\", \"emptyUserNameNotAllowed\");
+    }
+    else if(error == -2)
+    {
+      message = getCatStr(\"userMan\", \"invalidUserName\");
+    }
+    else if(error != 0)
+    {
+      message = \"Имя пользователя содержит недопустимые символы. \" + getCatStr(\"userMan\", \"invalidChars\") + \" :,;!?()[]{}\\\"/\\\\'|*%@\\\\t\\\\$%.\";
+    }
+
+    if(message != \"\")
+    {
+      ChildPanelOnCentralModal(
+        \"vision/MessageWarning\",
+        getCatStr(\"general\", \"warning\"),
+        makeDynString(message));
+      return -1;
+    }
+
+    if(password == \"\")
+    {
+      ChildPanelOnCentralModal(
+          \"vision/MessageWarning\",
+          getCatStr(\"general\", \"warning\"),
+          makeDynString(getCatStr(\"userMan\", \"emptyPasswordNotAllowed\")));
+      return -1; // empty password is not allowed
+    }
+
+    if(!UserManagementHooks::checkPasswordQuality(password, message))
+    {
+      ChildPanelOnCentralModal(
+          \"vision/MessageWarning\",
+          getCatStr(\"general\", \"warning\"),
+          makeDynString(message));
+      return -1; // empty password is not allowed
+    }
+
+    shared_ptr<UserManagementUser> user = g_um.getUserByName(userName);
+
+    if (user != nullptr)
+    {
+      ChildPanelOnCentralModal(
+          \"vision/MessageWarning\",
+          getCatStr(\"general\", \"warning\"),
+          makeDynString(getCatStr(\"general\", \"existuser\")));
+      return -1; // a user with that name already exists
+    }
+
+    // TFS 124643: ensure that created user does not exist in AD
+    if (userExistsInAD(userName))
+    {
+      ChildPanelOnCentralModal(
+          \"vision/MessageWarning\",
+          getCatStr(\"general\", \"warning\"),
+          makeDynString(getCatStr(\"userMan\", \"usernameExistsInAD\")));
+      return -1; // a user with that name already exist in external authentication system (e.g. AD)
+    }
+
+	g_user = new UserManagementUser(userName);
+    g_user.setPassword(password);
+  }
+
+    if (!UserManagementHooks::checkTimeQuality(ts, te, message) && checkBox_timeInterval.state(0) && checkBox_timeInterval.state(1))
+    {
+      ChildPanelOnCentralModal(
+          \"vision/MessageWarning\",
+          getCatStr(\"general\", \"warning\"),
+          makeDynString(\"Дата начала не должна быть больше даты окончания!\"));
+      return -1;
+    }
+
+  if(mail != \"\")
+  {
+  if (!patternMatch(\"*?@?*.?*\", mail) || patternMatch(\"* *\", mail))
+    {
+      ChildPanelOnCentralModal(
+          \"vision/MessageWarning\",
+          getCatStr(\"general\", \"warning\"),
+          makeDynString(\"Неккоректный адрес электронной почты!\"));
+      return -1;
+    }
+  }
+
+  if (g_user == nullptr)
+  {
+    return -1; // there is something wrong ...
+  }
+	g_user.setFullName(FullNameTextBox.text);
+    g_user.setComment(CommentTextBox.text);
+    g_user.setLanguage(LanguageComboBox.selectedText);
+  return 0;
+}
+
+private bool setGroupsForUser(unsigned userID)
+{
+  if(userID == 0)
+  {
+    return true;
+  }
+
+  int errorCode;
+  umSetGroupsForUser(userID, MemberOfListBox.items(), errorCode);
+
+  return errorCode == 0;
+}
+
+private string getCannotAddOrModifyCat()
+{
+  if (g_CreatingNewUser)
+    return \"cannotadd\";
+
+  return \"cannotmodify\";
+}
+
+private void displayCantAddOrModifyMessage(const dyn_string &errorList)
+{
+  ChildPanelOnCentralModal(
+      \"vision/MessageWarning\",
+      getCatStr(\"general\", \"warning\"),
+      makeDynString(getCatStr(\"userMan\", getCannotAddOrModifyCat())+ \"\\n\" + strjoin(errorList, \"\\n\")));
+}
+
+void main()
+{
+  int result = saveValues(g_CreatingNewUser, UserNameTextBox.text, txt_password.text, UserEmail.text);
+
+  if(result != 0)
+  {
+    return;
+  }
+
+  if(g_CreatingNewUser)
+  {
+    g_um.addUser(g_user);
+  }
+
+  dyn_string errorList;
+
+  if(g_um.saveChangesError(errorList))
+  {
+    shared_ptr<UserManagementUser> user = g_um.getUserByName(UserNameTextBox.text);
+
+    // umSetGroupsForUser() (called by setGroupsForUser) does its own um.saveChanges()!
+    if(!setGroupsForUser(user.getId()))
+    {
+      displayCantAddOrModifyMessage(errorList);
+    }
+    else
+    {
+	    SaveUserDefinedSettings();
+      PanelOffReturn(makeDynFloat(), makeDynString(\"Update\"));
+    }
+  }
+  else
+  {
+    displayCantAddOrModifyMessage(errorList);
+  }
+}
+
+/////////////////////////////////////переопределено
+private SaveUserDefinedSettings()
+{
+	Secur_UserDefinedSettings userDefinedSettings = new Secur_UserDefinedSettings(g_user.getName());
+	Secur_TimeIntervalSettings timeIntervalSettings;
+	userDefinedSettings.InitUserDefinedSettings();
+	bool unlimitedPwd;
+	bool userEnabled;
+	bool mustChangePwd;
+  string email;
+  getMultiValue(
+		\"UserEmail\", \"text\", email
+    );
+	getMultiValue(
+		\"checkBox_properties\", \"state\", 0, mustChangePwd
+		,\"checkBox_properties\", \"state\", 1, unlimitedPwd
+		,\"checkBox_properties\", \"state\", 2, userEnabled
+	);
+	getMultiValue(
+		\"checkBox_timeInterval\", \"state\", 0, timeIntervalSettings.IsStartBoundActive
+		,\"checkBox_timeInterval\", \"state\", 1, timeIntervalSettings.IsEndBoundActive
+		,\"dte_startTime\", \"dateTime\", timeIntervalSettings.StartTimeBound
+		,\"dte_endTime\", \"dateTime\", timeIntervalSettings.EndTimeBound
+	);
+
+  userDefinedSettings.SetUserEmail(email);
+	userDefinedSettings.SetTimeIntervalData(timeIntervalSettings);
+	userDefinedSettings.SetUserSettingBool(\"mustChangePwd\", mustChangePwd);
+	userDefinedSettings.SetUserSettingBool(\"unlimitedPwd\", unlimitedPwd);
+	userDefinedSettings.SetUserPwdExpiration(txtFld_pwdExpirationDay.text());
+	setUserEnabledPVSS(g_user.getId(), userEnabled);
+
+}
+" 0
+ E E E
+13 48
+"OpenHelpButton"
+"UP_tmk"
+1 114.1271567208736 690.5235464351503 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+39 0 0 0 27 0
+E E E
+0
+3
+LANG:10027 29 Открыть справку
+LANG:10001 29 Открыть справку
+LANG:10000 12 Online Hilfe
+
+3
+"minimumSize" "80 24"
+"maximumSize" "80 24"
+"layoutAlignment" "AlignLeading|AlignVCenter"
+3
+LANG:10027 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 26 Arial,-1,13,5,50,0,0,0,0,0
+0  10.06376811594216 680.5235464351503 98.94817052004355 708.5235464351503
+
+T 
+3
+LANG:10027 14 Справка
+LANG:10001 4 Help
+LANG:10000 5 Hilfe
+"main()
+{
+  std_help(\"ud_users\", true);
+}
+" 0
+ E E E
+13 73
+"UserSettingsButton"
+"UP_tmk"
+1 361.5644927536234 295.0839607766214 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+52 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 96 Открыть панель индивидуальных свойств пользователя
+LANG:10001 96 Открыть панель индивидуальных свойств пользователя
+LANG:10000 0 
+
+3
+"minimumSize" "24 24"
+"maximumSize" "24 24"
+"layoutAlignment" "AlignVCenter"
+3
+LANG:10027 26 arial,-1,12,5,40,0,0,0,0,0
+LANG:10001 26 arial,-1,12,5,40,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0  361.5644927536234 295.0002480618134 389.5644927536234 321.9956954841165
+
+T 
+3
+LANG:10027 3 ...
+LANG:10001 3 ...
+LANG:10000 3 ...
+"main()
+{
+  ChildPanelOnCentralModal(
+      \"vision/uss_defineSettings.pnl\",
+      \"\",
+      makeDynString(\"$s_settingsType:_usr\", \"$s_user:\" + UserNameTextBox.text()));
+}" 0
+ E E E
+2 74
+"UserSettingsLabel"
+"UP_tmk"
+1 355.1876811594204 314.5235464351488 E E E 1 E 1 E N "black" E N "_Window" E E
+ E E
+37 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignTrailing|AlignVCenter"
+"dashclr"N "_Transparent"
+"antiAliased" "1"
+E E 0 1 1 2 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 269 314.5235464351488 355.1876811594204 330
+0 2 2 "0s" 0 0 0 194 0 0  355.1876811594204 314.5235464351488 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 24 Инд. свойства
+LANG:10001 13 User settings
+LANG:10000 21 Benutzereinstellungen
+2 77
+"InitialPasswordLabel"
+"UP_tmk"
+1 7.15652173913054 90 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+38 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 9.15652173913054 91 59 106
+0 2 2 "0s" 0 0 0 192 0 0  9.15652173913054 91 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 13 Пароль:
+LANG:10001 17 Initial password:
+LANG:10000 19 Initiales Passwort:
+14 78
+"txt_password"
+"UP_tmk"
+1 13.83272848670521 100.5582404624977 E E E 1 E 1 E N "WF_Text" E N "_Window" E E
+ E E
+2 0 0 0 0 0
+E "main()
+{
+  string password = this.text();
+  string errMsg = getCatStr(\"userMan\", \"emptyPasswordNotAllowed\");
+
+  if(!UserManagementHooks::checkPasswordQuality(password, errMsg))
+  {
+    this.toolTipText(errMsg);
+    this.backCol(\"WF_Error\");
+  }
+  else
+  {
+    this.toolTipText(\"\");
+    this.backCol(\"WF_Info\");
+  }
+}
+" 0
+ E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"minimumSize" "-1 26"
+"maximumSize" "380 -1"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignNone"
+3
+LANG:10027 26 arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0  7.15797101449281 103.3489586754775 356.1550724637682 131.3025497403765
+3 "0S" 0 0 0 0 0 -1  E E E
+2 88
+"txt_groupMembership"
+"UP_tmk"
+1 13.12608695652187 343.2617732175759 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+47 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignLeading|AlignVCenter"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 15.12608695652187 344.2617732175759 135 359
+0 2 2 "0s" 0 0 0 192 0 0  15.12608695652187 344.2617732175759 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 34 Членство в группах
+LANG:10001 16 Group membership
+LANG:10000 21 Gruppenmitgliedschaft
+13 93
+"btn_generatePassword"
+"UP_upd"
+1 172.9695652173915 372.6710349597507 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+3 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 50 Сгенерировать новый пароль
+LANG:10001 50 Сгенерировать новый пароль
+LANG:10000 0 
+
+3
+"minimumSize" "24 24"
+"maximumSize" "24 24"
+"layoutAlignment" "AlignNone"
+3
+LANG:10027 26 arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 26 Arial,-1,13,5,50,0,0,0,0,0
+0  363.9695652173915 103.3489586754775 392.9695652173915 131.3025497403765
+
+T 
+2
+LANG:10027 0 
+LANG:10001 0 
+"main()
+{
+  string password, errMsg;
+  if(UserManagementHooks::generateInitialPassword(password, errMsg))
+  {
+    txt_password.text(password);
+  }
+  else
+  {
+    ChildPanelOnCentralModal(
+          \"vision/MessageWarning\",
+          getCatStr(\"general\", \"warning\"),
+          makeDynString(errMsg));
+    return;
+  }
+
+  if(!UserManagementHooks::checkPasswordQuality(password, errMsg))
+  {
+    txt_password.toolTipText(errMsg);
+    txt_password.backCol(\"WF_Error\");
+  }
+  else
+  {
+    txt_password.toolTipText(\"\");
+    txt_password.backCol(\"WF_Info\");
+  }
+
+  string path = getPath(ICONS_REL_PATH, \"cns/dont_read_20_dis.png\");
+  btn_togglePasswordVisible.buttonUpPixmap(path);
+  txt_password.format(\"[0s,,,AlignLeft]\");
+  btn_togglePasswordVisible.toggleState(TRUE);
+}
+" 0
+ E E E
+13 94
+"btn_togglePasswordVisible"
+"UP_eyeSecur"
+1 225.874275362319 53.6092019752956 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+53 0 0 0 0 0
+E E E
+8
+3
+LANG:10027 42 Показать/Скрыть пароль
+LANG:10001 42 Показать/Скрыть пароль
+LANG:10000 0 
+
+5
+"minimumSize" "24 24"
+"maximumSize" "24 24"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignNone"
+"isToggle" ""
+3
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0  322.8742753623189 103.3489586754775 351.8742753623189 131.3025497403765
+
+T 
+2
+LANG:10027 0 
+LANG:10001 0 
+"main(mapping event)
+{
+  if(this.toggleState())
+  {
+    string path = getPath(ICONS_REL_PATH, \"cns/dont_read_20_dis.png\");
+    this.buttonUpPixmap(path);
+    txt_password.format(\"[0s,,,AlignLeft]\");
+  }
+  else
+  {
+    string path = getPath(ICONS_REL_PATH, \"cns/read_20_dis.png\");
+    this.buttonUpPixmap(path);
+    txt_password.format(\"[0S,,,AlignLeft]\");
+  }
+}" 0
+ E E E
+20 95
+"checkBox_properties"
+"UP_tmk"
+1 13.99046243055797 478.7967238108267 E E E 1 E 1 E N "black" E N "white" E E
+ E E
+54 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"minimumSize" "-1 70"
+"sizePolicy" "Fixed Preferred"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 35 MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0
+0  11.99046243055797 476.7967238108267 390.0095375694422 565.1133643592714
+3
+T 
+2
+LANG:10027 101 Требовать сменить пароль при следующем входе в систему
+LANG:10001 101 Требовать сменить пароль при следующем входе в систему
+
+0 
+1
+LANG:10027 0 
+E E
+0 0 0 0 0
+T 
+2
+LANG:10027 45 Срок пароля не ограничен
+LANG:10001 45 Срок пароля не ограничен
+
+0 
+1
+LANG:10027 0 
+E E
+0 0 0 0 0
+T 
+2
+LANG:10027 42 Учетная запись активна
+LANG:10001 54 Заблокировать учетную запись
+
+0 
+1
+LANG:10027 0 
+E E
+0 0 0 0 0
+0
+EE14 96
+"txtFld_pwdExpirationDay"
+"UP_tmk"
+1 163 556.6346143381754 E E E 1 E 1 E N "_WindowText" E N "_Window" E E
+ E E
+55 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"maximumSize" "50 -1"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  161 564.216050764135 206 588.3370672586502
+3 "0s" 0 0 0 0 0 -1  E E E
+2 97
+"txt_pwdExpiration"
+"UP_tmk"
+1 12.75072463768127 593.7617732175759 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+56 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignVCenter"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 14.75072463768127 594.7617732175759 154 610
+0 2 2 "0s" 0 0 0 192 0 0  14.75072463768127 594.7617732175759 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 39 Срок действия пароля:
+LANG:10001 39 Срок действия пароля:
+LANG:10000 13 Mitglied von:
+2 98
+"txt_pwdExpirationDay"
+"UP_tmk"
+1 216.2492753623189 593.7617732175759 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+57 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignLeft|AlignLeading"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 218.2492753623189 594.7617732175759 249 610
+0 2 2 "0s" 0 0 0 192 0 0  218.2492753623189 594.7617732175759 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 8 дней
+LANG:10001 8 дней
+LANG:10000 13 Mitglied von:
+20 99
+"checkBox_timeInterval"
+"UP_tmk"
+1 15.18695652173921 613.8949774168573 E E E 1 E 1 E N "_3DText" E N "_3DFace" E E
+ E E
+58 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"maximumSize" "400 -1"
+"layoutAlignment" "AlignNone"
+"horizontal" ""
+"showBackground" "0"
+2
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  13.18695652173921 611.8949774168573 369.1869565217393 636.0159939113724
+2
+T 
+2
+LANG:10027 12 Начало
+LANG:10001 3 ???
+
+0 
+1
+LANG:10027 0 
+E E
+0 0 0 0 0
+T 
+2
+LANG:10027 18 Окончание
+LANG:10001 3 ???
+
+0 
+1
+LANG:10027 0 
+E E
+0 0 0 0 0
+0
+E"main(int button, int state)
+{
+  if (button == 0)
+  {
+    dte_startTime.enabled(state);
+  }
+
+  if (button == 1)
+  {
+    dte_endTime.enabled(state);
+  }
+
+  checkTime();
+}" 0
+29 100
+"dte_startTime"
+"UP_tmk"
+1 1143.355248133508 233.7177092974119 E E E 0 E 1 E N "_3DText" E N "_3DFace" E E
+ E E
+59 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+11
+"styleSheet" "string "
+"calendarPopup" "bool TRUE"
+"accelerated" "bool TRUE"
+"buttonSymbols" "enum 0"
+"frame" "bool FALSE"
+"contextMenuPolicy" "enum 2"
+"inputMethodHints" "enum 1"
+"displayFormat" "string dd.MM.yyyy"
+"minimumSize" "150 -1"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  14.0623188405798 638.8067121243523 164.0623188405798 659.8858722614634
+16 DateTimeEdit.ewo
+1
+0 "dateTimeChanged" "(time t)"
+"  ts = t;
+  checkTime();"
+"main()
+{
+  time dTime = formatTime(\"%Y.%m.%d\", getCurrentTime()-24*60*60);
+  this.dateTime(dTime);
+}" 0
+29 101
+"dte_endTime"
+"UP_tmk"
+1 1318.978436539305 233.7177092974119 E E E 0 E 1 E N "_3DText" E N "_3DFace" E E
+ E E
+60 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+11
+"styleSheet" "string "
+"calendarPopup" "bool TRUE"
+"accelerated" "bool TRUE"
+"buttonSymbols" "enum 0"
+"frame" "bool FALSE"
+"contextMenuPolicy" "enum 2"
+"inputMethodHints" "enum 1"
+"displayFormat" "string dd.MM.yyyy"
+"minimumSize" "150 -1"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignLeading|AlignVCenter"
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  189.6855072463768 638.8067121243523 339.6855072463768 659.8858722614634
+16 DateTimeEdit.ewo
+1
+0 "dateTimeChanged" "(time t)"
+"  te = t;
+  checkTime();"
+"main()
+{
+  string t = formatTime(\"%Y.%m.%d\", getCurrentTime())+\" 23:59:59.0000\";
+  time dTime = t;
+	this.dateTime(dTime);
+}" 0
+2 103
+"PRIMITIVE_TEXT1"
+"UP_tmk"
+1 12.06439482961233 190.5 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+62 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 14.06439482961233 191.5 55 207
+0 2 2 "0s" 0 0 0 192 0 0  14.06439482961233 191.5 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 11 Почта:
+LANG:10001 11 Почта:
+LANG:10000 20 Vollständiger Name:
+14 104
+"UserEmail"
+"UP_tmk"
+1 14.06439482961233 199.7261074711797 E E E 1 E 1 E N "WF_Text" E N "_Window" E E
+ E E
+63 0 0 0 0 0
+E "main()
+{
+   if(patternMatch(\"*?@?*.?*\", this.text) && !patternMatch(\"* *\", this.text))
+  {
+    this.toolTipText(\"\");
+    this.backCol(\"WF_Info\");
+  }
+  else
+  {
+    this.toolTipText(\"Неккоректный адрес электронной почты\");
+    this.backCol(\"WF_Error\");
+  }
+}" 0
+ E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+3
+"minimumSize" "-1 26"
+"maximumSize" "400 -1"
+"layoutAlignment" "AlignVCenter"
+3
+LANG:10027 26 arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0  12.06439482961233 199.6423947563716 386.0616921269097 227.5959858212707
+3 "0s" 0 0 0 0 0 -1  E E E
+1 138 26 "" 3
+0
+1 141 27 "" 3
+0
+1 144 28 "" 3
+0
+2 121
+"PRIMITIVE_TEXT2"
+"UP_tmk"
+1 14.81231884057979 627.547092870299 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+70 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignVCenter"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 16.81231884057979 628.547092870299 209 644
+0 2 2 "0s" 0 0 0 192 0 0  16.81231884057979 628.547092870299 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 54 Диапазон исторических данных
+LANG:10001 54 Диапазон исторических данных
+LANG:10000 13 Mitglied von:
+6 137
+"RECTANGLE3"
+""
+1 0 520 E E E 1 E 1 E N {0,0,0} E N "white" E E
+ E E
+71 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+5
+"sizePolicy" "Preferred Fixed"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E -1 1 3 2 1 E 1.042105263157895 0 0.7999999999999997 4.624637681159527 258.5235464351504 1 E 0 520 380 570
+1 147 42 "" 3
+0
+0
+LAYER, 1 
+1
+LANG:10027 6 Layer2
+2 35
+"MemoberOfLabel"
+"UP_tmk"
+1 18.12608695652187 365.7617732175759 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+24 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 20.12608695652187 366.7617732175759 90 382
+0 2 2 "0s" 0 0 0 192 0 0  20.12608695652187 366.7617732175759 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 18 Включен в:
+LANG:10001 10 Member of:
+LANG:10000 13 Mitglied von:
+2 36
+"NotMemberOfLabel"
+"UP_tmk"
+1 230.1260869565219 365.7617732175759 E E E 1 E 1 E N "black" E N "_Transparent" E E
+ E E
+25 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignVCenter"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 1 0 1 E 1 0 0.9581436425959614 0 -0.046842010078237 0 E 232.1260869565219 366.7617732175759 320 382
+0 2 2 "0s" 0 0 0 192 0 0  232.1260869565219 366.7617732175759 1
+3
+LANG:10027 41 Arial,-1,13,5,50,0,0,0,0,0,Обычный
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0 3
+LANG:10027 23 Не включен в:
+LANG:10001 14 Not member of:
+LANG:10000 19 Nicht Mitglied von:
+17 37
+"MemberOfListBox"
+"UP_tmk"
+1 18.12608695652187 367.8902002551438 E E E 1 E 1 E N "WF_Text" E N "_Window" E E
+ E E
+7 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"minimumSize" "-1 100"
+"maximumSize" "180 100"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignNone"
+3
+LANG:10027 26 arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0  16.12608695652187 366.1549543417759 179.1260869565219 465.4664255292914
+0
+
+E
+E
+E
+
+0 0
+13 39
+"AddGroupMembershipButton"
+"UP_arrowLeft"
+1 170.6246376811596 393.0428677984881 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+8 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+3
+"minimumSize" "16 16"
+"maximumSize" "16 16"
+"layoutAlignment" "AlignVCenter"
+3
+LANG:10027 26 arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 26 Arial,-1,13,5,50,0,0,0,0,0
+0  188.6246376811596 391.0428677984881 216.6246376811596 418.0383152207912
+
+T 
+2
+LANG:10027 0 
+LANG:10001 0 
+"main()
+{
+  int selectedPos = NotMemberOfListBox.selectedPos;
+
+  if (selectedPos < 1)
+  {
+    ChildPanelOnCentralModal(
+        \"vision/MessageWarning\",
+        getCatStr(\"para\",\"warning\"),
+        makeDynString(getCatStr(\"para\",\"nolineselected\")));
+    return;
+  }
+
+  // NotMemberOfListBox --> MemberOfListBox
+  string groupNameToMove = NotMemberOfListBox.selectedText;
+  NotMemberOfListBox.deletePos(selectedPos);
+  MemberOfListBox.appendItem(groupNameToMove);
+}" 0
+ E E E
+13 40
+"RemoveGroupMembershipButton"
+"UP_arrowRight"
+1 170.6246376811596 419.870889791175 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+9 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+3
+"minimumSize" "16 24"
+"maximumSize" "16 16"
+"layoutAlignment" "AlignVCenter"
+3
+LANG:10027 26 arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 26 Arial,-1,13,5,50,0,0,0,0,0
+0  188.6246376811596 417.870889791175 216.6246376811596 444.8663372134781
+
+T 
+2
+LANG:10027 0 
+LANG:10001 0 
+"main()
+{
+  int selectedPos = MemberOfListBox.selectedPos;
+
+  if (selectedPos < 1)
+  {
+    ChildPanelOnCentralModal(
+        \"vision/MessageWarning\",
+        getCatStr(\"para\",\"warning\"),
+        makeDynString(getCatStr(\"para\",\"nolineselected\")));
+    return;
+  }
+
+  // MemberOfListBox --> NotMemberOfListBox
+  string groupNameToMove = MemberOfListBox.selectedText;
+  MemberOfListBox.deletePos(selectedPos);
+  NotMemberOfListBox.appendItem(groupNameToMove);
+}" 0
+ E E E
+17 38
+"NotMemberOfListBox"
+"UP_tmk"
+1 205.1260869565219 368.1549543417759 E E E 1 E 1 E N "WF_Text" E N "_Window" E E
+ E E
+10 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"minimumSize" "-1 100"
+"maximumSize" "180 100"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignLeft|AlignLeading"
+3
+LANG:10027 26 arial,-1,13,5,50,0,0,0,0,0
+LANG:10001 26 Arial,-1,13,5,50,0,0,0,0,0
+LANG:10000 35 Arial,-1,13,5,50,0,0,0,0,0,Standard
+0  227.1260869565219 366.1549543417759 390.1260869565219 465.0111749587762
+0
+
+E
+E
+E
+
+0 0
+0
+LAYER, 2 
+1
+LANG:10027 6 Layer3
+0
+LAYER, 3 
+1
+LANG:10027 6 Layer4
+0
+LAYER, 4 
+1
+LANG:10027 6 Layer5
+0
+LAYER, 5 
+1
+LANG:10027 6 Layer6
+0
+LAYER, 6 
+1
+LANG:10027 6 Layer7
+0
+LAYER, 7 
+1
+LANG:10027 6 Layer8
+0
+4 0 "LAYOUT_GROUP1" 36
+2 0 
+1 0 
+
+"S 1" "0 0 1 1"
+"S 0" "1 0 1 1"
+"" ""
+0 2 0 1 1
+4 1 "LAYOUT_GROUP2" 32
+1 0 
+94 
+
+"S 94" "0 0 1 1"
+"" ""
+0 1 1 0 5 0 0 1 0
+4 5 "LAYOUT_GROUP6" 36
+2 0 
+22 21 
+
+"S 22" "1 0 1 1"
+"S 21" "0 0 1 1"
+"" ""
+0 2 0 1 1
+4 6 "LAYOUT_GROUP7" 36
+2 0 
+24 23 
+
+"S 24" "1 0 1 1"
+"S 23" "0 0 1 1"
+"" ""
+0 2 0 1 1
+4 7 "LAYOUT_GROUP8" 8
+2 0 
+74 73 
+
+"S 74" "0 0 1 1"
+"S 73" "1 0 1 1"
+"" ""
+0 1 0 0
+4 8 "LAYOUT_GROUP9" 9
+1 1 
+5 
+7 
+"S 5" "0 0 1 1"
+"G 7" "1 0 1 1"
+"" ""
+0 1 0 0
+4 9 "LAYOUT_GROUP10" 36
+1 1 
+3 
+8 
+"S 3" "0 0 1 1"
+"G 8" "1 0 1 1"
+"" ""
+0 2 1 0 0 0 5 1 1
+4 10 "LAYOUT_GROUP11" 13
+2 0 
+39 40 
+
+"S 39" "0 0 1 1"
+"S 40" "1 0 1 1"
+"" ""
+0 2 1 0 0 46 24 1 0
+4 11 "LAYOUT_GROUP12" 13
+2 0 
+35 37 
+
+"S 35" "0 0 1 1"
+"S 37" "1 0 1 1"
+"" ""
+0 2 0 1 2
+4 12 "LAYOUT_GROUP13" 13
+2 0 
+36 38 
+
+"S 36" "0 0 1 1"
+"S 38" "1 0 1 1"
+"" ""
+0 2 0 1 2
+4 13 "LAYOUT_GROUP14" 36
+0 3 
+
+12 10 11 
+"G 12" "2 0 1 1"
+"G 10" "1 0 1 1"
+"G 11" "0 0 1 1"
+"" ""
+0 1 1 0 0 0 5 0
+4 14 "LAYOUT_GROUP15" 36
+1 0 
+88 
+
+"S 88" "0 0 1 1"
+"" ""
+0 1 0 0
+4 18 "LAYOUT_GROUP19" 36
+1 0 
+95 
+
+"S 95" "0 0 1 1"
+"" ""
+0 2 1 0 0 0 5 0
+4 19 "LAYOUT_GROUP20" 36
+2 0 
+104 103 
+
+"S 104" "1 0 1 1"
+"S 103" "0 0 1 1"
+"" ""
+0 2 0 1 1
+4 20 "LAYOUT_GROUP21" 36
+1 0 
+87 
+
+"S 87" "0 0 1 1"
+"" ""
+0 1 0 0
+4 21 "LAYOUT_GROUP28" 22
+2 0 
+100 101 
+
+"S 100" "0 0 1 1"
+"S 101" "1 0 1 1"
+"" ""
+0 1 0 1 40
+4 22 "LAYOUT_GROUP29" 31
+1 1 
+99 
+21 
+"S 99" "0 0 1 1"
+"G 21" "1 0 1 1"
+"" ""
+0 3 1 5 5 0 5 1 5
+3 26 "PANEL_REF1" 36
+"maximumSize" "-1 4"
+"layoutAlignment" "AlignNone"
+"" ""
+"SeparatorLine/UP_lineHorizontal.xml" 12.99999999999999 29 T 65 1 0 0.9581436425959614 -0.9999999999999929 1.869445275113686
+0
+3 27 "PANEL_REF2" 36
+"maximumSize" "-1 4"
+"sizePolicy" "Preferred Fixed"
+"layoutAlignment" "AlignNone"
+"" ""
+"SeparatorLine/UP_lineHorizontal.xml" 12.99999999999999 29 T 66 1 0 0.9581436425959614 2.000000000000007 294.1032562668819
+0
+3 28 "PANEL_REF3" 36
+"maximumSize" "-1 4"
+"layoutAlignment" "AlignNone"
+"" ""
+"SeparatorLine/UP_lineHorizontal.xml" 12.99999999999999 29 T 67 1 0 0.9581436425959614 1.624637681159477 441.6573772266614
+0
+4 31 "LAYOUT_GROUP51" 36
+1 1 
+121 
+22 
+"S 121" "0 0 1 1"
+"G 22" "1 0 1 1"
+"" ""
+0 2 0 1 3
+4 32 "LAYOUT_GROUP52" 33
+1 1 
+78 
+1 
+"S 78" "0 0 1 2"
+"G 1" "0 1 1 1"
+"" ""
+0 3 0 0
+4 33 "LAYOUT_GROUP53" 34
+1 1 
+93 
+32 
+"S 93" "1 0 1 1"
+"G 32" "0 0 1 1"
+"" ""
+0 1 0 0
+4 34 "LAYOUT_GROUP54" 36
+1 1 
+77 
+33 
+"S 77" "0 0 1 1"
+"G 33" "1 0 1 1"
+"" ""
+0 2 0 1 1
+4 35 "LAYOUT_GROUP55" 36
+3 0 
+96 98 97 
+
+"S 96" "1 0 1 1"
+"S 98" "2 0 1 1"
+"S 97" "0 0 1 1"
+"" ""
+0 1 1 0 0 0 5 0
+3 42 "PANEL_REF4" 36
+"maximumSize" "-1 4"
+"layoutAlignment" "AlignNone"
+"" ""
+"SeparatorLine/UP_lineHorizontal.xml" 12.99999999999999 29 T 73 1 0 0.9581436425959614 6.187501615947387 532.1467263903552
+0
+4 36 "LAYOUT_GROUP56" 43
+0 16 
+
+31 35 18 28 13 14 27 9 6 19 5 34 0 26 20 42 
+"G 31" "15 0 1 1"
+"G 35" "13 0 1 1"
+"G 18" "12 0 1 1"
+"G 28" "11 0 1 1"
+"G 13" "10 0 1 1"
+"G 14" "9 0 1 1"
+"G 27" "8 0 1 1"
+"G 9" "7 0 1 1"
+"G 6" "6 0 1 1"
+"G 19" "5 0 1 1"
+"G 5" "4 0 1 1"
+"G 34" "3 0 1 1"
+"G 0" "2 0 1 1"
+"G 26" "1 0 1 1"
+"G 20" "0 0 1 1"
+"G 42" "14 0 1 1"
+"" ""
+0 2 1 9 9 9 9 1 1
+4 43 "LAYOUT_GROUP68" 47
+1 1 
+89 
+36 
+"S 89" "0 0 1 1"
+"G 36" "0 0 1 1"
+"" ""
+0 3 0 1 0
+4 44 "LAYOUT_GROUP69" 45
+3 0 
+8 16 15 
+
+"S 8" "0 0 1 1"
+"S 16" "1 0 1 1"
+"S 15" "2 0 1 1"
+"" ""
+0 1 0 0
+4 45 "LAYOUT_GROUP70" 46
+1 1 
+48 
+44 
+"S 48" "0 0 1 1"
+"G 44" "1 0 1 1"
+"" ""
+0 1 1 9 9 0 0 0
+4 46 "LAYOUT_GROUP71" 47
+1 1 
+137 
+45 
+"S 137" "0 0 1 1"
+"G 45" "0 0 1 1"
+"" ""
+0 3 0 0
+4 47 "LAYOUT_GROUP72" 48
+0 2 
+
+46 43 
+"G 46" "1 0 1 1"
+"G 43" "0 0 1 1"
+"" ""
+0 3 0 1 9
+4 48 "LAYOUT_GROUP73" -1
+0 1 
+
+47 
+"G 47" "0 0 1 1"
+"" ""
+0 2 0 0
+0

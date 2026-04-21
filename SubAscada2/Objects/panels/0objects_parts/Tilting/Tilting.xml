@@ -1,0 +1,757 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">199 99</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">100 50</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">127.6278095701936</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[// график перекоса
+// на основании данных из дп отображает направления перекоса
+// имеет два режима (залика, контур)
+// имеется возможность зеркального отражения
+
+enum fType
+{
+  filling = 0, // заливка
+  outline = 1 // контур
+};
+
+bool refl = true;
+int min = -100;
+int max = 100;
+int capMin = -100;
+int capMax = 100;
+int eleLineWidth = 1;
+int lineWidth = 1;
+int fieldSt;
+int st = 0;
+
+int sectorHeight;
+int sectorWidth;
+int height = 1;
+
+string colXY = &quot;ACH_grey&quot;;
+string foreCol = &quot;ACH_grey&quot;;
+string colPos = &quot;ACH_blue&quot;;
+string colNeg = &quot;ACH_blue&quot;;
+string errCol = &quot;ACH_Error&quot;;
+
+bool ivertVis = false;
+
+string dpe = $dpe;
+string dpe_visibility = $_dpe_visibility;
+string sysName = $sysName;
+
+#property int maxValue // минимально допустимое значение
+#property int minValue // максимально допустимое значение
+#property int maxValueErr // предельное значение предупреждения
+#property int minValueErr // предельное значение предупреждения
+
+#property color backgroundColor // цвет фона компонента
+#property fType backgroundStyle // тип фона
+
+#property color colorXY // цвет линий осей
+#property color borderColor // цвет бордюра
+#property int eleLineThickness // ширина линий осей и боржюра
+
+#property fType style // стиль отображения
+#property color colorPos // цвет рисунка +
+#property color colorNeg // цвет рисунка -
+#property int lineThickness // толщина линии в режиме контура
+#property color errorColor // цвет запредельных значений
+
+#property bool reflection // флаг отражения по оси Y
+#property bool invertVisibility // флаг инверсии видимости
+bool isToggledVis = false; // необходим для контроля кол-ва поднятых соединений к тегу (dpconnect к dpe)
+
+#property string tooltip // текст пояснения
+
+public setInvertVisibility(bool value)
+{
+  ivertVis = value;
+}
+
+public bool getInvertVisibility()
+{
+  return ivertVis;
+}
+
+public int setMaxValue(int value)
+{
+  max = value;
+  return max;
+}
+
+public int getMaxValue()
+{
+  return max;
+}
+
+public int setMinValue(int value)
+{
+  min = value;
+  return min;
+}
+
+public int getMinValue()
+{
+  return min;
+}
+
+public int setMaxValueErr(int value)
+{
+  capMax = value;
+  return capMax;
+}
+
+public int getMaxValueErr()
+{
+  return capMax;
+}
+
+public int setMinValueErr(int value)
+{
+  capMin = value;
+  return capMin;
+}
+
+public int getMinValueErr()
+{
+  return capMin;
+}
+
+public setBackgroundColor(string value)
+{
+  RECTANGLE1.backCol = value;
+}
+
+public string getBackgroundColor()
+{
+  return RECTANGLE1.backCol;
+}
+
+public int setBackgroundStyle(int value)
+{
+  fieldSt = value;
+  return fieldSt;
+}
+
+public int getBackgroundStyle()
+{
+  return fieldSt;
+}
+
+public string setColorXY(string value)
+{
+  LINE5.foreCol = value;
+  LINE6.foreCol = value;
+  colXY = value;
+  return colXY;
+}
+
+public string getColorXY()
+{
+  return LINE5.foreCol;
+}
+
+public string setBorderColor(string value)
+{
+  RECTANGLE2.foreCol = value;
+  foreCol = value;
+  return foreCol;
+}
+
+public string getBorderColor()
+{
+  return RECTANGLE2.foreCol;
+}
+
+public int setEleLineThickness(int value)
+{
+  string tmpStr =  &quot;[solid,oneColor,JoinBevel,CapProjecting,&quot; + value + &quot;]&quot;;
+
+  LINE5.border = tmpStr;
+  LINE6.border = tmpStr;
+  RECTANGLE2.border = tmpStr;
+
+  eleLineWidth = value;
+  return eleLineWidth;
+}
+
+public int getEleLineThickness()
+{
+  return eleLineWidth;
+}
+
+public int setStyle(int value)
+{
+  st = value;
+  return st;
+}
+
+public int getStyle()
+{
+  return st;
+}
+
+public string setColorPos(string value)
+{
+  colPos = value;
+  return colPos;
+}
+
+public string getColorPos()
+{
+  return colPos;
+}
+
+public string setColorNeg(string value)
+{
+  colNeg = value;
+  return colNeg;
+}
+
+public string getColorNeg()
+{
+  return colNeg;
+}
+
+public int setLineThickness(int value)
+{
+  string tmpStr =  &quot;[solid,oneColor,Round,CapProjecting,&quot; + value + &quot;]&quot;;
+
+  LINE1.border = tmpStr;
+  LINE2.border = tmpStr;
+  LINE3.border = tmpStr;
+  LINE4.border = tmpStr;
+
+  lineWidth = value;
+  return lineWidth;
+}
+
+public int getLineThickness()
+{
+  return lineWidth;
+}
+
+public string setErrorColor(string value)
+{
+  errCol = value;
+  return errCol;
+}
+
+public string getErrorColor()
+{
+  return errCol;
+}
+
+public bool setReflection(bool value)
+{
+  refl = value;
+  return refl;
+}
+
+public bool getReflection()
+{
+  return refl;
+}
+
+public setTooltip(string value)
+{
+  RECTANGLE2.toolTipText = value;
+}
+
+public string getTooltip()
+{
+  return RECTANGLE2.toolTipText;
+}
+
+void applyStyle()
+{
+  if (st == 0)
+  {
+    LINE1.visible = false;
+    LINE2.visible = false;
+    LINE3.visible = false;
+    LINE4.visible = false;
+    return;
+  }
+
+  POLYGON1.visible = false;
+  POLYGON2.visible = false;
+  POLYGON3.visible = false;
+  POLYGON4.visible = false;
+}
+
+void setCol(string col1 = errCol, string col2 = errCol)
+{
+  if (st == 0)
+  {
+    POLYGON1.backCol = col1;
+    POLYGON2.backCol = col2;
+    POLYGON3.backCol = col1;
+    POLYGON4.backCol = col2;
+    return;
+  }
+
+  LINE1.foreCol = col1;
+  LINE2.foreCol = col2;
+  LINE3.foreCol = col1;
+  LINE4.foreCol = col2;
+}
+
+void setVis(bool val1 = false, bool val2 = false)
+{
+  if (st == 0)
+  {
+    POLYGON1.visible = val1;
+    POLYGON2.visible = val2;
+    POLYGON3.visible = val2;
+    POLYGON4.visible = val1;
+    return;
+  }
+
+  LINE1.visible = val1;
+  LINE2.visible = val2;
+  LINE3.visible = val2;
+  LINE4.visible = val1;
+}
+
+void setHeight(float tilting)
+{
+  if (tilting &gt; max || tilting &lt; min)
+    height = sectorHeight;
+  else
+    height = (float)sectorHeight / (float)max * abs(tilting);
+
+  dyn_int size = makeDynInt(sectorWidth, height);
+
+  if (st == 0)
+  {
+    POLYGON1.sizeAsDyn(size);
+    POLYGON2.sizeAsDyn(size);
+    POLYGON3.sizeAsDyn(size);
+    POLYGON4.sizeAsDyn(size);
+    return;
+  }
+
+  LINE1.sizeAsDyn(size);
+  LINE2.sizeAsDyn(size);
+  LINE3.sizeAsDyn(size);
+  LINE4.sizeAsDyn(size);
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  dyn_int size = RECTANGLE2.sizeAsDyn();
+  sectorHeight = size[2] / 2;
+  sectorWidth = size[1] / 2;
+
+  if (fieldSt == 1)
+  {
+    RECTANGLE1.backCol = &quot;_Transparent&quot;;
+  }
+
+  applyStyle();
+
+  if (dpe_visibility == &quot;&quot; || !dpExists(sysName + dpe_visibility))
+    dpConnect(&quot;updScheme&quot;, sysName + dpe);
+  else
+    dpConnect(&quot;setVisibility&quot;, sysName + dpe_visibility);
+
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+    DebugN(&quot;An error has occurred:&quot;, err);
+}
+
+void setVisibility(string dp, bool val)
+{
+  if (ivertVis ^ val)
+  {
+    this.visible = true;
+
+    if (!isToggledVis)
+    {
+      isToggledVis = !isToggledVis;
+      dpConnect(&quot;updScheme&quot;, sysName + dpe);
+    }
+  }
+  else
+  {
+    if (isToggledVis)
+    {
+      isToggledVis = !isToggledVis;
+      dpDisconnect(&quot;updScheme&quot;, sysName + dpe);
+    }
+
+    this.visible = false;
+  }
+}
+
+void updScheme(string dp, float tilting)
+{
+  if (refl)
+    tilting = tilting * (-1);
+
+  if (tilting &gt; 0)
+    setVis(false, true);
+
+  if (tilting &lt; 0)
+    setVis(true);
+
+  if (tilting == 0)
+    setVis();
+
+  if (tilting &gt;= capMax || tilting &lt;= capMin)
+    setCol();
+  else
+    setCol(colPos, colNeg);
+
+  setHeight(tilting);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE1" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">8</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 110</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">ACH_textBackCol</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Maximum" horizontal="Maximum"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapProjecting,10]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9949999999999999 0 0 0.7692307692307693 0 -84.61538461538461</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0 110</prop>
+    <prop name="Size">201 131</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="POLYGON1" shapeType="POLYGON" layerId="3">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">129.3939393939394 150</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ACH_blue</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.650000000000001 0 0 0.6333333333333331 -114.5000000000001 -44.99999999999996</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">130 150</prop>
+     <prop name="Location">70 120</prop>
+     <prop name="Location">70 150</prop>
+     <prop name="Location">130 150</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="POLYGON2" shapeType="POLYGON" layerId="3">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">129.3939393939394 150</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ACH_blue</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.65 0 0 -0.6333333333333333 -114.5 145</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">130 150</prop>
+     <prop name="Location">70 120</prop>
+     <prop name="Location">70 150</prop>
+     <prop name="Location">130 150</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="POLYGON3" shapeType="POLYGON" layerId="3">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">130 150</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ACH_blue</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">-1.65 0 0 0.6333333333333333 314.4999999999999 -45</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">130 150</prop>
+     <prop name="Location">70 120</prop>
+     <prop name="Location">70 150</prop>
+     <prop name="Location">130 150</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="POLYGON4" shapeType="POLYGON" layerId="3">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">130 150</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ACH_blue</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">-1.65 0 0 -0.6333333333333333 314.4999999999999 145</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">130 150</prop>
+     <prop name="Location">70 120</prop>
+     <prop name="Location">70 150</prop>
+     <prop name="Location">130 150</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="LINE1" shapeType="LINE" layerId="4">
+   <properties>
+    <prop name="serialId">14</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">100 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">100 50</prop>
+    <prop name="End">1 20</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE2" shapeType="LINE" layerId="4">
+   <properties>
+    <prop name="serialId">15</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">100 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">13</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">100 50</prop>
+    <prop name="End">1 80</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE3" shapeType="LINE" layerId="4">
+   <properties>
+    <prop name="serialId">16</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">100 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">14</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">100 50</prop>
+    <prop name="End">199 20</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE4" shapeType="LINE" layerId="4">
+   <properties>
+    <prop name="serialId">17</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">100 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">15</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">100 50</prop>
+    <prop name="End">199 80</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE5" shapeType="LINE" layerId="6">
+   <properties>
+    <prop name="serialId">6</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">100 1</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">100 1</prop>
+    <prop name="End">100 99</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE6" shapeType="LINE" layerId="6">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">1 50</prop>
+    <prop name="End">199 50</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE2" shapeType="RECTANGLE" layerId="7">
+   <properties>
+    <prop name="serialId">10</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">50 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">3.98 0 0 2 -199 -39.99999999999999</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">50 20</prop>
+    <prop name="Size">51 51</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

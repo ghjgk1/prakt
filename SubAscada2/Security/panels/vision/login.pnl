@@ -1,0 +1,556 @@
+V 14
+3
+LANG:10027 5 Login
+LANG:10001 5 Login
+LANG:10000 5 Login
+PANEL,-1 -1 715 544 N "White" 5
+"$closeModules"
+"$dollar"
+"$loginPanel"
+"$module"
+"$panel"
+"main()
+{
+/**
+  @note Кущенкко А.А. 20.02.2024 - Задержка (delay) перед загрузкой дочерней панели необходима для последовательной загрузки, без мерцаний и уехавшей графики
+*/
+  string fileName = PROJ_PATH + \"/config/stylesheet_.css\";
+  file f = fopen(fileName, \"r\");
+  string style;
+  fileToString(getPath(CONFIG_REL_PATH + \"pimsLight.css\", \"\", 1, 2), style);
+  colorSetActiveScheme(\"LightPims\");
+
+  getApplicationProperty(\"styleSheet\");
+  setApplicationProperty(\"styleSheet\", style);
+
+  this.windowFlags(\"FramelessWindowHint | WindowStaysOnTopHint\");//\"WindowSystemMenuHint | WindowCloseButtonHint\");
+  this.windowState(\"WindowMaximized|WindowActive\");
+  setWindowIcon(myModuleName(), myPanelName(), \"wf/icons/desktop_icon_24.png\");
+  setWindowTitle(myModuleName(), myPanelName(), \"Регистрация пользователя\");
+  delay(1,0);
+  LoginFrameworkView view = LoginFrameworkView(self, \"btn_Cancel\", \"btn_Action\", \"btn_Help\", \"cmbBx_Language\",
+                            \"txt_platform\", \"txt_version\", \"txt_welcome\");
+  m_loginFrameworkController.setLoginFrameworkView(view);
+
+  m_loginFrameworkController.setState(LoginFrameworkState::LOGIN);
+  m_panel = \"UP_main.xml\";
+
+  if (isDollarDefined(\"$panel\"))
+  {
+    m_panel = $panel;
+  }
+
+  if (isDollarDefined(\"$module\"))
+  {
+    m_module = $module;
+  }
+
+  if (isDollarDefined(\"$dollar\"))
+  {
+    m_dollar = $dollar;
+  }
+
+  if (isDollarDefined(\"$closeModules\"))
+  {
+    m_closeModules = $closeModules;
+  }
+
+  if (isDollarDefined(\"$loginPanel\"))
+  {
+    m_loginPanel = $loginPanel;
+  }
+
+  m_loginFrameworkController.setModule(m_module);
+  m_loginFrameworkController.setPanel(m_panel);
+  m_loginFrameworkController.setDollar(m_dollar);
+  m_loginFrameworkController.setCloseModules(m_closeModules);
+  m_loginFrameworkController.setLoginPanel(m_loginPanel);
+
+  m_loginFrameworkController.switchPanel(m_loginFrameworkController.getNextPanel());
+  dyn_string shapes = getShapes(myModuleName(), myPanelName(), \"\");
+}
+" 0
+ "main()
+{
+  if (globalExists(\"g_iNumberOfScreens\"))
+  {
+    ptms_removeGlobals();
+  }
+}
+" 0
+ E E E 1 -1 -1 0  0 0
+""0  1
+E "#uses \"classes/loginFramework/LoginFrameworkController\"
+#uses \"classes/Secur_UserDefinedSettings\"
+#uses \"login\"
+
+string m_dollar = \"\";
+string m_panel = \"\";
+string m_module = \"\";
+string m_closeModules = \"0\";
+string m_loginPanel = \"\";
+shared_ptr<LoginFrameworkController> m_loginFrameworkController = LoginFrameworkController::getInstance();
+
+" 0
+ 6
+"CBRef" "1"
+"EClose" E
+"LangSwitchMode" "1"
+"dpi" "96"
+"pdpi" "96"
+"sizePolicy" "Fixed Fixed"
+2 0 0
+""
+DISPLAY_LAYER, 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+1
+LANG:10027 0 
+32 20
+"SpacerLogin"
+""
+1 320 240 E E E 1 E 1 E N {0,0,0} E N {255,255,255} E E
+ E E
+19 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"transparentForMouse" ""
+"sizePolicy" "Ignored Ignored"
+"layoutAlignment" "AlignNone"
+ 320 240 370 290 2
+13 0
+"btn_Action"
+"UP_btnSecur"
+1 210.9999999999999 336.955 E E E 1 E 0 E N "_ButtonText" E N "_Button" E E
+ E E
+0 0 0 0 0 0
+E E E
+8
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+3
+"minimumSize" "150 50"
+"maximumSize" "150 -1"
+"layoutAlignment" "AlignNone"
+3
+LANG:10027 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10000 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+0  183.4141414141413 306.875 336.4141414141413 349.875
+
+T 
+3
+LANG:10027 10 btn_Action
+LANG:10001 10 btn_Action
+LANG:10000 10 btn_Action
+"main(mapping event)
+{
+  bool passOk = checkPassword(getUserId(txt_username.text()), txt_password.text());
+
+  if (passOk)
+  {
+    m_loginFrameworkController.doContinue();
+  }
+  else
+  {
+    dyn_string result;
+    dyn_float fResult;
+    ChildPanelOnCentralModalReturn(\"vision/MessageWarning\", getCatStr(\"general\", \"warning\"), makeDynString(\"Ошибка авторизации\"), fResult, result);
+  }
+}
+" 0
+ E E E
+13 1
+"btn_Cancel"
+"UP_btnSecur"
+1 447.8131313131313 253.8175000000001 E E E 1 E 0 E N "_ButtonText" E N "_Button" E E
+ E E
+1 0 0 0 0 0
+E E E
+8
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+3
+"minimumSize" "150 50"
+"maximumSize" "150 -1"
+"layoutAlignment" "AlignNone"
+3
+LANG:10027 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10000 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+0  352.5000000000001 306.9375 505.5000000000001 349.9375
+
+T 
+3
+LANG:10027 10 btn_Cancel
+LANG:10001 10 btn_Cancel
+LANG:10000 10 btn_Cancel
+"main(mapping event)
+{
+  m_loginFrameworkController.doCancel();
+}
+" 0
+ E E E
+22 2
+"cmbBx_Language"
+"login"
+1 -80.57014916607949 809 E E E 0 E 0 E N "_WindowText" E N "_Window" E E
+ E E
+2 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+1
+"layoutAlignment" "AlignNone"
+3
+LANG:10027 34 Arial,-1,13,5,50,0,0,0,0,0,Regular
+LANG:10001 34 Arial,-1,13,5,50,0,0,0,0,0,Regular
+LANG:10000 34 Arial,-1,13,5,50,0,0,0,0,0,Regular
+0  -1.374999999999993 810 141.6249999999999 839
+0
+
+E
+"main()
+{
+	m_loginFrameworkController.setCmbBxLanguageChanged(this.text());
+	m_loginFrameworkController.setLanguage();
+}
+" 0
+
+E
+ 0 0
+13 6
+"btn_Help"
+"login"
+1 -4.375 810 E E E 1 E 0 E N "_ButtonText" E N "_Button" E E
+ E E
+5 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 14 Справка
+LANG:10001 4 Help
+LANG:10000 5 Hilfe
+
+2
+"hoverbclr" "N \"_Transparent\""
+"layoutAlignment" "AlignCenter"
+3
+LANG:10027 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10000 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+0  -1.375 944.8333333333333 101.625 973.8333333333333
+
+T 
+3
+LANG:10027 14 Справка
+LANG:10001 4 Help
+LANG:10000 5 Hilfe
+"main()
+{
+  m_loginFrameworkController.openHelp();
+}
+" 0
+ E E E
+2 9
+"txt_version"
+""
+1 -52.375 879 E E E 0 E 0 E N "WF_Text" E N "_Transparent" E E
+ E E
+8 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignCenter"
+"dashclr"N "_Transparent"
+"antiAliased" "1"
+"main()
+{
+  string s_version, s_patch, s_platform;
+  int i_patch;
+
+  s_version = getVersionInfo(\"VERSION\");
+  i_patch = (int)getVersionInfo(\"patch\");
+  s_platform = getVersionInfo(\"platform_subdir\");
+
+  if (i_patch != 0)
+  {
+    sprintf(s_patch,\"%03d\",i_patch);
+    this.text = \"Version \" + s_version + \" P\" + s_patch;
+  }
+  else
+  {
+    this.text = \"Version \" + s_version;
+  }
+
+  s_platform = strtoupper(s_platform);
+  txt_platform.text = s_platform;
+}
+" 0
+ E 0 1 1 0 1 E U  0 E -10.375 880 181.3750000000001 903
+0 2 2 "0s" 0 0 0 64 0 0  -10.375 880 1
+3
+LANG:10027 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10000 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+0 3
+LANG:10027 12 Версия
+LANG:10001 4 Vers
+LANG:10000 13 V e r s i o n
+2 10
+"txt_platform"
+""
+1 -52.375 892.5 E E E 0 E 0 E N "WF_Text" E N "_Transparent" E E
+ E E
+9 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignCenter"
+"dashclr"N "_Transparent"
+"antiAliased" "1"
+E E 0 1 1 0 1 E U  0 E -10.375 893.5 192.6250000000001 919.5
+0 2 2 "0s" 0 0 0 64 0 0  -10.375 893.5 1
+3
+LANG:10027 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+LANG:10000 30 Noto Sans,-1,13,5,50,0,0,0,0,0
+0 3
+LANG:10027 18 Платформа
+LANG:10001 4 Vers
+LANG:10000 9 Plattform
+2 14
+"txt_welcome"
+""
+1 -12.375 856.5 E E E 0 E 0 E N {45,55,60} E N "_Window" E E
+ E E
+13 0 0 0 0 0
+E E E
+0
+3
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+
+4
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E U  0 E -12.375 856.5 225 881
+0 2 2 "0s" 0 0 0 192 0 0  -12.375 856.5 1
+3
+LANG:10027 35 Noto Sans,-1,21,5,75,0,0,0,0,0,Bold
+LANG:10001 35 Noto Sans,-1,21,5,75,0,0,0,0,0,Bold
+LANG:10000 35 Noto Sans,-1,21,5,75,0,0,0,0,0,Bold
+0 3
+LANG:10027 19 Welcome to WinCC OA
+LANG:10001 19 Welcome to WinCC OA
+LANG:10000 23 Willkommen bei WinCC OA
+6 15
+"RECTANGLE1"
+""
+1 0 30 E E E 1 E 1 E N {0,0,0} E N "_Transparent" E E
+ E E
+14 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"minimumSize" "150 150"
+"maximumSize" "100 100"
+"layoutAlignment" "AlignHCenter"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E -1 1 3 2 1 E 0.9933333333333336 0 1.655555555555556 282.9999999999999 40.33333333333331 2  1 0  "15.png" 4294967295 E 0 30 150 120
+32 16
+"SPACER1"
+""
+1 330 30 E E E 1 E 1 E N {0,0,0} E N {255,255,255} E E
+ E E
+15 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"transparentForMouse" ""
+"sizePolicy" "Ignored Expanding"
+"layoutAlignment" "AlignNone"
+ 330 30 380 80 2
+32 17
+"SPACER2"
+""
+1 330 380 E E E 1 E 1 E N {0,0,0} E N {255,255,255} E E
+ E E
+16 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"transparentForMouse" ""
+"sizePolicy" "Ignored Expanding"
+"layoutAlignment" "AlignNone"
+ 330 380 380 430 2
+32 18
+"SPACER3"
+""
+1 560 300 E E E 1 E 1 E N {0,0,0} E N {255,255,255} E E
+ E E
+17 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"transparentForMouse" ""
+"sizePolicy" "Expanding Ignored"
+"layoutAlignment" "AlignNone"
+ 560 300 610 350 1
+32 19
+"SPACER4"
+""
+1 50.125 301 E E E 1 E 1 E N {0,0,0} E N {255,255,255} E E
+ E E
+18 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"transparentForMouse" ""
+"sizePolicy" "Expanding Ignored"
+"layoutAlignment" "AlignNone"
+ 50.125 301 100.125 351 1
+14 27
+"TEXT_FIELD2"
+""
+1 323.0625000000017 262.2333333333342 E E E 0 E 0 E N "_WindowText" E N "_Window" E E
+ E E
+26 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"focusPolicy" "NoFocus"
+"ulcClientSideWidget" ""
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  321.0625000000017 256.5000000000009 393.9375000000019 288.5000000000009
+2 "0s" 0 0 0 0 0 -1  E E E
+0
+LAYER, 1 
+1
+LANG:10027 0 
+0
+LAYER, 2 
+1
+LANG:10027 0 
+0
+LAYER, 3 
+1
+LANG:10027 0 
+0
+LAYER, 4 
+1
+LANG:10027 0 
+0
+LAYER, 5 
+1
+LANG:10027 0 
+0
+LAYER, 6 
+1
+LANG:10027 0 
+0
+LAYER, 7 
+1
+LANG:10027 0 
+0
+4 0 "LAYOUT_GROUP1" 1
+3 0 
+0 1 27 
+
+"S 0" "0 0 1 1"
+"S 1" "2 0 1 1"
+"S 27" "1 0 1 1"
+"" ""
+0 1 0 1 10
+4 1 "LAYOUT_GROUP3" 4
+2 1 
+18 19 
+0 
+"S 18" "2 0 1 1"
+"S 19" "0 0 1 1"
+"G 0" "1 0 1 1"
+"" ""
+0 1 0 0
+4 2 "login" 4
+1 0 
+20 
+
+"S 20" "0 0 1 1"
+"" ""
+0 2 1 0 0 0 0 0
+4 3 "LAYOUT_GROUP8" 4
+2 0 
+16 15 
+
+"S 16" "0 0 1 1"
+"S 15" "1 0 1 1"
+"" ""
+0 2 1 0 0 0 50 1 20
+4 4 "LAYOUT_GROUP9" -1
+1 3 
+17 
+3 2 1 
+"S 17" "3 0 1 1"
+"G 3" "0 0 1 1"
+"G 2" "1 0 1 1"
+"G 1" "2 0 1 1"
+"" ""
+0 2 0 1 0
+0

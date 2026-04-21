@@ -1,0 +1,16 @@
+15
+"TMK_buttonsEnalbled" N {183,187,189}
+"TMK_text" N {49,59,67}
+"TMK_textBackCol" N {232,233,234}
+"TMK_orange" N {235,102,8}
+"TMK_panelFont" N {255,255,255}
+"TMK_textBackColAlt" N {215,217,220}
+"TMK_buttonsPressed" N {49,59,67}
+"TMK_green" N {33,170,0}
+"TMK_red" N {213,57,67}
+"TMK_boxText" N {49,59,67}
+"TMK_switcherBackCol" N {220,221,224}
+"TMK_darkBackground" N {0,0,0,60}
+"TMK_statusOff" N {183,187,189}
+"TMK_calendarBackCol" N {243,246,247}
+"TMK_trendBackCol" N {255,255,255}

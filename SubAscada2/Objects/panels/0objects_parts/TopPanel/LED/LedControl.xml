@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">383 15</prop>
+  <prop name="BackColor">ACH_textBackCol</prop>
+  <prop name="RefPoint">10 20</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.windowFlags(&quot;WindowStaysOnTopHint|WindowCloseButtonHint&quot;);
+  EP_LedInformOn();
+}
+
+
+// void EP_LedInform()
+// {
+//   string massDpe = $massDpe;
+//   strreplace(massDpe, &quot; | &quot;, &quot;|&quot;);
+//   dyn_string mass = stringToDynString(massDpe);
+//   dpConnect(&quot;EP_LedInformOn&quot;, mass);
+//   dyn_errClass err = getLastError();
+//
+//   if (dynlen(err) &gt; 0)
+//   {
+//     DebugN(&quot;An error has occurred:&quot;, err);
+//     setValue(&quot;select&quot;, &quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+//   }
+// }
+void EP_LedInformOn()
+{
+// dyn_mixed StArr = stringToDynString($massVal, &quot; | &quot;);
+// dyn_string DpArr = stringToDynString($massDpe, &quot; | &quot;);
+  string massDpe = $massDpe;
+  strreplace(massDpe, &quot; | &quot;, &quot;|&quot;);
+  dyn_string DpArr = stringToDynString(massDpe);
+  int i, j;
+  dyn_string typeName;
+
+  for (i = 1; i &lt;= 18;)
+  {
+    for (j = 2; j &lt;= 36; j = j + 2)
+    {
+      addSymbol(myModuleName(), myPanelName(), &quot;objects_parts/TopPanel/LED/objectLed.xml&quot;, &quot;led&quot; + i, j - 2, &quot;lt_Ld&quot;, makeDynMixed(&quot;$dpe:&quot; + DpArr[i], &quot;$num:&quot; + i));
+
+      if (i &lt;= 17)
+        addSymbol(myModuleName(), myPanelName(), &quot;objects_parts/TopPanel/LED/separator.xml&quot;, &quot;s&quot; + i, j - 1, &quot;lt_Ld&quot;, makeDynString(&quot;&quot;));
+
+      i++;
+    }
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="SPACER1" shapeType="SPACER" layerId="0">
+   <properties>
+    <prop name="serialId">51</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">250 40</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">50</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="TransparentForMouse">True</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Ignored" horizontal="Ignored"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Location">250 40</prop>
+    <prop name="Size">51 51</prop>
+    <prop name="Orientation">vertical</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="lt_Ld" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">51</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

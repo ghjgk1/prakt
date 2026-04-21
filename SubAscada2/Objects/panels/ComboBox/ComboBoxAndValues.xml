@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">120 140</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[dyn_mapping elements = makeDynMapping(
+                         makeMapping(&quot;TEXT1&quot;, &quot;U [V]&quot;, &quot;TEXT2&quot;, &quot;I [A]&quot;, &quot;TEXT3&quot;, &quot;F [Hz]&quot;,
+                                     &quot;VALUE1_DP&quot;, &quot;Average_Voltage_STS&quot;, &quot;VALUE2_DP&quot;, &quot;Average_Current_STS&quot;, &quot;VALUE3_DP&quot;, &quot;Frequency_STS&quot;,
+                                     &quot;DECIMAL_POINTS_COUNT&quot;, 1),
+                         makeMapping(&quot;TEXT1&quot;, &quot;U12&quot;, &quot;TEXT2&quot;, &quot;U23&quot;, &quot;TEXT3&quot;, &quot;U31&quot;,
+                                     &quot;VALUE1_DP&quot;, &quot;Voltage_u12_STS&quot;, &quot;VALUE2_DP&quot;, &quot;Voltage_u23_STS&quot;, &quot;VALUE3_DP&quot;, &quot;Voltage_u31_STS&quot;,
+                                     &quot;DECIMAL_POINTS_COUNT&quot;, 1),
+                         makeMapping(&quot;TEXT1&quot;, &quot;I1&quot;, &quot;TEXT2&quot;, &quot;I2&quot;, &quot;TEXT3&quot;, &quot;I3&quot;,
+                                     &quot;VALUE1_DP&quot;, &quot;Current_L1_STS&quot;, &quot;VALUE2_DP&quot;, &quot;Current_L2_STS&quot;, &quot;VALUE3_DP&quot;, &quot;Current_L3_STS&quot;,
+                                     &quot;DECIMAL_POINTS_COUNT&quot;, 0),
+                         makeMapping(&quot;TEXT1&quot;, &quot;S1&quot;, &quot;TEXT2&quot;, &quot;S2&quot;, &quot;TEXT3&quot;, &quot;S3&quot;,
+                                     &quot;VALUE1_DP&quot;, &quot;Apparent_Power_1_STS&quot;, &quot;VALUE2_DP&quot;, &quot;Apparent_Power_2_STS&quot;, &quot;VALUE3_DP&quot;, &quot;Apparent_Power_3_STS&quot;,
+                                     &quot;DECIMAL_POINTS_COUNT&quot;, 0),
+                         makeMapping(&quot;TEXT1&quot;, &quot;P1&quot;, &quot;TEXT2&quot;, &quot;P2&quot;, &quot;TEXT3&quot;, &quot;P3&quot;,
+                                     &quot;VALUE1_DP&quot;, &quot;Active_Power_1_STS&quot;, &quot;VALUE2_DP&quot;, &quot;Active_Power_2_STS&quot;, &quot;VALUE3_DP&quot;, &quot;Active_Power_3_STS&quot;,
+                                     &quot;DECIMAL_POINTS_COUNT&quot;, 0),
+                         makeMapping(&quot;TEXT1&quot;, &quot;Q1&quot;, &quot;TEXT2&quot;, &quot;Q2&quot;, &quot;TEXT3&quot;, &quot;Q3&quot;,
+                                     &quot;VALUE1_DP&quot;, &quot;Reactive_Power_1_STS&quot;, &quot;VALUE2_DP&quot;, &quot;Reactive_Power_2_STS&quot;, &quot;VALUE3_DP&quot;, &quot;Reactive_Power_3_STS&quot;,
+                                     &quot;DECIMAL_POINTS_COUNT&quot;, 0),
+                         makeMapping(&quot;TEXT1&quot;, &quot;K1&quot;, &quot;TEXT2&quot;, &quot;K2&quot;, &quot;TEXT3&quot;, &quot;K3&quot;,
+                                     &quot;VALUE1_DP&quot;, &quot;Power_Factor_1_STS&quot;, &quot;VALUE2_DP&quot;, &quot;Power_Factor_2_STS&quot;, &quot;VALUE3_DP&quot;, &quot;Power_Factor_3_STS&quot;,
+                                     &quot;DECIMAL_POINTS_COUNT&quot;, 1),
+                         makeMapping(&quot;TEXT1&quot;, &quot;S [VA]&quot;, &quot;TEXT2&quot;, &quot;P [W]&quot;, &quot;TEXT3&quot;, &quot;Q [var]&quot;,
+                                     &quot;VALUE1_DP&quot;, &quot;Tot_Apparent_Power_STS&quot;, &quot;VALUE2_DP&quot;, &quot;Tot_Active_Power_STS&quot;, &quot;VALUE3_DP&quot;, &quot;Tot_Reactive_Power_STS&quot;,
+                                     &quot;DECIMAL_POINTS_COUNT&quot;, 0));
+
+int id;
+
+void placeOutputFields(mapping element)
+{
+  for (int i = 1; i &lt;= 3; i++)
+    replaceOutputField(&quot;TEXT&quot; + i, element[&quot;TEXT&quot; + i], id + &quot;VALUE&quot; + i, $dpe + element[&quot;VALUE&quot; + i + &quot;_DP&quot;], TEXT1.positionAsDyn[1] + 18, COMBO_BOX1.positionAsDyn[2] + 30 + (i - 1) * 23, element[&quot;DECIMAL_POINTS_COUNT&quot;]);
+}
+
+void replaceOutputField(string textShapeName, string text, string valueShapeName, string dpe, int x, int y, int decimalPointsCount)
+{
+  setValue(textShapeName, &quot;text&quot;, text);
+  if(shapeExists(valueShapeName))
+    removeSymbol(myModuleName(), myPanelName(), valueShapeName);
+  addSymbol(myModuleName(), myPanelName(), &quot;Field/OutputField.xml&quot;, valueShapeName, makeDynString(&quot;$sysName:&quot; + $sysName, &quot;$dpe:&quot; + dpe, &quot;$_dpeVisibility:&quot;, &quot;$_dpeHighlighting:&quot;), x, y);
+  shape outputField = getShape(valueShapeName);
+  outputField.setDecimalPointsCount(decimalPointsCount);
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  id = rand();
+  placeOutputFields(elements[1]);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="COMBO_BOX1" shapeType="COMBO_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">120 25</prop>
+    <prop name="Listitems">
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Параметры</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Напряжение [В]</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Ток [А]</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Мощность [ВА]</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Акт.мощн.[Вт]</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Реак.мощн. [вар]</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Коэф.мощн.</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Общ. Мощность</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+    </prop>
+    <prop name="Editable">False</prop>
+   </properties>
+   <events>
+    <script name="Changed" isEscaped="1"><![CDATA[main()
+{
+  placeOutputFields(elements[this.selectedPos]);
+}
+
+]]></script>
+   </events>
+  </shape>
+  <shape Name="TEXT1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">6</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 40.35882352941175</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">30 40.35882352941175</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">U12</prop>
+     <prop name="en_US.utf8">U12</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignRight]</prop>
+   </properties>
+  </shape>
+  <shape Name="TEXT2" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">10</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 65.25</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">30 65.25</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">U23</prop>
+     <prop name="en_US.utf8">U12</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignRight]</prop>
+   </properties>
+  </shape>
+  <shape Name="TEXT3" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">13</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 90.10882352941175</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">30 90.10882352941175</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">U31</prop>
+     <prop name="en_US.utf8">U12</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignRight]</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

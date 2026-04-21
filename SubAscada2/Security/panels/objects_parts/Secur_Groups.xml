@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">555 390</prop>
+  <prop name="BackColor">black</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="KeepInMemory">False</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">11</prop>
+  <prop name="layoutRightMargin">11</prop>
+  <prop name="layoutTopMargin">11</prop>
+  <prop name="layoutBottomMargin">11</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;classes/userManagement/UserManagementUser&quot;
+#uses &quot;classes/userManagement/UserManagement&quot;
+#uses &quot;classes/auth/OaAuthFactory&quot;
+#uses &quot;classes/userManagement/UserManagementHooks&quot;
+#uses &quot;classes/auth/OaAuthenticationType&quot;
+
+shared_ptr&lt;UserManagement&gt; m_um;
+shared_ptr&lt;UserManagementGroup&gt; m_group;
+dyn_anytype m_areas; //dyn&lt;shared_ptr&lt;UserManagementArea&gt;&gt;
+dyn_anytype m_users; //dyn&lt;shared_ptr&lt;UserManagementUser&gt;&gt;
+bool hasUserEditPermission;
+
+void work(string dp, dyn_string groupNames)
+{
+	int slectedLine;
+	getValue (this, &quot;getSelectedLines&quot;, slectedLine);
+	this.deleteAllLines();
+	for(int i = 1; i &lt;= dynlen(groupNames); i++)
+	{
+		m_group = nullptr;
+		m_group = m_um.getGroupByName(groupNames[i]);
+		setValue(this, &quot;appendLine&quot;, &quot;groupName&quot;, m_group.getName()
+									,&quot;fullName&quot;, m_group.getFullName()
+									,&quot;description&quot;, m_group.getComment()
+				);
+
+
+	}
+	setValue(&quot;tbl_users&quot;, &quot;sort&quot;, TRUE, &quot;groupName&quot;);
+	setValue (this, &quot;selectLineN&quot;, slectedLine);
+}
+
+void umSaveGroupProperties(string msgKey = &quot;cannotmodify&quot;)
+{
+	dyn_string errorList;
+	if (!m_um.saveChangesError(errorList))
+	{
+		ChildPanelOnCentralModal(
+			&quot;vision/MessageWarning&quot;,
+			getCatStr(&quot;para&quot;, &quot;warning&quot;),
+			makeDynString(getCatStr(&quot;userMan&quot;, msgKey) + &quot;\n&quot;
+			+ strjoin(errorList, &quot;\n&quot;)));
+	}
+}
+
+/**
+  @brief Открытие панели создания/изменения свойств группы
+  @author Ковешников Е.В.
+  @date 17.08.2023
+  @param parameters - параметры, передаваемые в панель
+  @param update - обновление списка групп после закрытия панели
+  */
+void OpenGroupPropertiesPanel(dyn_string parameters, bool update = false)
+{
+  dyn_float dreturnf;
+  dyn_string dreturns;
+  ChildPanelOnCentralModalReturn(&quot;objects_parts/Secur_Groups_Properties.xml&quot;,
+                                 &quot;Свойства группы&quot;,
+                                 parameters,
+                                 dreturnf,
+                                 dreturns);
+
+  if (dynlen(dreturns) &gt; 0 &amp;&amp; dreturns[1] == &quot;Update&quot; &amp;&amp; update)
+  {
+    dyn_string vals;
+    dpGet(&quot;_Groups.UserName:_online.._value&quot;, vals);
+    work(&quot;_Groups.UserName:_online.._value&quot;, vals);
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="tbl_users" shapeType="TABLE" layerId="0">
+   <properties>
+    <prop name="serialId">0</prop>
+    <prop name="Type">UP_tablePlain</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">801 634</prop>
+    <prop name="ShowColumnHeader">True</prop>
+    <prop name="ShowRowHeader">False</prop>
+    <prop name="SortOnClick">True</prop>
+    <prop name="RowHeight">26</prop>
+    <prop name="RowHeaderWidth">0</prop>
+    <prop name="GridType">Cross</prop>
+    <prop name="VScrollBarMode">Auto</prop>
+    <prop name="HScrollBarMode">Auto</prop>
+    <prop name="Column">
+     <prop name="Name">groupName</prop>
+     <prop name="Width">150</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Группа</prop>
+      <prop name="en_US.utf8">Имя</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">fullName</prop>
+     <prop name="Width">250</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Полное имя</prop>
+      <prop name="en_US.utf8">Полное имя</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">description</prop>
+     <prop name="Width">350</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Описание</prop>
+      <prop name="en_US.utf8">Описание</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">id</prop>
+     <prop name="Width">0</prop>
+     <prop name="Visible">False</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">id</prop>
+      <prop name="en_US.utf8">id</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+	setValue(&quot;&quot;, &quot;columnStretchable&quot;, 2, true,
+               &quot;tableMode&quot;, TABLE_SELECT_BROWSE,
+               &quot;selectByClick&quot;, TABLE_SELECT_LINE);
+	m_um = UserManagement::getInstance();
+
+	dpConnect(&quot;work&quot;, &quot;_Groups.UserName:_online.._value&quot;);
+}
+]]></script>
+    <script name="DoubleClicked" isEscaped="1"><![CDATA[main(int row, string column)
+{
+   if(!getUserPermission((int)UserPermissions::UsersGroups, getUserId()))
+    return;
+    
+	string group;
+	getValue(this, &quot;cellValueRC&quot;, row, &quot;groupName&quot;, group);
+	OpenGroupPropertiesPanel(makeDynString(&quot;$groupName:&quot; + group), true);
+	setValue(this, &quot;selectLineN&quot;, row);
+}
+]]></script>
+    <script name="RightMousePressed" isEscaped="1"><![CDATA[main(int row, string column)
+{
+  if(!getUserPermission((int)UserPermissions::UsersGroups, getUserId()))
+    return;
+	Security_RClickInGroupTable(row, column);
+}
+
+void Security_RClickInGroupTable(int row, string column)
+{
+	dyn_float dreturnf;   // Переменные для возвращаемых значений
+	dyn_string dreturns;
+	dyn_string txt = makeDynString(&quot;PUSH_BUTTON, Добавить группу, 1, 1&quot;);
+	int answer, x = 0,y = 0;
+	string s, font, forecolor, backcolor;
+	getCursorPosition(x,y, true);
+	OaAuthFactory factory;
+	mixed auth = factory.getAuth();
+	if(row &lt; 0)
+	{
+		int result = popupMenuXY(txt, x, y, answer);
+		if(answer == 1)
+		{
+			if (auth.getAuthType() != OaAuthenticationType::Standard)
+			{
+				ChildPanelOnCentralModalReturn(&quot;vision/ud_groupSelect.pnl&quot;
+											,getCatStr(&quot;userMan&quot;,&quot;groupSelect&quot;)
+											,makeDynString()
+											,dreturnf
+											,dreturns);
+			}
+			else
+			{
+				OpenGroupPropertiesPanel(makeDynString(&quot;$groupName:&quot;));
+			}
+		}
+	}
+	else
+	{
+		string group;
+		getValue(this, &quot;cellValueRC&quot;, row, &quot;groupName&quot;, group);
+		dyn_string addedTxt = makeDynString(&quot;PUSH_BUTTON, Удалить группу, 2, 1&quot;
+						,&quot;PUSH_BUTTON, Свойства, 3, 1&quot;
+						);
+		dynAppend(txt, addedTxt);
+		int result = popupMenuXY(txt, x, y, answer);
+		if(answer == 1)
+		{
+			if (auth.getAuthType() != OaAuthenticationType::Standard)
+			{
+				ChildPanelOnCentralModalReturn(&quot;vision/ud_groupSelect.pnl&quot;
+											,getCatStr(&quot;userMan&quot;,&quot;groupSelect&quot;)
+											,makeDynString()
+											,dreturnf
+											,dreturns);
+			}
+			else
+			{
+				OpenGroupPropertiesPanel(makeDynString(&quot;$groupName:&quot;));
+			}
+		}
+		if(answer == 2)
+		{
+			m_group = nullptr;
+			m_group = m_um.getGroupByName(group);
+			m_users = m_um.getSavedUsersByGroupId(m_group.getId());
+			dyn_string ds;
+  			dyn_float df;
+			if (m_group == nullptr)
+			{
+				ChildPanelOnCentralModalReturn(&quot;vision/MessageWarning&quot;,
+					getCatStr(&quot;para&quot;, &quot;warning&quot;),
+					makeDynString(getCatStr(&quot;userMan&quot;, &quot;cannotdelete&quot;)
+					+ getCatStr(&quot;userMan&quot;, &quot;nogroupselected&quot;)),
+					df, ds
+					);
+				return;
+			}
+			if(dynlen(m_users) &gt; 0)
+			{
+				ChildPanelOnCentralModalReturn(&quot;vision/MessageWarning&quot;,
+					getCatStr(&quot;para&quot;, &quot;warning&quot;),
+					makeDynString(getCatStr(&quot;userMan&quot;, &quot;cannotdelete&quot;)
+					+ getCatStr(&quot;userMan&quot;, &quot;groupused&quot;)),
+					df, ds
+					);
+				return;
+  			}
+			ChildPanelOnCentralModalReturn(&quot;vision/MessageInfo&quot;,
+				getCatStr(&quot;para&quot;, &quot;information&quot;),
+				makeDynString(getCatStr(&quot;userMan&quot;, &quot;suretodeletegroup&quot;),
+				getCatStr(&quot;para&quot;, &quot;yes&quot;),
+				getCatStr(&quot;para&quot;, &quot;no&quot;)), df, ds);
+			if(dynlen(df) &lt; 1 || !df[1])
+			{
+				return;
+			}
+			m_group.remove();
+			umSaveGroupProperties(&quot;cannotdelete&quot;);
+		}
+		if(answer == 3)
+		{
+			OpenGroupPropertiesPanel(makeDynString(&quot;$groupName:&quot; + group), true);
+		}
+	}
+}
+
+
+
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">0</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

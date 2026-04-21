@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">38 32</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum dirFalse {grey, green, yellow, red};
+enum dirTrue {grey, green, yellow, red};
+#property dirTrue ColorTrue
+#property dirFalse ColorFalse
+#property string TooltipTrue
+#property string TooltipFalse
+#property bool CornerRadius
+#property bool VisibleBackgroung
+string colorF,
+       colorT,
+       descT,
+       descF;
+mapping colorNumCorresp = makeMapping(&quot;0&quot;, &quot;ACH_grey&quot;,
+                                      &quot;1&quot;, &quot;ACH_green&quot;,
+                                      &quot;2&quot;, &quot;ACH_yellow&quot;,
+                                      &quot;3&quot;, &quot;ACH_red&quot;);
+shape select = getShape(&quot;select&quot;);
+public string setColorFalse(string text)
+{
+  colorF = text;
+  return colorF;
+}
+public string setColorTrue(string text)
+{
+  colorT = text;
+  return colorT;
+}
+public string setTooltipTrue(string text)
+{
+  descT = text;
+  return descT;
+}
+public string setTooltipFalse(string text)
+{
+  descF = text;
+  return descF;
+}
+public string setCornerRadius(bool existRadius)
+{
+  if (existRadius == true)
+    select.cornerRadius(4);
+  else select.cornerRadius(0);
+}
+public string setVisibleBackgroung(bool backVisible)
+{
+  if (backVisible == true)
+    select.foreCol(&quot;ACH_text&quot;);
+  else select.foreCol(&quot;_Transparent&quot;);
+}
+
+
+public string getColorFalse()
+{
+  return colorF;
+}
+
+public string getColorTrue()
+{
+  return colorT;
+}
+public string getTooltipTrue()
+{
+  return descT;
+}
+
+public string getTooltipFalse()
+{
+  return descF;
+}
+public string getCornerRadius()
+{
+  bool existRadius;
+  int cornerRadius = select.cornerRadius;
+
+  if (cornerRadius == 0)
+    existRadius = false;
+  else existRadius = true;
+
+  return existRadius;
+}
+public string getVisibleBackgroung()
+{
+  bool backVisible;
+  string foreCol = select.foreCol;
+
+  if (foreCol == &quot;_Transparent&quot;)
+    backVisible = false;
+  else backVisible = true;
+
+  return backVisible;
+}
+
+public void EP_SelectInformOn(bool StSel)
+{
+  string SelColorF = setColorFalse(colorF);
+  string SelColorT = setColorTrue(colorT);
+  string SelDescF = setTooltipFalse(descF);
+  string SelDescT = setTooltipTrue(descT);
+  string ColF,
+         ColT;
+
+  ColF = colorNumCorresp[SelColorF];
+  ColT = colorNumCorresp[SelColorT];
+
+  if (StSel)
+  {
+    setValue(&quot;select&quot;, &quot;backCol&quot;, ColT, &quot;toolTipText&quot;, SelDescT);
+  }
+  else
+  {
+    setValue(&quot;select&quot;, &quot;backCol&quot;, ColF, &quot;toolTipText&quot;, SelDescF);
+  }
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+//   EP_SelectInform();
+}
+
+
+void EP_SelectInform()
+{
+//   dpConnect(&quot;EP_SelectInformOn&quot;, $sysName + dpe);
+//   dyn_errClass err = getLastError();
+//
+//   if (dynlen(err) &gt; 0)
+//   {
+//     DebugN(&quot;An error has occurred:&quot;, err);
+//     setValue(&quot;select&quot;, &quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+//   }
+}
+
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="select" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">50 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinRound,CapRound,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.2 0 0 1.2 -60.40000000000001 -60.00000000000001</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">50 50</prop>
+    <prop name="Size">21 21</prop>
+    <prop name="CornerRadius">6</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

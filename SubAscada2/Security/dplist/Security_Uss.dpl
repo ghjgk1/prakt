@@ -1,0 +1,57 @@
+# ascii dump of database
+
+# Datapoint/DpId
+DpName	TypeName	ID
+_uss_wrongPwdNumber	_UserDefinedSettings	949
+_uss_lastPwd	_UserDefinedSettings	950
+_uss_mustChangePwd	_UserDefinedSettings	1056941
+_uss_unlimitedPwd	_UserDefinedSettings	1056942
+_uss_lastPwdChange	_UserDefinedSettings	1056944
+_uss_lockDate	_UserDefinedSettings	1056945
+_uss_PwdExpiration	_UserDefinedSettings	1056986
+_uss_HistTimeStart	_UserDefinedSettings	1057063
+_uss_HistTimeEnd	_UserDefinedSettings	1057064
+_uss_Theme	_UserDefinedSettings	1057121
+
+# DpValue
+Manager/User	ElementName	TypeName	_original.._value	_original.._status64	_original.._stime
+ASC (1)/0	_uss_wrongPwdNumber.SettingName	_UserDefinedSettings	"wrongPwdNumber"	0x8300000000000101	14.01.2022 13:39:10.506
+ASC (1)/0	_uss_wrongPwdNumber.FullName	_UserDefinedSettings	lt:2 LANG:10027 "Количество неверных вводов пароля" LANG:10001 "Количество неверных вводов пароля" 	0x8300000000000101	14.01.2022 13:39:10.506
+ASC (1)/0	_uss_wrongPwdNumber.Format	_UserDefinedSettings	"S"	0x8300000000000101	14.01.2022 13:39:10.506
+ASC (1)/0	_uss_wrongPwdNumber.Content	_UserDefinedSettings		0x8300000000000101	14.01.2022 13:39:10.515
+ASC (1)/0	_uss_lastPwd.SettingName	_UserDefinedSettings	"lastPwd"	0x8300000000000101	14.01.2022 13:39:10.515
+ASC (1)/0	_uss_lastPwd.FullName	_UserDefinedSettings	lt:2 LANG:10027 "Последние пароли" LANG:10001 "Последние пароли" 	0x8300000000000101	14.01.2022 13:39:10.515
+ASC (1)/0	_uss_lastPwd.Format	_UserDefinedSettings	"S"	0x8300000000000101	14.01.2022 13:39:10.516
+ASC (1)/0	_uss_lastPwd.Content	_UserDefinedSettings		0x8300000000000101	14.01.2022 13:39:10.517
+ASC (1)/0	_uss_mustChangePwd.SettingName	_UserDefinedSettings	"mustChangePwd"	0x8300000000000101	14.01.2022 13:39:10.561
+ASC (1)/0	_uss_mustChangePwd.FullName	_UserDefinedSettings	lt:2 LANG:10027 "Требовать сменить пароль" LANG:10001 "Требовать сменить пароль" 	0x8300000000000101	14.01.2022 13:39:10.561
+ASC (1)/0	_uss_mustChangePwd.Format	_UserDefinedSettings	"B"	0x8300000000000101	14.01.2022 13:39:10.562
+ASC (1)/0	_uss_mustChangePwd.Content	_UserDefinedSettings		0x8300000000000101	14.01.2022 13:39:10.576
+ASC (1)/0	_uss_unlimitedPwd.SettingName	_UserDefinedSettings	"unlimitedPwd"	0x8300000000000101	14.01.2022 13:39:10.577
+ASC (1)/0	_uss_unlimitedPwd.FullName	_UserDefinedSettings	lt:2 LANG:10027 "Срок пароля не ограничен" LANG:10001 "Срок пароля не ограничен" 	0x8300000000000101	14.01.2022 13:39:10.577
+ASC (1)/0	_uss_unlimitedPwd.Format	_UserDefinedSettings	"B"	0x8300000000000101	14.01.2022 13:39:10.577
+ASC (1)/0	_uss_unlimitedPwd.Content	_UserDefinedSettings		0x8300000000000101	14.01.2022 13:39:10.578
+ASC (1)/0	_uss_lastPwdChange.SettingName	_UserDefinedSettings	"lastPwdChange"	0x8300000000000101	14.01.2022 13:39:10.593
+ASC (1)/0	_uss_lastPwdChange.FullName	_UserDefinedSettings	lt:2 LANG:10027 "Дата последней смены пароля" LANG:10001 "Дата последней смены пароля" 	0x8300000000000101	14.01.2022 13:39:10.608
+ASC (1)/0	_uss_lastPwdChange.Format	_UserDefinedSettings	"S"	0x8300000000000101	14.01.2022 13:39:10.608
+ASC (1)/0	_uss_lastPwdChange.Content	_UserDefinedSettings		0x8300000000000101	14.01.2022 13:39:10.610
+ASC (1)/0	_uss_lockDate.SettingName	_UserDefinedSettings	"lockDate"	0x8300000000000101	14.01.2022 13:39:10.610
+ASC (1)/0	_uss_lockDate.FullName	_UserDefinedSettings	lt:2 LANG:10027 "Дата блокировки" LANG:10001 "Дата блокировки" 	0x8300000000000101	14.01.2022 13:39:10.610
+ASC (1)/0	_uss_lockDate.Format	_UserDefinedSettings	"S"	0x8300000000000101	14.01.2022 13:39:10.623
+ASC (1)/0	_uss_lockDate.Content	_UserDefinedSettings		0x8300000000000101	14.01.2022 13:39:10.623
+UI (1)/0	_uss_PwdExpiration.SettingName	_UserDefinedSettings	"PwdExpiration"	0x8300000000000101	18.01.2022 13:01:22.137
+UI (1)/0	_uss_PwdExpiration.FullName	_UserDefinedSettings	lt:2 LANG:10027 "Срок действия пароля" LANG:10001 "Срок действия пароля" 	0x8300000000000101	18.01.2022 13:01:22.137
+UI (1)/0	_uss_PwdExpiration.Format	_UserDefinedSettings	"S"	0x8300000000000101	18.01.2022 13:01:22.137
+UI (1)/0	_uss_PwdExpiration.Content	_UserDefinedSettings		0x8300000000000101	18.01.2022 13:01:22.137
+UI (1)/0	_uss_HistTimeStart.SettingName	_UserDefinedSettings	"HistTimeStart"	0x8300000000000101	14.02.2022 10:51:21.377
+UI (1)/0	_uss_HistTimeStart.FullName	_UserDefinedSettings	lt:2 LANG:10027 "Минимальное время истории" LANG:10001 "Минимальное время истории" 	0x8300000000000101	14.02.2022 10:51:21.377
+UI (1)/0	_uss_HistTimeStart.Format	_UserDefinedSettings	"S"	0x8300000000000101	14.02.2022 10:51:21.377
+UI (1)/0	_uss_HistTimeStart.Content	_UserDefinedSettings		0x8300000000000101	14.02.2022 10:51:21.377
+UI (1)/0	_uss_HistTimeEnd.SettingName	_UserDefinedSettings	"HistTimeEnd"	0x8300000000000101	14.02.2022 10:51:53.650
+UI (1)/0	_uss_HistTimeEnd.FullName	_UserDefinedSettings	lt:2 LANG:10027 "Максимальное время истории" LANG:10001 "Максимальное время истории" 	0x8300000000000101	14.02.2022 10:51:53.650
+UI (1)/0	_uss_HistTimeEnd.Format	_UserDefinedSettings	"S"	0x8300000000000101	14.02.2022 10:51:53.650
+UI (1)/0	_uss_HistTimeEnd.Content	_UserDefinedSettings		0x8300000000000101	14.02.2022 10:51:53.650
+UI (1)/0	_uss_Theme.SettingName	_UserDefinedSettings	"Theme"	0x8300000000000101	28.04.2022 09:01:55.286
+UI (1)/0	_uss_Theme.FullName	_UserDefinedSettings	lt:2 LANG:10027 "Тема" LANG:10001 "Тема" 	0x8300000000000101	28.04.2022 09:01:55.286
+UI (1)/0	_uss_Theme.Format	_UserDefinedSettings	"S"	0x8300000000000101	28.04.2022 09:01:55.286
+UI (1)/0	_uss_Theme.Content	_UserDefinedSettings	"LightTheme"	0x8300000000000101	28.04.2022 09:01:55.286

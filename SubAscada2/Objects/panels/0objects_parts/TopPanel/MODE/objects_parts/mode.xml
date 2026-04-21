@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">306 24</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">HBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+  <prop name="sizePolicy">
+   <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+  </prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string dpeNumMode = $dpeNumMode;
+string dpeMode1 = $dpeMode1;
+string dpeMode2 = $dpeMode2;
+string dpeMode3 = $dpeMode3;
+string dpeMode4 = $dpeMode4;
+string dpeMode5 = $dpeMode5;
+string dpeMode6 = $dpeMode6;
+string dpeMode7 = $dpeMode7;
+string dpeMode8 = $dpeMode8;
+string dpeMode9 = $dpeMode9;
+string dpeMode10 = $dpeMode10;
+string dpeMode11 = $dpeMode11;
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  EP_Mode_Inform();
+}
+
+void EP_Mode_Inform()
+{
+  dpConnect(&quot;EP_Mode_InformOn&quot;, $sysName + dpeNumMode, $sysName + dpeMode1, $sysName + dpeMode2,
+                                $sysName + dpeMode3, $sysName + dpeMode4, $sysName + dpeMode5,
+                                $sysName + dpeMode6, $sysName + dpeMode7,
+                                $sysName + dpeMode8, $sysName + dpeMode9, $sysName + dpeMode10,
+                                $sysName + dpeMode11);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;txt_mode&quot;, &quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;text&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+void EP_Mode_InformOn(dyn_string dpe, dyn_int NUM)
+{
+  int val;
+  dpGet(dpe[1], val);
+
+  if (dynlen(NUM) &gt; val)
+  {
+    if (NUM[val + 1] == 1)
+    {
+      string descr = dpGetDescription(dpe[val + 1]);
+      dyn_string descr1 = strsplit(descr, &quot;-&quot;);
+      descr = descr1[2];
+
+      if (strlen(descr) &gt; 44)
+      {
+        int length = strlen(descr);
+
+        string desc1 = substr(descr, 0, 48);
+        string desc2 = substr(descr, 48, 2);
+        string desc3;
+        int i = strtok(desc2, &quot; &quot;);
+        dyn_string splitDesc = strsplit(desc1, &quot; &quot;);
+
+        if (i &gt;= 0)
+        {
+          for (int i = 1; i &lt;= dynlen(splitDesc); i++)
+          {
+            desc3 += splitDesc[i] + &quot; &quot;;
+          }
+        }
+        else
+        {
+          for (int i = 1; i &lt; dynlen(splitDesc); i++)
+          {
+            desc3 += splitDesc[i] + &quot; &quot;;
+          }
+        }
+
+        descr = desc3;
+      }
+
+      setValue(&quot;txt_mode&quot;, &quot;backCol&quot;, &quot;ACH_green&quot;, &quot;text&quot;, descr);
+
+      if (val == 10)
+      {
+      setValue(&quot;txt_mode&quot;, &quot;backCol&quot;, &quot;ACH_red&quot;, &quot;text&quot;, descr);
+//             setValue(&quot;txt_mode&quot;, &quot;backCol&quot;, &quot;&lt;ACH_red,4,ACH_grey,4&gt;&quot;, &quot;text&quot;, descr);
+      }
+    }
+    else setValue(&quot;txt_mode&quot;, &quot;backCol&quot;, &quot;ACH_grey&quot;, &quot;text&quot;, &quot;Не определён&quot;);
+  }
+  else setValue(&quot;txt_mode&quot;, &quot;backCol&quot;, &quot;ACH_grey&quot;, &quot;text&quot;, &quot;Не определён&quot;);
+}
+
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="txt_mode" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">306 -1</prop>
+    <prop name="maximumSize">306 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="focusPolicy">StrongFocus</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Location">147 34</prop>
+    <prop name="Size">53 24</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Regular</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">descr</prop>
+     <prop name="en_US.utf8">descr</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">0</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">7</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

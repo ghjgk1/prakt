@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">113 93</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">50 20</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum dir {up, right};
+#property dir direction
+
+public void setDirection(string newDirection)
+{
+    dyn_int pos;
+    dynAppend(pos, heater.sizeAsDyn());
+    if (newDirection == &quot;0&quot;){
+      setMultiValue(&quot;heat_line&quot;, &quot;rotation&quot;, 0,
+                    &quot;heat_line&quot;, &quot;size&quot;, pos[1], 1);
+      setMultiValue(&quot;heat_arr1&quot;, &quot;rotation&quot;, 0,
+                    &quot;heat_arr2&quot;, &quot;rotation&quot;, 0);
+    }
+
+    else if (newDirection == &quot;1&quot;)
+    {
+      setMultiValue(&quot;heat_line&quot;, &quot;size&quot;, pos[2], 1,
+                    &quot;heat_line&quot;, &quot;rotation&quot;, 90);
+      setMultiValue(&quot;heat_arr1&quot;, &quot;rotation&quot;, 90,
+                    &quot;heat_arr2&quot;, &quot;rotation&quot;, 90);
+    }
+}
+
+string sysName = $sysName;
+string dp = $dpe;
+
+void heaterState(string dpe, bit32 image)
+{
+  string color, toolTip;
+  toolTip = dpGetDescription(dp);
+  if (getBit(image, 7))
+  {
+    heater.backCol(&quot;ASC_Red&quot;);
+    heater.toolTipText(toolTip + &quot;. Авария&quot;);
+  }
+  else if (getBit(image, 6))
+  {
+    heater.backCol(&quot;ASC_Air&quot;);
+    heater.toolTipText(toolTip + &quot;. Нет готовности&quot;);
+  }
+  else if (getBit(image, 5))
+  {
+    heater.backCol(&quot;ASC_Green&quot;);
+    heater.toolTipText(toolTip + &quot;. Работа&quot;);
+  }
+  else if (getBit(image, 4))
+  {
+    heater.backCol(&quot;White&quot;);
+    heater.toolTipText(toolTip + &quot;. Регулирование температуры задано&quot;);
+  }
+  else if (getBit(image, 3))
+  {
+    heater.backCol(&quot;ASC_Blue&quot;);
+    heater.toolTipText(toolTip + &quot;. Готовность&quot;);
+  }
+  else
+  {
+    heater.backCol(&quot;ASC_Air&quot;);
+    heater.toolTipText(toolTip + &quot;. Нет готовности&quot;);
+  }
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (checkDpExist(dp))
+    dpConnect(&quot;heaterState&quot;, dp + &quot;.Image&quot;);
+}
+
+private bool checkDpExist(string &amp;dpCheck)
+{
+  bool res = FALSE;
+  if (dpCheck == &quot;&quot;)
+    return res;
+  if (sysName != &quot;&quot;)
+    dpCheck = sysName + dpCheck;
+  res = dpExists(dpCheck);
+  return res;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="heater" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">100 40</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -50 -20</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">100 40</prop>
+     <prop name="Location">70 70</prop>
+     <prop name="Location">100 100</prop>
+     <prop name="Location">130 70</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="heat_line" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">50 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">20 50</prop>
+    <prop name="End">79 50</prop>
+   </properties>
+  </shape>
+  <shape Name="heat_arr1" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">120 140</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">_WindowText</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.7999999999999998 0 0 0.5 -45.99999999999997 -20</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">120 140</prop>
+     <prop name="Location">100 130</prop>
+     <prop name="Location">100 150</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="heat_arr2" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">120 140</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">_WindowText</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">-0.7999847285485694 0.004943084975140167 -0.003089428109462605 -0.499990455342856 146.4306873611531 119.4054935509831</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">120 140</prop>
+     <prop name="Location">100 130</prop>
+     <prop name="Location">100 150</prop>
+    </prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

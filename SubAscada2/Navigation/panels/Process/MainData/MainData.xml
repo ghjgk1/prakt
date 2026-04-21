@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">187 947</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">170 110</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">main_data</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">6</prop>
+  <prop name="layoutRightMargin">6</prop>
+  <prop name="layoutTopMargin">25</prop>
+  <prop name="layoutBottomMargin">9</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;MainData_conf.ctl&quot;
+
+const string LAYOUT_NAME = &quot;LAYOUT_GROUP1&quot;;
+const string ELEMENT_NAME = &quot;ELEMENT&quot;;
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  int currentIndex = 1;
+
+  for (int i = 0; i &lt; MAIN_DATA_BLOCKS.count(); i++)
+  {
+    addElement(MAIN_DATA_SEPARATING_LINE_PANEL, ELEMENT_NAME + currentIndex, currentIndex, &quot;&quot;, MAIN_DATA_ELEMENT_WIDTH, 2);
+    currentIndex++;
+    dyn_mapping block = MAIN_DATA_BLOCKS.at(i);
+
+    for (int j = 0; j &lt; dynlen(block); j++)
+    {
+      mapping element = block.at(j);
+      string panel = element[&quot;PANEL&quot;];
+      int width = element[&quot;WIDTH&quot;];
+      int height = element[&quot;HEIGHT&quot;];
+      dyn_string parameters = element[&quot;PARAMETERS&quot;];
+      addElement(panel, ELEMENT_NAME + currentIndex, currentIndex, parameters, width, height);
+      currentIndex++;
+    }
+  }
+}
+
+private void addElement(string panel, string name, int index, dyn_string parameters, int width, int height)
+{
+  addSymbol(myModuleName(), myPanelName(), panel, name, index, LAYOUT_NAME, parameters);
+  setValue(name, &quot;maximumSize&quot;, width, height);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="SPACER1" shapeType="SPACER" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">170 110</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="TransparentForMouse">True</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Ignored"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Location">170 110</prop>
+    <prop name="Size">51 51</prop>
+    <prop name="Orientation">vertical</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="0" Name="PANEL_REF12" referenceId="1">
+   <properties>
+    <prop name="FileName">Process/MainData/MainData_parts/Title.xml</prop>
+    <prop name="Location">4.000000000000028 12.5</prop>
+    <prop name="Geometry">1 0 0 1 146 7.5</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="maximumSize">164 -1</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="title">HUNTER C-3/2</prop>
+    </extended>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="FONT" name="font">
+      <prop name="ru_RU.utf8">Arial,-1,21,5,75,0,0,0,0,0,Полужирный</prop>
+      <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     </prop>
+    </properties>
+   </shape>
+  </reference>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="1" name="shapeSerial">1</prop>
+    <prop idx="0" name="groupSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

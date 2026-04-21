@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">400 290</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">RecipeToolWindow</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  int extraDataWidth = (int) $width;
+  int extraDataHeight = (int) $height;
+  EXTRA_DATA_MODULE.ModuleName = &quot;EXTRA_DATA_MODULE_&quot; + rand();
+  PANEL_REF1.setModuleName(EXTRA_DATA_MODULE.ModuleName);
+  PANEL_REF2.setModuleName(EXTRA_DATA_MODULE.ModuleName);
+  PANEL_REF1.sendClick();
+
+  EXTRA_DATA_MODULE.size(extraDataWidth, extraDataHeight);
+  this.size(extraDataWidth + 20, extraDataHeight + 90);
+}]]></script>
+ </events>
+ <shapes>
+  <shape Name="CONTENT_BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 110</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{243,241,241}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.2986829042742714 0 0 0.3316666666666667 -1.610960385133218 3.516666666666659</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">40 110</prop>
+    <prop name="Size">1271 601</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">Tab/HorizontalTab.xml</prop>
+    <prop name="Location">30 40</prop>
+    <prop name="Geometry">1.495795552677029 0 0 0.5 -34.53751079447324 0</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="TabName">Сообщения</prop>
+     <prop type="CHAR_STRING" name="ContentPath">SecondaryWindow/DrivesContent/ExtraData/Messages.xml</prop>
+     <script name="Click" isEscaped="1"><![CDATA[void Click()
+{
+  PANEL_REF2.setToggleState(false);
+}]]></script>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2" referenceId="1">
+   <properties>
+    <prop name="FileName">Tab/HorizontalTab.xml</prop>
+    <prop name="Location">30 40</prop>
+    <prop name="Geometry">1.495795552677029 0 0 0.5 85.12613341968913 0</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="TabName">Тренды</prop>
+     <prop type="CHAR_STRING" name="ContentPath">SecondaryWindow/DrivesContent/ExtraData/Trends.xml</prop>
+     <script name="Click" isEscaped="1"><![CDATA[void Click()
+{
+  PANEL_REF1.setToggleState(false);
+}]]></script>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="EXTRA_DATA_MODULE" shapeType="EMBEDDED_MODULE" layerId="0">
+   <properties>
+    <prop name="serialId">14</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">9.999999999999972 40</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">9.999999999999972 40</prop>
+    <prop name="Size">381 200</prop>
+    <extended>
+     <prop type="INT" name="newPanelAnimDuration">0</prop>
+     <prop type="INT" name="oldPanelAnimDuration">0</prop>
+     <prop type="BOOL" name="newPanelAnimateOpacity">True</prop>
+     <prop type="BOOL" name="oldPanelAnimateOpacity">True</prop>
+     <prop type="BOOL" name="newPanelAnimateSize">True</prop>
+     <prop type="BOOL" name="oldPanelAnimateSize">True</prop>
+     <prop type="CHAR_STRING" name="newPanelAnimType">TopLeft</prop>
+     <prop type="CHAR_STRING" name="oldPanelAnimType">BottomRight</prop>
+    </extended>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

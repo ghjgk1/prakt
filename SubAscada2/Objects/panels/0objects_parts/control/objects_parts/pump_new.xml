@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">313 397</prop>
+  <prop name="BackColor">White</prop>
+  <prop name="RefPoint">50 70</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string SystemName = $SystemName;
+string dp = $dp;]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  EP_PumpInform();
+}
+
+
+
+void EP_PumpInform()
+{
+
+  dpConnect(&quot;EP_PumpInformOn&quot;, SystemName + &quot;:&quot; + dp + &quot;.Status.Select&quot;, SystemName + &quot;:&quot; + dp + &quot;.Locks.Lock01&quot;,
+            SystemName + &quot;:&quot; + dp + &quot;.Alarms.Alarm02&quot;, SystemName + &quot;:&quot; + dp + &quot;.Status.Suction_Open&quot;,
+            SystemName + &quot;:&quot; + dp + &quot;.Status.Image&quot;, SystemName + &quot;:&quot; + dp + &quot;.Status.Suction_Stop&quot;);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;txt_header&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+  }
+}
+
+void EP_PumpInformOn(string dpe1, bool StSelchaild,
+                     string dpe2, bool lock1,
+                     string dpe3, bool alarmFiltr,
+                     string dpe4, bool suctionOpen,
+                     string dpe5, uint image,
+                     string dpe6, time time1)
+{
+  string x = substr(dp, 4, 2);
+  txt_header.text(&quot;         ГНД. Насос &quot; + x);
+
+  if (StSelchaild == 0)
+  {
+    setValue(&quot;stSelchaild&quot;, &quot;backCol&quot;, &quot;{181,181,182}&quot;);
+  }
+  else setValue(&quot;stSelchaild&quot;, &quot;backCol&quot;, &quot;S7_operatingCameAckn&quot;);
+
+  if (lock1 == 0)
+  {
+    setValue(&quot;locks1&quot;, &quot;backCol&quot;, &quot;{181,181,182}&quot;);
+  }
+  else setValue(&quot;locks1&quot;, &quot;backCol&quot;, &quot;S7_operatingCameAckn&quot;);
+
+  if (suctionOpen == 0)
+  {
+    setValue(&quot;Suction_open&quot;, &quot;backCol&quot;, &quot;{181,181,182}&quot;);
+    time TimeNow = getCurrentTime();
+    time TimeZad = time1;
+    float Time = daySecond(TimeZad) - daySecond(TimeNow);
+    int a = floor(Time / 3600);
+    int b = floor((Time / 3600 - a) * 60);
+    int c = floor(((Time / 3600 - a) * 60 - b) * 60);
+    string hh, mm, ss;
+
+    if (a &lt; 10)
+    {
+      hh = &quot;0&quot; + a;
+    }
+    else hh = a;
+
+    if (b &lt; 10)
+    {
+      mm = &quot;0&quot; + b;
+    }
+    else mm = b;
+
+    if (c &lt; 10)
+    {
+      ss = &quot;0&quot; + c;
+    }
+    else ss = c;
+
+    Suction_time.text = hh + &quot;:&quot; + mm + &quot;:&quot; + ss;
+//DebugN(a, b, c, Time);
+  }
+  else setValue(&quot;Suction_open&quot;, &quot;backCol&quot;, &quot;S7_operatingCameAckn&quot;);
+
+  if (alarmFiltr == 1)
+  {
+    setValue(&quot;alarmFiltr&quot;, &quot;backCol&quot;, &quot;STD_alert&quot;);
+  }
+  else setValue(&quot;alarmFiltr&quot;, &quot;backCol&quot;, &quot;{181,181,182}&quot;);
+
+  bit32 ImageBit = image;
+
+  if (getBit(ImageBit, 7) == 1)
+  {
+    setValue(&quot;condition&quot;, &quot;backCol&quot;, &quot;stoerGingUnq&quot;);
+    condition.text = &quot;Авария механизма&quot;;
+  }
+  else if (getBit(ImageBit, 4) == 1 || getBit(ImageBit, 5) == 1)
+  {
+    setValue(&quot;condition&quot;, &quot;backCol&quot;, &quot;S7_operatingCameAckn&quot;);
+    condition.text = &quot;Работа&quot;;
+  }
+
+  else if (getBit(ImageBit, 3) == 1)
+  {
+    setValue(&quot;condition&quot;, &quot;backCol&quot;, &quot;STD_value_bad&quot;);
+    condition.text = &quot;Готовность&quot;;
+  }
+  else
+  {
+    setValue(&quot;condition&quot;, &quot;backCol&quot;, &quot;{181,181,182}&quot;);
+    condition.text = &quot;Резерв&quot;;
+  }
+}]]></script>
+ </events>
+ <shapes>
+  <reference parentSerial="5" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">objects_parts/pump_UP.xml</prop>
+    <prop name="Location">50 70</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="5" Name="PANEL_REF2" referenceId="1">
+   <properties>
+    <prop name="FileName">objects_parts/pump_HEART.xml</prop>
+    <prop name="Location">49.99999999999608 102.9444444444443</prop>
+    <prop name="Geometry">1 0 0 1 1.000000000003922 -9.944444444444343</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="5" Name="PANEL_REF3" referenceId="2">
+   <properties>
+    <prop name="FileName">objects_parts/razdelit.xml</prop>
+    <prop name="Location">9.999999999996078 42</prop>
+    <prop name="Geometry">5.000000000000064 0 0 1 1.574562702444407e-11 0</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="4" Name="PANEL_REF5" referenceId="3">
+   <properties>
+    <prop name="FileName">objects_parts/pump_BOTTOM.xml</prop>
+    <prop name="Location">49.99999999999997 466</prop>
+    <prop name="Geometry">1 0 0 1 1.000000000000028 0</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$SystemName</prop>
+      <prop name="Value">$SystemName</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dp</prop>
+      <prop name="Value">$dp</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="SPACER12" shapeType="SPACER" layerId="0">
+   <properties>
+    <prop name="serialId">34</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">95.00000000000001 360</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="TransparentForMouse">True</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Location">95.00000000000001 360</prop>
+    <prop name="Size">196 11</prop>
+    <prop name="Orientation">horizontal</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="5" Name="LAYOUT_GROUP1" serial="4">
+   <properties>
+    <prop idx="1" name="shapeSerial">34</prop>
+    <prop idx="0" name="groupSerial">3</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP2" serial="5">
+   <properties>
+    <prop idx="0" name="groupSerial">0</prop>
+    <prop idx="1" name="groupSerial">2</prop>
+    <prop idx="2" name="groupSerial">1</prop>
+    <prop idx="3" name="groupSerial">4</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutLeftMargin">5</prop>
+    <prop name="layoutRightMargin">5</prop>
+    <prop name="layoutTopMargin">5</prop>
+    <prop name="layoutBottomMargin">5</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8">I_Field</prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">184 37</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0.2226154334771593</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">HBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property color colorBackground
+#property color colorForeground
+#property float MAX
+#property float MIN
+#property font pointSize
+enum Decimal {null, one, two, three, four, five};
+#property Decimal DecimalPoints
+string format;
+float maxValue, minValue;
+#property int MinLength
+#property int MaxLength
+int minLen, maxLen;
+#property bool Rounding
+bool round = true;
+
+// text change
+int dpEType;
+string oldText;
+bool needFormatContol = false;
+
+public int setRounding(bool val)
+{
+  round = val;
+  return round;
+}
+
+public int getRounding()
+{
+  return round;
+}
+
+public int setMinLength(int val)
+{
+  minLen = val;
+  return minLen;
+}
+
+public int getMinLength()
+{
+  return minLen;
+}
+
+public int setMaxLength(int val)
+{
+  maxLen = val;
+  return maxLen;
+}
+
+public int getMaxLength()
+{
+  return maxLen;
+}
+
+public setPointSize(string s)
+{
+  tf_val.font = s;
+}
+public string getPointSize()
+{
+  return tf_val.font;
+}
+
+public string setDecimalPoints(string text)
+{
+  format = text;
+  return format;
+}
+
+public string getDecimalPoints()
+{
+  return format;
+}
+
+public setColorBackground(string s)
+{
+  tf_val.backCol = s;
+}
+
+public string getColorBackground()
+{
+  return tf_val.backCol;
+}
+
+public setColorForeground(string s)
+{
+  tf_val.foreCol = s;
+}
+
+public string getColorForeground()
+{
+  return tf_val.foreCol;
+}
+
+public setMAX(string s)
+{
+  maxValue = s;
+}
+
+public string getMAX()
+{
+  return &quot;&quot;;
+}
+
+public setMIN(string s)
+{
+  minValue = s;
+}
+
+public string getMIN()
+{
+  return &quot;&quot;;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  tf_val.editable(TRUE);
+
+  EP_FieldInform();
+}
+void EP_FieldInform()
+{
+
+  dpConnect(&quot;EP_FieldInformOn&quot;, $sysName + $dpe);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;tf_val&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;, &quot;editable&quot;, &quot;FALSE&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+void EP_FieldInformOn(string dpe1, string val)
+{
+  string desc1 = dpGetDescription(dpe1);
+  setValue(&quot;tf_val&quot;, &quot;toolTipText&quot;, desc1);
+
+  if (dpElementType($sysName + $dpe) != DPEL_CHAR &amp;&amp; maxLen == 0)
+  {
+    if (format != &quot;&quot;)
+    {
+      tf_val.format = &quot;%15.&quot; + format + &quot;f&quot;;
+
+      if (!round)
+      {
+        // костыль отсечения символов в дробной части за место округления
+        val = substr(val, 0, strpos(val, &quot;.&quot;) + (int)format + 1);
+      }
+    }
+    else
+    {
+      langString sFormat = dpGetFormat($sysName + $dpe);
+
+      if (strlen(sFormat[1]) != 0)
+        tf_val.format = sFormat[1];
+    }
+  }
+  else if (dpElementType($sysName + $dpe) == DPEL_CHAR)
+  {
+    tf_val.format = &quot;[1s]&quot;;
+  }
+
+  tf_val.text = val;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="tf_val" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">WF_ParamIncorrect</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0.2226154334771593</prop>
+    <prop name="Size">121 40</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+   <events>
+    <script name="TextChanged" isEscaped="1"><![CDATA[main(string newText)
+{
+  if (needFormatContol)
+    if ((strlen(newText) - strpos(newText, &quot;.&quot;) - 1) &gt; (int)format)
+      this.text = oldText;
+
+  oldText = newText;
+}
+]]></script>
+    <script name="Command" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_textFieldOut();
+}
+
+void EP_textFieldOut()
+{
+  string sTmp;
+  string sFormat, sDp;
+  anytype val;
+
+  getValue(this, &quot;text&quot;, sTmp);
+
+  sDp = dpSubStr($sysName + $dpe + &quot;:_original.._value&quot;,  DPSUB_SYS_DP_EL);
+
+  if (strpos(sDp, &quot;.&quot;) &lt; 1)
+    sDp += &quot;.&quot;;
+
+  sFormat = dpGetFormat(sDp);
+
+  if (!checkStringFormat(sTmp, sFormat))
+  {
+    ChildPanelOnCentralModal(&quot;vision/MessageWarning&quot;,
+                             getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                             makeDynString(getCatStr(&quot;e_para&quot;, &quot;wrongFormat&quot;)));
+    dpGet($sysName + $dpe, val);
+    tf_val.text = val;
+    return;
+  }
+
+  //int dpEType = dpElementType($sysName + $dpe);
+
+  if (dpEType != DPEL_CHAR &amp;&amp; dpEType != DPEL_STRING)
+  {
+    float fNewValue = sTmp;
+
+    if (fNewValue &gt; maxValue)
+    {
+      ChildPanelOnCentralModal(&quot;vision/MessageWarning&quot;,
+                               getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                               makeDynString(&quot;Введенное значение больше MAX!&quot;));
+      dpGet($sysName + $dpe, val);
+      tf_val.text = val;
+      return;
+    }
+
+    if (fNewValue &lt; minValue)
+    {
+      ChildPanelOnCentralModal(&quot;vision/MessageWarning&quot;,
+                               getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                               makeDynString(&quot;Введенное значение меньше MIN!&quot;));
+      dpGet($sysName + $dpe, val);
+      tf_val.text = val;
+      return;
+    }
+  }
+
+  if (dpEType == DPEL_STRING)
+  {
+    if (minLen != 0)
+      if (strlen(sTmp) &lt; minLen)
+      {
+        ChildPanelOnCentralModal(&quot;vision/MessageWarning&quot;,
+                                 getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                                 makeDynString(&quot;Введенное значение меньше MIN!&quot;));
+        dpGet($sysName + $dpe, val);
+        tf_val.text = val;
+        return;
+      }
+
+    int ml = maxLen;
+
+    if (ml != 0)
+      if (strlen(sTmp) &gt; ml)
+      {
+        ChildPanelOnCentralModal(&quot;vision/MessageWarning&quot;,
+                                 getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                                 makeDynString(&quot;Введенное значение больше MAX!&quot;));
+        dpGet($sysName + $dpe, val);
+        tf_val.text = val;
+        return;
+      }
+  }
+
+  int dpSetRes = dpSetWait($sysName + $dpe + &quot;:_original.._value&quot;, sTmp);
+
+  if (dpSetRes != 0)
+    errorDialog(getLastError());
+}
+
+// SimpleCtrlScript {EP_textFieldOut}
+// DP {System1:Process.Status.Uncoiler.F_set}
+// Config {:_original.._value}
+// DPType {float}
+// SimpleCtrlScriptEnd {EP_textFieldOut}
+]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[#uses &quot;classes/Secur_SetShapeProperty&quot;
+
+main()
+{
+  dpEType = dpElementType($sysName + $dpe);
+
+  needFormatContol = dpEType == DPEL_FLOAT &amp;&amp; format != &quot;&quot; &amp;&amp; (int)format != 0;
+  Secur_SetShapeProperty::Enabled(
+    this
+    , Secur_Credentials::IO_Field
+    , Secur_Permissions::Open
+  );
+
+  int lngth = maxLen;
+
+  if (lngth != 0)
+    this.format(&quot;[&quot; + lngth + &quot;s]&quot;);
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">301 55</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;Alloys_conf.ctl&quot;
+
+string dpe = $sysName + $dpe;
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (isDollarDefined(&quot;$_dpeEnabled&quot;) &amp;&amp; $_dpeEnabled != &quot;&quot;)
+    dpConnect(&quot;setEnability&quot;, $_dpeEnabled);
+}
+
+void setEnability(string dpName, bool enabled)
+{
+  COMBO_BOX2.enabled = enabled;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="COMBO_BOX2" shapeType="COMBO_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type">ASC_drop_down_menu</prop>
+    <prop name="RefPoint">0 1</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">150 41</prop>
+    <prop name="Listitems"/>
+    <prop name="Editable">False</prop>
+   </properties>
+   <events>
+    <script name="Changed" isEscaped="1"><![CDATA[main()
+{
+  dpSet(dpe + &quot;.index&quot;, this.currentIndex);
+  mapping alloy = ALLOYS.at(this.currentIndex);
+  string codeText = alloy[&quot;CODE_TEXT&quot;];
+  int code = alloy[&quot;CODE&quot;];
+  int recordNumber = alloy[&quot;RECORD_NUMBER&quot;];
+  dpSet(dpe + &quot;.sCodeText&quot;, codeText);
+  dpSet(dpe + &quot;.iCode&quot;, code);
+  dpSet(dpe + &quot;.iRecNumb&quot;, recordNumber);
+}
+]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  for (int i = 0; i &lt; dynlen(ALLOYS); i++)
+  {
+    mapping item = ALLOYS.at(i);
+    this.appendItem(item[&quot;CODE_TEXT&quot;]);
+  }
+
+  /*int currentIndex;
+  dpGet(dpe + &quot;.index&quot;, currentIndex);
+  this.currentIndex(currentIndex);*/
+
+  dpConnect(&quot;show&quot;, dpe + &quot;.index&quot;);
+}
+
+void show(string dpName, int index)
+{
+  this.currentIndex(index);
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

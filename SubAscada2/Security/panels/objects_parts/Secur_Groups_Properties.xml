@@ -1,0 +1,812 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1042 546</prop>
+  <prop name="BackColor">black</prop>
+  <prop name="RefPoint">7.999999999999996 15.2</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">Grid</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;classes/auth/OaAuthenticationType&quot;
+#uses &quot;classes/userManagement/UserManagement&quot;
+#uses &quot;classes/auth/OaAuthFactory&quot;
+#uses &quot;classes/userManagement/UserManagementHooks&quot;
+
+shared_ptr&lt;UserManagement&gt; m_um;
+shared_ptr&lt;UserManagementGroup&gt; m_group;
+dyn_anytype areas;
+dyn_anytype m_areas; //dyn&lt;shared_ptr&lt;UserManagementArea&gt;&gt;
+dyn_anytype m_users; //dyn&lt;shared_ptr&lt;UserManagementUser&gt;&gt;
+string groupName = $groupName;
+string tempGroupNameForCreate = &quot;tempGroupForDisplayProperties&quot;;
+void umChangedSelectedGroup()
+{
+	bool           bWinGroup = false;
+	OaAuthFactory  factory;
+	mixed          authMethod = factory.getAuth();
+	bool           editEnabled = (authMethod.getAuthType() == OaAuthenticationType::Standard);
+	dyn_string members;
+
+	m_group = nullptr;
+	m_group = m_um.getGroupByName(groupName);
+
+	if(m_group == nullptr)
+	{
+		return;
+	}
+
+	bWinGroup = ((m_group.getOSID() != &quot;&quot;) &amp;&amp; !editEnabled ); //empty OSID means it is a WinCC OA group
+	// IM 109282 // IM 111625
+	m_users = m_um.getSavedUsersByGroupId(m_group.getId());
+	updateAreas();
+	members = getUserNames();
+	setMultiValue(&quot;txtFld_group&quot;	,&quot;text&quot;	,m_group.getName()
+				,&quot;txtFld_fullName&quot;	,&quot;text&quot;	,m_group.getFullName()
+				,&quot;txtFld_comment&quot;	,&quot;text&quot;	,m_group.getComment()
+				);
+	tbl_users.deleteAllLines();
+	for(int i = 1; i &lt;= dynlen(members); i++)
+	{
+		tbl_users.appendLine(&quot;users&quot;, members[i]);
+	}
+	FillPermissions();
+}
+
+void FillPermissions()
+{
+  int skipDefaultPerms = 6; //первые 5 полномочий, которые заданы по умолчанию скипаем
+  //TODO проверить как используются первые 5 полномочий, их можно переименовать, но возможно на них чет привязано по дефолту и лучше не трогать
+
+  //areas = m_group.getAreas(m_um);
+	areas = m_um.getAllAreas();
+	dyn_string permissionDescriptions = m_um.getAllPermissionDescriptions();
+
+	TREE1.clear();
+	string name = m_group.getName();
+	string fullName = m_group.getFullName();
+	if(fullName == &quot;&quot;)
+		fullName = &quot;Полномочия группы&quot;;
+
+	//TREE1.appendItemNC(&quot;&quot;, name, fullName);
+	//TREE1.setEnabled(name, TRUE);
+	//TREE1.setCheckable(name, TRUE);
+
+	bit32 permissionSet = m_group.getPermissionSet();
+
+	//собственные биты разрешения
+	for(int j = skipDefaultPerms; j &lt;= dynlen(permissionDescriptions); j++)
+	{
+		if(permissionDescriptions[j] == &quot;&quot;) continue;
+		TREE1.appendItemNC(&quot;&quot;/*name*/, name + &quot;.&quot; + j, permissionDescriptions[j]);
+		TREE1.setCheckable(name + &quot;.&quot; + j, TRUE);
+	}
+
+	for(int j = skipDefaultPerms; j &lt;= dynlen(permissionDescriptions); j++)
+	{
+		if(permissionDescriptions[j] == &quot;&quot;) continue;
+		TREE1.setChecked(name + &quot;.&quot; + j, getBit(permissionSet, j-1));
+	}
+
+  //закоментил 03 02 2025, нужно чтобы бы ли только полномочия группы а не всех участков
+	//для участков
+// 	for (int i = 1; i &lt;= dynlen(areas); i++)
+// 	{
+// 		shared_ptr&lt;UserManagementArea&gt; area = areas[i];
+// 		string areaName = area.getFullName();
+// 		dyn_uint memberAreasIds = m_group.getAreaIds();
+// 		unsigned areaId = area.getId();
+// 		if(dynContains(memberAreasIds, areaId) &lt; 1)
+// 		{
+// 			m_group.addArea(area);
+// 		}
+// 		bit32 areaPermissionSet = m_group.getAreaPermissionBits(area);
+// 		TREE1.appendItemNC(&quot;&quot;, areaId, areaName);
+// 		TREE1.setEnabled(areaId, TRUE);
+// 		TREE1.setCheckable(areaId, TRUE);
+//
+// 		for(int j = 1; j &lt;= dynlen(permissionDescriptions); j++)
+// 		{
+// 			if(permissionDescriptions[j] == &quot;&quot;) continue;
+// 			TREE1.appendItemNC(areaId, areaId + &quot;.&quot; + j, permissionDescriptions[j]);
+// 			TREE1.setCheckable(areaId + &quot;.&quot; + j, TRUE);
+// 		}
+// 		for(int j = 1; j &lt;= dynlen(permissionDescriptions); j++)
+// 		{
+// 			if(permissionDescriptions[j] == &quot;&quot;) continue;
+// 			TREE1.setChecked(areaId + &quot;.&quot; + j, getBit(areaPermissionSet, j-1));
+// 		}
+// 	}
+}
+
+void updateAreas()
+{
+	dynClear(m_areas);
+	if(m_group == nullptr)
+	{
+		return;
+	}
+
+	dyn_uint areaIds = m_group.getAreaIds();
+
+	for(int i = 1; i &lt;= dynlen(areaIds); i++)
+	{
+		anytype area = m_um.getArea(areaIds[i]);
+		if(area != nullptr)
+		{
+			dynAppend(m_areas, area);
+		}
+	}
+}
+dyn_string getUserNames()
+{
+  dyn_string usernames;
+
+  for(int i = 1; i &lt;= dynlen(m_users); i++)
+  {
+    string name = m_users[i].getName();
+    dynAppend(usernames, name);
+  }
+
+  return usernames;
+}
+
+void SaveChanges()
+{
+	string newName, newFullName, newComment;
+	string oldName = m_group.getName();
+	string oldFullName = m_group.getFullName();
+	string oldComment = m_group.getComment();
+	getMultiValue(&quot;txtFld_group&quot;	,&quot;text&quot;	,newName
+				,&quot;txtFld_fullName&quot;	,&quot;text&quot;	,newFullName
+				,&quot;txtFld_comment&quot;	,&quot;text&quot;	,newComment
+				);
+
+	dyn_string dsPerm = TREE1.getCheckedItems();
+	bit32 permissionSet = m_group.getPermissionSet();
+	bit32 newPermGroup;
+
+	//права для группы
+	for(int i = 1; i &lt;= dynlen(dsPerm); i++)
+	{
+		if(patternMatch(groupName + &quot;.*&quot;, dsPerm[i]) || patternMatch(tempGroupNameForCreate + &quot;.*&quot;, dsPerm[i]))
+		{
+			dyn_string splitted_dot = strsplit(dsPerm[i], &quot;.&quot;);
+			int posTruePermGroup = splitted_dot[2];
+
+			setBit(newPermGroup, posTruePermGroup - 1, TRUE);
+		}
+		else
+		{		}
+	}
+  //для заполнения первых 5, неотображаемых прав
+  for(int i = 0; i &lt; 5; i++)
+  {
+    setBit(newPermGroup, i, TRUE);
+  }
+	if(permissionSet != newPermGroup)
+		m_group.setGroupPermission(newPermGroup);
+	///
+	//для зон
+	for (int i = 1; i &lt;= dynlen(areas); i++)
+	{
+		shared_ptr&lt;UserManagementArea&gt; area = areas[i];
+		bit32 permissionSetArea = m_group.getAreaPermissionBits(area);
+		bit32 newPermArea;
+		unsigned areaId = area.getId();
+		for(int j = 1; j &lt;= dynlen(dsPerm); j++)
+		{
+			dyn_string splitted_dot = strsplit(dsPerm[j], &quot;.&quot;);
+			int posTruePermArea = splitted_dot[2];
+			if(areaId == splitted_dot[1])
+			{
+				setBit(newPermArea, posTruePermArea - 1, TRUE);
+
+			}
+		}
+		m_group.setAreaPermissionBits(area, newPermArea);
+	}
+// 	if(newName != oldName)
+// 	{
+// 		m_group.setName(newName);
+// 	}
+	if(newFullName != oldFullName)
+		m_group.setFullName(newFullName);
+	if(newComment != oldComment)
+		m_group.setComment(newComment);
+	dyn_anytype m_groups = m_um.getAllGroups();
+	m_um.saveChanges();
+}
+int CreateNewGroup()
+{
+	string newGroupName = txtFld_group.text();
+	string newFullNameGroup = txtFld_fullName.text();
+	string newCommentGroup = txtFld_comment.text();
+	dyn_string ds;
+	dyn_float df;
+	dyn_string existingGroupName;
+	dyn_anytype groups = m_um.getAllGroups();
+	for(int i = 1; i &lt;= dynlen(groups); i++)
+	{
+		if(newGroupName == groups[i].getName())
+			return -1;
+	}
+	m_group.setName(newGroupName);
+	if(newGroupName == &quot;&quot; || strpos(newGroupName, &quot; &quot;) &gt;= 0)
+	{
+		ChildPanelOnCentralModalReturn(&quot;vision/MessageWarning&quot;,
+			getCatStr(&quot;para&quot;, &quot;warning&quot;),
+			makeDynString(getCatStr(&quot;userMan&quot;, &quot;cannotadd&quot;) + getCatStr(&quot;userMan&quot;, &quot;badgroupname&quot;)),
+			df, ds
+			);
+		return isCreateGroupOk;
+    }
+    string errStr;
+	if(!UserManagementHooks::checkGroupName(newGroupName, errStr))
+	{
+		ChildPanelOnCentralModalReturn(&quot;vision/MessageWarning&quot;,
+			getCatStr(&quot;para&quot;, &quot;warning&quot;),
+			makeDynString(errStr),
+			df, ds);
+		return isCreateGroupOk;
+	}
+	dyn_string errorList;
+	unsigned groupId;
+	if(m_group.getError() != -1)
+	{
+		m_group.setFullName(newFullNameGroup);
+		m_group.setComment(newCommentGroup);
+		m_um.addGroup(m_group);
+		if(m_um.saveChangesError(errorList))
+		{
+			groupId = m_group.getId();
+		}
+	}
+	if (groupId &lt; 0)
+	{
+		ChildPanelOnCentralModalReturn(&quot;vision/MessageWarning&quot;,
+			getCatStr(&quot;para&quot;, &quot;warning&quot;),
+			makeDynString(getCatStr(&quot;userMan&quot;, &quot;cannotadd&quot;) + &quot;\n&quot; + strjoin(errorList, &quot;\n&quot;)),
+			df, ds);
+		return isCreateGroupOk;
+    }
+	return 0;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.windowFlags(&quot;CustomizeWindowHint | WindowTitleHint&quot;);
+
+	m_um = UserManagement::getInstance();
+	if(groupName != &quot;&quot;)
+	{
+		txtFld_group.enabled(FALSE);
+		umChangedSelectedGroup();
+	}
+	else
+	{
+		m_group = new UserManagementGroup(tempGroupNameForCreate);
+		FillPermissions();
+	}
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="PRIMITIVE_TEXT1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">0</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">20 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">100 -1</prop>
+    <prop name="maximumSize">100 -1</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.928611030356754 0 0 1.28 -31.57222060713508 -3.600000000000001</prop>
+    <prop name="Location">20 20</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Группа</prop>
+     <prop name="en_US.utf8">Группа</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT2" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">7 58.14</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">100 -1</prop>
+    <prop name="maximumSize">100 -1</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">7 58.14</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Полное имя</prop>
+     <prop name="en_US.utf8">Полное имя</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="txtFld_group" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">121.2877735785512 13.14</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="maximumSize">300 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="MinimumExpanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">121.2877735785512 8.140000000000001</prop>
+    <prop name="Size">280 26</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+  </shape>
+  <shape Name="txtFld_fullName" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">121.2877735785512 48.63999999999999</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="maximumSize">300 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="MinimumExpanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">121.2877735785512 44.14</prop>
+    <prop name="Size">280 26</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT3" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">5 97.17499999999998</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">100 -1</prop>
+    <prop name="maximumSize">100 -1</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">5 97.17499999999998</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Описание</prop>
+     <prop name="en_US.utf8">Описание</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="txtFld_comment" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">121.1211069118845 87.56999999999999</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="maximumSize">300 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="MinimumExpanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">121.1211069118845 83.06999999999999</prop>
+    <prop name="Size">280 26</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+  </shape>
+  <shape Name="TREE1" shapeType="TREE" layerId="0">
+   <properties>
+    <prop name="serialId">6</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">413 7.999999999999972</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">413 7.999999999999972</prop>
+    <prop name="Size">281 385</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+	TREE1.addColumn(&quot;Полномочия&quot;);
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="tbl_users" shapeType="TABLE" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type">UP_tablePlain</prop>
+    <prop name="RefPoint">5 131.9999999999999</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="maximumSize">400 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="MinimumExpanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">5 131.9999999999999</prop>
+    <prop name="Size">394 261</prop>
+    <prop name="ShowColumnHeader">True</prop>
+    <prop name="ShowRowHeader">False</prop>
+    <prop name="SortOnClick">True</prop>
+    <prop name="RowHeight">20</prop>
+    <prop name="RowHeaderWidth">0</prop>
+    <prop name="GridType">Cross</prop>
+    <prop name="VScrollBarMode">Auto</prop>
+    <prop name="HScrollBarMode">Auto</prop>
+    <prop name="Column">
+     <prop name="Name">users</prop>
+     <prop name="Width">200</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Пользователи</prop>
+      <prop name="en_US.utf8">#1</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.columnStretchable(0, true);
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="btn_cancel" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">8</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">597 404</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">8</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">100 30</prop>
+    <prop name="maximumSize">100 30</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">596.9999999999998 404</prop>
+    <prop name="Size">100 25</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Отмена</prop>
+     <prop name="en_US.utf8">Отмена</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+	PanelOffReturn(makeDynFloat(), makeDynString());
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="btn_ok" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">9</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">487 404</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">100 30</prop>
+    <prop name="maximumSize">100 30</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">486.9999999999998 404</prop>
+    <prop name="Size">100 25</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Ок</prop>
+     <prop name="en_US.utf8">Ок</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  dyn_anytype da;
+  da[1]  = myModuleName();
+  da[2]  = myPanelName();
+  dyn_string ds;
+  dyn_float df;
+
+  if (isEvConnOpen())
+  {
+    if (groupName != &quot;&quot;)
+    {
+      SaveChanges();
+      PanelOffReturn(makeDynFloat(), makeDynString(&quot;Update&quot;));
+    }
+    else
+    {
+      int err = CreateNewGroup();
+
+      if (err == 0)
+      {
+        SaveChanges();
+        m_group = nullptr;
+        m_group = m_um.getGroupByName(txtFld_group.text());
+        SaveChanges();
+        PanelOffReturn(makeDynFloat(), makeDynString(&quot;Update&quot;));
+
+      }
+
+      if (err == -1)
+      {
+        ChildPanelOnCentralModalReturn(&quot;vision/MessageWarning&quot;,
+                                       getCatStr(&quot;para&quot;, &quot;warning&quot;),
+                                       makeDynString(&quot;Такое имя группы уже есть&quot;),
+                                       df, ds);
+      }
+    }
+  }
+  else
+    panelOff(da);
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="SPACER1" shapeType="SPACER" layerId="0">
+   <properties>
+    <prop name="serialId">11</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">230 405</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">10</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="TransparentForMouse">True</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Ignored" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Location">230 405</prop>
+    <prop name="Size">167 26</prop>
+    <prop name="Orientation">horizontal</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="6" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="1" name="shapeSerial">9</prop>
+    <prop idx="2" name="shapeSerial">8</prop>
+    <prop idx="0" name="shapeSerial">11</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="4" Name="LAYOUT_GROUP2" serial="1">
+   <properties>
+    <prop idx="0" name="shapeSerial">0</prop>
+    <prop idx="1" name="shapeSerial">2</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="4" Name="LAYOUT_GROUP3" serial="2">
+   <properties>
+    <prop idx="0" name="shapeSerial">1</prop>
+    <prop idx="1" name="shapeSerial">3</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="4" Name="LAYOUT_GROUP4" serial="3">
+   <properties>
+    <prop idx="0" name="shapeSerial">4</prop>
+    <prop idx="1" name="shapeSerial">5</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="5" Name="LAYOUT_GROUP5" serial="4">
+   <properties>
+    <prop idx="3" name="shapeSerial">7</prop>
+    <prop idx="2" name="groupSerial">3</prop>
+    <prop idx="1" name="groupSerial">2</prop>
+    <prop idx="0" name="groupSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="6" Name="LAYOUT_GROUP6" serial="5">
+   <properties>
+    <prop idx="1" name="shapeSerial">6</prop>
+    <prop idx="0" name="groupSerial">4</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP7" serial="6">
+   <properties>
+    <prop idx="1" name="groupSerial">0</prop>
+    <prop idx="0" name="groupSerial">5</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

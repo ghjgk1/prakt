@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1072 135</prop>
+  <prop name="BackColor">ACH_textBackCol</prop>
+  <prop name="RefPoint">9.999999999999893 19.28902655421501</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">120</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">3</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">3</prop>
+  <prop name="layoutBottomMargin">3</prop>
+  <prop name="layoutSpacing">0</prop>
+  <prop name="sizePolicy">
+   <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+  </prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;classes/MS__Messager&quot;
+shared_ptr &lt;MS_Messager&gt; messager;
+bool blinkState = false;
+
+// Заглушка для invokeMethod из MS__MessagerConnector
+public void setAlarmsCount(int count) { }
+
+// Публичный метод для смены DP из MessagesList (вызов через invokeMethod &quot;setNewDp&quot;)
+public void setNewDp(string dp, bool withTime, string extra)
+{
+  DebugFTN(&quot;MS_LOG&quot;, &quot;>>> setNewDp ВЫЗВАН: dp=&quot; + dp + &quot; withTime=&quot; + withTime);
+  if (dp == &quot;&quot;)
+  {
+    DebugFTN(&quot;MS_LOG&quot;, &quot;WARN setNewDp: получен пустой dp — обновление отменено&quot;);
+    return;
+  }
+  if (!patternMatch(&quot;**&quot;, dp))
+    dp += &quot;*&quot;;
+  DebugFTN(&quot;MS_LOG&quot;, &quot;setNewDp: создаю новый MS_Messager dp=&quot; + dp);
+  messager = new MS_Messager(dp, getShape(&quot;table_top&quot;));
+  DebugFTN(&quot;MS_LOG&quot;, &quot;setNewDp: MS_Messager создан&quot;);
+}
+
+// Мигание: переключает цвет неквитированных строк (статус &quot;Новый&quot;)
+void onBlinkTimer()
+{
+  blinkState = !blinkState;
+  shape tbl = getShape(&quot;table_top&quot;);
+  int rows;
+  getValue(&quot;table_top&quot;, &quot;lineCount&quot;, rows);
+  for (int r = 0; r &lt; rows; r++)
+  {
+    string statusVal;
+    getValue(&quot;table_top&quot;, &quot;cellValueRC&quot;, r, &quot;#8&quot;, statusVal);
+    if (statusVal == &quot;Новый&quot;)
+    {
+      string col = blinkState ? &quot;ASC_Red&quot; : &quot;{255,140,0}&quot;;
+      for (int c = 1; c &lt;= dynlen(MS_TABLE_CONF); c++)
+        setValue(&quot;table_top&quot;, &quot;cellBackColRC&quot;, r, &quot;#&quot; + c, col);
+    }
+  }
+}
+
+// Квитирование выбранной строки.
+void acknowledgeSelected()
+{
+  int row = -1;
+  getValue(&quot;table_top&quot;, &quot;currentLine&quot;, row);
+  if (row &lt; 0)
+  {
+    DebugTN(&quot;MS_main: строка не выбрана&quot;);
+    return;
+  }
+  string dpName;
+  getValue(&quot;table_top&quot;, &quot;cellValueRC&quot;, row, &quot;#11&quot;, dpName);
+  if (dpName == &quot;&quot;) return;
+  if (!patternMatch(&quot;*:*&quot;, dpName)) dpName = &quot;System1:&quot; + dpName;
+  DebugTN(&quot;MS_main: квитирую &quot; + dpName);
+  dpSetWait(dpName + &quot;:_alert_hdl.._ack&quot;, 2);
+  delay(0, 100);
+  messager.updateTable(getShape(&quot;table_top&quot;), &quot;noTime&quot;);
+}
+
+// Квитирование всех алармов.
+void acknowledgeAll()
+{
+  dyn_anytype dpNames;
+  getValue(&quot;table_top&quot;, &quot;getColumnN&quot;, 10, dpNames);
+  dyn_string dpsToAck;
+  dyn_int valsToAck;
+  for (int i = 1; i &lt;= dynlen(dpNames); i++)
+  {
+    string dpName = dpNames[i];
+    if (dpName == &quot;&quot;) continue;
+    if (!patternMatch(&quot;*:*&quot;, dpName)) dpName = &quot;System1:&quot; + dpName;
+    int actState = 0;
+    dpGet(dpName + &quot;:_alert_hdl.._act_state&quot;, actState);
+    if (actState == 1 || actState == 3)
+    {
+      dynAppend(dpsToAck, dpName + &quot;:_alert_hdl.._ack&quot;);
+      dynAppend(valsToAck, 2);
+    }
+  }
+  if (dynlen(dpsToAck) &gt; 0)
+  {
+    dpSet(dpsToAck, valsToAck);
+    DebugTN(&quot;MS_main: квитировано &quot; + dynlen(dpsToAck) + &quot; алармов&quot;);
+    delay(0, 100);
+    messager.updateTable(getShape(&quot;table_top&quot;), &quot;noTime&quot;);
+  }
+  else
+    DebugTN(&quot;MS_main: нет алармов для квитирования&quot;);
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  DebugFTN(&quot;MS_LOG&quot;, &quot;>>> MS_main Initialize START&quot;);
+
+  table_top.alternatingRowColors(makeDynString(&quot;ACH_textBackCol&quot;, &quot;ACH_textBackColAlt&quot;));
+
+  for (int i = 0; i &lt; dynlen(MS_TABLE_CONF); i++)
+  {
+    table_top.insertColumn(i);
+    table_top.columnHeader(i, MS_TABLE_CONF[i + 1]);
+  }
+
+  string dp = &quot;System1:*&quot;;
+  if (isDollarDefined(&quot;$dp&quot;) &amp;&amp; getDollarValue(&quot;$dp&quot;) != &quot;&quot;)
+  {
+    dp = getDollarValue(&quot;$dp&quot;);
+    if (!patternMatch(&quot;**&quot;, dp))
+      dp += &quot;*&quot;;
+    DebugFTN(&quot;MS_LOG&quot;, &quot;Initialize: $dp задан явно: &quot; + dp);
+  }
+  else
+  {
+    DebugFTN(&quot;MS_LOG&quot;, &quot;WARN Initialize: $dp не задан или пустой — используется System1:* (ВСЕ DP)&quot;);
+  }
+
+  DebugFTN(&quot;MS_LOG&quot;, &quot;Initialize: создаю MS_Messager dp=&quot; + dp);
+  messager = new MS_Messager(dp, getShape(&quot;table_top&quot;));
+  DebugFTN(&quot;MS_LOG&quot;, &quot;Initialize: MS_Messager создан, строк в таблице=&quot; + table_top.lineCount());
+
+  setValue(&quot;table_top&quot;, &quot;columnStretchable&quot;, 3, true
+           , &quot;tableMode&quot;, TABLE_SELECT_LINE
+           , &quot;selectByClick&quot;, TABLE_SELECT_LINE);
+
+  setValue(&quot;table_top&quot;, &quot;font&quot;, &quot;Arial,-1,13,5,50,0,0,0,0,0&quot;);
+
+  every(600, &quot;onBlinkTimer&quot;);
+
+  DebugFTN(&quot;MS_LOG&quot;, &quot;<<< MS_main Initialize END&quot;);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="table_top" shapeType="TABLE" layerId="0">
+   <properties>
+    <prop name="serialId">304</prop>
+    <prop name="Type">UP_ach</prop>
+    <prop name="RefPoint">11.63560533014129 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ACH_textBackCol</prop>
+    <prop name="TabOrder">40</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+     <prop name="de_AT.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">100 40</prop>
+    <prop name="maximumSize">-1 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Standard</prop>
+     <prop name="de_AT.utf8">Arial,-1,15,5,50,0,0,0,0,0,Standard</prop>
+    </prop>
+    <prop name="Location">10 10</prop>
+    <prop name="Size">1011 80</prop>
+    <prop name="DoubleClick">True</prop>
+    <prop name="ShowColumnHeader">True</prop>
+    <prop name="ShowRowHeader">False</prop>
+    <prop name="SortOnClick">True</prop>
+    <prop name="RowHeight">10</prop>
+    <prop name="RowHeaderWidth">30</prop>
+    <prop name="GridType">None</prop>
+    <prop name="VScrollBarMode">Auto</prop>
+    <prop name="HScrollBarMode">Auto</prop>
+    <prop name="Row">
+     <prop name="Name"></prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">#1</prop>
+      <prop name="en_US.utf8">#1</prop>
+      <prop name="de_AT.utf8">#1</prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="DoubleClicked"><![CDATA[main(mapping event)
+{
+  acknowledgeSelected();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="BTN_ACK" layerId="0" shapeType="PUSH_BUTTON">
+   <properties>
+    <prop name="serialId">310</prop>
+    <prop name="RefPoint">10 95</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">{0,120,215}</prop>
+    <prop name="TabOrder">41</prop>
+    <prop name="Location">10 95</prop>
+    <prop name="Size">200 28</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Квитировать выбранный</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event)
+{
+  acknowledgeSelected();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="BTN_ACK_ALL" layerId="0" shapeType="PUSH_BUTTON">
+   <properties>
+    <prop name="serialId">311</prop>
+    <prop name="RefPoint">220 95</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">{180,0,0}</prop>
+    <prop name="TabOrder">42</prop>
+    <prop name="Location">220 95</prop>
+    <prop name="Size">200 28</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Квитировать все</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужиၲный</prop>
+    </prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event)
+{
+  acknowledgeAll();
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

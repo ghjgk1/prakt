@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8">Trend_mainTrend</prop>
+   <prop name="en_US.utf8">Trend_mainTrend</prop>
+  </prop>
+  <prop name="Size">1506 273</prop>
+  <prop name="BackColor">ACH_trendBackCol</prop>
+  <prop name="RefPoint">110 175</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="KeepInMemory">False</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">10</prop>
+  <prop name="layoutRightMargin">10</prop>
+  <prop name="layoutTopMargin">10</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+  <prop name="sizePolicy">
+   <sizePolicy vertical="Preferred" horizontal="Fixed"/>
+  </prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;classes/Trend_curve&quot;
+#uses &quot;classes/Trend_board&quot;
+#uses &quot;classes/Trend_view&quot;
+#uses &quot;Trend_conf&quot;
+
+mapping menuIdToMethod = makeMapping(&quot;1&quot;, &quot;addTrend&quot;, &quot;2&quot;, &quot;deleteTrend&quot;, &quot;3&quot;, &quot;saveTrend&quot;, &quot;4&quot;, &quot;chooseDP&quot;, &quot;5&quot;, &quot;openSettings&quot;);
+
+string cns_id = &quot;0&quot;;
+string dpNavigation = &quot;&quot;;
+shared_ptr&lt;Trend_view&gt; view;
+bool isVisibleTree = FALSE;
+dyn_string areaSizesForAreaVisible, areaSizesForAreaVisibleTMP;
+time tBegin;
+time tEnd;
+
+public shared_ptr&lt;Trend_view&gt; GetTrendInstance()
+{
+  return view;
+}
+
+mapping GetShapesPanel()
+{
+  dyn_shape shapesPanel = self.shapes;
+  mapping mShapesPanel;
+  for (int i = 1; i &lt;= dynlen(shapesPanel); i++)
+  {
+    shape shp = shapesPanel[i];
+    mShapesPanel[shp.name()] = shp;
+  }
+  return mShapesPanel;
+}
+
+public void CheckTime()
+{
+  dte_endTime.styleSheet(&quot;&quot;);
+  dte_endTime.toolTipText(&quot;Дата до:&quot;);
+  dte_startTime.styleSheet(&quot;&quot;);
+  dte_startTime.toolTipText(&quot;Дата от:&quot;);
+
+  if (tBegin &gt; tEnd &amp;&amp; tEnd != 0)
+  {
+    dte_startTime.styleSheet(&quot;QDateTimeEdit{background-color: rgb(255, 134, 125);}&quot;);
+    dte_startTime.toolTipText(&quot;Ошибка! Дата начала не должна быть больше даты окончания.&quot;);
+    dte_endTime.styleSheet(&quot;QDateTimeEdit{background-color: rgb(255, 134, 125);}&quot;);
+    dte_endTime.toolTipText(&quot;Ошибка! Дата окончания не должна быть меньше даты начала.&quot;);
+  }
+}
+
+public void addTrend()
+{
+  dyn_float dreturnf;
+  dyn_string dreturns;
+  ChildPanelOnCentralReturn(&quot;SecondaryWindow/UP_questionInput.xml&quot;, &quot;Добавить новый график&quot;, makeDynString(
+                              &quot;$2:Ok&quot;
+                              , &quot;$1:Отмена&quot;
+                              , &quot;$text_question:Введите имя нового графика&quot;
+                              , &quot;$module:&quot; + myModuleName()
+                              , &quot;$panelRoot:&quot; + &quot;Добавить новый график&quot;)
+                            , dreturnf, dreturns);
+  if (dreturnf[1] == 2)
+  {
+    int err = view.AddTrendBoard(dreturns[1]);
+    if (err == -1)
+    {
+      dyn_float dreturnf1;
+      dyn_string dreturns1;
+      ChildPanelOnCentralReturn(&quot;SecondaryWindow/UP_question.xml&quot;, &quot;Ошибка&quot;, makeDynString(
+                                  &quot;$1:Ok&quot;
+                                  , &quot;$text_question:Ошибка, возможно такое имя уже есть&quot;)
+                                , dreturnf1, dreturns1);
+    }
+  }
+}
+
+public void deleteTrend()
+{
+  dyn_float dreturnf;
+  dyn_string dreturns;
+  string boardName;
+  getValue(&quot;cbox_trendNames&quot;, &quot;selectedText&quot;, boardName);
+  ChildPanelOnCentralReturn(&quot;SecondaryWindow/UP_question.xml&quot;, &quot;Удалить график&quot;, makeDynString(
+                              &quot;$2:Ok&quot;
+                              , &quot;$1:Отмена&quot;
+                              , &quot;$text_question:Удалить тренд &quot; + boardName + &quot;?&quot;
+                              , &quot;$module:&quot; + myModuleName()
+                              , &quot;$panelRoot:&quot; + &quot;Удалить график&quot;)
+                            , dreturnf, dreturns);
+  if (dreturnf[1] == 2)
+  {
+    view.DeleteTrendBoard(boardName);
+  }
+}
+
+public void saveTrend()
+{
+  dyn_float dreturnf;
+  dyn_string dreturns;
+  string boardName;
+  getValue(&quot;cbox_trendNames&quot;, &quot;selectedText&quot;, boardName);
+  ChildPanelOnCentralReturn(&quot;SecondaryWindow/UP_question.xml&quot;, &quot;Сохранить настройки тренда&quot;, makeDynString(
+                              &quot;$2:Ok&quot;
+                              , &quot;$1:Отмена&quot;
+                              , &quot;$text_question:Сохранить настройки тренда?&quot;
+                              , &quot;$module:&quot; + myModuleName()
+                              , &quot;$panelRoot:&quot; + &quot;Сохранить настройки тренда&quot;)
+                            , dreturnf, dreturns);
+  if (dreturnf[1] == 2)
+  {
+    view.SaveConfigTrend();
+  }
+}
+
+public void chooseDP()
+{
+  isVisibleTree = !isVisibleTree;
+  if (isVisibleTree)
+  {
+    dpTree.visible(TRUE);
+    btn_addArea.visible(TRUE);
+    btn_changeTree.visible(TRUE);
+  }
+  else
+  {
+    dpTree.visible(FALSE);
+    viewTree.visible(FALSE);
+    btn_addArea.visible(FALSE);
+    btn_changeTree.visible(FALSE);
+  }
+}
+
+public void openSettings()
+{
+  dyn_string dreturns;
+  dyn_float dreturnf;
+  dyn_string parameters = makeDynString(
+      makeMapping(&quot;$path&quot;, &quot;objects_parts/EditTrends.xml&quot;),
+      makeMapping(&quot;$width&quot;, 963),
+      makeMapping(&quot;$height&quot;, 648),
+      makeMapping(&quot;$windowTitle&quot;, &quot;Редактор конфигурации трендов&quot;),
+      makeMapping(&quot;$title&quot;, &quot;Редактор конфигурации трендов&quot;),
+      makeMapping(&quot;$cns_id&quot;, &quot;1&quot;),
+      makeMapping(&quot;$module&quot;, myModuleName()),
+      makeMapping(&quot;$panelRoot&quot;, myPanelName())
+  );
+  ChildPanelOn(&quot;objects_parts/EditTrends.xml&quot;, &quot;Редактор конфигурации трендов&quot;, parameters, 0, 50);
+  if (dynlen(dreturnf) &gt; 0 &amp;&amp; dreturnf[1] == 1)
+  {
+    view.SetConfigTrend(dreturns[1]);
+  }
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (isDollarDefined(&quot;$dp&quot;))
+    dpNavigation = $dp;
+
+  if (isDollarDefined(&quot;$id&quot;))
+    cns_id = $id;
+
+  view = new Trend_view(GetShapesPanel(), cns_id, myPanelName(), dpNavigation);
+  mapping configTrend = view.GetConfigTrend();
+  areaSizesForAreaVisible = configTrend[&quot;areaSizes&quot;];
+
+  if (isDollarDefined(&quot;$startTime&quot;) &amp;&amp; isDollarDefined(&quot;$endTime&quot;))
+  {
+    cbox_typeView.selectedText(&quot;Исторические&quot;);
+    dte_startTime.dateTime($startTime);
+    dte_endTime.dateTime($endTime);
+    view.ChangeTypeView(&quot;Исторические&quot;);
+    view.ChangeIntervalTrend();
+  }
+
+  setFont(&quot;Arial,-1,21,5,50,0,0,0,0,0,Обычный&quot;);
+
+  shpTrend.timeInterval(60 * 30);
+  shpTrend.trendUnzoom();
+  shpTrend.gotoNow();
+}
+
+void setFont(string font)
+{
+  shpTrend.defaultFont(font);
+  shpTrend.legendFont(font);
+  shpTrend.scaleFont(font);
+  shpTrend.font(font);
+}
+]]></script>
+ </events>
+ <shapes>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- DP-дерево (CNS): видно при isVisibleTree = true           -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <shape Name="viewTree" shapeType="TREE" layerId="0">
+   <properties>
+    <prop name="serialId">141</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">77</prop>
+    <prop name="minimumSize">350 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Preferred"/>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">1100 152</prop>
+    <prop name="Size">280 762</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  shape cnsTree = getShape(&quot;viewTree&quot;);
+  int columnsNum;
+  getValue(cnsTree, &quot;columns&quot;, columnsNum);
+  if (columnsNum &lt;= 0) cnsTree.addColumn(&quot;Список&quot;);
+  cnsTree.headerHidden(true);
+  cnsTree.acceptDrops(true);
+  cnsTree.clear();
+  Cns_Dp_CreateTree(cnsTree, cns_id, &quot;&quot;, TRUE);
+}
+
+void Cns_Dp_CreateTree(shape shpTree, string node, string parentNode, bool displayDps = FALSE)
+{
+  langString node_descr;
+  if (cns_isView(node))
+  {
+    dyn_string nodes_child;
+    cnsGetTrees(node, nodes_child);
+    cnsGetViewDisplayNames(node, node_descr);
+    shpTree.appendItemNC(parentNode, node, (string)node_descr);
+    shpTree.setText(node, 1, &quot;VIEW&quot;);
+    shpTree.setIcon(node, 0, &quot;plant.png&quot;);
+    for (int i = 1; i &lt;= dynlen(nodes_child); i++)
+      Cns_Dp_CreateTree(shpTree, nodes_child[i], node, TRUE);
+  }
+  else if (cns_isTree(node) || cns_isNode(node))
+  {
+    string nodeType = cns_isTree(node) ? &quot;TREE&quot; : &quot;NODE&quot;;
+    dyn_string nodes_child;
+    cnsGetChildren(node, nodes_child);
+    cnsGetDisplayNames(node, node_descr);
+    shpTree.appendItemNC(parentNode, node, (string)node_descr);
+    shpTree.setText(node, 1, nodeType);
+    shpTree.setDragEnabled(node, TRUE);
+    for (int i = 1; i &lt;= dynlen(nodes_child); i++)
+      Cns_Dp_CreateTree(shpTree, nodes_child[i], node, TRUE);
+
+    if (cns_isNode(node) &amp;&amp; displayDps)
+    {
+      string dp;
+      cnsGetId(node, dp);
+      if (dp.isEmpty()) return;
+      dyn_string child_dps = dpNames(dp + &quot;**&quot;);
+      for (int i = 1; i &lt;= dynlen(child_dps); i++)
+      {
+        dp = child_dps[i];
+        dyn_string child_dpes = dpNames(dp + &quot;.**&quot;);
+        if (i == 1) dp = node;
+        else
+        {
+          string dpDescr = dpGetDescription(dp + &quot;.&quot;, -1);
+          shpTree.appendItemNC(node, dp, dpDescr);
+        }
+        for (int j = 2; j &lt;= dynlen(child_dpes); j++)
+        {
+          string dpe   = child_dpes[j];
+          string descr = dpGetDescription(dpe, -1);
+          shpTree.appendItemNC(this.itemExists(dp) ? dp : node, dpe, descr);
+          shpTree.setDragEnabled(dpe, TRUE);
+        }
+        if (!TREND_INTERCONNECT_DP_TREE_ENABLE) return;
+      }
+    }
+  }
+}
+]]></script>
+    <script name="DragStart" isEscaped="1"><![CDATA[main(int keys, string id)
+{
+  if (dpExists(id) &amp;&amp; dpElementType(id) != DPEL_STRUCT)
+  {
+    int dpAttType = dpAttributeType(id + &quot;:_original.._value&quot;);
+    if (dynContains(TREND_ATTRTYPE_FORTREND, dpAttType) &gt; 0)
+      dragStart(id);
+  }
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- Основной шейп тренда                                      -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <shape Name="shpTrend" shapeType="TREND" layerId="0">
+   <properties>
+    <prop name="serialId">63</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">37</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Expanding"/>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">50 99</prop>
+    <prop name="Size">1009 820</prop>
+    <prop name="TimeTrend">True</prop>
+    <prop name="Logarithmic">False</prop>
+    <prop name="ShowToolBox">False</prop>
+    <prop name="ShowLegend">True</prop>
+    <prop name="Vertical">False</prop>
+    <prop name="ShowGrid">False</prop>
+    <prop name="ShowBackgroundGrid">True</prop>
+    <prop name="TimeRange">7200</prop>
+    <prop name="ScrollPercent">90</prop>
+    <prop name="LegendFont">
+     <prop name="ru_RU.utf8">Arial,-1,21,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="ScaleFont">
+     <prop name="ru_RU.utf8">Arial,-1,21,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="DefaultFont">
+     <prop name="ru_RU.utf8">Arial,-1,21,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="TrendArea">
+     <prop name="TimeScaleOneLine">True</prop>
+     <prop name="TimeScale">
+      <prop name="Format1">%H:%M:%S</prop>
+      <prop name="Format2">%x</prop>
+      <prop name="AutoFormat">True</prop>
+      <prop name="Visible">True</prop>
+      <prop name="Position">Bottom</prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  shpTrend.timeFormat(0, false, &quot;%X&quot;, &quot;%x&quot;);
+}
+]]></script>
+    <script name="CurvesScaled" isEscaped="1"><![CDATA[main(dyn_string curves)
+{
+  if (TREND_DRAW_BY_CALCULATION)
+  {
+    if (TREND_CURVE_SCALED)
+      for (int i = 1; i &lt;= dynlen(curves); i++)
+        setValue(this, &quot;curveAutoscale&quot;, curves[i], false);
+    TREND_CURVE_SCALED = true;
+  }
+}
+]]></script>
+    <script name="TimeScroll" isEscaped="1"><![CDATA[main(time start, time span, int area)
+{
+  int count;
+  while (view == nullptr &amp;&amp; count &lt; 10) { delay(0, 100); count++; }
+  if (view != nullptr)
+  {
+    view.NotifyTimeIntervalChanged(start, span);
+    if (TREND_DRAW_BY_CALCULATION)
+    {
+      view.TrendLoad(true);
+      view.RefreshTrendByCalculation();
+      view.TrendLoad(false);
+    }
+  }
+}
+]]></script>
+    <script name="DragDrop" isEscaped="1"><![CDATA[main(string information, int dragType, int area)
+{
+  // Для конвейеров dpNavigation = имя конвейера (или пусто при свободном выборе)
+  string dpNav = $dp;
+  if (dpNav != &quot;&quot;)
+  {
+    string dpName = dpSubStr(dpNav, DPSUB_SYS_DP);
+    strreplace(information, dpName, TREND_MASK_DPE);
+  }
+  view.AddNewCurveNonConfig(information, area);
+}
+]]></script>
+    <script name="RightMousePressed" isEscaped="1"><![CDATA[main(mapping event)
+{
+  string curCurve = this.currentCurve;
+  view.OpenPopup(curCurve);
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- DP-дерево стандартное                                     -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <shape Name="dpTree" shapeType="DP_TREE" layerId="0">
+   <properties>
+    <prop name="serialId">76</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">40</prop>
+    <prop name="minimumSize">350 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Preferred"/>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,21,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">1388 152</prop>
+    <prop name="Size">255 767</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.lastNode(&quot;LAST_NODE_ELEMENT&quot;);
+  // Фильтруем дерево по точкам конвейеров если задан dp
+  string dpNav = $dp;
+  if (dpNav != &quot;&quot; &amp;&amp; TREND_IS_FILTERED_DPTREE)
+    setValue(this, &quot;dpFilter&quot;, dpNav + &quot;.**&quot;);
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- Тулбар: кнопки 1:1 и Сейчас                              -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <shape Name="PUSH_BUTTON4" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">372</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">119</prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">-33 -25</prop>
+    <prop name="Size">42 63</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">1:1</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  shpTrend.trendUnzoom();
+  shpTrend.timeInterval(60 * 30);
+}
+]]></script>
+   </events>
+  </shape>
+
+  <shape Name="PUSH_BUTTON5" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">373</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">120</prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">26 -25</prop>
+    <prop name="Size">60 62</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Сейчас</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  shpTrend.gotoNow();
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- Выбор графика -->
+  <shape Name="cbox_trendNames" shapeType="COMBO_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">98</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">55</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8">Выбор тренда</prop>
+    </prop>
+    <prop name="minimumSize">175 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">72 -18</prop>
+    <prop name="Size">220 31</prop>
+    <prop name="Listitems"/>
+    <prop name="Editable">False</prop>
+   </properties>
+   <events>
+    <script name="Changed" isEscaped="1"><![CDATA[main()
+{
+  view.DisplayTrend();
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- Тип отображения: Оперативные / Исторические -->
+  <shape Name="cbox_typeView" shapeType="COMBO_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">134</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">73</prop>
+    <prop name="minimumSize">175 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">290 -22</prop>
+    <prop name="Size">141 31</prop>
+    <prop name="Listitems">
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Оперативные</prop>
+      </prop>
+      <prop name="Select">True</prop>
+     </prop>
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Исторические</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+    </prop>
+    <prop name="Editable">False</prop>
+   </properties>
+   <events>
+    <script name="Changed" isEscaped="1"><![CDATA[main()
+{
+  string selectedText;
+  getValue(this, &quot;selectedText&quot;, selectedText);
+  view.ChangeTypeView(selectedText);
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- Дата от -->
+  <shape Name="dte_startTime" shapeType="GENERIC" layerId="0">
+   <properties>
+    <prop name="serialId">89</prop>
+    <prop name="Enable">False</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">47</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8">Дата от:</prop>
+    </prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">200 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">501 -13</prop>
+    <prop name="Size">131 30</prop>
+    <prop name="ObjectType">DateTimeEdit.ewo</prop>
+    <extended>
+     <prop type="BOOL" name="calendarPopup">True</prop>
+     <prop type="BOOL" name="accelerated">True</prop>
+     <prop type="BOOL" name="frame">False</prop>
+     <script name="dateTimeChanged" isEscaped="1"><![CDATA[dateTimeChanged(time t)
+{
+  tBegin = t;
+  CheckTime();
+}
+]]></script>
+    </extended>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.dateTime(getCurrentTime() - 7 * 60 * 60);
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- Дата до -->
+  <shape Name="dte_endTime" shapeType="GENERIC" layerId="0">
+   <properties>
+    <prop name="serialId">90</prop>
+    <prop name="Enable">False</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">48</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8">Дата до:</prop>
+    </prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">200 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">624 -10</prop>
+    <prop name="Size">131 31</prop>
+    <prop name="ObjectType">DateTimeEdit.ewo</prop>
+    <extended>
+     <prop type="BOOL" name="calendarPopup">True</prop>
+     <script name="dateTimeChanged" isEscaped="1"><![CDATA[dateTimeChanged(time t)
+{
+  tEnd = t;
+  CheckTime();
+}
+]]></script>
+    </extended>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.dateTime(getCurrentTime());
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- Кнопка Обновить -->
+  <shape Name="btn_timeRange" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">354</prop>
+    <prop name="Enable">False</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">115</prop>
+    <prop name="minimumSize">125 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">986 -9</prop>
+    <prop name="Size">121 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Обновить</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  TREND_LOAD.start();
+  view.ChangeIntervalTrend();
+  TREND_LOAD.stop();
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- Кнопка Печать -->
+  <shape Name="PUSH_BUTTON3" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">356</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">117</prop>
+    <prop name="minimumSize">100 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">1146 -22</prop>
+    <prop name="Size">121 31</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Печать</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[#uses &quot;UP_main&quot;
+main(mapping event)
+{
+  UP_PrintPanel(myModuleName(), myPanelName());
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- Кнопка настроек (каскадное меню) -->
+  <shape Name="SETTINGS" shapeType="CASCADE_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">352</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">113</prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">1310 -30</prop>
+    <prop name="Size">121 30</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Настройки</prop>
+    </prop>
+    <prop name="PopupMenu">
+     <prop name="PopupItem">
+      <prop name="PopupItemId">1</prop>
+      <prop name="Text"><prop name="ru_RU.utf8">Добавить</prop></prop>
+     </prop>
+     <prop name="PopupItem">
+      <prop name="PopupItemId">2</prop>
+      <prop name="Text"><prop name="ru_RU.utf8">Удалить</prop></prop>
+     </prop>
+     <prop name="PopupItem">
+      <prop name="PopupItemId">3</prop>
+      <prop name="Text"><prop name="ru_RU.utf8">Сохранить</prop></prop>
+     </prop>
+     <prop name="PopupItem">
+      <prop name="PopupItemId">4</prop>
+      <prop name="Text"><prop name="ru_RU.utf8">Выбор тегов</prop></prop>
+     </prop>
+     <prop name="PopupItem">
+      <prop name="PopupItemId">5</prop>
+      <prop name="Text"><prop name="ru_RU.utf8">Редактор</prop></prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(string id)
+{
+  invokeMethod(self, menuIdToMethod[id]);
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- Кнопка добавить область -->
+  <shape Name="btn_addArea" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">139</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">76</prop>
+    <prop name="ToolTipText"><prop name="ru_RU.utf8">Добавить область</prop></prop>
+    <prop name="minimumSize">30 30</prop>
+    <prop name="maximumSize">30 30</prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="Location">1396 70</prop>
+    <prop name="Size">146 26</prop>
+    <prop name="BorderStyle">Styled</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  dyn_int sizes;
+  getValue(&quot;shpTrend&quot;, &quot;areaSizes&quot;, sizes);
+  view.TrendBoard.AddNeededAreas(dynlen(sizes));
+  getValue(&quot;shpTrend&quot;, &quot;areaSizes&quot;, sizes);
+  sizes[dynlen(sizes)] = sizes[1];
+  setValue(&quot;shpTrend&quot;, &quot;areaSizes&quot;, sizes);
+  view.TrendBoard.AddAreaNames();
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- Кнопка переключения дерева CNS / DP -->
+  <shape Name="btn_changeTree" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">145</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">81</prop>
+    <prop name="ToolTipText"><prop name="ru_RU.utf8">Дерево DP</prop></prop>
+    <prop name="minimumSize">30 30</prop>
+    <prop name="maximumSize">30 30</prop>
+    <prop name="IsToggle">True</prop>
+    <prop name="Location">1228 70</prop>
+    <prop name="Size">61 26</prop>
+    <prop name="BorderStyle">Styled</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  bool isDpTreeVisible;
+  getValue(&quot;dpTree&quot;, &quot;visible&quot;, isDpTreeVisible);
+  if (isDpTreeVisible)
+  {
+    dpTree.visible(FALSE);
+    viewTree.visible(TRUE);
+  }
+  else
+  {
+    dpTree.visible(TRUE);
+    viewTree.visible(FALSE);
+  }
+}
+]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.toggleState(1);
+}
+]]></script>
+   </events>
+  </shape>
+
+  <!-- Индикатор загрузки -->
+  <shape Name="TREND_LOAD" shapeType="GENERIC" layerId="0">
+   <properties>
+    <prop name="serialId">392</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">122</prop>
+    <prop name="minimumSize">70 70</prop>
+    <prop name="maximumSize">70 70</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Minimum" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignCenter</prop>
+    <prop name="Location">597 286</prop>
+    <prop name="Size">69 69</prop>
+    <prop name="ObjectType">AttentionEffect.ewo</prop>
+    <extended>
+     <prop type="ENUM" name="effectType">2</prop>
+     <prop type="COLOR" name="color1">{235,102,8}</prop>
+    </extended>
+   </properties>
+  </shape>
+
+ </shapes>
+</panel>

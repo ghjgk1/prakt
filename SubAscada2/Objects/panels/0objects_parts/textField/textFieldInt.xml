@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">299 72</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property color StateColor0
+#property color StateColor1
+#property color StateColor2
+#property color StateColor3
+#property color StateColor4
+#property color StateColor5
+#property color StateColor6
+#property color StateColor7
+#property color StateColor8
+#property color StateColor9
+#property color StateColor10
+#property string DescState0
+#property string DescState1
+#property string DescState2
+#property string DescState3
+#property string DescState4
+#property string DescState5
+#property string DescState6
+#property string DescState7
+#property string DescState8
+#property string DescState9
+#property string DescState10
+#property font pointSize
+string stateColor0 = &quot;ASC_Gray&quot;,
+       stateColor1 = &quot;ASC_Gray&quot;,
+       stateColor2 = &quot;ASC_Gray&quot;,
+       stateColor3 = &quot;ASC_Gray&quot;,
+       stateColor4 = &quot;ASC_Gray&quot;,
+       stateColor5 = &quot;ASC_Gray&quot;,
+       stateColor6 = &quot;ASC_Gray&quot;,
+       stateColor7 = &quot;ASC_Gray&quot;,
+       stateColor8 = &quot;ASC_Gray&quot;,
+       stateColor9 = &quot;ASC_Gray&quot;,
+       stateColor10 = &quot;ASC_Gray&quot;,
+       desc0,
+       desc1,
+       desc2,
+       desc3,
+       desc4,
+       desc5,
+       desc6,
+       desc7,
+       desc8,
+       desc9,
+       desc10;
+
+#property bool InvertVisibility
+bool invertVisibility;
+
+dyn_mapping statesToColorAndDesc;
+
+#property bool Border
+
+public void setBorder(bool isThereBorder)
+{
+  BORDER.foreCol = isThereBorder ? &quot;Black&quot; : &quot;_Transparent&quot;;
+}
+
+public bool getBorder()
+{
+  return BORDER.foreCol = &quot;Black&quot;;
+}
+
+public void setInvertVisibility(bool value)
+{
+  invertVisibility = value;
+}
+
+public bool getInvertVisibility()
+{
+  return invertVisibility;
+}
+
+public setPointSize(string s)
+{
+  txt_int.font = s;
+}
+public string getPointSize()
+{
+  return txt_int.font;
+}
+
+public void setStateColor0(string color)
+{
+  stateColor0 = color;
+}
+
+public void setStateColor1(string color)
+{
+  stateColor1 = color;
+}
+
+public void setStateColor2(string color)
+{
+  stateColor2 = color;
+}
+
+public void setStateColor3(string color)
+{
+  stateColor3 = color;
+}
+
+public void setStateColor4(string color)
+{
+  stateColor4 = color;
+}
+
+public void setStateColor5(string color)
+{
+  stateColor5 = color;
+}
+
+public void setStateColor6(string color)
+{
+  stateColor6 = color;
+}
+
+public void setStateColor7(string color)
+{
+  stateColor7 = color;
+}
+
+public void setStateColor8(string color)
+{
+  stateColor8 = color;
+}
+
+public void setStateColor9(string color)
+{
+  stateColor9 = color;
+}
+
+public void setStateColor10(string color)
+{
+  stateColor10 = color;
+}
+
+public void setDescState0(string desc)
+{
+  desc0 = desc;
+}
+
+public void setDescState1(string desc)
+{
+  desc1 = desc;
+}
+
+public void setDescState2(string desc)
+{
+  desc2 = desc;
+}
+
+public void setDescState3(string desc)
+{
+  desc3 = desc;
+}
+
+public void setDescState4(string desc)
+{
+  desc4 = desc;
+}
+
+public void setDescState5(string desc)
+{
+  desc5 = desc;
+}
+
+public void setDescState6(string desc)
+{
+  desc6 = desc;
+}
+
+public void setDescState7(string desc)
+{
+  desc7 = desc;
+}
+
+public void setDescState8(string desc)
+{
+  desc8 = desc;
+}
+
+public void setDescState9(string desc)
+{
+  desc9 = desc;
+}
+
+public void setDescState10(string desc)
+{
+  desc10 = desc;
+}
+
+public string getStateColor0()
+{
+  return stateColor0;
+}
+
+public string getStateColor1()
+{
+  return stateColor1;
+}
+
+public string getStateColor2()
+{
+  return stateColor2;
+}
+
+public string getStateColor3()
+{
+  return stateColor3;
+}
+
+public string getStateColor4()
+{
+  return stateColor4;
+}
+
+public string getStateColor5()
+{
+  return stateColor5;
+}
+
+public string getStateColor6()
+{
+  return stateColor6;
+}
+
+public string getStateColor7()
+{
+  return stateColor7;
+}
+
+public string getStateColor8()
+{
+  return stateColor8;
+}
+
+public string getStateColor9()
+{
+  return stateColor9;
+}
+
+public string getStateColor10()
+{
+  return stateColor10;
+}
+
+public string getDescState0()
+{
+  return desc0;
+}
+
+public string getDescState1()
+{
+  return desc1;
+}
+
+public string getDescState2()
+{
+  return desc2;
+}
+
+public string getDescState3()
+{
+  return desc3;
+}
+
+public string getDescState4()
+{
+  return desc4;
+}
+
+public string getDescState5()
+{
+  return desc5;
+}
+
+public string getDescState6()
+{
+  return desc6;
+}
+
+public string getDescState7()
+{
+  return desc7;
+}
+
+public string getDescState8()
+{
+  return desc8;
+}
+
+public string getDescState9()
+{
+  return desc9;
+}
+
+public string getDescState10()
+{
+  return desc10;
+}
+
+string sysName = $sysName;
+string dpeTxt = $dpe;
+
+void txtInt(string dpe, int val)
+{
+  statesToColorAndDesc = makeDynMapping(
+                           makeMapping(&quot;COLOR&quot;, stateColor0, &quot;DESC&quot;, desc0),
+                           makeMapping(&quot;COLOR&quot;, stateColor1, &quot;DESC&quot;, desc1),
+                           makeMapping(&quot;COLOR&quot;, stateColor2, &quot;DESC&quot;, desc2),
+                           makeMapping(&quot;COLOR&quot;, stateColor3, &quot;DESC&quot;, desc3),
+                           makeMapping(&quot;COLOR&quot;, stateColor4, &quot;DESC&quot;, desc4),
+                           makeMapping(&quot;COLOR&quot;, stateColor5, &quot;DESC&quot;, desc5),
+                           makeMapping(&quot;COLOR&quot;, stateColor6, &quot;DESC&quot;, desc6),
+                           makeMapping(&quot;COLOR&quot;, stateColor7, &quot;DESC&quot;, desc7),
+                           makeMapping(&quot;COLOR&quot;, stateColor8, &quot;DESC&quot;, desc8),
+                           makeMapping(&quot;COLOR&quot;, stateColor9, &quot;DESC&quot;, desc9),
+                           makeMapping(&quot;COLOR&quot;, stateColor10, &quot;DESC&quot;, desc10));
+
+  string tTip = dpGetDescription(dpe);
+
+
+
+  if (val &lt; dynlen(statesToColorAndDesc))
+  {
+    mapping stateToColorAndDesc = statesToColorAndDesc.at(val);
+    string description = stateToColorAndDesc[&quot;DESC&quot;];
+    string backCol = stateToColorAndDesc[&quot;COLOR&quot;];
+    string foreCol = stateToColorAndDesc[&quot;COLOR&quot;] + &quot;_Font&quot; == &quot;_Font&quot; ? &quot;Black&quot; : stateToColorAndDesc[&quot;COLOR&quot;] + &quot;_Font&quot;;
+    setValue(&quot;txt_int&quot;, &quot;text&quot;, description, &quot;backCol&quot;, backCol, &quot;foreCol&quot;, foreCol, &quot;toolTipText&quot;, tTip);
+  }
+  else setValue(&quot;txt_int&quot;, &quot;text&quot;, &quot;Cостояние не определено&quot;, &quot;backCol&quot;, &quot;STD_device_not_existing&quot;, &quot;toolTipText&quot;, &quot;Cостояние не определено&quot;);
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+
+  if (checkDpExist(dpeTxt))
+    dpConnect(&quot;txtInt&quot;, dpeTxt);
+
+  if (isDollarDefined(&quot;$_dpeVisibility&quot;) &amp;&amp; $_dpeVisibility != &quot;&quot;)
+  {
+    string dpeVisibility = $sysName + $_dpeVisibility;
+
+    if (dpExists(dpeVisibility))
+      dpConnect(&quot;setVisibility&quot;, dpeVisibility);
+    else
+    {
+      DebugTN(&quot;OutputField - dp_visibility not exist&quot;, dpeVisibility);
+    }
+  }
+}
+
+void setVisibility(string dpName, bool visible)
+{
+  BORDER.visible = invertVisibility ^ visible;
+  txt_int.visible = invertVisibility ^ visible;
+}
+
+private bool checkDpExist(string &amp;dpCheck)
+{
+  bool res = FALSE;
+
+  if (dpCheck == &quot;&quot;)
+    return res;
+
+  if (sysName != &quot;&quot;)
+    dpCheck = sysName + dpCheck;
+
+  res = dpExists(dpCheck);
+  return res;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="BORDER" shapeType="RECTANGLE" layerId="4">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">2 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.007067137809187 0 0 1.058823529411765 -1.998586572438199 -3.014705882352956</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">282.8 51.25</prop>
+    <prop name="Size">-283.8 -52.25</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="txt_int" shapeType="PRIMITIVE_TEXT" layerId="4">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">60 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ASC_Gray</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.4 0 0 0.625 -84 -31.25</prop>
+    <prop name="Location">60 50</prop>
+    <prop name="Size">201 81</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">DescState0</prop>
+     <prop name="en_US.utf8">DescState0</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">91 91</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">127.6278095701936</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property string ToolTip
+
+public void setToolTip(string toolTip)
+{
+  RECTANGLE1.toolTipText = toolTip;
+}
+
+public string getToolTip()
+{
+  return RECTANGLE1.toolTipText;
+}
+
+void handleClick()
+{
+  ChildPanelOnRelativ(&quot;FlyOut/FlyOutWithButtonStatus.xml&quot;, $_panelName, makeDynString(&quot;$title:&quot; + $title, &quot;$sysName:&quot; + $sysName, &quot;$dpeCmd:&quot; + $dpeCmd, &quot;$dpeStatus:&quot; + $dpeStatus, &quot;$buttonDesc:&quot; + $buttonDesc, &quot;$moduleRoot:&quot; + myModuleName(), &quot;$width:&quot; + $width, &quot;$height:&quot; + $height), $offsetX, $offsetY);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE1" shapeType="RECTANGLE" layerId="3">
+   <properties>
+    <prop name="serialId">19</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 30</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">17</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -39.5 -29.5</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">40 30</prop>
+    <prop name="Size">91 91</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  handleClick();
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

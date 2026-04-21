@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">480 400</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[const int INIT_Y = 110;
+
+int x = 25;
+int y = INIT_Y;
+int dy = 30;
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+
+  dyn_mapping faults = makeDynMapping(makeMapping(&quot;DPE&quot;, &quot;wr&quot;, &quot;FALSE_COLOR&quot;, &quot;ASC_Gray&quot;, &quot;TRUE_COLOR&quot;, &quot;ASC_Yellow&quot;, &quot;TEXT&quot;, &quot;Недостоверное измерение диаметра&quot;),
+                                      makeMapping(&quot;DPE&quot;, &quot;err&quot;, &quot;FALSE_COLOR&quot;, &quot;ASC_Gray&quot;, &quot;TRUE_COLOR&quot;, &quot;ASC_Red&quot;, &quot;TEXT&quot;, &quot;Неисправность датчика&quot;));
+
+
+  dyn_mapping presets = makeDynMapping(
+                          makeMapping(&quot;DPE&quot;, &quot;HH&quot;, &quot;FALSE_COLOR&quot;, &quot;ASC_Gray&quot;, &quot;TRUE_COLOR&quot;, &quot;ASC_Red&quot;, &quot;TEXT&quot;, &quot;Аварийно высокое&quot;),
+                          makeMapping(&quot;DPE&quot;, &quot;H&quot;, &quot;FALSE_COLOR&quot;, &quot;ASC_Gray&quot;, &quot;TRUE_COLOR&quot;, &quot;ASC_Yellow&quot;, &quot;TEXT&quot;, &quot;Высокое&quot;),
+                          makeMapping(&quot;DPE&quot;, &quot;L&quot;, &quot;FALSE_COLOR&quot;, &quot;ASC_Gray&quot;, &quot;TRUE_COLOR&quot;, &quot;ASC_Yellow&quot;, &quot;TEXT&quot;, &quot;Низкое&quot;),
+                          makeMapping(&quot;DPE&quot;, &quot;LL&quot;, &quot;FALSE_COLOR&quot;, &quot;ASC_Gray&quot;, &quot;TRUE_COLOR&quot;, &quot;ASC_Red&quot;, &quot;TEXT&quot;, &quot;Аварийно низкое&quot;));
+
+  placeTextsWithStatus(faults);
+  y += y == INIT_Y ? 0 : dy;
+  placeTextsWithStatus(presets);
+}
+
+void placeTextsWithStatus(dyn_mapping views)
+{
+  for (int i = 0; i &lt; dynlen(views); i++)
+  {
+    mapping view = views.at(i);
+    string dpe = $dpe + &quot;.&quot; + view[&quot;DPE&quot;];
+
+    if (!dpExists(dpe))
+      continue;
+
+    string currentShapeName = &quot;TEXT_WITH_STATUS&quot; + i;
+    addSymbol(myModuleName(), myPanelName(), &quot;Status/StatusWithText&quot;, currentShapeName, makeDynString(&quot;$dpe:&quot; + dpe, &quot;$sysName:&quot; + $sysName), x, y);
+    shape statusWithText = getShape(currentShapeName);
+    statusWithText.setText(view[&quot;TEXT&quot;]);
+    statusWithText.setColorFalse(view[&quot;FALSE_COLOR&quot;]);
+    statusWithText.setColorTrue(view[&quot;TRUE_COLOR&quot;]);
+    statusWithText.getColorTrue();
+    y += dy;
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="PRIMITIVE_TEXT1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">12</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">20.24999999999997 19.125</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">8</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">20.24999999999997 19.125</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Regular</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Значение параметра</prop>
+     <prop name="en_US.utf8">Text&#xd;</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.text = &quot;Значение параметра, &quot; + dpGetUnit($sysName + $dpe + &quot;.value&quot;);
+}]]></script>
+   </events>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">Fields/OutputField.xml</prop>
+    <prop name="Location">249 4</prop>
+    <prop name="Geometry">2.293107285610467 0 0 1.208333333333333 -269.3382608103203 7.995295698924721</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe + ".value"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="FONT" name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,27,5,75,0,0,0,0,0,Полужирный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

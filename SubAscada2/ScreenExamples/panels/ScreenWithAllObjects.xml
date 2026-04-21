@@ -1,0 +1,818 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1920 815</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">10 10</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <shapes>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">AreaClickable/AreaClickable.xml</prop>
+    <prop name="Location">10 10</prop>
+    <prop name="Geometry">1 0 0 0.2684563758389262 0 7.315436241610738</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="ENUM" name="triangle">4</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2" referenceId="1">
+   <properties>
+    <prop name="FileName">BarChart/HorizontalBarChart.xml</prop>
+    <prop name="Location">9.830606699201383 71</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeReference</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeActual</prop>
+      <prop name="Value">$dpeActual</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF3" referenceId="2">
+   <properties>
+    <prop name="FileName">BarChart/VerticalBarChart.xml</prop>
+    <prop name="Location">6.225293921916631 221.1785714285714</prop>
+    <prop name="Geometry">1 0 0 1 3.188620453270671 0</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeReference</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeActual</prop>
+      <prop name="Value">Fm.b</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">System1:</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF4" referenceId="3">
+   <properties>
+    <prop name="FileName">Button/CloseWindowButton.xml</prop>
+    <prop name="Location">20 580</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF5" referenceId="4">
+   <properties>
+    <prop name="FileName">Button/CommandButton.xml</prop>
+    <prop name="Location">126 581.0501900639531</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeEnabled</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeCmd</prop>
+      <prop name="Value">$dpeCmd</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF6" referenceId="5">
+   <properties>
+    <prop name="FileName">Button/ContentWindowButton.xml</prop>
+    <prop name="Location">20 618</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$height</prop>
+      <prop name="Value">$height</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$path</prop>
+      <prop name="Value">$path</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$width</prop>
+      <prop name="Value">$width</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF7" referenceId="6">
+   <properties>
+    <prop name="FileName">Button/GoToAnotherScreen.xml</prop>
+    <prop name="Location">20 660</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$screenId</prop>
+      <prop name="Value">$screenId</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF9" referenceId="7">
+   <properties>
+    <prop name="FileName">Button/InterlocksButton.xml</prop>
+    <prop name="Location">18.10952380952372 701</prop>
+    <prop name="TabOrder">8</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_flyoutWidth</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF11" referenceId="8">
+   <properties>
+    <prop name="FileName">Button/RecipeToolButton.xml</prop>
+    <prop name="Location">21.00000000000001 741</prop>
+    <prop name="TabOrder">10</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$recipeType</prop>
+      <prop name="Value">$recipeType</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF12" referenceId="9">
+   <properties>
+    <prop name="FileName">Button/StatusButton.xml</prop>
+    <prop name="Location">21.5 775</prop>
+    <prop name="TabOrder">11</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeEnabled</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeCmd</prop>
+      <prop name="Value">$dpeCmd</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeStatus</prop>
+      <prop name="Value">$dpeStatus</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF13" referenceId="10">
+   <properties>
+    <prop name="FileName">Checkbox/Checkbox.xml</prop>
+    <prop name="Location">421 40.5</prop>
+    <prop name="Geometry">1 0 0 1 -55.12500000000006 -29.5</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeEnabled</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF14" referenceId="11">
+   <properties>
+    <prop name="FileName">Checkbox/CheckboxWithText.xml</prop>
+    <prop name="Location">386.5 79</prop>
+    <prop name="Geometry">1 0 0 1 -20.62500000000006 -38.5</prop>
+    <prop name="TabOrder">13</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF15" referenceId="12">
+   <properties>
+    <prop name="FileName">ComboBox/ComboBoxAndValues.xml</prop>
+    <prop name="Location">368.3749999999999 82.80000000000109</prop>
+    <prop name="TabOrder">14</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF16" referenceId="13">
+   <properties>
+    <prop name="FileName">ComboBox/RecipesComboBox.xml</prop>
+    <prop name="Location">501 85.70000000000164</prop>
+    <prop name="TabOrder">15</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$recipeType</prop>
+      <prop name="Value">$recipeType</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF17" referenceId="14">
+   <properties>
+    <prop name="FileName">DrivesTable/TableColumn.xml</prop>
+    <prop name="Location">328.4556451612902 232.8436734144124</prop>
+    <prop name="Geometry">1 0 0 1 655.6244323022797 -229.2934833504596</prop>
+    <prop name="TabOrder">16</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF18" referenceId="15">
+   <properties>
+    <prop name="FileName">DrivesTable/TableParameters.xml</prop>
+    <prop name="Location">721.8029058870172 3.550190063952982</prop>
+    <prop name="TabOrder">17</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF19" referenceId="16">
+   <properties>
+    <prop name="FileName">ExitButton/CloseButton.xml</prop>
+    <prop name="Location">462 16</prop>
+    <prop name="TabOrder">18</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF20" referenceId="17">
+   <properties>
+    <prop name="FileName">Field/InputField.xml</prop>
+    <prop name="Location">295.7504882812499 255</prop>
+    <prop name="Geometry">1 0 0 1 63 -45.04999999999998</prop>
+    <prop name="TabOrder">19</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF22" referenceId="19">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">287.2749999999999 256</prop>
+    <prop name="TabOrder">21</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF23" referenceId="20">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">472.5806451612902 259.61</prop>
+    <prop name="TabOrder">22</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF24" referenceId="21">
+   <properties>
+    <prop name="FileName">ProcessObjects/Capsules.xml</prop>
+    <prop name="Location">319.7504882812498 351.0613248031577</prop>
+    <prop name="TabOrder">23</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF25" referenceId="22">
+   <properties>
+    <prop name="FileName">ProcessObjects/ContValve_Top.xml</prop>
+    <prop name="Location">401.875 351.268940063953</prop>
+    <prop name="TabOrder">24</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF26" referenceId="23">
+   <properties>
+    <prop name="FileName">ProcessObjects/Cooler_Hor.xml</prop>
+    <prop name="Location">391.6874999999998 396.2522733972868</prop>
+    <prop name="TabOrder">25</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF27" referenceId="24">
+   <properties>
+    <prop name="FileName">ProcessObjects/DigMsrFilter.xml</prop>
+    <prop name="Location">450.8754882812499 353.393940063953</prop>
+    <prop name="TabOrder">26</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF28" referenceId="25">
+   <properties>
+    <prop name="FileName">ProcessObjects/ElectricAirHeater.xml</prop>
+    <prop name="Location">468.0004882812499 416.0647733972863</prop>
+    <prop name="TabOrder">27</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF29" referenceId="26">
+   <properties>
+    <prop name="FileName">ProcessObjects/Flag.xml</prop>
+    <prop name="Location">514.375 354.5022733972868</prop>
+    <prop name="TabOrder">28</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF30" referenceId="27">
+   <properties>
+    <prop name="FileName">ProcessObjects/Heating.xml</prop>
+    <prop name="Location">508.5806451612902 407.8772733972863</prop>
+    <prop name="TabOrder">29</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF31" referenceId="28">
+   <properties>
+    <prop name="FileName">ProcessObjects/Pump.xml</prop>
+    <prop name="Location">558.0806451612902 352.456440063953</prop>
+    <prop name="TabOrder">30</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF32" referenceId="29">
+   <properties>
+    <prop name="FileName">ProcessObjects/ShutOffValve.xml</prop>
+    <prop name="Location">564.3306451612902 402.8772733972864</prop>
+    <prop name="TabOrder">31</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF33" referenceId="30">
+   <properties>
+    <prop name="FileName">ProcessObjects/Grounding.xml</prop>
+    <prop name="Location">575.5806451612902 325.956440063953</prop>
+    <prop name="TabOrder">32</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF34" referenceId="31">
+   <properties>
+    <prop name="FileName">QF/QF.xml</prop>
+    <prop name="Location">309.7504882812499 407.5</prop>
+    <prop name="TabOrder">33</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeOn</prop>
+      <prop name="Value">$dpeOn</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeTrip</prop>
+      <prop name="Value">$dpeTrip</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF35" referenceId="32">
+   <properties>
+    <prop name="FileName">RadioButton/RadioButton.xml</prop>
+    <prop name="Location">576.0806451612902 140.5</prop>
+    <prop name="TabOrder">34</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeState</prop>
+      <prop name="Value">$dpeState</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF37" referenceId="34">
+   <properties>
+    <prop name="FileName">Status/StatusSquare.xml</prop>
+    <prop name="Location">299.9504882812499 527.0714285714287</prop>
+    <prop name="TabOrder">36</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF38" referenceId="35">
+   <properties>
+    <prop name="FileName">Status/StatusSquareLetter.xml</prop>
+    <prop name="Location">343.5083333333333 496.204761904762</prop>
+    <prop name="TabOrder">37</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVIsibility</prop>
+      <prop name="Value">$_dpeVIsibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF36" referenceId="33">
+   <properties>
+    <prop name="FileName">Status/StatusRound.xml</prop>
+    <prop name="Location">304.9504882812499 498</prop>
+    <prop name="TabOrder">35</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVisibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF39" referenceId="36">
+   <properties>
+    <prop name="FileName">Status/StatusWithText.xml</prop>
+    <prop name="Location">340.5083333333333 537.9057142857146</prop>
+    <prop name="TabOrder">38</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF40" referenceId="37">
+   <properties>
+    <prop name="FileName">TextBanner/TextBanner.xml</prop>
+    <prop name="Location">577.7504882812501 711.204761904762</prop>
+    <prop name="TabOrder">39</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF21" referenceId="18">
+   <properties>
+    <prop name="FileName">Field/OutputField.xml</prop>
+    <prop name="Location">466.5806451612903 213.0611111111112</prop>
+    <prop name="TabOrder">20</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF41" referenceId="38">
+   <properties>
+    <prop name="FileName">InvalidBitIcon/InvalidBitIcon.xml</prop>
+    <prop name="Location">338.5083333333333 705.5</prop>
+    <prop name="TabOrder">40</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF42" referenceId="39">
+   <properties>
+    <prop name="FileName">RectifierData/RectifierData.xml</prop>
+    <prop name="Location">1129 6.65000000000164</prop>
+    <prop name="TabOrder">41</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF44" referenceId="40">
+   <properties>
+    <prop name="FileName">RecipeTable/RecipeTable.xml</prop>
+    <prop name="Location">1373 16.70000000000164</prop>
+    <prop name="TabOrder">43</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF45" referenceId="41">
+   <properties>
+    <prop name="FileName">ModeIcon/ModeIcon.xml</prop>
+    <prop name="Location">325.9504882812499 748.1764705882354</prop>
+    <prop name="TabOrder">44</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF46" referenceId="42">
+   <properties>
+    <prop name="FileName">ModeIcon/ModeSelection.xml</prop>
+    <prop name="Location">390.3127441406248 733.3529411764707</prop>
+    <prop name="Geometry">1 0 0 1 -28.80441080729145 16.64705882352928</prop>
+    <prop name="TabOrder">45</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeAuto</prop>
+      <prop name="Value">$dpeAuto</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeManual</prop>
+      <prop name="Value">$dpeManual</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF47" referenceId="43">
+   <properties>
+    <prop name="FileName">DrivesWithSecondaryWindow/MotorWithSW.xml</prop>
+    <prop name="Location">210 100</prop>
+    <prop name="Geometry">1 0 0 1 216.5806451612903 632.1764705882354</prop>
+    <prop name="TabOrder">46</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">C21_BR10_MOTOR</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$title</prop>
+      <prop name="Value">"Кантователь №1 BZ10"</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF48" referenceId="44">
+   <properties>
+    <prop name="FileName">DrivesWithSecondaryWindow/FanWithSW.xml</prop>
+    <prop name="Location">104 90</prop>
+    <prop name="Geometry">1 0 0 1 413.2627092690894 670.1764705882354</prop>
+    <prop name="TabOrder">46</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">M75_02_FAN</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$title</prop>
+      <prop name="Value">"Вентилятор воздуха горения M75.02"</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF50" referenceId="45">
+   <properties>
+    <prop name="FileName">DrivesWithSecondaryWindow/AnalogSensorWithSW.xml</prop>
+    <prop name="Location">64 175.3333333333333</prop>
+    <prop name="Geometry">1 0 0 1 358.5806451612902 501.6666666666667</prop>
+    <prop name="TabOrder">47</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetX</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_offsetY</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">TE77_03_ANALOG_SENSOR</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">System1:</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$title</prop>
+      <prop name="Value">"Дымовые газы. Температура TE77.03"</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Unit">°C</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF51" referenceId="46">
+   <properties>
+    <prop name="FileName">Value/NumberValue.xml</prop>
+    <prop name="Location">485.3750000000001 522.6557142857145</prop>
+    <prop name="TabOrder">48</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

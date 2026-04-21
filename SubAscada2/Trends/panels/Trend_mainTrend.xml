@@ -1,0 +1,1542 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8">Trend_mainTrend</prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1506 273</prop>
+  <prop name="BackColor">ACH_trendBackCol</prop>
+  <prop name="RefPoint">110 175</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="KeepInMemory">False</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">10</prop>
+  <prop name="layoutRightMargin">10</prop>
+  <prop name="layoutTopMargin">10</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+  <prop name="sizePolicy">
+   <sizePolicy vertical="Preferred" horizontal="Fixed"/>
+  </prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;classes/Trend_curve&quot;
+#uses &quot;classes/Trend_board&quot;
+#uses &quot;classes/Trend_view&quot;
+#uses &quot;Trend_conf&quot;
+#uses &quot;TrendsList&quot;
+
+mapping menuIdToMethod = makeMapping(&quot;1&quot;, &quot;addTrend&quot;, &quot;2&quot;, &quot;deleteTrend&quot;, &quot;3&quot;, &quot;saveTrend&quot;, &quot;4&quot;, &quot;chooseDP&quot;, &quot;5&quot;, &quot;openSettings&quot;);
+
+string cns_id = &quot;0&quot;;
+string dpNavigation = &quot;&quot;;
+shared_ptr&lt;Trend_view&gt; view;
+bool isVisibleTree = FALSE;
+int profileId = 1;
+dyn_string areaSizesForAreaVisible, areaSizesForAreaVisibleTMP;
+string lastAreaVisibleOrder = &quot;11&quot;;
+time tBegin; //время, указанное в dte_startTime
+time tEnd; //время, указанное в dte_endTime
+//----------------------
+//для передачи объекта в панель конфигурации objects_parts\Trend_config.xml
+public shared_ptr&lt;Trend_view&gt; GetTrendInstance()
+{
+  return view;
+}
+mapping GetShapesPanel()
+{
+  dyn_shape shapesPanel = self.shapes;
+  mapping mShapesPanel;
+
+  for (int i = 1; i &lt;= dynlen(shapesPanel); i++)
+  {
+    shape shp = shapesPanel[i];
+    mShapesPanel[shp.name()] = shp;
+  }
+
+  return mShapesPanel;
+}
+
+//----------------------------------------------------------------------------------------
+/**
+@brief Добавление подсказок на шейп
+@details Согласно выбранному chekBox в модуле &quot;Безопасность&quot;, выполняет вывод на экран соответсвующих текстовых подсказок
+@author Кущенко А.А.
+@date 06.09.2023
+*/
+
+public void CheckTime()
+{
+  dte_endTime.styleSheet(&quot;&quot;);
+  dte_endTime.toolTipText(&quot;Дата до:&quot;);
+
+  dte_startTime.styleSheet(&quot;&quot;);
+  dte_startTime.toolTipText(&quot;Дата от:&quot;);
+
+  if (tBegin &gt; tEnd &amp;&amp; tEnd != 0)
+  {
+    dte_startTime.styleSheet(&quot;QDateTimeEdit{background-color: rgb(255, 134, 125);}&quot;);
+    dte_startTime.toolTipText(&quot;Ошибка! Дата начала не должна быть больше даты окончания.&quot;);
+    dte_endTime.styleSheet(&quot;QDateTimeEdit{background-color: rgb(255, 134, 125);}&quot;);
+    dte_endTime.toolTipText(&quot;Ошибка! Дата окончания не должна быть меньше даты начала.&quot;);
+  }
+}
+//----------------------------------------------------------------------------------------
+void setSecuritySettings(int id)
+{
+  // Безопасность не используется в Sklad
+}
+
+public void addTrend()
+{
+  dyn_float dreturnf;
+  dyn_string dreturns;
+  ChildPanelOnCentralReturn(&quot;SecondaryWindow/UP_questionInput.xml&quot;, &quot;Добавить новый график&quot;, makeDynString(
+                              &quot;$2:Ok&quot;
+                              , &quot;$1:Отмена&quot;
+                              , &quot;$text_question:Введите имя нового графика&quot;
+                              , &quot;$module:&quot; + myModuleName()
+                              , &quot;$moduleRoot:&quot; + $moduleRoot
+                              , &quot;$panelRoot:&quot; + &quot;Добавить новый график&quot;)
+                            , dreturnf, dreturns);
+
+  if (dreturnf[1] == 2)
+  {
+    int err = view.AddTrendBoard(dreturns[1]);
+
+    if (err == -1)
+    {
+      dyn_float dreturnf1;
+      dyn_string dreturns1;
+      ChildPanelOnCentralReturn(&quot;SecondaryWindow/UP_question.xml&quot;, &quot;Ошибка&quot;, makeDynString(
+                                  &quot;$1:Ok&quot;
+                                  , &quot;$text_question:Ошибка, возможно такое имя уже есть&quot;)
+                                , dreturnf1, dreturns1);
+    }
+  }
+}
+
+public void deleteTrend()
+{
+  dyn_float dreturnf;
+  dyn_string dreturns;
+  string boardName;
+  getValue(&quot;cbox_trendNames&quot;, &quot;selectedText&quot;, boardName);
+  ChildPanelOnCentralReturn(&quot;SecondaryWindow/UP_question.xml&quot;, &quot;Удалить график&quot;, makeDynString(
+                              &quot;$2:Ok&quot;
+                              , &quot;$1:Отмена&quot;
+                              , &quot;$text_question:Удалить тренд &quot; + boardName + &quot;?&quot;
+                              , &quot;$module:&quot; + myModuleName()
+                              , &quot;$moduleRoot:&quot; + $moduleRoot
+                              , &quot;$panelRoot:&quot; + &quot;Удалить график&quot;)
+                            , dreturnf, dreturns);
+
+  if (dreturnf[1] == 2)
+  {
+    view.DeleteTrendBoard(boardName);
+  }
+}
+
+public void saveTrend()
+{
+  dyn_float dreturnf;
+  dyn_string dreturns;
+  string boardName;
+  getValue(&quot;cbox_trendNames&quot;, &quot;selectedText&quot;, boardName);
+  ChildPanelOnCentralReturn(&quot;SecondaryWindow/UP_question.xml&quot;, &quot;Сохранить настройки тренда&quot;, makeDynString(
+                              &quot;$2:Ok&quot;
+                              , &quot;$1:Отмена&quot;
+                              , &quot;$text_question:Сохранить настройки тренда?&quot;
+                              , &quot;$module:&quot; + myModuleName()
+                              , &quot;$moduleRoot:&quot; + $moduleRoot
+                              , &quot;$panelRoot:&quot; + &quot;Сохранить настройки тренда&quot;)
+                            , dreturnf, dreturns);
+
+  if (dreturnf[1] == 2)
+  {
+    view.SaveConfigTrend();
+  }
+}
+
+public void chooseDP()
+{
+  isVisibleTree = !isVisibleTree;
+
+  if (isVisibleTree)
+  {
+    dpTree.visible(TRUE);
+    btn_addArea.visible(TRUE);
+    btn_changeTree.visible(TRUE);
+  }
+  else
+  {
+    dpTree.visible(FALSE);
+    viewTree.visible(FALSE);
+    btn_addArea.visible(FALSE);
+    btn_changeTree.visible(FALSE);
+  }
+}
+
+public void openSettings()
+{
+  dyn_string dreturns;
+  dyn_float dreturnf;
+
+  dyn_string parameters = makeDynString(
+      makeMapping(&quot;$path&quot;, &quot;objects_parts/EditTrends.xml&quot;),
+      makeMapping(&quot;$width&quot;, 963),
+      makeMapping(&quot;$height&quot;, 648),
+      makeMapping(&quot;$windowTitle&quot;, &quot;Редактор конфигурации трендов&quot;),
+      makeMapping(&quot;$title&quot;, &quot;Редактор конфигурации трендов&quot;),
+      makeMapping(&quot;$cns_id&quot;, &quot;1&quot;),
+      makeMapping(&quot;$module&quot;, myModuleName()),
+      makeMapping(&quot;$panelRoot&quot;, myPanelName())
+  );
+  ChildPanelOn(&quot;objects_parts/EditTrends.xml&quot;, &quot;Редактор конфигурации трендов&quot;, parameters, 0, 50);
+
+  if (dynlen(dreturnf) &gt; 0 &amp;&amp; dreturnf[1] == 1)
+  {
+    view.SetConfigTrend(dreturns[1]);
+  }
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (isDollarDefined(&quot;$dp&quot;))
+    dpNavigation = $dp;
+
+  if (isDollarDefined(&quot;$id&quot;))
+    cns_id = $id;
+
+  view = new Trend_view(GetShapesPanel(), cns_id, myPanelName(), dpNavigation);
+  mapping configTrend = view.GetConfigTrend();
+  areaSizesForAreaVisible = configTrend[&quot;areaSizes&quot;];
+
+  if (isDollarDefined(&quot;$startTime&quot;) &amp;&amp; isDollarDefined(&quot;$endTime&quot;))
+  {
+    cbox_typeView.selectedText(&quot;Исторические&quot;);
+    dte_startTime.dateTime($startTime);
+    dte_endTime.dateTime($endTime);
+    view.ChangeTypeView(&quot;Исторические&quot;);
+    view.ChangeIntervalTrend();
+  }
+
+  string dpUserSettings = &quot;_usr_&quot; + getUserName() + &quot;_Theme.Content&quot;;
+  setSecuritySettings(1);
+
+  if (isDollarDefined(&quot;$screen&quot;))
+  {
+    if ($screen == &quot;drive&quot;)
+    {
+      hideButtons();
+      setFont(&quot;Arial,-1,25,5,50,0,0,0,0,0&quot;);
+    }
+  }
+  else
+    setFont(&quot;Arial,-1,21,5,50,0,0,0,0,0&quot;);
+
+  shpTrend.timeInterval(60 * 30);
+  shpTrend.trendUnzoom();
+  shpTrend.gotoNow();
+
+}
+
+void setFont(string font)
+{
+  shpTrend.defaultFont(font);
+  shpTrend.legendFont(font);
+  shpTrend.scaleFont(font);
+  shpTrend.font(font);
+}
+
+private void hideButtons()
+{
+  dyn_string buttons = makeDynString(&quot;cbox_trendNames&quot;, &quot;cbox_typeView&quot;, &quot;dte_startTime&quot;, &quot;dte_endTime&quot;, &quot;PRIMITIVE_TEXT1&quot;, &quot;txtFld_matNo&quot;, &quot;PUSH_BUTTON1&quot;, &quot;PUSH_BUTTON3&quot;, &quot;SETTINGS&quot;,
+                                     &quot;PANEL_REF2&quot;, &quot;PANEL_REF3&quot;, &quot;PANEL_REF4&quot;, &quot;PANEL_REF7&quot;, &quot;PANEL_REF8&quot;, &quot;PANEL_REF10&quot;, &quot;btn_timeRange&quot;);
+
+  for (int i = 0; i &lt; dynlen(buttons); i++)
+    setValue(buttons.at(i), &quot;visible&quot;, false);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="viewTree" shapeType="TREE" layerId="0">
+   <properties>
+    <prop name="serialId">141</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1100 152.5776245699016</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">77</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">350 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">1100 152</prop>
+    <prop name="Size">280 762</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  shape cnsTree = getShape(&quot;viewTree&quot;);
+  int columnsNum;
+  getValue(cnsTree, &quot;columns&quot;, columnsNum);
+
+  if (columnsNum &lt;= 0)
+    cnsTree.addColumn(&quot;Список&quot;);
+
+  cnsTree.headerHidden(true);
+  cnsTree.acceptDrops(true);
+  cnsTree.clear();
+
+  // Строим дерево из TRENDS (TrendsList.ctl) — без CNS
+  for (int i = 1; i &lt;= dynlen(TRENDS); i++)
+  {
+    string id       = TRENDS[i][&quot;ID&quot;];
+    string parentId = TRENDS[i][&quot;PARENT_ID&quot;];
+    string name     = TRENDS[i][&quot;NAME&quot;];
+
+    if (id == &quot;0&quot;) continue; // Пропускаем служебный узел &quot;Свободный выбор&quot;
+
+    cnsTree.appendItemNC(parentId, id, name);
+
+    if (parentId == &quot;&quot;)
+      cnsTree.setIcon(id, 0, &quot;plant.png&quot;);
+
+    cnsTree.setDragEnabled(id, TRUE);
+  }
+
+  // Разворачиваем корневые узлы
+  for (int i = 1; i &lt;= dynlen(TRENDS); i++)
+  {
+    if (TRENDS[i][&quot;PARENT_ID&quot;] == &quot;&quot; &amp;&amp; TRENDS[i][&quot;ID&quot;] != &quot;0&quot;)
+      cnsTree.setExpanded(TRENDS[i][&quot;ID&quot;], TRUE);
+  }
+}
+]]></script>
+    <script name="DragStart" isEscaped="1"><![CDATA[main(int keys, string id)
+{
+  if (dpExists(id) &amp;&amp; dpElementType(id) != DPEL_STRUCT)
+  {
+    int dpAttType = dpAttributeType(id + &quot;:_original.._value&quot;);
+
+    if (dynContains(DM_ATTRTYPE_FORTREND, dpAttType) &gt; 0)
+    {
+      dragStart(id);
+    }
+  }
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="shpTrend" shapeType="TREND" layerId="0">
+   <properties>
+    <prop name="serialId">63</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">49.54189615842552 99.09872159090952</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">37</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">49.54189615842552 99.09872159090952</prop>
+    <prop name="Size">1009 820</prop>
+    <prop name="TimeTrend">True</prop>
+    <prop name="Logarithmic">False</prop>
+    <prop name="ShowToolBox">False</prop>
+    <prop name="ShowLegend">True</prop>
+    <prop name="Vertical">False</prop>
+    <prop name="ShowGrid">False</prop>
+    <prop name="ShowBackgroundGrid">True</prop>
+    <prop name="TimeRange">7200</prop>
+    <prop name="ScrollPercent">90</prop>
+    <prop name="LegendFont">
+     <prop name="ru_RU.utf8">MS Shell Dlg 2,-1,21,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="ScaleFont">
+     <prop name="ru_RU.utf8">MS Shell Dlg 2,-1,21,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="DefaultFont">
+     <prop name="ru_RU.utf8">MS Shell Dlg 2,-1,21,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="TrendArea">
+     <prop name="PixmapFile"></prop>
+     <prop name="TimeScaleOneLine">True</prop>
+     <prop name="TimeScale">
+      <prop name="Format1">%H:%M:%S</prop>
+      <prop name="Format2">%x</prop>
+      <prop name="AutoFormat">True</prop>
+      <prop name="Visible">True</prop>
+      <prop name="Position">Bottom</prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="CurvesScaled" isEscaped="1"><![CDATA[main(dyn_string curves)
+{
+  if (TREND_DRAW_BY_CALCULATION)
+  {
+    if (TREND_CURVE_SCALED)
+      for (int i = 1; i &lt;= dynlen(curves); i++)
+        setValue(this, &quot;curveAutoscale&quot;, curves[i], false);
+
+    TREND_CURVE_SCALED = true;
+  }
+}]]></script>
+    <script name="TimeScroll" isEscaped="1"><![CDATA[main(time start, time span, int area)
+{
+  int count;
+
+  while (view == nullptr &amp;&amp; count &lt; 10)
+  {
+    delay(0, 100);
+    count++;
+  }
+
+  if (view != nullptr)
+  {
+    view.NotifyTimeIntervalChanged(start, span);
+
+    if (TREND_DRAW_BY_CALCULATION)
+    {
+      view.TrendLoad(true);
+      view.RefreshTrendByCalculation();
+      view.TrendLoad(false);
+    }
+  }
+
+}
+]]></script>
+    <script name="CurveLegendClicked" isEscaped="1"><![CDATA[main(string curve)
+{
+  dyn_int sizes = areaSizesForAreaVisible;
+  dyn_string names;
+  bool on;
+  mapping configTrend = view.GetConfigTrend();
+  int areaSizeGeneral = 0;
+
+  if (dynlen(dynPatternMatch(&quot;0&quot;, (dyn_string)configTrend[&quot;areaSizes&quot;])) == 0)
+    areaSizesForAreaVisible = configTrend[&quot;areaSizes&quot;];
+
+
+  dyn_string dpsName;
+  getValue(this, &quot;curveNames&quot;, dynlen(sizes) - 1, dpsName);
+
+  getLastAreaVisibleOrder(dpsName);
+
+  for (int i = 1; i &lt;= dynlen(sizes); i++)
+  {
+    getValue(this, &quot;curveNames&quot;, i - 1, names);
+
+    for (int j = 1; j &lt;= dynlen(names); j++)
+    {
+      getValue(this, &quot;curveVisible&quot;, names[j], on);
+
+      if (on)
+      {
+        sizes[i] = areaSizesForAreaVisible[i];
+        areaSizeGeneral += sizes[i];
+        break;
+      }
+      else
+        sizes[i] = i == dynlen(sizes) ? (areaSizeGeneral / 9) : 0;
+    }
+
+    setValue(this, &quot;areaSizes&quot;, sizes);
+  }
+}
+
+/**
+@brief Обработка последней зоны в трендах
+@details Обеспечивает отображение линейки на трендах при скрытии всех трендов последней зоны
+@author Целищева А.В.
+@date 18.06.2025
+*/
+void getLastAreaVisibleOrder(dyn_string dpsName)
+{
+  dyn_bool states;
+
+  for (int i = 1; i &lt;= dynlen(dpsName); i++)
+  {
+    getValue(this, &quot;curveVisible&quot;, dpsName[i], states);
+  }
+
+  mixed state = (int)states.contains(TRUE);
+
+  lastAreaVisibleOrder = (string)state + (string)lastAreaVisibleOrder[0];
+
+  if (lastAreaVisibleOrder == &quot;01&quot;)
+    areaSizesForAreaVisibleTMP = areaSizesForAreaVisible;
+  else if (lastAreaVisibleOrder == &quot;10&quot; || lastAreaVisibleOrder == &quot;00&quot;)
+    areaSizesForAreaVisible = areaSizesForAreaVisibleTMP;
+}
+]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  shpTrend.timeFormat(0, false, &quot;%X&quot;, &quot;%x&quot;);
+}
+]]></script>
+    <script name="DragDrop" isEscaped="1"><![CDATA[main(string information, int dragType, int area)
+{
+  // В Sklad нет CNS — берём DP из TRENDS по cns_id
+  string dp = &quot;&quot;;
+  for (int i = 1; i &lt;= dynlen(TRENDS); i++)
+  {
+    if (TRENDS[i][&quot;ID&quot;] == cns_id)
+    {
+      dp = TRENDS[i][&quot;DP&quot;];
+      break;
+    }
+  }
+
+  if (dp == &quot;&quot; &amp;&amp; isDollarDefined(&quot;$dp&quot;))
+    dp = $dp;
+
+  string dpNavigation = dpSubStr(dp, DPSUB_SYS_DP);
+  string dpDropTrend  = dpSubStr(information, DPSUB_SYS_DP);
+
+  if (dpNavigation == dpDropTrend)
+  {
+    string dpName = dpSubStr(information, DPSUB_SYS_DP);
+    strreplace(information, dpName, TREND_MASK_DPE);
+  }
+
+  view.AddNewCurveNonConfig(information, area);
+}
+]]></script>
+    <script name="RightMousePressed" isEscaped="1"><![CDATA[main(mapping event)
+{
+  string curCurve = this.currentCurve;
+  view.OpenPopup(curCurve);
+
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="dpTree" shapeType="DP_TREE" layerId="0">
+   <properties>
+    <prop name="serialId">76</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1388.090909090909 151.9999999999999</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">40</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">350 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,21,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">1388.090909090909 151.9999999999999</prop>
+    <prop name="Size">255 767</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.lastNode(&quot;LAST_NODE_ELEMENT&quot;);
+
+  // В Sklad нет CNS — находим DP из списка TRENDS по текущему cns_id
+  string dp = &quot;&quot;;
+  for (int i = 1; i &lt;= dynlen(TRENDS); i++)
+  {
+    if (TRENDS[i][&quot;ID&quot;] == cns_id)
+    {
+      dp = TRENDS[i][&quot;DP&quot;];
+      break;
+    }
+  }
+
+  if (dp != &quot;&quot; &amp;&amp; dpExists(dp) &amp;&amp; TREND_IS_FILTERED_DPTREE)
+    setValue(this, &quot;dpFilter&quot;, dp + &quot;.**&quot;);
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="dte_startTime" shapeType="GENERIC" layerId="0">
+   <properties>
+    <prop name="serialId">89</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">500.9458360254184 -9.601543450540149</prop>
+    <prop name="Enable">False</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">47</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8">Дата от:</prop>
+     <prop name="en_US.utf8">Дата от:</prop>
+    </prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">200 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">500.9458360254184 -13.47654345054015</prop>
+    <prop name="Size">131 30</prop>
+    <prop name="ObjectType">DateTimeEdit.ewo</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="styleSheet"></prop>
+     <prop type="BOOL" name="calendarPopup">True</prop>
+     <prop type="BOOL" name="accelerated">True</prop>
+     <prop type="ENUM" name="buttonSymbols">0</prop>
+     <prop type="BOOL" name="frame">False</prop>
+     <prop type="ENUM" name="contextMenuPolicy">2</prop>
+     <prop type="ENUM" name="inputMethodHints">1</prop>
+     <script name="dateTimeChanged" isEscaped="1"><![CDATA[//@note 06.09.2023 Кущенко А.А. - Добавлен вызов функции для отображения
+dateTimeChanged(time t)
+{
+  tBegin = t;
+  CheckTime();
+}
+]]></script>
+    </extended>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.dateTime(getCurrentTime() - 7 * 60 * 60);
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="dte_endTime" shapeType="GENERIC" layerId="0">
+   <properties>
+    <prop name="serialId">90</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">621.9458360254183 -5.726543450540149</prop>
+    <prop name="Enable">False</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">48</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8">Дата до:</prop>
+     <prop name="en_US.utf8">Дата до:</prop>
+    </prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">200 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">623.6125026920849 -9.54370928788132</prop>
+    <prop name="Size">131 31</prop>
+    <prop name="ObjectType">DateTimeEdit.ewo</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="styleSheet"></prop>
+     <prop type="BOOL" name="calendarPopup">True</prop>
+     <script name="dateTimeChanged" isEscaped="1"><![CDATA[//@note 06.09.2023 Кущенко А.А. - Добавлен вызов функции для отображения
+dateTimeChanged(time t)
+{
+  tEnd = t;
+  CheckTime();
+}
+]]></script>
+    </extended>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.dateTime(getCurrentTime());
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="cbox_trendNames" shapeType="COMBO_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">98</prop>
+    <prop name="Type">ASC_drop_down_menu</prop>
+    <prop name="RefPoint">48.94583602541825 -13.51748606766862</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">55</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8">Выбор трендов</prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">175 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">71.94583602541825 -17.51748606766862</prop>
+    <prop name="Size">200 31</prop>
+    <prop name="Listitems"/>
+    <prop name="Editable">False</prop>
+   </properties>
+   <events>
+    <script name="Changed" isEscaped="1"><![CDATA[main()
+{
+  view.DisplayTrend();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="cbox_typeView" shapeType="COMBO_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">134</prop>
+    <prop name="Type">ASC_drop_down_menu</prop>
+    <prop name="RefPoint">296.2791693587515 -22.00437703939451</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">73</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">175 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">290.2791693587515 -21.69654287673568</prop>
+    <prop name="Size">141 31</prop>
+    <prop name="Listitems">
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Оперативные</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Исторические</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">По номеру рулона</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+    </prop>
+    <prop name="Editable">False</prop>
+   </properties>
+   <events>
+    <script name="Changed" isEscaped="1"><![CDATA[main()
+{
+  string selectedText;
+  getValue(this, &quot;selectedText&quot;, selectedText);
+
+  /*if (selectedText == &quot;По номеру рулона&quot;)
+    //view.SetTypeMat(matTypes[matTypeId]);
+    view.SetTypeMat(matTypes[1]);*/
+
+  view.ChangeTypeView(selectedText);
+
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="txtFld_matNo" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">137</prop>
+    <prop name="Type">UP_ach</prop>
+    <prop name="RefPoint">873.358004642382 -18.92728389490821</prop>
+    <prop name="Enable">False</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">75</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">866.705373063435 -17.6772838949082</prop>
+    <prop name="Size">80 21</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+   <events>
+    <script name="Command" isEscaped="1"><![CDATA[main()
+{
+  TREND_LOAD.start();
+  view.ChangeIntervalTrend();
+  TREND_LOAD.stop();
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="btn_addArea" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">139</prop>
+    <prop name="Type">UP_areaTrend</prop>
+    <prop name="RefPoint">1395.774994615829 74.00000000000011</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">76</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8">Добавить область</prop>
+     <prop name="en_US.utf8">Добавить область</prop>
+    </prop>
+    <prop name="minimumSize">30 30</prop>
+    <prop name="maximumSize">30 30</prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">1395.774994615829 70.00000000000011</prop>
+    <prop name="Size">146 26</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Image" SharedPixmap="0">
+     <prop name="BackgroundPixmap">XmUNSPECIFIED_PIXMAP</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  dyn_int sizes;
+  getValue(&quot;shpTrend&quot;, &quot;areaSizes&quot;, sizes);
+  view.TrendBoard.AddNeededAreas(dynlen(sizes));
+  getValue(&quot;shpTrend&quot;, &quot;areaSizes&quot;, sizes);
+  sizes[dynlen(sizes)] = sizes[1];
+  setValue(&quot;shpTrend&quot;, &quot;areaSizes&quot;, sizes);
+  view.TrendBoard.AddAreaNames();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="btn_changeTree" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">145</prop>
+    <prop name="Type">UP_treeTrend</prop>
+    <prop name="RefPoint">1227.54341130996 74</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">81</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8">Дерево</prop>
+     <prop name="en_US.utf8">Дерево</prop>
+    </prop>
+    <prop name="minimumSize">30 30</prop>
+    <prop name="maximumSize">30 30</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">1227.54341130996 70</prop>
+    <prop name="Size">61 26</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Image" SharedPixmap="0">
+     <prop name="BackgroundPixmap">XmUNSPECIFIED_PIXMAP</prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  bool isDpTreeVisible;
+  getValue(&quot;dpTree&quot;, &quot;visible&quot;, isDpTreeVisible);
+
+  if (isDpTreeVisible)
+  {
+    dpTree.visible(FALSE);
+    viewTree.visible(TRUE);
+  }
+  else
+  {
+    dpTree.visible(TRUE);
+    viewTree.visible(FALSE);
+  }
+}
+]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.toggleState(1);
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="SPACER2" shapeType="SPACER" layerId="0">
+   <properties>
+    <prop name="serialId">148</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1470 206.3793103448276</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">83</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="TransparentForMouse">True</prop>
+    <prop name="minimumSize">300 -1</prop>
+    <prop name="maximumSize">300 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Ignored" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Location">1470 206.3793103448276</prop>
+    <prop name="Size">11 70</prop>
+    <prop name="Orientation">horizontal</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="29" Name="PANEL_REF2" referenceId="5">
+   <properties>
+    <prop name="FileName">SeparatorLine/UP_lineVertical.xml</prop>
+    <prop name="Location">359.5 48.50000000000004</prop>
+    <prop name="Geometry">1 0 0 1.466666666666667 -79.87083064124893 -87.6203470405589</prop>
+    <prop name="TabOrder">87</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="29" Name="PANEL_REF3" referenceId="6">
+   <properties>
+    <prop name="FileName">SeparatorLine/UP_lineVertical.xml</prop>
+    <prop name="Location">359.5 48.50000000000004</prop>
+    <prop name="Geometry">1 0 0 1.466666666666667 123.462502692085 -90.24490512405829</prop>
+    <prop name="TabOrder">88</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="29" Name="PANEL_REF4" referenceId="7">
+   <properties>
+    <prop name="FileName">SeparatorLine/UP_lineVertical.xml</prop>
+    <prop name="Location">359.5 48.50000000000004</prop>
+    <prop name="Geometry">1 0 0 1.466666666666667 596.1291693587523 -94.56390725823121</prop>
+    <prop name="TabOrder">89</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="29" Name="PANEL_REF7" referenceId="10">
+   <properties>
+    <prop name="FileName">SeparatorLine/UP_lineVertical.xml</prop>
+    <prop name="Location">359.5 48.50000000000004</prop>
+    <prop name="Geometry">1 0 0 1.466666666666667 758.8625026920847 -93.3696292040116</prop>
+    <prop name="TabOrder">92</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="29" Name="PANEL_REF8" referenceId="11">
+   <properties>
+    <prop name="FileName">SeparatorLine/UP_lineVertical.xml</prop>
+    <prop name="Location">359.5 48.50000000000004</prop>
+    <prop name="Geometry">1 0 0 1.466666666666667 409.1291693587518 -89.60437808872101</prop>
+    <prop name="TabOrder">93</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="29" Name="PANEL_REF10" referenceId="14">
+   <properties>
+    <prop name="FileName">SeparatorLine/UP_lineVertical.xml</prop>
+    <prop name="Location">359.5 48.50000000000004</prop>
+    <prop name="Geometry">1 0 0 1.466666666666667 931.2625026921033 -96.63662700897899</prop>
+    <prop name="TabOrder">105</prop>
+    <prop name="minimumSize">5 -1</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="RECTANGLE3" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">333</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{232,233,234}</prop>
+    <prop name="TabOrder">111</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">2.705686274509804 0 0 1.487384706105416 1052.676712994189 -12.18000589685198</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">40 50</prop>
+    <prop name="Size">171 31</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="SETTINGS" shapeType="CASCADE_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">352</prop>
+    <prop name="Type">ASC_trends_settings</prop>
+    <prop name="RefPoint">1310 -30</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">113</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">1310 -30</prop>
+    <prop name="Size">121 30</prop>
+    <prop name="PopupItemId"></prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="PopupMenu">
+     <prop name="PopupItem">
+      <prop name="PopupItemId">1</prop>
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Добавить</prop>
+       <prop name="en_US.utf8"></prop>
+      </prop>
+     </prop>
+     <prop name="PopupItem">
+      <prop name="PopupItemId">2</prop>
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Удалить</prop>
+       <prop name="en_US.utf8"></prop>
+      </prop>
+     </prop>
+     <prop name="PopupItem">
+      <prop name="PopupItemId">3</prop>
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Сохранить</prop>
+       <prop name="en_US.utf8"></prop>
+      </prop>
+     </prop>
+     <prop name="PopupItem">
+      <prop name="PopupItemId">4</prop>
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Выбор тегов</prop>
+       <prop name="en_US.utf8"></prop>
+      </prop>
+     </prop>
+     <prop name="PopupItem">
+      <prop name="PopupItemId">5</prop>
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Настройки</prop>
+       <prop name="en_US.utf8"></prop>
+      </prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(string id)
+{
+  invokeMethod(self, menuIdToMethod[id]);
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">353</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">793.6125026920849 -11.42308632727583</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">114</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">65 48</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">793.6125026920849 -11.42308632727583</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Рулон</prop>
+     <prop name="en_US.utf8">Рулон</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="btn_timeRange" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">354</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">985.6125026920849 -5.36962920401151</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">115</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">125 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">985.6125026920849 -9.36962920401151</prop>
+    <prop name="Size">121 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Обновить</prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  TREND_LOAD.start();
+  view.ChangeIntervalTrend();
+  TREND_LOAD.stop();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="PUSH_BUTTON3" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">356</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">1145.612502692085 -17.52345654945985</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">117</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">100 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">1145.612502692085 -21.52345654945985</prop>
+    <prop name="Size">121 31</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Печать</prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[#uses &quot;UP_main&quot;
+
+main(mapping event)
+{
+  UP_PrintPanel(myModuleName(), myPanelName());
+}
+]]></script>
+   </events>
+  </shape>
+  <reference parentSerial="29" Name="PANEL_REF11" referenceId="27">
+   <properties>
+    <prop name="FileName">SeparatorLine/UP_lineVertical.xml</prop>
+    <prop name="Location">359.5 48.50000000000004</prop>
+    <prop name="Geometry">1 0 0 1.466666666666667 -343.870830641249 -87.6203470405589</prop>
+    <prop name="TabOrder">118</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="PUSH_BUTTON4" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">372</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">-32.6165492287023 -3.86962920401151</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">119</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">-32.6165492287023 -24.86962920401151</prop>
+    <prop name="Size">42 63</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">1:1</prop>
+     <prop name="en_US.utf8">PUSH_BUTTON4</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  shpTrend.trendUnzoom();
+  shpTrend.timeInterval(60 * 30);
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="PUSH_BUTTON5" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">373</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">25.61250269208496 -3.61962920401151</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">120</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 48</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">25.61250269208496 -24.61962920401151</prop>
+    <prop name="Size">11 62</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Сейчас</prop>
+     <prop name="en_US.utf8">PUSH_BUTTON4</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  shpTrend.gotoNow();
+}]]></script>
+   </events>
+  </shape>
+  <reference parentSerial="29" Name="PANEL_REF12" referenceId="28">
+   <properties>
+    <prop name="FileName">SeparatorLine/UP_lineVertical.xml</prop>
+    <prop name="Location">359.5 48.50000000000004</prop>
+    <prop name="Geometry">1 0 0 1.466666666666667 -314.1165492287022 -87.6203470405589</prop>
+    <prop name="TabOrder">121</prop>
+    <prop name="maximumSize">-1 48</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="RECTANGLE4" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">391</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">740 310</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">121</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="maximumSize">0 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 310 -180</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">740 310</prop>
+    <prop name="Size">61 191</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="TREND_LOAD" shapeType="GENERIC" layerId="0">
+   <properties>
+    <prop name="serialId">392</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">596.5969094084795 285.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">122</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">70 70</prop>
+    <prop name="maximumSize">70 70</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Minimum" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">596.5969094084795 285.75</prop>
+    <prop name="Size">69 69</prop>
+    <prop name="ObjectType">AttentionEffect.ewo</prop>
+    <extended>
+     <prop type="ENUM" name="effectType">2</prop>
+     <prop type="COLOR" name="color1">{235,102,8}</prop>
+     <prop type="BOOL" name="tabletTracking">True</prop>
+    </extended>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="23" Name="LAYOUT_GROUP3" serial="17">
+   <properties>
+    <prop idx="1" name="shapeSerial">139</prop>
+    <prop idx="0" name="shapeSerial">145</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutLeftMargin">0</prop>
+    <prop name="layoutRightMargin">1</prop>
+    <prop name="layoutTopMargin">0</prop>
+    <prop name="layoutBottomMargin">0</prop>
+    <prop name="layoutSpacing">16</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="33" Name="LAYOUT_GROUP9" serial="23">
+   <properties>
+    <prop name="shapeSerial">333</prop>
+    <prop idx="0" name="groupSerial">17</prop>
+    <prop name="isContainerShape">True</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutLeftMargin">9</prop>
+    <prop name="layoutRightMargin">9</prop>
+    <prop name="layoutTopMargin">0</prop>
+    <prop name="layoutBottomMargin">0</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="35" Name="LAYOUT_GROUP12" serial="29">
+   <properties>
+    <prop idx="18" name="shapeSerial">352</prop>
+    <prop idx="16" name="shapeSerial">356</prop>
+    <prop idx="14" name="shapeSerial">354</prop>
+    <prop idx="12" name="shapeSerial">137</prop>
+    <prop idx="11" name="shapeSerial">353</prop>
+    <prop idx="9" name="shapeSerial">90</prop>
+    <prop idx="8" name="shapeSerial">89</prop>
+    <prop idx="6" name="shapeSerial">134</prop>
+    <prop idx="4" name="shapeSerial">98</prop>
+    <prop idx="2" name="shapeSerial">373</prop>
+    <prop idx="0" name="shapeSerial">372</prop>
+    <prop idx="17" name="groupSerial">14</prop>
+    <prop idx="15" name="groupSerial">10</prop>
+    <prop idx="13" name="groupSerial">7</prop>
+    <prop idx="10" name="groupSerial">11</prop>
+    <prop idx="7" name="groupSerial">6</prop>
+    <prop idx="5" name="groupSerial">5</prop>
+    <prop idx="3" name="groupSerial">28</prop>
+    <prop idx="1" name="groupSerial">27</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="31" Name="LAYOUT_GROUP13" serial="30">
+   <properties>
+    <prop name="shapeSerial" rowSpan="3" column="0" row="0" colSpan="3">63</prop>
+    <prop name="shapeSerial" rowSpan="1" column="1" row="1" colSpan="1">392</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">Grid</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="34" Name="LAYOUT_GROUP14" serial="31">
+   <properties>
+    <prop name="shapeSerial" rowSpan="1" column="1" row="1" colSpan="1">391</prop>
+    <prop name="groupSerial" rowSpan="3" column="0" row="0" colSpan="1">30</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">Grid</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="33" Name="LAYOUT_GROUP15" serial="32">
+   <properties>
+    <prop idx="1" name="shapeSerial">76</prop>
+    <prop idx="0" name="shapeSerial">141</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="34" Name="LAYOUT_GROUP16" serial="33">
+   <properties>
+    <prop idx="0" name="groupSerial">23</prop>
+    <prop idx="1" name="groupSerial">32</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="35" Name="LAYOUT_GROUP17" serial="34">
+   <properties>
+    <prop idx="1" name="groupSerial">33</prop>
+    <prop idx="0" name="groupSerial">31</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP18" serial="35">
+   <properties>
+    <prop idx="2" name="shapeSerial">148</prop>
+    <prop idx="0" name="groupSerial">29</prop>
+    <prop idx="1" name="groupSerial">34</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

@@ -1,0 +1,2713 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1918 850</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <shapes>
+  <shape Name="LINE114" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">130</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">943.4886409831209 194.232876585556</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">76</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,4]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">943.6073541613124 194.6164382927781</prop>
+    <prop name="End">957.6073541613124 240.6164382927781</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {valid}
+main()
+{
+  EP_setForeColor();
+}
+
+void EP_setForeColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Process.Status.Uncoiler.Tension_On:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setForeColorCB&quot;, 
+            &quot;Process.Status.Uncoiler.Tension_On:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setForeColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ASC_Blue&quot;);
+}
+
+// SimpleCtrlScript {EP_setForeColor}
+// DP {Process.Status.Uncoiler.Tension_On}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {ASC_Blue}
+// SimpleCtrlScriptEnd {EP_setForeColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">131</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">836.6073541613126 181.1583311310108</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">77</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,4]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">836.6073541613124 181.1583311310108</prop>
+    <prop name="End">929.8775298720099 181.1583311310108</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {valid}
+main()
+{
+  EP_setForeColor();
+}
+
+void EP_setForeColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Process.Status.Uncoiler.Tension_On:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setForeColorCB&quot;, 
+            &quot;Process.Status.Uncoiler.Tension_On:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setForeColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ASC_Blue&quot;);
+}
+
+// SimpleCtrlScript {EP_setForeColor}
+// DP {Process.Status.Uncoiler.Tension_On}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {ASC_Blue}
+// SimpleCtrlScriptEnd {EP_setForeColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="LINE134" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">132</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">983.9584822529628 237.0328765855562</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">78</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,4]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">983.6073541613124 236.6164382927781</prop>
+    <prop name="End">993.6073541613124 175.6164382927781</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {valid}
+main()
+{
+  EP_setForeColor();
+}
+
+void EP_setForeColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Process.Status.Uncoiler.Tension_On:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setForeColorCB&quot;, 
+            &quot;Process.Status.Uncoiler.Tension_On:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setForeColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ASC_Blue&quot;);
+}
+
+// SimpleCtrlScript {EP_setForeColor}
+// DP {Process.Status.Uncoiler.Tension_On}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {ASC_Blue}
+// SimpleCtrlScriptEnd {EP_setForeColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="RECTANGLE211" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">88</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">4.440892098500626e-16 373.9999999999999</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">34</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">8.791017802575002e-17 -1.517241379310345 1.043478260869565 6.75243849153929e-17 1469.995026607967 844.9999999999999</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">4.440892098500626e-16 373.9999999999999</prop>
+    <prop name="Size">291 47.00000000000006</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="EMBEDDED_MODULE1" shapeType="EMBEDDED_MODULE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">36.36061844801961 46</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">0.2452338326349875 446</prop>
+    <prop name="Size">1879 400</prop>
+    <extended>
+     <prop type="INT" name="newPanelAnimDuration">0</prop>
+     <prop type="INT" name="oldPanelAnimDuration">0</prop>
+     <prop type="BOOL" name="newPanelAnimateOpacity">True</prop>
+     <prop type="BOOL" name="oldPanelAnimateOpacity">True</prop>
+     <prop type="BOOL" name="newPanelAnimateSize">True</prop>
+     <prop type="BOOL" name="oldPanelAnimateSize">True</prop>
+     <prop type="CHAR_STRING" name="newPanelAnimType">TopLeft</prop>
+     <prop type="CHAR_STRING" name="oldPanelAnimType">BottomRight</prop>
+     <prop type="CHAR_STRING" name="ModuleName">TEST_PROCESS_MODULE</prop>
+    </extended>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">Tab/VerticalTab.xml</prop>
+    <prop name="Location">1860 415</prop>
+    <prop name="Geometry">1 0 0 1 18.24523383263522 30</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="ModuleName">TEST_PROCESS_MODULE</prop>
+     <prop type="CHAR_STRING" name="ContentPath">TabScreens/TabScreen1.xml</prop>
+     <prop type="CHAR_STRING" name="TabName">Стан</prop>
+     <script name="Click" isEscaped="1"><![CDATA[void Click()
+{
+  PANEL_REF2.setToggleState(false);
+  PANEL_REF3.setToggleState(false);
+  PANEL_REF4.setToggleState(false);
+}]]></script>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2" referenceId="1">
+   <properties>
+    <prop name="FileName">Tab/VerticalTab.xml</prop>
+    <prop name="Location">1860 415</prop>
+    <prop name="Geometry">1 0 0 1 18.24523383263522 170</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="ModuleName">TEST_PROCESS_MODULE</prop>
+     <prop type="CHAR_STRING" name="ContentPath">TabScreens/TabScreen2.xml</prop>
+     <prop type="CHAR_STRING" name="TabName">Клеть</prop>
+     <script name="Click" isEscaped="1"><![CDATA[void Click()
+{
+  PANEL_REF1.setToggleState(false);
+  PANEL_REF3.setToggleState(false);
+  PANEL_REF4.setToggleState(false);
+}]]></script>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="RECTANGLE210" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">87</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">4.440892098500626e-16 373.9999999999999</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">33</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">6.413793103448276 0 0 1 0.2452338326349922 31</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">4.440892098500626e-16 373.9999999999999</prop>
+    <prop name="Size">291 47.00000000000006</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE119" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">91</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1107.670527374709 197.1685027388922</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">37</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,4]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">1107.670527374709 197</prop>
+    <prop name="End">1466.670527374709 197</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {valid}
+main()
+{
+  EP_setForeColor();
+}
+
+void EP_setForeColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Process.Status.Uncoiler.Tension_On:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setForeColorCB&quot;, 
+            &quot;Process.Status.Uncoiler.Tension_On:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+
+void EP_setForeColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ASC_Blue&quot;);
+}
+
+// SimpleCtrlScript {EP_setForeColor}
+// DP {Process.Status.Uncoiler.Tension_On}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {ASC_Blue}
+// SimpleCtrlScriptEnd {EP_setForeColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="LINE125" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">92</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1507.670527374709 209.9999999999999</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">38</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,4]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">1507.670527374709 209.9999999999999</prop>
+    <prop name="End">1627.670527374709 295</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {valid}
+main()
+{
+  EP_setForeColor();
+}
+
+void EP_setForeColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Process.Status.UncoilerDupl.Tension_On:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setForeColorCB&quot;, 
+            &quot;Process.Status.UncoilerDupl.Tension_On:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+
+void EP_setForeColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ASC_Blue&quot;);
+}
+
+// SimpleCtrlScript {EP_setForeColor}
+// DP {Process.Status.UncoilerDupl.Tension_On}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {ASC_Blue}
+// SimpleCtrlScriptEnd {EP_setForeColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="POLYGON8" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">93</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">920.0000000000001 420.0000000000001</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Nitrogen</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">39</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,3]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -163.0894556447518 -119.383561707222</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">920.0000000000001 420.0000000000001</prop>
+     <prop name="Location">900.0000000000001 420.0000000000001</prop>
+     <prop name="Location">890 450</prop>
+     <prop name="Location">890.0000000000001 470.0000000000001</prop>
+     <prop name="Location">1100 470</prop>
+     <prop name="Location">1100 450</prop>
+     <prop name="Location">1090 420.0000000000001</prop>
+     <prop name="Location">1070 420</prop>
+     <prop name="Location">1070 440.0000000000001</prop>
+     <prop name="Location">920 440</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE209" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">94</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">930 130</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Nitrogen</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">40</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,5]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.071428571428571 0 0 0.9442424242424244 -238.5180270733233 -112.7350768587372</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">930 130</prop>
+    <prop name="Size">141 331</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE64" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">95</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">152.8732272913191 193.59628051667</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">41</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,4]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">152.8732272913186 193.59628051667</prop>
+    <prop name="End">626.6705273747089 193.59628051667</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {valid}
+main()
+{
+  EP_setForeColor();
+}
+
+void EP_setForeColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Process.Status.Rewinder.Tension_On:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setForeColorCB&quot;, 
+            &quot;Process.Status.Rewinder.Tension_On:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+
+void EP_setForeColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ASC_Blue&quot;);
+}
+
+// SimpleCtrlScript {EP_setForeColor}
+// DP {Process.Status.Rewinder.Tension_On}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {ASC_Blue}
+// SimpleCtrlScriptEnd {EP_setForeColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE_Clamp_Winder" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">96</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">515 335</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">ASC_Air</prop>
+    <prop name="TabOrder">42</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8">Конус зажат</prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,5]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -39.12976616736529 -67.83149726110759</prop>
+    <prop name="Center">190 320</prop>
+    <prop name="X-Radius">60</prop>
+    <prop name="Y-Radius">60</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Exit.Status.REWCones.Clamp:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;Exit.Status.REWCones.Clamp:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Cold&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {Exit.Status.REWCones.Clamp}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {ASC_Cold}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE_Clamp_Uncoiler" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">97</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">515 335</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">43</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8">Конус зажат</prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,5]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 1479.173494156785 -64.6599991305102</prop>
+    <prop name="Center">190 320</prop>
+    <prop name="X-Radius">60</prop>
+    <prop name="Y-Radius">60</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Entry.Status.Cone.Cone_DPO_Clamp:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;Entry.Status.Cone.Cone_DPO_Clamp:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Cold&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {Entry.Status.Cone.Cone_DPO_Clamp}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {blue}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE20" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">98</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">515 335</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">44</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,5]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 1479.173494156785 -114.6599991305102</prop>
+    <prop name="Center">189.9999999999999 370</prop>
+    <prop name="X-Radius">50</prop>
+    <prop name="Y-Radius">50</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;DRV_A2_UncoilerDuplicate.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_A2_UncoilerDuplicate.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {DRV_A2_UncoilerDuplicate.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {STD_led_On}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE22" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">99</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">515 335</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">45</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,5]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -1679.129766167365 -117.8314972611076</prop>
+    <prop name="Center">1830 370</prop>
+    <prop name="X-Radius">50</prop>
+    <prop name="Y-Radius">50</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;DRV_A7_RewinderMaster.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_A7_RewinderMaster.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {DRV_A7_RewinderMaster.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {STD_led_On}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE26" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">100</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">740 300</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_DarkGray</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">46</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 91.41054435524796 -138.4581071617672</prop>
+    <prop name="Center">740 299.9999999999999</prop>
+    <prop name="X-Radius">20</prop>
+    <prop name="Y-Radius">20</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists(&quot;DRV_W3_Stand.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_W3_Stand.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {System1:DRV_W3_Stand.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {ACH_green}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE27" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">101</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">740 299.9999999999999</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_DarkGray</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">47</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 91.41054435524819 -98.45810716176723</prop>
+    <prop name="Center">740 299.9999999999999</prop>
+    <prop name="X-Radius">20</prop>
+    <prop name="Y-Radius">20</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists(&quot;DRV_W3_Stand.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_W3_Stand.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {System1:DRV_W3_Stand.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {ACH_green}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE28" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">102</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">515 335</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_sepBtnChild2</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">48</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 86.41054435524799 -108.4581071617672</prop>
+    <prop name="Center">745 369.9999999999997</prop>
+    <prop name="X-Radius">40</prop>
+    <prop name="Y-Radius">40</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists(&quot;DRV_W3_Stand.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_W3_Stand.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {System1:DRV_W3_Stand.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {ACH_green}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE29" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">103</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">515 335</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_sepBtnChild2</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">49</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 86.41054435524811 -268.4581071617671</prop>
+    <prop name="Center">745 369.9999999999997</prop>
+    <prop name="X-Radius">40</prop>
+    <prop name="Y-Radius">40</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists(&quot;DRV_W3_Stand.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_W3_Stand.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {System1:DRV_W3_Stand.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {ACH_green}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE30" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">104</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">515 335</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">50</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8">Конус зажат</prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,5]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 1279.173494156785 -64.65999913051014</prop>
+    <prop name="Center">190 320</prop>
+    <prop name="X-Radius">60</prop>
+    <prop name="Y-Radius">60</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Entry.Status.Cone.Cone_MPO_Clamp:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;Entry.Status.Cone.Cone_MPO_Clamp:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Cold&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {Entry.Status.Cone.Cone_MPO_Clamp}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {blue}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE31" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">105</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">190 370</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">51</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,5]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 1279.673494156785 -114.7224450179563</prop>
+    <prop name="Center">189.9999999999999 370</prop>
+    <prop name="X-Radius">50</prop>
+    <prop name="Y-Radius">50</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;DRV_A4_Uncoiler.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_A4_Uncoiler.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {DRV_A4_Uncoiler.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {STD_led_On}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="LINE112" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">106</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">627.8796850291787 194.0249916920533</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">52</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,4]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">627.8796850291787 194.0249916920533</prop>
+    <prop name="End">688.8796850291787 181.0000000000001</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {valid}
+main()
+{
+  EP_setForeColor();
+}
+
+void EP_setForeColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Process.Status.Rewinder.Tension_On:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setForeColorCB&quot;, 
+            &quot;Process.Status.Rewinder.Tension_On:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setForeColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ASC_Blue&quot;);
+}
+
+// SimpleCtrlScript {EP_setForeColor}
+// DP {Process.Status.Rewinder.Tension_On}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {ASC_Blue}
+// SimpleCtrlScriptEnd {EP_setForeColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="POLYGON10" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">107</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1080 250</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Nitrogen</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">53</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,4]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -160 -120.1335617072218</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">1080 250</prop>
+     <prop name="Location">1190 250</prop>
+     <prop name="Location">1190 390</prop>
+     <prop name="Location">1210 390</prop>
+     <prop name="Location">1210 250</prop>
+     <prop name="Location">1280 250</prop>
+     <prop name="Location">1280 420</prop>
+     <prop name="Location">1070 420</prop>
+     <prop name="Location">1070 250</prop>
+     <prop name="Location">1090 250</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="LINE128" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">109</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1007.218465272424 161.6366257510529</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">55</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,4]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">1007.218465272424 161.6366257510529</prop>
+    <prop name="End">1066.124958061955 144.1177493543798</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {valid}
+main()
+{
+  EP_setForeColor();
+}
+
+void EP_setForeColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Process.Status.Uncoiler.Tension_On:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setForeColorCB&quot;, 
+            &quot;Process.Status.Uncoiler.Tension_On:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setForeColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ASC_Blue&quot;);
+}
+
+// SimpleCtrlScript {EP_setForeColor}
+// DP {Process.Status.Uncoiler.Tension_On}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {ASC_Blue}
+// SimpleCtrlScriptEnd {EP_setForeColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="LINE129" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">110</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1079.736069173066 157.1242909851786</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">56</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,4]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">1079.736069173066 157.1242909851786</prop>
+    <prop name="End">1093.710837897322 188.4479355538856</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {valid}
+main()
+{
+  EP_setForeColor();
+}
+
+void EP_setForeColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Process.Status.Uncoiler.Tension_On:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setForeColorCB&quot;, 
+            &quot;Process.Status.Uncoiler.Tension_On:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setForeColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ASC_Blue&quot;);
+}
+
+// SimpleCtrlScript {EP_setForeColor}
+// DP {Process.Status.Uncoiler.Tension_On}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {ASC_Blue}
+// SimpleCtrlScriptEnd {EP_setForeColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="RECTANGLE245" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">119</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">238 97</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">WF_Text</prop>
+    <prop name="BackColor">_ButtonBarBackground</prop>
+    <prop name="TabOrder">65</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">2.034482758620689 0 0 0.4202898550724636 318.2036478035235 272.8233223507492</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">238 97</prop>
+    <prop name="Size">30 70</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="PIPE88" shapeType="PIPE" layerId="0">
+   <properties>
+    <prop name="serialId">120</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">220 270</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">WF_Text</prop>
+    <prop name="BackColor">ACH_textBackColAlt</prop>
+    <prop name="TabOrder">66</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Points">
+     <prop name="Location">220 270</prop>
+     <prop name="Location">220 490</prop>
+    </prop>
+    <prop name="Geometry">1 0 0 0.1545454545454545 612.7819729266754 256.9141655655054</prop>
+    <prop name="BeginStyle">0</prop>
+    <prop name="EndStyle">0</prop>
+    <prop name="Width">50</prop>
+    <prop name="ConnectorConnectionType">steps</prop>
+   </properties>
+  </shape>
+  <shape Name="ELLIPSE33" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">121</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">740 300</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_DarkGray</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">67</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.6805555555555562 0 0 0.749999999999998 123.7652835842723 -46.58356170722141</prop>
+    <prop name="Center">740 299.9999999999999</prop>
+    <prop name="X-Radius">20</prop>
+    <prop name="Y-Radius">20</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists(&quot;DRV_A10_DeflectorRoll.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_A10_DeflectorRoll.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {System1:DRV_W3_Stand.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {ACH_green}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE38" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">122</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">740 300</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_DarkGray</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">68</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.6805555555555562 0 0 0.749999999999998 599.252395826499 -41.45810716176661</prop>
+    <prop name="Center">740 299.9999999999999</prop>
+    <prop name="X-Radius">20</prop>
+    <prop name="Y-Radius">20</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists(&quot;DRV_W3_Stand.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_W3_Stand.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {System1:DRV_W3_Stand.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {ACH_green}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE37" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">123</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">740 300</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_DarkGray</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">69</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.6805555555555562 0 0 0.749999999999998 562.5138469508429 -67.87570901482069</prop>
+    <prop name="Center">740 299.9999999999999</prop>
+    <prop name="X-Radius">20</prop>
+    <prop name="Y-Radius">20</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists(&quot;DRV_W3_Stand.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_W3_Stand.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {System1:DRV_W3_Stand.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {ACH_green}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE35" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">124</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">740 300</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_DarkGray</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">70</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.6805555555555562 0 0 0.749999999999998 503.6073541613123 -49.3835617072212</prop>
+    <prop name="Center">740 299.9999999999999</prop>
+    <prop name="X-Radius">20</prop>
+    <prop name="Y-Radius">20</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists(&quot;DRV_W3_Stand.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_W3_Stand.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {System1:DRV_W3_Stand.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {ACH_green}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE34" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">125</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">740 300</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_DarkGray</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">71</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.6805555555555562 0 0 0.749999999999998 427.3295919742949 -30.3835617072214</prop>
+    <prop name="Center">740 299.9999999999999</prop>
+    <prop name="X-Radius">20</prop>
+    <prop name="Y-Radius">20</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists(&quot;DRV_W3_Stand.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_W3_Stand.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {System1:DRV_W3_Stand.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {ACH_green}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE36" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">126</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">740 300</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_DarkGray</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">72</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.6805555555555562 0 0 0.749999999999998 466.7362600307403 12.03287658555686</prop>
+    <prop name="Center">740 299.9999999999999</prop>
+    <prop name="X-Radius">20</prop>
+    <prop name="Y-Radius">20</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists(&quot;DRV_W3_Stand.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_W3_Stand.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {System1:DRV_W3_Stand.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {ACH_green}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="LINE132" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">127</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">690.3218773330163 181</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">73</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,4]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">690.3218773330161 181</prop>
+    <prop name="End">837.6705273747091 181</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {valid}
+main()
+{
+  EP_setForeColor();
+}
+
+void EP_setForeColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists( &quot;Process.Status.Rewinder.Tension_On:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setForeColorCB&quot;, 
+            &quot;Process.Status.Rewinder.Tension_On:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+
+void EP_setForeColorCB(string dpSource, bool boNewValue)
+{
+  if (!boNewValue)
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ACH_grey&quot;);
+  else
+    setValue(&quot;&quot;, &quot;foreCol&quot;, &quot;ASC_Blue&quot;);
+}
+
+// SimpleCtrlScript {EP_setForeColor}
+// DP {Process.Status.Rewinder.Tension_On}
+// DPConfig {:_online.._value}
+// DPType {bool}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {notequal}
+// Operant1 {0}
+// Color1 {ACH_grey}
+// Operator2 {equal}
+// Operant2 {1}
+// Color2 {ASC_Blue}
+// SimpleCtrlScriptEnd {EP_setForeColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="ELLIPSE32" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">128</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">740 300</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_DarkGray</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">74</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.6805555555555562 0 0 0.724999999999995 186.7107662219045 -21.99999999999849</prop>
+    <prop name="Center">740 299.9999999999999</prop>
+    <prop name="X-Radius">20</prop>
+    <prop name="Y-Radius">20</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_setBackColor();
+}
+
+void EP_setBackColor()
+{
+  dyn_errClass err;
+
+  if( !dpExists(&quot;DRV_A10_FlatnessRoll.Status.M1:_online.._value&quot;))
+  {
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+    return;
+  }
+
+  dpConnect(&quot;EP_setBackColorCB&quot;,
+            &quot;DRV_A10_FlatnessRoll.Status.M1:_online.._value&quot;);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    setValue(&quot;&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;);
+
+}
+
+void EP_setBackColorCB(string dpSource, int iNewValue)
+{
+  if (iNewValue &gt;= 128)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;);
+  else if (iNewValue &gt;= 64)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;);
+  else if (iNewValue &gt;= 16)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;);
+  else if (iNewValue &gt;= 8)
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;);
+  else
+    setValue(&quot;&quot;, &quot;backCol&quot;, &quot;ASC_DarkGray&quot;);
+}
+
+// SimpleCtrlScript {EP_setBackColor}
+// DP {System1:DRV_W3_Stand.Status.M1}
+// DPConfig {:_online.._value}
+// DPType {int}
+// AlertHdl {FALSE}
+// DPEInvalid {}
+// DPEConfigInvalid {}
+// Operator1 {biggerequal}
+// Operant1 {128}
+// Color1 {ACH_red}
+// Operator2 {biggerequal}
+// Operant2 {64}
+// Color2 {ACH_yellow}
+// Operator3 {biggerequal}
+// Operant3 {16}
+// Color3 {ACH_green}
+// Operator4 {biggerequal}
+// Operant4 {8}
+// Color4 {ACH_blue}
+// Operator5 {else}
+// Operant5 {}
+// Color5 {ACH_grey}
+// SimpleCtrlScriptEnd {EP_setBackColor}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="POLYGON9" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">129</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">920 420</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Nitrogen</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">75</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,4]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.392724604162961 0 0 1 -524.3960914746763 -119.383561707222</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">920 420</prop>
+     <prop name="Location">830 420</prop>
+     <prop name="Location">810 380</prop>
+     <prop name="Location">810 340</prop>
+     <prop name="Location">850 340</prop>
+     <prop name="Location">850 330</prop>
+     <prop name="Location">920 330</prop>
+    </prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF5" referenceId="9">
+   <properties>
+    <prop name="FileName">Arrow/Arrow.xml</prop>
+    <prop name="Location">502.4 254.6164382927782</prop>
+    <prop name="Geometry">1 0 0 1 96.23808393895195 -58.32236762284361</prop>
+    <prop name="TabOrder">79</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="ENUM" name="Direction">2</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF6" referenceId="10">
+   <properties>
+    <prop name="FileName">Arrow/Arrow.xml</prop>
+    <prop name="Location">502.4 254.6164382927782</prop>
+    <prop name="Geometry">1 0 0 1 284.4391157838197 -71.07454545454542</prop>
+    <prop name="TabOrder">80</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="ENUM" name="Direction">2</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF7" referenceId="11">
+   <properties>
+    <prop name="FileName">Arrow/Arrow.xml</prop>
+    <prop name="Location">502.4 254.6164382927782</prop>
+    <prop name="Geometry">1 0 0 1 132.1939707434647 -58.32236762284363</prop>
+    <prop name="TabOrder">81</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="ENUM" name="Direction">3</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF8" referenceId="12">
+   <properties>
+    <prop name="FileName">Arrow/Arrow.xml</prop>
+    <prop name="Location">502.4 254.6164382927782</prop>
+    <prop name="Geometry">1 0 0 1 352.1939707434647 -71.07454545454543</prop>
+    <prop name="TabOrder">82</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="ENUM" name="Direction">3</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF3" referenceId="2">
+   <properties>
+    <prop name="FileName">Tab/HorizontalTab.xml</prop>
+    <prop name="Location">2.711864406779653 371.6666666666666</prop>
+    <prop name="Geometry">1.25 0 0 1 -3.144596675839571 33.33333333333337</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.sendClick(true);
+}]]></script>
+    <extended>
+     <prop type="CHAR_STRING" name="TabName">Стан&#xd;
+Состояние</prop>
+     <prop type="CHAR_STRING" name="ModuleName">TEST_PROCESS_MODULE</prop>
+     <prop type="CHAR_STRING" name="ContentPath">TabScreens/TabScreen1.xml</prop>
+     <script name="Click" isEscaped="1"><![CDATA[void Click()
+{
+  PANEL_REF4.setToggleState(false);
+  PANEL_REF1.setToggleState(false);
+  PANEL_REF2.setToggleState(false);
+}]]></script>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF4" referenceId="3">
+   <properties>
+    <prop name="FileName">Tab/HorizontalTab.xml</prop>
+    <prop name="Location">2.711864406779653 371.6666666666666</prop>
+    <prop name="Geometry">1.25 0 0 1 96.85540332416042 33.33333333333337</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="TabName">Клеть 18&#xd;
+H/V</prop>
+     <prop type="CHAR_STRING" name="ModuleName">TEST_PROCESS_MODULE</prop>
+     <prop type="CHAR_STRING" name="ContentPath">TabScreens/TabScreen2.xml</prop>
+     <script name="Click" isEscaped="1"><![CDATA[void Click()
+{
+  PANEL_REF3.setToggleState(false);
+  PANEL_REF1.setToggleState(false);
+  PANEL_REF2.setToggleState(false);
+}]]></script>
+    </extended>
+   </properties>
+  </reference>
+ </shapes>
+ <groups>
+  <group parentSerial="-1" Name="SHAPE_GROUP85" serial="8">
+   <properties>
+    <prop name="shapeSerial">119</prop>
+    <prop name="shapeSerial">120</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </group>
+ </groups>
+</panel>

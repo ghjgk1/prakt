@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">400 400</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum Triangle {None, TopLeft, Top, TopRight, Right, BottomRight, Bottom, BottomLeft, Left};
+enum Location {TopLeft, Top, TopRight, Right, BottomRight, Bottom, BottomLeft, Left};
+
+#property Triangle triangle
+#property Location TriangleLocation
+Triangle triangle = Triangle::None;
+Location triangleLocation = Location::Right;
+
+/*mapping triangleToStylesheet = makeMapping(
+                                 Triangle::None, &quot;&quot;,
+                                 Triangle::TopLeft, &quot;QPushButton::menu-indicator{image: url(pictures:triangleTL.png);width: 15px;padding-top: 5px;padding-left: 5px;subcontrol-position: top left;}&quot;,
+                                 Triangle::Top, &quot;QPushButton::menu-indicator{image: url(pictures:triangleT.png);width: 35px;padding-top: 5px;subcontrol-position: top;}&quot;,
+                                 Triangle::TopRight, &quot;QPushButton::menu-indicator{image: url(pictures:triangleRU.svg);width: 15px;padding-top: 5px;padding-right: 5px;subcontrol-position: top right;}&quot;,
+                                 Triangle::Right, &quot;QPushButton::menu-indicator{image: url(pictures:triangleR.png);width: 15px;padding-right: 5px;subcontrol-position: right;}&quot;,
+                                 Triangle::BottomRight, &quot;QPushButton::menu-indicator{image: url(pictures:triangleBR.png);width: 15px;padding-bottom: 5px;padding-right: 5px;subcontrol-position: bottom right;}&quot;,
+                                 Triangle::Bottom, &quot;QPushButton::menu-indicator{image: url(pictures:triangleB.png);width: 15px;padding-bottom: 5px;subcontrol-position: bottom;}&quot;,
+                                 Triangle::BottomLeft, &quot;QPushButton::menu-indicator{image: url(pictures:triangleLD.svg);width: 15px;padding-bottom: 5px;padding-left: 5px;subcontrol-position: bottom left;}&quot;,
+                                 Triangle::Left, &quot;QPushButton::menu-indicator{image: url(pictures:triangleL.png);width: 15px;padding-left: 5px;subcontrol-position: left;}&quot;);*/
+
+mapping triangleToPicture = makeMapping(
+                              Triangle::None, &quot;&quot;,
+                              Triangle::TopLeft, &quot;triangleTL.png&quot;,
+                              Triangle::Top, &quot;triangleT.png&quot;,
+                              Triangle::TopRight, &quot;triangleRU.svg&quot;,
+                              Triangle::Right, &quot;triangleR.png&quot;,
+                              Triangle::BottomRight, &quot;triangleBR.png&quot;,
+                              Triangle::Bottom, &quot;triangleB.png&quot;,
+                              Triangle::BottomLeft, &quot;triangleLD.svg&quot;,
+                              Triangle::Left, &quot;triangleL.png&quot;);
+
+mapping locationToPadding = makeMapping(
+                              Location::TopLeft, &quot;top&quot;,
+                              Location::Top, &quot;top&quot;,
+                              Location::TopRight, &quot;top&quot;,
+                              Location::Right, &quot;right&quot;,
+                              Location::BottomRight, &quot;bottom&quot;,
+                              Location::Bottom, &quot;bottom&quot;,
+                              Location::BottomLeft, &quot;bottom&quot;,
+                              Location::Left, &quot;left&quot;);
+
+mapping locationToPosition = makeMapping(
+                               Location::TopLeft, &quot;top left&quot;,
+                               Location::Top, &quot;top&quot;,
+                               Location::TopRight, &quot;top right&quot;,
+                               Location::Right, &quot;right&quot;,
+                               Location::BottomRight, &quot;bottom right&quot;,
+                               Location::Bottom, &quot;bottom&quot;,
+                               Location::BottomLeft, &quot;bottom left&quot;,
+                               Location::Left, &quot;left&quot;);
+
+public void setTriangle(Triangle value)
+{
+  triangle = value;
+  TRIANGLE.styleSheet(getStyleSheet());
+}
+
+public Triangle getTriangle()
+{
+  return triangle;
+}
+
+public void setTriangleLocation(Location location)
+{
+  triangleLocation = location;
+  TRIANGLE.styleSheet(getStyleSheet());
+}
+
+public Location getTriangleLocation()
+{
+  return triangleLocation;
+}
+
+string getStyleSheet()
+{
+  if (triangle == Triangle::None)
+    return &quot;&quot;;
+
+  string picture = triangleToPicture[triangle];
+  string padding = locationToPadding[triangleLocation];
+  string position = locationToPosition[triangleLocation];
+  return &quot;QPushButton::menu-indicator{image: url(pictures:&quot; + picture + &quot;);width: 15px;padding-&quot; + padding + &quot;: 5px;subcontrol-position: &quot; + position + &quot;;}&quot;;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  TRIANGLE.styleSheet(getStyleSheet());
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="TRIANGLE" shapeType="CASCADE_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type">invisible</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">False</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">150 150</prop>
+    <prop name="PopupItemId"></prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="PopupMenu"/>
+   </properties>
+  </shape>
+  <shape Name="CLICKABLE" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type">invisible</prop>
+    <prop name="RefPoint">0 60</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">150 150</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

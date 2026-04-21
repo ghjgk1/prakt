@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">300 44</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">60 80</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">100.9676015182552</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+  <prop name="sizePolicy">
+   <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+  </prop>
+ </properties>
+ <shapes>
+  <reference parentSerial="2" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">objects_parts/pump_UP.xml</prop>
+    <prop name="Location">60 80</prop>
+    <prop name="Geometry">0.9933110367892977 0 0 1 -9.933110367892976 0</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="2" Name="PANEL_REF2" referenceId="1">
+   <properties>
+    <prop name="FileName">objects_parts/razdelit.xml</prop>
+    <prop name="Location">10.00000000000001 54</prop>
+    <prop name="Geometry">4.95 0 0 1 -1.421085471520202e-16 0</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="minimumSize">-1 4</prop>
+    <prop name="maximumSize">-1 4</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="2">
+   <properties>
+    <prop idx="1" name="groupSerial">1</prop>
+    <prop idx="0" name="groupSerial">0</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">100 96</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum Direction { Up = 0, Down = 1};
+#property Direction direction
+string dir = &quot;0&quot;;
+bool zeroBit = true;
+bool firstBit = false;
+
+#property bool enabled
+
+public void setDirection(string direction)
+{
+  bool visible = direction;
+  UP.visible = !visible;
+  DOWN.visible = visible;
+  zeroBit = direction == &quot;0&quot;;
+  firstBit = direction != &quot;0&quot;;
+  dir = direction;
+}
+
+public string getDirection()
+{
+  return UP.visible;
+}
+
+public void setEnabled(bool enabled)
+{
+  PUSH_BUTTON1.enabled = enabled;
+  change(&quot;foreCol&quot;, enabled ? &quot;Black&quot; : &quot;ASC_Gray&quot;);
+  change(&quot;backCol&quot;, enabled ? &quot;Black&quot; : &quot;ASC_Gray&quot;);
+}
+
+public bool getEnabled()
+{
+  return PUSH_BUTTON1.enabled;
+}
+
+private void change(string property, anytype value)
+{
+  setValue(&quot;LINE1&quot;, property, value);
+  setValue(&quot;UP&quot;, property, value);
+  setValue(&quot;DOWN&quot;, property, value);
+}
+
+public void EP_setDP()
+{
+  dyn_errClass err;
+  bit64 byte;
+  dpGet($sysName + $dpe + &quot;:_original.._value&quot;, byte);
+  setBit(byte, 0, zeroBit);
+  setBit(byte, 1, firstBit);
+  dpSetWait($sysName + $dpe, byte);
+  err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+    errorDialog(err);
+}
+
+public void setPressed()
+{
+  PUSH_BUTTON1.toggleState = true;
+}
+
+public void setReleased()
+{
+  PUSH_BUTTON1.toggleState = false;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (isDollarDefined(&quot;$_dpeEnabled&quot;) &amp;&amp; dpExists($_dpeEnabled))
+    dpConnect(&quot;changeEnabling&quot;, $sysName + $_dpeEnabled);
+}
+
+void changeEnabling(string dpName, bool enabled)
+{
+  setEnabled(enabled);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE2" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">49 49</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_LightGray</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">49 49</prop>
+    <prop name="Size">-50 -50</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="UP" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">60 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">Black</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -44.5 -0.5</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">60 20</prop>
+     <prop name="Location">80 20</prop>
+     <prop name="Location">70 10</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">25.5 14.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,5]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">25.5 14.75</prop>
+    <prop name="End">25.5 39.75</prop>
+   </properties>
+  </shape>
+  <shape Name="DOWN" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">6</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">60 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">Black</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 -1 -44 54.25</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">60 20</prop>
+     <prop name="Location">80 20</prop>
+     <prop name="Location">70 10</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="PUSH_BUTTON1" shapeType="PUSH_BUTTON" layerId="1">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">test</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">50 50</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="MouseReleased" isEscaped="1"><![CDATA[main(mapping event)
+{
+  this.toggleState = false;
+}]]></script>
+    <script name="Clicked" isEscaped="1"><![CDATA[main()
+{
+  EP_setDP();
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

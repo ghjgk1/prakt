@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">600 400</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+ </properties>
+ <shapes>
+  <shape Name="DATA" shapeType="EMBEDDED_MODULE" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">600 400</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string dp;
+  string conf = $conf;
+  if (conf == &quot;AI&quot;)
+  {
+    dyn_string dpSplit = strsplit($dpe, &quot;.&quot;);
+    string group = dpSplit.at(0);
+    string element = dpSplit.at(2);
+    dp = &quot;Faults.&quot;+group+&quot;.*.&quot; + element + &quot;_*&quot;;
+  }
+
+  else if (conf == &quot;MOTOR&quot; || conf == &quot;PUMP&quot;)
+  {
+    dyn_string dpSplit = strsplit($dpe, &quot;_&quot;);
+    dp = &quot;Faults.*.*.&quot; + &quot;*&quot; + dpSplit[2] + &quot;*&quot;;
+    DebugN(dp);
+    /*dyn_string dpSplit = strsplit($dpe, &quot;.&quot;);
+    dp = &quot;Faults.&quot; + dpSplit[dynlen(dpSplit) - 1] + &quot;.*.&quot; + dpSplit[dynlen(dpSplit)];
+    dp2 = &quot;Faults.*.*.&quot; + dpSplit[dynlen(dpSplit) - 1] + &quot;_&quot; + dpSplit[dynlen(dpSplit)];*/
+  }
+
+  else if (conf == &quot;DRIVE&quot;)
+  {
+    dp = &quot;System1:Faults.*.*.&quot; + strsplit($dpe, &quot;_&quot;)[2] + &quot;_&quot; + strsplit($dpe, &quot;_&quot;)[3] + &quot;*&quot;;
+  }
+  this.ModuleName = &quot;MESSAGES_TABLE_&quot; + $dpe;
+  dyn_string parameters = makeDynString(&quot;$dp:&quot; + dp, &quot;$screen:drive_flyout&quot;, &quot;$sysName:&quot; + $sysName);
+  string panel = &quot;MS_main.pnl&quot;;
+  RootPanelOnModule(panel, panel, this.ModuleName(), parameters);
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

@@ -1,0 +1,448 @@
+V 14
+2
+LANG:10027 0 
+LANG:10001 0 
+PANEL,-1 -1 1841 40 N "_3DFace" 0
+"main()
+{
+  setMainButtons();
+}
+
+void setMainButtons()
+{
+  for (int i = 0; i < mainButtonsCount; i++)
+  {
+    mapping button = NAVI_MAIN_BUTTONS.at(i);
+    string id = button[\"ID\"];
+    string caption = button[\"CAPTION\"];
+    setValue(mainButtonName + (i + 1), \"text\", caption, \"script\", \"leftClick\", \"main(){handleClick(\\\"\" + id + \"\\\");}\");
+  }
+}
+" 0
+ E E E E 1 -1 -1 0  40 30
+""0  1
+E "#uses \"Navi_conf.ctl\"
+
+const int mainButtonsCount = 3;
+const int contextButtonsCount = 7;
+const string mainButtonName = \"MAIN_BUTTON\";
+const string contextButtonName = \"CONTEXT_BUTTON\";
+
+public void handleClick(string id, bool changedByBackOrForward = false)
+{
+  invokeMethod(\"PROCESS.Process:\", \"showPanel\", id, changedByBackOrForward);
+}
+
+public void changeContext(string context)
+{
+  dyn_mapping buttons = NAVI_CONTEXT_BUTTONS[context];
+
+  for (int i = 0; i < buttons.count(); i++)
+  {
+    mapping button = buttons.at(i);
+    string id = button[\"ID\"];
+    string caption = button[\"CAPTION\"];
+    setValue(contextButtonName + (i + 1), \"text\", caption, \"visible\", true);
+    setValue(contextButtonName + (i + 1), \"script\", \"leftClick\", \"main(){handleClick(\\\"\" + id + \"\\\");}\");
+  }
+
+  for (int i = buttons.count(); i < contextButtonsCount; i++)
+    setValue(contextButtonName + (i + 1), \"visible\", false);
+}
+" 0
+ 6
+"CBRef" "1"
+"EClose" E
+"type" "footer"
+"dpi" "96"
+"pdpi" "127.628"
+"sizePolicy" "Preferred Expanding"
+1 1 0 0 0 0 1 0
+""
+DISPLAY_LAYER, 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+2
+LANG:10027 0 
+LANG:10001 0 
+13 9
+"MAIN_BUTTON1"
+"main_button"
+1 1 16 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+8 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "126 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Fixed Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+0  -1 10 52 40
+
+T 
+2
+LANG:10027 7 BUTTON1
+LANG:10001 1 C
+E E E E
+13 11
+"MAIN_BUTTON2"
+"main_button"
+1 50 16 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+10 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "126 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Fixed Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+0  48 10 92 40
+
+T 
+2
+LANG:10027 7 BUTTON1
+LANG:10001 1 C
+E E E E
+13 12
+"MAIN_BUTTON3"
+"main_button"
+1 90.00000000000001 16 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+11 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "126 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Fixed Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+0  88.00000000000001 10 132 40
+
+T 
+2
+LANG:10027 7 BUTTON1
+LANG:10001 1 C
+E E E E
+13 14
+"CONTEXT_BUTTON1"
+"context_button"
+1 209 16 E E E 1 E 1 E N "White" E N "_Button" E E
+ E E
+13 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "126 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Minimum Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+0  207 10 261 40
+
+T 
+2
+LANG:10027 7 BUTTON1
+LANG:10001 1 C
+E E E E
+13 15
+"CONTEXT_BUTTON2"
+"context_button"
+1 259 16 E E E 1 E 1 E N "White" E N "_Button" E E
+ E E
+14 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "126 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Minimum Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+0  257 10 311 40
+
+T 
+2
+LANG:10027 7 BUTTON1
+LANG:10001 1 C
+E E E E
+13 16
+"CONTEXT_BUTTON3"
+"context_button"
+1 309 16 E E E 1 E 1 E N "White" E N "_Button" E E
+ E E
+15 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "126 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Minimum Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+0  307 10 361 40
+
+T 
+2
+LANG:10027 7 BUTTON1
+LANG:10001 1 C
+E E E E
+13 17
+"CONTEXT_BUTTON4"
+"context_button"
+1 359 16 E E E 1 E 1 E N "White" E N "_Button" E E
+ E E
+16 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "126 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Minimum Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+0  357 10 411 40
+
+T 
+2
+LANG:10027 7 BUTTON1
+LANG:10001 1 C
+E E E E
+32 18
+"SPACER2"
+""
+1 730 12 E E E 1 E 1 E N {0,0,0} E N {255,255,255} E E
+ E E
+17 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"transparentForMouse" ""
+"minimumSize" "-1 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Expanding Ignored"
+"layoutAlignment" "AlignNone"
+ 730 12 780 62 1
+13 19
+"CONTEXT_BUTTON5"
+"context_button"
+1 409 16 E E E 1 E 1 E N "White" E N "_Button" E E
+ E E
+18 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "126 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Minimum Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+0  407 10 461 40
+
+T 
+2
+LANG:10027 7 BUTTON1
+LANG:10001 1 C
+E E E E
+13 20
+"CONTEXT_BUTTON6"
+"context_button"
+1 459 16 E E E 1 E 1 E N "White" E N "_Button" E E
+ E E
+19 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "126 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Minimum Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+0  457 10 511 40
+
+T 
+2
+LANG:10027 7 BUTTON1
+LANG:10001 1 C
+E E E E
+13 21
+"CONTEXT_BUTTON7"
+"context_button"
+1 509 16 E E E 1 E 1 E N "White" E N "_Button" E E
+ E E
+20 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "126 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Minimum Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+0  507 10 561 40
+
+T 
+2
+LANG:10027 7 BUTTON1
+LANG:10001 1 C
+E E E E
+13 26
+"ACK_BUTTON"
+"ASC_ack"
+1 870 20 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+25 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "126 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Expanding Expanding"
+"layoutAlignment" "AlignRight|AlignTrailing"
+2
+LANG:10027 47 Arial,-1,19,5,75,0,0,0,0,0,Полужирный
+LANG:10001 47 Arial,-1,19,5,75,0,0,0,0,0,Полужирный
+0  868 14 931 77
+
+T 
+2
+LANG:10027 0 
+LANG:10001 12 PUSH_BUTTON1
+"main(mapping event)
+{
+  dyn_errClass err;
+
+  dpSetWait(\"Process.Cmd.Alarm_Reset:_original.._value\", 1);
+  dpSetWait(\"Process.Cmd.Alarm_Reset_PLC2:_original.._value\", 1);
+  err = getLastError();
+
+  if (dynlen(err) > 0)
+    errorDialog(err);
+}" 0
+ E E E
+0
+LAYER, 1 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 2 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 3 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 4 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 5 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 6 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 7 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+4 0 "LAYOUT_GROUP1" -1
+12 0 
+9 11 12 14 15 16 17 18 19 20 21 26 
+
+"S 9" "0 0 1 1"
+"S 11" "1 0 1 1"
+"S 12" "2 0 1 1"
+"S 14" "3 0 1 1"
+"S 15" "4 0 1 1"
+"S 16" "5 0 1 1"
+"S 17" "6 0 1 1"
+"S 18" "10 0 1 1"
+"S 19" "7 0 1 1"
+"S 20" "8 0 1 1"
+"S 21" "9 0 1 1"
+"S 26" "11 0 1 1"
+"" ""
+0 1 1 0 0 0 0 1 0
+0

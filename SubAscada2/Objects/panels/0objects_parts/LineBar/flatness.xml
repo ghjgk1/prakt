@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1401 661</prop>
+  <prop name="BackColor">White</prop>
+  <prop name="RefPoint">0 20</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <shapes>
+  <shape Name="Chart_ewo1" shapeType="GENERIC" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 -5.684341886080801e-14</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_text</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">1400 621</prop>
+    <prop name="ObjectType">Chart.ewo</prop>
+    <extended>
+     <prop type="BOOL" name="animateHoverItem">False</prop>
+     <prop type="BOOL" name="animateValueChange">False</prop>
+     <prop type="UINT" name="bubbleMaxSize">1</prop>
+     <prop type="UINT" name="bubbleMinSize">1</prop>
+     <prop type="ENUM" name="chartType">3</prop>
+     <prop type="UINT" name="explosionOffset">1</prop>
+     <prop type="ENUM" name="frameShadow">16</prop>
+     <prop type="BOOL" name="itemsSelectable">False</prop>
+     <prop type="INT" name="lineWidth">1</prop>
+     <prop type="INT" name="midLineWidth">1</prop>
+     <prop type="INT" name="segmentSpacing">1</prop>
+     <prop type="INT" name="seriesSpacing">-8</prop>
+     <prop type="BOOL" name="showGrid">True</prop>
+     <prop type="ENUM" name="shownValueText">3</prop>
+     <prop type="BOOL" name="tabletTracking">True</prop>
+     <prop type="ENUM" name="valueTextPosition">0</prop>
+     <prop type="CHAR_STRING" name="accessibleDescription"></prop>
+     <prop type="ENUM" name="contextMenuPolicy">3</prop>
+     <prop type="ENUM" name="frameShape">0</prop>
+     <prop type="FLOAT" name="holeFactor">1</prop>
+     <prop type="INT" name="toolTipDuration">-1</prop>
+     <prop type="ENUM" name="inputMethodHints">1</prop>
+     <prop type="ENUM" name="orientation">1</prop>
+     <prop type="BORDER" name="defaultLineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+     <prop type="ENUM" name="layoutDirection">0</prop>
+     <prop type="FLOAT" name="angularGridStep">1</prop>
+     <prop type="BOOL" name="bubbleColorFromValue">False</prop>
+     <prop type="ENUM" name="legendPosition">0</prop>
+     <prop type="BOOL" name="navigateOnClick">True</prop>
+     <script name="itemSelected" isEscaped="1"><![CDATA[itemSelected(int series, int idx)
+{
+
+}]]></script>
+    </extended>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[dyn_string dpY;
+string dpErr, dpY, dpYFrom, dpYBefore;
+
+main()
+{
+  dyn_errClass err;
+  dyn_string dpYSort, dpZonesSelectedSort, dpErrSort;
+  dpY[1] = &quot;System1:Flatness.Status.dY.dY&quot;;
+  //dpY[1] = &quot;System1:Flatness_Preset.Preset.dY.dY&quot;;
+  dpYFrom = &quot;System1:Flatness.Status.Preset_Zone_Beg&quot;;
+  dpYBefore = &quot;System1:Flatness.Status.Preset_Zone_End&quot;;
+  dpErr = &quot;System1:Flatness.Status.dY_err.dY_err&quot;;
+    //dpErr = &quot;System1:Flatness.Status.Zones_Selected.Zones_Selected&quot;;
+
+//   for (int i = 1; i &lt;= dynlen(dpErr); i++)
+//   {
+//     strreplace(dpErr[i], &quot;System1:Flatness.Status.Zones_Selected.Zones_Selected_&quot;, &quot;&quot;);
+//     dpErrSort[(int)dpErr[i]] = &quot;System1:Flatness.Status.Zones_Selected.Zones_Selected_&quot; + dpErr[i];
+//   }
+
+//   dpErr = dpErrSort;
+
+//   for (int i = 1; i &lt;= dynlen(dpY); i++)
+//   {
+//     strreplace(dpY[i], &quot;System1:Flatness.Status.dY.dY_&quot;, &quot;&quot;);
+//     dpYSort[(int)dpY[i]] = &quot;System1:Flatness.Status.dY.dY_&quot; + dpY[i];
+//   }
+
+//   dpY = dpYSort;
+
+  dynAppend(dpY, dpYFrom);
+  dynAppend(dpY, dpYBefore);
+
+  dpConnect(&quot;InitBars&quot;, dpY);
+  dpConnect(&quot;errColorBar&quot;, dpErr);
+
+  err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+  }
+
+  Chart_ewo1.removeAxes();
+  Chart_ewo1.addAxis(-30, 30, &quot;&quot;);
+}
+
+
+void InitBars(dyn_string dp, dyn_mixed val)
+{
+  dyn_float dpY1, dpY2, dpY3;
+  shape sh1 = getShape(&quot;Chart_ewo1&quot;);
+  float yFrom, yBefore;
+
+  int count = dynContains(dp, dpYFrom + &quot;:_online.._value&quot;);
+  yFrom = val[count];
+  dynRemove(val, count);
+  dynRemove(dp, count);
+
+  int count = dynContains(dp, dpYBefore + &quot;:_online.._value&quot;);
+  yBefore = val[count];
+  dynRemove(val, count);
+  dynRemove(dp, count);
+
+  int begin, end;
+
+  shape shName = sh1;
+//   shName.removeAllSeries();
+
+  for (int i = 1; i &lt;= 40; i++)
+  {
+    if (i &lt;= 8 &amp;&amp; i &gt;= ceil(yFrom / 2) &amp;&amp; i &lt;= ceil(yBefore / 2))
+    {
+      if (i == ceil(yFrom / 2))
+      {
+        if (fmod(yFrom, 2) != 0)
+          dpY1[i] = val[1][2 * i - 1];
+        else
+          dpY1[i] = 0;
+      }
+      else dpY1[i] = val[1][2 * i - 1];
+
+      dpY2[i] = 0;
+
+      if (i == ceil(yBefore / 2))
+      {
+        if (fmod(yBefore, 2) == 0)
+          dpY3[i] = val[1][2 * i];
+        else dpY3[i] = 0;
+      }
+      else dpY3[i] = val[1][2 * i];
+    }
+
+    if (i &gt; 16 &amp;&amp; i &lt;= 32 &amp;&amp; i &gt;= yFrom &amp;&amp; i &lt;= yBefore)
+    {
+      dpY1[i - 8] = val[1][i];
+      dpY2[i - 8] = val[1][i];
+      dpY3[i - 8] = val[1][i];
+    }
+
+    if (i &gt; 32 &amp;&amp; i &gt;= ceil((yFrom + 32) / 2) &amp;&amp; i &lt;= ceil((yBefore + 32) / 2))
+    {
+      if (i == ceil((yFrom + 32) / 2))
+      {
+        if (fmod(yFrom, 2) != 0)
+          dpY1[i - 8] = val[1][2 * i - 1 - 32];
+        else
+          dpY1[i - 8] = 0;
+      }
+      else dpY1[i - 8] = val[1][2 * i - 1 - 32];
+
+      dpY2[i - 8] = 0;
+
+      if (i == ceil((yBefore + 32) / 2))
+      {
+        if (fmod(yBefore, 2) == 0)
+          dpY3[i - 8] = val[1][2 * i - 32];
+        else dpY3[i - 8] = 0;
+      }
+      else dpY3[i - 8] = val[1][2 * i - 32];
+    }
+
+  }
+
+  if (dynlen(dpY1) &lt; 32)
+  {
+    dpY1[32] = 0;
+    dpY2[32] = 0;
+    dpY3[32] = 0;
+  }
+  if(isAnswer())
+  {
+  shName.addSeries(dpY1);
+  shName.addSeries(dpY2);
+  shName.addSeries(dpY3);
+}
+  else
+  {
+  shName.setSeries(0, dpY1);
+  shName.setSeries(1, dpY2);
+  shName.setSeries(2, dpY3);
+}
+
+
+  for (int i = 1; i &lt;= 40; i++)
+  {
+    if (i &lt;= 8)
+    {
+      shName.setItemValueText(0, i - 1, 2 * i - 1 - 25);
+      shName.setItemValueText(1, i - 1, &quot;&quot;);
+      shName.setItemValueText(2, i - 1, 2 * i - 25);
+    }
+
+    if (i &gt; 16 &amp;&amp; i &lt;= 24)
+    {
+      shName.setItemValueText(0, i - 9, &quot;&quot;);
+      shName.setItemValueText(1, i - 9, i - 25);
+      shName.setItemValueText(2, i - 9, &quot;&quot;);
+    }
+
+    if (i &gt; 24 &amp;&amp; i &lt;= 32)
+    {
+      shName.setItemValueText(0, i - 9, &quot;&quot;);
+      shName.setItemValueText(1, i - 9, i - 24);
+      shName.setItemValueText(2, i - 9, &quot;&quot;);
+    }
+
+    if (i &gt; 32)
+    {
+      shName.setItemValueText(0, i - 9, 2 * i - 1 - 32 - 24);
+      shName.setItemValueText(1, i - 9, &quot;&quot;);
+      shName.setItemValueText(2, i - 9, 2 * i - 32 - 24);
+    }
+  }
+}
+void errColorBar(string dp, dyn_bool val)
+{
+  shape shName = getShape(&quot;Chart_ewo1&quot;);
+  int numSeries;
+
+  for (int i = 1; i &lt;= dynlen(val); i++)
+  {
+    string color = val[i] ? &quot;ACH_orange&quot; : &quot;ACH_green&quot;;
+    //string color = val[i] ? &quot;ACH_red&quot; : &quot;ACH_green&quot;;
+    if (fmod(i, 2) == 0)
+      numSeries = 2;
+    else numSeries = 0;
+
+    if(i&lt;=16)
+      shName.setItemFillColor(numSeries, (i+1)/2-1, color);
+
+    else if (i &gt; 16 &amp;&amp; i &lt;= 32)
+    {
+      shName.setItemFillColor(0, i - 8 - 1, color);
+      shName.setItemFillColor(1, i - 8 - 1, color);
+      shName.setItemFillColor(2, i - 8 - 1, color);
+    }
+    else shName.setItemFillColor(numSeries, (i-1)/2+8, color);
+  }
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="BAR_TREND1" shapeType="BAR_TREND" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">3 6.000000000000057</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">3 6.000000000000057</prop>
+    <prop name="Size">1396 647</prop>
+    <prop name="XScale">
+     <prop name="OriginPosition">2</prop>
+     <prop name="OriginValue">1</prop>
+     <prop name="Range">32</prop>
+     <prop name="Step">1</prop>
+     <prop name="Format">0</prop>
+     <prop name="TimeFormat">%H:%M</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="BaseDimension">0</prop>
+     <prop name="GridLineType">[dash_dot,oneColor,JoinMiter,CapButt,0]</prop>
+     <prop name="GridColorType">{0,0,0}</prop>
+    </prop>
+    <prop name="YScale">
+     <prop name="OriginPosition">4</prop>
+     <prop name="OriginValue">0</prop>
+     <prop name="Range">60</prop>
+     <prop name="Step">1</prop>
+     <prop name="Format">2</prop>
+     <prop name="TimeFormat">%H:%M</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="BaseDimension">0</prop>
+     <prop name="GridLineType">[dash_dot,oneColor,JoinMiter,CapButt,0]</prop>
+     <prop name="GridColorType">{0,0,0}</prop>
+    </prop>
+    <prop name="XValueField">
+     <prop name="IsBottom">True</prop>
+     <prop name="Show">False</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Height">20</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="GridLineType">[dash_dot,oneColor,JoinMiter,CapButt,0]</prop>
+     <prop name="GridColorType">{0,0,0}</prop>
+    </prop>
+    <prop name="XLine">
+     <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+     <prop name="LineColor">{0,0,0}</prop>
+    </prop>
+    <prop trendType="5" name="Trend">
+     <prop name="ReferencePosition">5</prop>
+     <prop name="TopTolerancePercent">30</prop>
+     <prop name="BottomTolerancePercent">30</prop>
+     <prop name="TopToleranceColor">{255,0,0}</prop>
+     <prop name="BottomToleranceColor">{255,0,0}</prop>
+     <prop name="ToleranceColor">{102,102,102}</prop>
+     <prop name="BarColorBox">True</prop>
+     <prop name="ConnectionType">1</prop>
+     <prop name="LineType">[solid,oneColor,JoinRound,CapRound,3]</prop>
+     <prop name="LineColor">_Highlight</prop>
+     <prop name="Fill">False</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[dyn_string dpY;
+string dpYFrom, dpYBefore;
+main()
+{
+  dyn_errClass err;
+  dyn_string dpYSort;
+  dpY[1] = &quot;System1:Flatness_Preset.Preset.dY.dY&quot;;
+
+//   for (int i = 1; i &lt;= dynlen(dpY); i++)
+//   {
+//     strreplace(dpY[i], &quot;System1:Flatness_Preset.Preset.dY.dY_&quot;, &quot;&quot;);
+//     dpYSort[(int)dpY[i]] = &quot;System1:Flatness_Preset.Preset.dY.dY_&quot; + dpY[i];
+//   }
+
+  dpYFrom = &quot;System1:Flatness.Status.Preset_Zone_Beg&quot;;
+  dpYBefore = &quot;System1:Flatness.Status.Preset_Zone_End&quot;;
+
+//   dpY = dpYSort;
+
+  dynAppend(dpY, dpYFrom);
+  dynAppend(dpY, dpYBefore);
+
+  dpConnect(&quot;work&quot;, dpY);
+
+  err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+  }
+}
+
+
+void work(dyn_string dp, dyn_mixed val)
+{
+  string col1 = &quot;ACH_green&quot;;
+  string col2 = &quot;ACH_text&quot;;
+  dyn_float dpY1, dpY2, dpX1;
+  shape sh1 = getShape(&quot;BAR_TREND1&quot;);
+  float yFrom, yBefore;
+
+  int count = dynContains(dp, dpYFrom + &quot;:_online.._value&quot;);
+  yFrom = val[count];
+  dynRemove(val, count);
+  dynRemove(dp, count);
+
+  int count = dynContains(dp, dpYBefore + &quot;:_online.._value&quot;);
+  yBefore = val[count];
+  dynRemove(val, count);
+  dynRemove(dp, count);
+
+  int begin, end;
+
+  shape shName = sh1;
+
+  for (int i = 1; i &lt;= 48; i++)
+  {
+    if(i&lt;=16 &amp;&amp; i&gt;=yFrom &amp;&amp; i&lt;=yBefore)
+    {
+      dpY1[i] = val[1][i];
+
+      if(fmod(i, 2) != 0)
+        dpX1[i] = ceil(((float)i)/2)+0.2;
+      else dpX1[i] = ceil(((float)i)/2)+0.7;
+    }
+    if(i&gt;16 &amp;&amp; i&lt;=32 &amp;&amp; i&gt;=yFrom &amp;&amp; i&lt;=yBefore)
+    {
+      dpY1[i] = val[1][i];
+      dpX1[i] = i-8+0.5;
+    }
+    if(i&gt;32 &amp;&amp; i&gt;=yFrom &amp;&amp; i&lt;=yBefore)
+    {
+      dpY1[i] = val[1][i];
+
+      if(fmod(i, 2) != 0)
+        dpX1[i] = ceil(((float)i)/2)+8+0.2;
+      else dpX1[i] = ceil(((float)i)/2)+8+0.7;
+    }
+  }
+  for(int i = dynlen(dpX1); i&gt;=1; i--)
+  {
+    if(dpX1[i] == 0)
+    {
+      dynRemove(dpX1,i);
+      dynRemove(dpY1,i);
+    }
+  }
+
+  shName.data(dpX1, dpY1);
+  shName.flush();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="BAR_TREND_CALC" shapeType="BAR_TREND" layerId="0">
+   <properties>
+    <prop name="serialId">6</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">3.000000000000002 6.000000000000007</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">3.000000000000002 6.000000000000007</prop>
+    <prop name="Size">1396 647</prop>
+    <prop name="XScale">
+     <prop name="OriginPosition">2</prop>
+     <prop name="OriginValue">1</prop>
+     <prop name="Range">32</prop>
+     <prop name="Step">1</prop>
+     <prop name="Format">0</prop>
+     <prop name="TimeFormat">%H:%M</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="BaseDimension">0</prop>
+     <prop name="GridLineType">[dash_dot,oneColor,JoinMiter,CapButt,0]</prop>
+     <prop name="GridColorType">{0,0,0}</prop>
+    </prop>
+    <prop name="YScale">
+     <prop name="OriginPosition">4</prop>
+     <prop name="OriginValue">0</prop>
+     <prop name="Range">60</prop>
+     <prop name="Step">1</prop>
+     <prop name="Format">2</prop>
+     <prop name="TimeFormat">%H:%M</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="BaseDimension">0</prop>
+     <prop name="GridLineType">[dash_dot,oneColor,JoinMiter,CapButt,0]</prop>
+     <prop name="GridColorType">{0,0,0}</prop>
+    </prop>
+    <prop name="XValueField">
+     <prop name="IsBottom">True</prop>
+     <prop name="Show">False</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Height">20</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="GridLineType">[dash_dot,oneColor,JoinMiter,CapButt,0]</prop>
+     <prop name="GridColorType">{0,0,0}</prop>
+    </prop>
+    <prop name="XLine">
+     <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+     <prop name="LineColor">{0,0,0}</prop>
+    </prop>
+    <prop trendType="5" name="Trend">
+     <prop name="ReferencePosition">5</prop>
+     <prop name="TopTolerancePercent">20</prop>
+     <prop name="BottomTolerancePercent">20</prop>
+     <prop name="TopToleranceColor">{255,0,0}</prop>
+     <prop name="BottomToleranceColor">{255,0,0}</prop>
+     <prop name="ToleranceColor">{102,102,102}</prop>
+     <prop name="BarColorBox">True</prop>
+     <prop name="ConnectionType">1</prop>
+     <prop name="LineType">[solid,oneColor,JoinRound,CapRound,4]</prop>
+     <prop name="LineColor">black</prop>
+     <prop name="Fill">False</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[dyn_string dpY;
+string dpYFrom, dpYBefore;
+main()
+{
+  dyn_errClass err;
+  dyn_string dpYSort;
+  dpY[1] = &quot;System1:Flatness.Status.dY_calc.dY_calc&quot;;
+
+//   for (int i = 1; i &lt;= dynlen(dpY); i++)
+//   {
+//     strreplace(dpY[i], &quot;System1:Flatness.Status.dY_calc.dY_calc_&quot;, &quot;&quot;);
+//     dpYSort[(int)dpY[i]] = &quot;System1:Flatness.Status.dY_calc.dY_calc_&quot; + dpY[i];
+//   }
+
+  dpYFrom = &quot;System1:Flatness.Status.Preset_Zone_Beg&quot;;
+  dpYBefore = &quot;System1:Flatness.Status.Preset_Zone_End&quot;;
+
+//   dpY = dpYSort;
+
+  dynAppend(dpY, dpYFrom);
+  dynAppend(dpY, dpYBefore);
+
+  dpConnect(&quot;work&quot;, dpY);
+
+  err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+  }
+}
+
+
+void work(dyn_string dp, dyn_mixed val)
+{
+  string col1 = &quot;ACH_green&quot;;
+  string col2 = &quot;ACH_text&quot;;
+  dyn_float dpY1, dpY2, dpX1;
+  shape sh1 = getShape(&quot;BAR_TREND_CALC&quot;);
+  float yFrom, yBefore;
+
+  int count = dynContains(dp, dpYFrom + &quot;:_online.._value&quot;);
+  yFrom = val[count];
+  dynRemove(val, count);
+  dynRemove(dp, count);
+
+  int count = dynContains(dp, dpYBefore + &quot;:_online.._value&quot;);
+  yBefore = val[count];
+  dynRemove(val, count);
+  dynRemove(dp, count);
+
+  int begin, end;
+
+  shape shName = sh1;
+
+  for (int i = 1; i &lt;= 48; i++)
+  {
+    if(i&lt;=16 &amp;&amp; i&gt;=yFrom &amp;&amp; i&lt;=yBefore)
+    {
+      dpY1[i] = val[1][i];
+
+      if(fmod(i, 2) != 0)
+        dpX1[i] = ceil(((float)i)/2)+0.2;
+      else dpX1[i] = ceil(((float)i)/2)+0.7;
+    }
+    if(i&gt;16 &amp;&amp; i&lt;=32 &amp;&amp; i&gt;=yFrom &amp;&amp; i&lt;=yBefore)
+    {
+      dpY1[i] = val[1][i];
+      dpX1[i] = i-8+0.5;
+    }
+    if(i&gt;32 &amp;&amp; i&gt;=yFrom &amp;&amp; i&lt;=yBefore)
+    {
+      dpY1[i] = val[1][i];
+
+      if(fmod(i, 2) != 0)
+        dpX1[i] = ceil(((float)i)/2)+8+0.2;
+      else dpX1[i] = ceil(((float)i)/2)+8+0.7;
+    }
+  }
+  for(int i = dynlen(dpX1); i&gt;=1; i--)
+  {
+    if(dpX1[i] == 0)
+    {
+      dynRemove(dpX1,i);
+      dynRemove(dpY1,i);
+    }
+  }
+
+  shName.data(dpX1, dpY1);
+  shName.flush();
+}]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

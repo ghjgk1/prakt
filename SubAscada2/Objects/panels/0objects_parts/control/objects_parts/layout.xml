@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">315 399</prop>
+  <prop name="BackColor">White</prop>
+  <prop name="RefPoint">111 111.0000000000001</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string SystemName = $SystemName;
+string dp = $dp;]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+ pnl_alarm.visible(FALSE);
+pnl_trend.visible(FALSE);
+  //bool STATE;
+  //pumpi = pump(STATE);
+//     bool state;
+//  getValue (&quot;PUSH_BUTTON2&quot;, &quot;armed&quot;, state);
+//   DebugN(&quot;state&quot;, state);
+ // DebugN(&quot;a&quot;, STATE);
+//  bool state = &quot;TRUE&quot;;
+//  Modulew.visible(state);
+//  if (state == &quot;TRUE&quot;){
+//    RootPanelOnModule(&quot;objects_parts/alarm_pump.xml&quot;,&quot;pump&quot;, &quot;Modulew&quot;, makeDynString(&quot;$NUM:&quot;+ NUM));}
+  self.styleSheet =
+    &quot;QPushButton[type='jsDemo'] { &quot;
+    &quot;color:black;&quot;
+    &quot;padding: 1px;&quot;
+    &quot;background-color: rgb(181,181,182); &quot;
+    &quot;border-radius: 10px;&quot;
+    &quot;}&quot;;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE7" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">80</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">10 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DFace</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.048275862068965 0 0 1.021052631578947 -5.48275862068965 -5.210526315789473</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">10 10</prop>
+    <prop name="Size">291 381</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF2" referenceId="0">
+   <properties>
+    <prop name="FileName">objects_parts/pump_new.xml</prop>
+    <prop name="Location">51.4999999999981 71</prop>
+    <prop name="Geometry">1 0 0 1 -0.4999999999981526 0</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$SystemName</prop>
+      <prop name="Value">$SystemName</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dp</prop>
+      <prop name="Value">$dp</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

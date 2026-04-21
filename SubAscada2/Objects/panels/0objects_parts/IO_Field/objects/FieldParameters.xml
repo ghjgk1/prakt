@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">412 57</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string dpe = $dpe;
+
+enum Decimal {null, one, two, three};
+enum dir {green, grey, yellow, red};
+#property dir Color
+#property Decimal DecimalPoints
+
+string col,
+       format;
+
+public string setColor(string text)
+{
+  if (text == &quot;0&quot;)
+    col = &quot;ACH_green&quot;;
+  else if (text == &quot;1&quot;)
+    col = &quot;ACH_grey&quot;;
+  else if (text == &quot;2&quot;)
+    col = &quot;ACH_yellow&quot;;
+  else if (text == &quot;3&quot;)
+    col = &quot;ACH_red&quot;;
+
+  return col;
+}
+public string setDecimalPoints(string text)
+{
+  format = text;
+  return format;
+}
+
+public string getColor()
+{
+  return &quot;&quot;;
+}
+public string getDecimalPoints()
+{
+  return format;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  EP_IO_Inform();
+}
+
+void EP_IO_Inform()
+{
+
+  dpConnect(&quot;EP_IO_InformOn&quot;, $sysName + dpe);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;pict&quot;, &quot;fill&quot;, &quot;[pattern,[fit,any,pictures/alarmnav.svg]]&quot;);
+    setValue(&quot;IO_tf&quot;, &quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;editable&quot;, &quot;FALSE&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+
+void EP_IO_InformOn(string dp1, string val)
+{
+  string stCol = setColor(col);
+  string descr = dpGetDescription(dp1);
+  string tfFormat = setDecimalPoints(format);
+
+  IO_tf.editable(FALSE);
+  IO_tf.text = val;
+  IO_tf.backCol = stCol;
+  IO_tf.toolTipText = descr;
+
+  if (tfFormat != &quot;&quot;)
+     IO_tf.format = &quot;%15.&quot; + tfFormat + &quot;f&quot;;
+  else IO_tf.format = &quot;%15.2f&quot;;
+
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="IO_tf" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">White</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 30</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,51,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">9.999999999999998 3.093214582836938</prop>
+    <prop name="Size">159 105</prop>
+    <prop name="BorderStyle">None</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+    this.editable(FALSE);
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="pict" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">79.42807619778317 15.62025503334304</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="TransparentForMouse">True</prop>
+    <prop name="minimumSize">30 30</prop>
+    <prop name="maximumSize">30 30</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Maximum"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,51,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">69.5 3.093214582836932</prop>
+    <prop name="Size">50 50</prop>
+    <prop name="BorderStyle">None</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop name="shapeSerial" rowSpan="1" column="0" row="0" colSpan="3">1</prop>
+    <prop name="shapeSerial" rowSpan="1" column="1" row="0" colSpan="1">2</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">Grid</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

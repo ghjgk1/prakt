@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">99 100</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property string Text
+#property font Font
+#property color BackgroundColor
+
+public void setText(string text)
+{
+  BUTTON.text = text;
+}
+
+public string getText()
+{
+  return BUTTON.text;
+}
+
+public void setFont(string font)
+{
+  BUTTON.font = font;
+}
+
+public string getFont()
+{
+  return BUTTON.font;
+}
+
+public void setBackgroundColor(string backgroundColor)
+{
+  BACKGROUND.backCol = backgroundColor;
+}
+
+public string getBackgroundColor()
+{
+  return BACKGROUND.backCol;
+}]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string userName;
+
+  dpGet(&quot;username.current:_original.._value&quot;, userName);
+
+  if (userName==&quot;guest&quot; || userName==&quot;Guest&quot;)
+  {
+    BUTTON.enabled = false;
+    return;
+  }
+
+  else {
+    if (!dpExists($dpeCmd))
+    {
+      BACKGROUND.backCol = &quot;_dpdoesnotexist&quot;;
+      BUTTON.enabled = false;
+      return;
+    }
+
+    if (isDollarDefined(&quot;$_dpeEnabled&quot;) &amp;&amp; $_dpeEnabled != &quot;&quot;)
+    {
+      dpConnect(&quot;updateEnabled&quot;, $_dpeEnabled);
+    }
+  }
+}
+
+private void updateEnabled(string dpName, bool enabled)
+{
+  BUTTON.enabled = enabled;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 30</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">White</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">2.225 0 0 0.9666666666666667 -66.75 -29</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">30 30</prop>
+    <prop name="Size">41 31</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type">ASC_custom_button</prop>
+    <prop name="RefPoint">0 40</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">90 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Text</prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  dpSet($dpeCmd, true);
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

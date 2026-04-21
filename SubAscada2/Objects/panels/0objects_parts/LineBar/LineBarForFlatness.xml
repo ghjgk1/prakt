@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">81 272</prop>
+  <prop name="BackColor">{181,181,182}</prop>
+  <prop name="RefPoint">40 255</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property color colorBackgroundForFalse
+#property color colorBackgroundForTrue
+#property color colorBar
+#property color colorSelect
+#property int bit
+#property float minValue
+#property float maxValue
+#property int widthBar
+#property int numSelect
+
+bool showScaleSet;
+int widthLineSet, numSel, bit;
+float minValue, maxValue;
+string colorTrue, colorFalse, colorSelect;
+
+string sysName = $sysName;
+string dpe = $dpe;
+string dpeColor = $dpeSelect_bool;
+string dpeSelect = $dpeSelect_int;
+string dpeVisibleBorder = $dpeVisibleBorder;
+
+public setBit(int s)
+{
+  bit = s;
+}
+public int getBit()
+{
+  return &quot;&quot;;
+}
+
+public setNumSelect(int s)
+{
+  numSel = s;
+}
+public string getNumSelect()
+{
+  return 0;
+}
+
+public setWidthBar(int n)
+{
+  int x, y, width, height;
+  widthLineSet = n;
+  int nlineBar = n-12;
+  int nlineBackground = n-2;
+  lineBar.border = &quot;[solid,oneColor,JoinMiter,CapButt,&quot; + nlineBar + &quot;]&quot;;
+  lineBackground.border = &quot;[solid,oneColor,JoinMiter,CapButt,&quot; + nlineBackground + &quot;]&quot;;
+  getValue(&quot;lineBackground&quot;, &quot;size&quot;, width, height);
+  lineSelect.size(n, height+20);
+  getValue(&quot;lineSelect&quot;, &quot;position&quot;, x, y);
+  lineBar.position(x, y-10);
+  lineBackground.position(x, y-10);
+}
+public int getWidthBar()
+{
+  return widthLineSet;
+}
+
+public setColorSelect(string s)
+{
+  colorSelect = s;
+  lineSelect.foreCol = s;
+}
+public string getColorSelect()
+{
+  return lineSelect.foreCol;
+}
+
+public setColorBar(string s)
+{
+  lineBar.foreCol = s;
+}
+public string getColorBar()
+{
+  return lineBar.foreCol;
+}
+
+public string setColorBackgroundForTrue(string fCol)
+{
+  colorTrue = fCol;
+  return colorTrue;
+}
+public string getColorBackgroundForTrue()
+{
+  return lineBackground.foreCol;
+}
+
+public string setColorBackgroundForFalse(string fCol)
+{
+  colorFalse = fCol;
+  return colorFalse;
+}
+public string getColorBackgroundForFalse()
+{
+  return lineBackground.foreCol;
+}
+
+public float setMinValue(float n)
+{
+  minValue = n;
+  return minValue;
+}
+public float getMinValue()
+{
+  return &quot;&quot;;
+}
+
+public float setMaxValue(float n)
+{
+  maxValue = n;
+  return maxValue;
+}
+
+public float getMaxValue()
+{
+  return &quot;&quot;;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  EP_Indicator();
+}
+
+
+void EP_Indicator()
+{
+  dpConnect(&quot;EP_IndicatorOn&quot;, $sysName + dpe, $sysName + dpeColor, $sysName + dpeSelect, $sysName + dpeVisibleBorder);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+     setValue(&quot;lineBar&quot;,&quot;foreCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+void EP_IndicatorOn(string dpe1, dyn_float value
+                   ,string dpe2, dyn_bool valColor
+                   ,string dpe3, int valSelect
+                   ,string dpe4, bool visBorder)
+{
+  float val;
+  if(bit != 0)
+    val = getBit(value[numSel], bit);
+  else
+    val = value[numSel];
+
+  val = val &gt; maxValue ? maxValue : val;
+
+  int w, h;
+  getValue(&quot;lineBackground&quot;,&quot;size&quot;, w, h);
+  float len = (val - minValue)*h/(maxValue - minValue);
+  lineBar.size(0,len);
+  lineBar.toolTipText(val);
+
+  if (valColor[numSel] == true)
+    lineBackground.foreCol = colorTrue;
+  else lineBackground.foreCol = colorFalse;
+
+//   dyn_string split = strsplit(dpe, &quot;_&quot;);
+//   select = split[dynlen(split)];
+  if (valSelect == numSel)
+  lineSelect.foreCol(colorSelect);
+
+  else lineSelect.foreCol(&quot;_Transparent&quot;);
+
+  lineSelect.visible(!visBorder);
+}]]></script>
+ </events>
+ <shapes>
+  <shape Name="lineBackground" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40.07692307692309 245.9999999999997</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_text</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,58]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">40.53846153846155 245.9999999999997</prop>
+    <prop name="End">40.53846153846155 21.99999999999973</prop>
+   </properties>
+  </shape>
+  <shape Name="lineBar" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">8</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">41 245.9999999999997</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_orange</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,44]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">40.53846153846155 245.9999999999997</prop>
+    <prop name="End">40.53846153846155 121.9999999999997</prop>
+   </properties>
+  </shape>
+  <shape Name="lineSelect" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">12</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">39.64912280701756 251.9917012448133</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">White</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">10</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,2]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.424999999999999 0 0 1.004166666666667 -16.46153846153841 3.458333333332993</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">20 10</prop>
+    <prop name="Size">41 241</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">500 548</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">10 10</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;CheckTableElementSkip.ctl&quot;]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (isDollarDefined(&quot;$panelExtra&quot;) &amp;&amp; $panelExtra != &quot;&quot;)
+    addSymbol(myModuleName(), myPanelName(), $panelExtra, &quot;EXTRA&quot;, makeDynString(&quot;$sysName:&quot; + $sysName, &quot;$dpe:&quot; + $dpe), 5, 200);
+}
+]]></script>
+ </events>
+ <shapes>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">FlyOut/Parts/State.xml</prop>
+    <prop name="Location">10 10</prop>
+    <prop name="Geometry">1.877729257641921 0 0 1 11.22270742358079 10</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$conf</prop>
+      <prop name="Value">PUMP</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe + ".Status.Image"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2" referenceId="1">
+   <properties>
+    <prop name="FileName">Status/StatusWithText.xml</prop>
+    <prop name="Location">10 89</prop>
+    <prop name="Geometry">1 0 0 1 20 10</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe + ".Status.On"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">Привод вкл</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF3" referenceId="2">
+   <properties>
+    <prop name="FileName">Status/StatusWithText.xml</prop>
+    <prop name="Location">10 89</prop>
+    <prop name="Geometry">1 0 0 1 20 39</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe + ".Status.Select"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (skipTableElement($sysName, $dpe + &quot;.Status.Select&quot;))
+    this.visible = false;
+}]]></script>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">Выбор на HMI</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF4" referenceId="3">
+   <properties>
+    <prop name="FileName">FlyOut/Parts/FlyOutMessage.xml</prop>
+    <prop name="Location">24.5 285</prop>
+    <prop name="Geometry">1.105540897097625 0 0 1 -7.141160949868095 136</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$catName</prop>
+      <prop name="Value">$catName</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$color</prop>
+      <prop name="Value">ASC_Yellow</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe + ".IN.Warn_Num"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$title</prop>
+      <prop name="Value">Предупреждение</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">Предупреждение</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF5" referenceId="4">
+   <properties>
+    <prop name="FileName">FlyOut/Parts/FlyOutMessage.xml</prop>
+    <prop name="Location">24.5 285</prop>
+    <prop name="Geometry">1.105540897097625 0 0 1 -7.141160949868064 193</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$catName</prop>
+      <prop name="Value">$catName</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$color</prop>
+      <prop name="Value">ASC_Red</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe + ".IN.Fault_Num"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$title</prop>
+      <prop name="Value">Авария</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Title">Авария</prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF6" referenceId="5">
+   <properties>
+    <prop name="FileName">Status/StatusWithText.xml</prop>
+    <prop name="Location">10 89</prop>
+    <prop name="Geometry">1 0 0 1 20 39</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe + ".Status.QF"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (skipTableElement($sysName, $dpe + &quot;.Status.QF&quot;))
+    this.visible = false;
+}]]></script>
+    <extended>
+     <prop type="CHAR_STRING" name="Text">Автомат включён</prop>
+    </extended>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

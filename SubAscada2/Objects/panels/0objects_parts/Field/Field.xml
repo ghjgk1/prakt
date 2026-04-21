@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">184 38</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property color colorBackground
+#property color colorForeground
+enum Decimal {null, one, two, three, four, five, six};
+#property Decimal DecimalPoints
+#property font pointSize
+string format;
+
+#property bool invertVisibility // флаг инверсии видимости
+bool ivertVis = false;
+bool isToggledVis = false; // необходим для контроля кол-ва поднятых соединений к тегу (dpconnect к dpe)
+
+string dpe = $dpe;
+string dpe_visibility = $_dpe_visibility;
+string sysName = $sysName;
+
+public setInvertVisibility(bool value)
+{
+  ivertVis = value;
+}
+
+public bool getInvertVisibility()
+{
+  return ivertVis;
+}
+
+public setPointSize(string s)
+{
+  tf_val.font = s;
+}
+public string getPointSize()
+{
+  return tf_val.font;
+}
+
+public string setDecimalPoints(string text)
+{
+  format = text;
+  return format;
+}
+
+public string getDecimalPoints()
+{
+  return format;
+}
+
+public setColorBackground(string s)
+{
+  tf_val.backCol = s;
+}
+
+public string getColorBackground()
+{
+  return tf_val.backCol;
+}
+
+public setColorForeground(string s)
+{
+  tf_val.foreCol = s;
+}
+
+public string getColorForeground()
+{
+  return tf_val.foreCol;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[//    tf.editable(FALSE);
+main()
+{
+  EP_FieldInform();
+}
+
+void EP_FieldInform()
+{
+  if (dpe_visibility == &quot;&quot; || !dpExists(sysName + dpe_visibility))
+    dpConnect(&quot;EP_FieldInformOn&quot;, sysName + dpe);
+  else
+    dpConnect(&quot;setVisibility&quot;, sysName + dpe_visibility);
+
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;tf_val&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;, &quot;editable&quot;, &quot;FALSE&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+
+void setVisibility(string dp, bool val)
+{
+
+
+  if (ivertVis ^ val)
+  {
+    this.visible = true;
+
+    if (!isToggledVis)
+    {
+      isToggledVis = !isToggledVis;
+      dpConnect(&quot;EP_FieldInformOn&quot;, sysName + dpe);
+    }
+  }
+  else
+  {
+    if (isToggledVis)
+    {
+      isToggledVis = !isToggledVis;
+      dpDisconnect(&quot;EP_FieldInformOn&quot;, sysName + dpe);
+    }
+
+    this.visible = false;
+  }
+}
+
+void EP_FieldInformOn(string dpe1, string val)
+{
+  string desc1 = dpGetDescription(dpe1);
+  string tfFormat = setDecimalPoints(format);
+
+
+  tf_val.editable(FALSE);
+  setValue(&quot;tf_val&quot;, &quot;toolTipText&quot;, desc1);
+
+  int dpEType = dpElementType($sysName + $dpe);
+
+  if (tfFormat != &quot;&quot;)
+    if (dpEType == DPEL_STRING)
+    {
+      tf_val.format = &quot;%0s&quot;;
+    }
+    else
+      tf_val.format = &quot;%15.&quot; + tfFormat + &quot;f&quot;;
+  else
+  {
+    langString sFormat = dpGetFormat(dpe1);
+
+    if (strlen(sFormat[1]) != 0)
+    {
+      tf_val.format = sFormat[1];
+    }
+  }
+
+  tf_val.text = val;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="tf_val" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">WF_ParamIncorrect</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">184 38</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

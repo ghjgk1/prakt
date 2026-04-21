@@ -1,0 +1,417 @@
+V 14
+2
+LANG:10027 0 
+LANG:10001 0 
+PANEL,-1 -1 942 30 N {240,41,41} 0
+"main()
+{
+  makeAllShapesClickable();
+  dyn_anytype lastMessage = findLastMessage();
+
+  if (dynlen(lastMessage) == 0)
+  {
+    LAST_MESSAGE_DPE = \"\";
+    setNoMessageAppearance();
+  }
+  else
+    setLine(lastMessage);
+
+  dpQueryConnectSingle(\"update\", false, \"\", query);
+}
+
+void makeAllShapesClickable()
+{
+  for (int i = 0; i < dynlen(shapeNames); i++)
+  {
+    shape currentShape = getShape(shapeNames.at(i));
+    currentShape.script(\"leftClick\", \"main(){goToAlertsScreen();}\");
+  }
+}
+
+dyn_anytype findLastMessage()
+{
+  dyn_dyn_anytype table;
+  dpQuery(query, table);
+
+  for (int i = 1; i < dynlen(table); i++)
+  {
+    dyn_anytype line = table.at(i);
+
+    if (!isInformationAlert(line) && !hasEmptyText(line))
+      return line;
+  }
+
+  return nullptr;
+}
+
+void update(string s, dyn_dyn_anytype table)
+{
+  dyn_anytype line = table.at(1);
+  int priority = line.at(7);
+
+  if (isInformationAlert(line))
+    return;
+
+  if (isAlertLeft(line) || hasEmptyText(line))
+  {
+    dyn_anytype lastMessage = findLastMessage();
+
+    if (dynlen(lastMessage) == 0)
+    {
+      LAST_MESSAGE_DPE = \"\";
+      currentAlertPriority = -1;
+      setNoMessageAppearance();
+    }
+    else
+      setLine(lastMessage);
+
+    return;
+  }
+
+  setLine(line);
+}
+
+bool isAlertLeft(dyn_anytype line)
+{
+  return !line.at(3);
+}
+
+bool hasEmptyText(dyn_anytype line)
+{
+  return line.at(2) == \"\";
+}
+
+bool isAcknowledged(dyn_anytype line)
+{
+  dyn_string ackDateParts = strsplit(line.at(6), \" \");
+  time ackDate = ackDateParts.at(0);
+  time defaultDate = nullptr;
+  return ackDate.year() != defaultDate.year();
+}
+
+bool isInformationAlert(dyn_anytype line)
+{
+  dyn_string parts = strsplit(line.at(9), \":\");
+  return parts.at(1) == \"information.\";
+}
+
+void setLine(dyn_anytype line)
+{
+  dyn_string dpeParts = strsplit(line.at(0), \" \");
+  LAST_MESSAGE_DPE = dpeParts.at(0);
+  dyn_string parts = strsplit(line.at(1), \" \");
+  time d = parts.at(0);
+  time t = parts.at(1);
+  string desc = line.at(2);
+  string backgroundColor = line.at(4);
+  string fontColor = line.at(5);
+  currentAlertPriority = line.at(7);
+  setColor(backgroundColor, fontColor);
+  DATE.text = formatTime(\"%d-%m-%y\", d);
+  TIME.text = formatTime(\"%H:%M:%S\", t);
+  DESCRIPTION.text = desc;
+}
+
+void setColor(string backgroundColor, string fontColor)
+{
+  ICON_BACKGROUND.fill = colorToGradient[backgroundColor];
+  DATE_BACKGROUND.backCol = backgroundColor;
+  DATE_BACKGROUND.foreCol = \"Black\";
+  DATE.color = fontColor;
+  TIME_BACKGROUND.backCol = backgroundColor;
+  TIME_BACKGROUND.foreCol = \"Black\";
+  TIME.color = fontColor;
+  DESCRIPTION_BACKGROUND.backCol = backgroundColor;
+  DESCRIPTION_BACKGROUND.foreCol = \"Black\";
+  DESCRIPTION.color = fontColor;
+}
+
+void setNoMessageAppearance()
+{
+  string transparency = \"_Transparent\";
+  ICON_BACKGROUND.fill = \"[gradient,[linear,pad,-0.0482,-0.482,-0.0241,1.51,0.00336,{242,242,242},0.997,{191,191,191}]]\";
+  DATE_BACKGROUND.backCol = transparency;
+  DATE_BACKGROUND.foreCol = transparency;
+  DATE.color = transparency;
+  TIME_BACKGROUND.backCol = transparency;
+  TIME_BACKGROUND.foreCol = transparency;
+  TIME.color = transparency;
+  DESCRIPTION_BACKGROUND.backCol = transparency;
+  DESCRIPTION_BACKGROUND.color = transparency;
+  DESCRIPTION.foreCol = transparency;
+}
+" 0
+ E E E E 1 -1 -1 0  110 40
+""0  1
+E "#uses \"Navi_conf.ctl\"
+
+mapping colorToGradient = makeMapping(\"ASC_Red\", \"[gradient,[linear,pad,-0.0482,-0.482,-0.0241,1.51,0.00336,{255,0,4},0.997,{102,0,2}]]\",
+                                      \"ASC_Yellow\", \"[gradient,[linear,pad,-0.0482,-0.482,-0.0241,1.51,0.00336,{255,248,160},0.997,{204,193,0}]]\");
+string query = \"SELECT ALERT '_alert_hdl.._text', '_alert_hdl.._value', '_alert_hdl.._alert_color', '_alert_hdl.._alert_fore_color', '_alert_hdl.._ack_time', '_alert_hdl.._prior', '_alert_hdl.._system_time', '_alert_hdl.._class' FROM 'Faults' SORT BY 7 DESC\";
+dyn_string shapeNames = makeDynString(\"ICON\", \"ICON_BACKGROUND\", \"DATE\", \"DATE_BACKGROUND\", \"TIME\", \"TIME_BACKGROUND\", \"DESCRIPTION\", \"DESCRIPTION_BACKGROUND\");
+int currentAlertPriority = -1;
+
+void goToAlertsScreen()
+{
+  invokeMethod(\"FOOTER.Footer:\", \"handleClick\", \"GN_AL_0000\");
+}
+" 0
+ 5
+"CBRef" "1"
+"EClose" E
+"type" "message_line"
+"dpi" "96"
+"pdpi" "127.628"
+1 1 0 0 0 0 1 0
+""
+DISPLAY_LAYER, 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+2
+LANG:10027 0 
+LANG:10001 0 
+6 8
+"ICON_BACKGROUND"
+""
+1 110 10 E E E 1 E 1 E N {0,0,0} E N {255,255,255} E E
+ E E
+7 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"minimumSize" "-1 30"
+"maximumSize" "100 -1"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 3 2 1 E 1.2375 0 1.433333333333333 -136.125 -14.33333333333333 4 "[linear,pad,-0.0482,-0.482,-0.0241,1.51,0.00336,{255,0,4},0.997,{102,0,2}]" E 110 10 190 40
+6 5
+"ICON"
+""
+1 360 60 E E E 1 E 1 E N {0,0,0} E N "_Transparent" E E
+ E E
+4 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+6
+"minimumSize" "-1 20"
+"maximumSize" "15 20"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignHCenter"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E -1 1 3 2 1 E 0.38 0 0.7799999999999999 -96.80000000000001 -42.8 2  1 0  "pictures/lightning.svg" 4294967295 E 360 60 410 110
+6 10
+"DATE_BACKGROUND"
+""
+1 140 10 E E E 1 E 1 E N {0,0,0} E N "ASC_Red" E E
+ E E
+9 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"minimumSize" "-1 30"
+"maximumSize" "115 -1"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 3 2 1 E 2.82 0 0.86 -295.8 -8.6 1 E 140 10 190 60
+6 11
+"TIME_BACKGROUND"
+""
+1 140 10 E E E 1 E 1 E N {0,0,0} E N "ASC_Red" E E
+ E E
+10 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"minimumSize" "-1 30"
+"maximumSize" "115 -1"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 3 2 1 E 2.82 0 0.86 -154.8 -8.6 1 E 140 10 190 60
+6 12
+"DESCRIPTION_BACKGROUND"
+""
+1 140 10 E E E 1 E 1 E N {0,0,0} E N "ASC_Red" E E
+ E E
+11 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"minimumSize" "-1 30"
+"sizePolicy" "Preferred Preferred"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 3 2 1 E 11.18 0 0.86 -1184.2 -8.6 1 E 140 10 190 60
+2 13
+"DATE"
+""
+1 142.5 13 E E E 1 E 1 E N "White" E N "_Window" E E
+ E E
+12 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E U  0 E 142.5 4 187 22
+0 2 2 "0s" 0 0 0 200 0 0  142.5 13 1
+2
+LANG:10027 47 Arial,-1,16,5,75,0,0,0,0,0,Полужирный
+LANG:10001 47 Arial,-1,19,5,75,0,0,0,0,0,Полужирный
+0 2
+LANG:10027 4 DATE
+LANG:10001 4 DATE
+2 14
+"TIME"
+""
+1 287.5 13 E E E 1 E 1 E N "White" E N "_Window" E E
+ E E
+13 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E U  0 E 287.5 4 327 22
+0 2 2 "0s" 0 0 0 200 0 0  287.5 13 1
+2
+LANG:10027 47 Arial,-1,16,5,75,0,0,0,0,0,Полужирный
+LANG:10001 47 Arial,-1,19,5,75,0,0,0,0,0,Полужирный
+0 2
+LANG:10027 4 TIME
+LANG:10001 4 DATE
+2 15
+"DESCRIPTION"
+""
+1 412.5 11 E E E 1 E 1 E N "White" E N "_Window" E E
+ E E
+14 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E U  0 E 412.5 2 525 20
+0 2 2 "0s" 0 0 0 200 0 0  412.5 11 1
+2
+LANG:10027 47 Arial,-1,16,5,75,0,0,0,0,0,Полужирный
+LANG:10001 47 Arial,-1,19,5,75,0,0,0,0,0,Полужирный
+0 2
+LANG:10027 11 DESCRIPTION
+LANG:10001 4 DATE
+0
+LAYER, 1 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 2 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 3 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 4 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 5 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 6 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 7 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+4 0 "LAYOUT_GROUP1" 4
+2 0 
+8 5 
+
+"S 5" "0 0 1 1"
+"" ""
+1 3 1 0 0 0 0 1 0
+4 1 "LAYOUT_GROUP2" 4
+2 0 
+10 13 
+
+"S 13" "0 0 1 1"
+"" ""
+1 3 1 15 0 0 0 1 0
+4 2 "LAYOUT_GROUP3" 4
+2 0 
+11 14 
+
+"S 14" "0 0 1 1"
+"" ""
+1 3 1 15 0 0 0 1 0
+4 3 "LAYOUT_GROUP4" 4
+2 0 
+12 15 
+
+"S 15" "0 0 1 1"
+"" ""
+1 3 1 15 0 0 0 0
+4 4 "LAYOUT_GROUP5" -1
+0 4 
+
+0 1 2 3 
+"G 0" "0 0 1 1"
+"G 1" "1 0 1 1"
+"G 2" "2 0 1 1"
+"G 3" "3 0 1 1"
+"" ""
+0 1 0 1 0
+0

@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">184 37</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0.2226154334771593</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property color colorBackground
+#property color colorForeground
+#property float MAX
+#property float MIN
+#property font pointSize
+enum Decimal {null, one, two, three};
+#property Decimal DecimalPoints
+string format;
+float maxValue, minValue;
+#property int MinLength
+#property int MaxLength
+int minLen, maxLen;
+
+string filePath = $FilePath;
+
+public int setMinLength(int val)
+{
+  minLen = val;
+  return minLen;
+}
+
+public int getMinLength()
+{
+  return minLen;
+}
+
+public int setMaxLength(int val)
+{
+  maxLen = val;
+  return maxLen;
+}
+
+public int getMaxLength()
+{
+  return maxLen;
+}
+
+public setPointSize(string s)
+{
+  tf_val.font = s;
+}
+public string getPointSize()
+{
+  return tf_val.font;
+}
+
+public string setDecimalPoints(string text)
+{
+  format = text;
+  return format;
+}
+
+public string getDecimalPoints()
+{
+  return format;
+}
+
+public setColorBackground(string s)
+{
+  tf_val.backCol = s;
+}
+
+public string getColorBackground()
+{
+  return tf_val.backCol;
+}
+
+public setColorForeground(string s)
+{
+  tf_val.foreCol = s;
+}
+
+public string getColorForeground()
+{
+  return tf_val.foreCol;
+}
+
+public setMAX(string s)
+{
+  maxValue = s;
+}
+
+public string getMAX()
+{
+  return &quot;&quot;;
+}
+
+public setMIN(string s)
+{
+  minValue = s;
+}
+
+public string getMIN()
+{
+  return &quot;&quot;;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  tf_val.editable(TRUE);
+
+  EP_FieldInform();
+}
+void EP_FieldInform()
+{
+
+  dpConnect(&quot;EP_FieldInformOn&quot;, $sysName + $dpe);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;tf_val&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;, &quot;editable&quot;, &quot;FALSE&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+void EP_FieldInformOn(string dpe1, string val)
+{
+  string desc1 = dpGetDescription(dpe1);
+  setValue(&quot;tf_val&quot;, &quot;toolTipText&quot;, desc1);
+
+  if (dpElementType($sysName + $dpe) != DPEL_CHAR &amp;&amp; maxLen == 0)
+  {
+    if (format != &quot;&quot;)
+      tf_val.format = &quot;%15.&quot; + format + &quot;f&quot;;
+    else
+    {
+      langString sFormat = dpGetFormat($sysName + $dpe);
+
+      if (strlen(sFormat[1]) != 0)
+        tf_val.format = sFormat[1];
+    }
+  }
+  else if (dpElementType($sysName + $dpe) == DPEL_CHAR)
+  {
+    tf_val.format = &quot;[1s]&quot;;
+  }
+
+  tf_val.text = val;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="tf_val" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">WF_ParamIncorrect</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">184 38</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+   <events>
+    <script name="Command" isEscaped="1"><![CDATA[// SimpleCtrlScriptStart {invalid}
+main()
+{
+  EP_textFieldOut();
+
+  getDataFromFile();
+}
+
+void getDataFromFile()
+{
+
+  int pos = 0;
+
+  string content;
+
+  int numInd, alloyInd, siInd, feInd, cuInd, mnInd, mgInd, znInd, tiInd;
+  string alloy = &quot;Alloy&quot;;
+  string si = &quot;Si&quot;;
+  string fe = &quot;Fe&quot;;
+  string cu = &quot;Cu&quot;;
+  string mn = &quot;Mn&quot;;
+  string mg = &quot;Mg&quot;;
+  string zn = &quot;Zn&quot;;
+  string ti = &quot;Ti&quot;;
+
+  dyn_dyn_string grid;
+
+  if (!fileToString(filePath, content)) // filePath заменить на &quot;C:/Chemical/PARAM.MTB&quot; в случае ошибки сетевого пути
+  {
+    ChildPanelOnCentralModal(&quot;vision/MessageWarning&quot;,
+                             getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                             makeDynString(&quot;Не возможно прочитать данные из файла&quot;));
+    pos = -1;
+  }
+
+// content = recode(content, &quot;windows-1251&quot;, &quot;ISO8859-1&quot;);
+// content = recode(content, &quot;windows-1251&quot;);
+
+  if (pos == 0)
+  {
+    dyn_string rows = strsplit(content, '\n');
+
+    for (int i = 1; i &lt;= dynlen(rows); i++)
+    {
+      grid.append(strsplit(rows[i], ';'));
+    }
+
+    dyn_string firstRow = grid[1];// шапка
+
+    for (int i = 1; i &lt;= dynlen(firstRow); i++)
+    {
+      string switchStr = firstRow[i];
+      switchStr.trim();
+
+      switch (switchStr)
+      {
+        case (&quot;CoilNumber&quot;):
+        {
+          numInd = i;
+          break;
+        }
+
+        case (alloy):
+        {
+          alloyInd = i;
+          break;
+        }
+
+        case (si):
+        {
+          siInd = i;
+          break;
+        }
+
+        case (fe):
+        {
+          feInd = i;
+          break;
+        }
+
+        case (cu):
+        {
+          cuInd = i;
+          break;
+        }
+
+        case (mn):
+        {
+          mnInd = i;
+          break;
+        }
+
+        case (mg):
+        {
+          mgInd = i;
+          break;
+        }
+
+        case (zn):
+        {
+          znInd = i;
+          break;
+        }
+
+        case (ti):
+        {
+          tiInd = i;
+          break;
+        }
+      }
+    }
+
+    dynDynTurn(grid);
+
+    dyn_string tmpCol = grid[2];
+    dynRemove(tmpCol, 1);
+
+    dyn_int numCol = tmpCol;
+
+    pos = dynContains(numCol, this.text);
+
+    if (pos == 0)
+    {
+      ChildPanelOnCentralModal(&quot;vision/MessageWarning&quot;,
+                               getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                               makeDynString(&quot;Номер рулона не найден в файле!&quot;));
+    }
+  }
+
+  string dpPreset = &quot;System1:Preset.New_Coil.&quot;;
+  string chemicalPreset = &quot;Chemical.&quot;;
+
+  int setTry;
+
+  if (pos &gt; 0)
+  {
+    strreplace(grid[siInd][pos + 1], &quot;,&quot;, &quot;.&quot;);
+    strreplace(grid[feInd][pos + 1], &quot;,&quot;, &quot;.&quot;);
+    strreplace(grid[cuInd][pos + 1], &quot;,&quot;, &quot;.&quot;);
+    strreplace(grid[mnInd][pos + 1], &quot;,&quot;, &quot;.&quot;);
+    strreplace(grid[mgInd][pos + 1], &quot;,&quot;, &quot;.&quot;);
+    strreplace(grid[znInd][pos + 1], &quot;,&quot;, &quot;.&quot;);
+    strreplace(grid[tiInd][pos + 1], &quot;,&quot;, &quot;.&quot;);
+
+
+    string tmpstr = grid[alloyInd][pos + 1];
+    string strAlloy = &quot;&quot;;
+
+
+
+    for (int i = 0; i &lt; strlen(tmpstr); i++)
+    {
+      string s;
+      string target = tmpstr[i];
+      target = recode(target, &quot;windows-1251&quot;);
+
+
+      switch (target)
+      {
+        case &quot;А&quot;:
+          s = &quot;A&quot;;
+          break;
+
+        case &quot;а&quot;:
+          s = &quot;a&quot;;
+          break;
+
+        case &quot;М&quot;:
+          s = &quot;M&quot;;
+          break;
+
+        case &quot;м&quot;:
+          s = &quot;m&quot;;
+          break;
+
+        case &quot;Г&quot;:
+          s = &quot;G&quot;;
+          break;
+
+        case &quot;г&quot;:
+          s = &quot;g&quot;;
+          break;
+
+        case &quot;Ц&quot;:
+          s = &quot;C&quot;;
+          break;
+
+        case &quot;ц&quot;:
+          s = &quot;c&quot;;
+          break;
+
+        case &quot;Д&quot;:
+          s = &quot;D&quot;;
+          break;
+
+        case &quot;д&quot;:
+          s = &quot;d&quot;;
+          break;
+
+        default:
+          s = target;
+      }
+
+      strAlloy += s;
+    }
+
+    setTry = dpSet(dpPreset + alloy, strAlloy,
+                   dpPreset + chemicalPreset + si, grid[siInd][pos + 1],
+                   dpPreset + chemicalPreset + fe, grid[feInd][pos + 1],
+                   dpPreset + chemicalPreset + cu, grid[cuInd][pos + 1],
+                   dpPreset + chemicalPreset + mn, grid[mnInd][pos + 1],
+                   dpPreset + chemicalPreset + mg, grid[mgInd][pos + 1],
+                   dpPreset + chemicalPreset + zn, grid[znInd][pos + 1],
+                   dpPreset + chemicalPreset + ti, grid[tiInd][pos + 1]);
+  }
+  else
+  {
+    setTry = dpSet(dpPreset + alloy, 0,
+                   dpPreset + chemicalPreset + si, 0,
+                   dpPreset + chemicalPreset + fe, 0,
+                   dpPreset + chemicalPreset + cu, 0,
+                   dpPreset + chemicalPreset + mn, 0,
+                   dpPreset + chemicalPreset + mg, 0,
+                   dpPreset + chemicalPreset + zn, 0,
+                   dpPreset + chemicalPreset + ti, 0);
+  }
+
+
+
+}
+
+void zeroReturn()
+{
+
+}
+
+void EP_textFieldOut()
+{
+  float fNewValue;
+  dyn_errClass err;
+  string sTmp;
+  string sFormat, sDp;
+  anytype val;
+
+  getValue(this, &quot;text&quot;, sTmp);
+  fNewValue = sTmp;
+
+  sDp = dpSubStr($sysName + $dpe + &quot;:_original.._value&quot;,  DPSUB_SYS_DP_EL);
+
+  if (strpos(sDp, &quot;.&quot;) &lt; 1)
+    sDp += &quot;.&quot;;
+
+  sFormat = dpGetFormat(sDp);
+
+  if (!checkStringFormat(sTmp, sFormat))
+  {
+    ChildPanelOnCentralModal(&quot;vision/MessageWarning&quot;,
+                             getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                             makeDynString(getCatStr(&quot;e_para&quot;, &quot;wrongFormat&quot;)));
+    dpGet($sysName + $dpe, val);
+    tf_val.text = val;
+    return;
+  }
+
+  int dpEType = dpElementType($sysName + $dpe);
+
+  if (dpEType != DPEL_CHAR &amp;&amp; dpEType != DPEL_STRING)
+  {
+    if (fNewValue &gt; maxValue)
+    {
+      ChildPanelOnCentralModal(&quot;vision/MessageWarning&quot;,
+                               getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                               makeDynString(&quot;Введенное значение больше MAX!&quot;));
+      dpGet($sysName + $dpe, val);
+      tf_val.text = val;
+      return;
+    }
+
+    if (fNewValue &lt; minValue)
+    {
+      ChildPanelOnCentralModal(&quot;vision/MessageWarning&quot;,
+                               getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                               makeDynString(&quot;Введенное значение меньше MIN!&quot;));
+      dpGet($sysName + $dpe, val);
+      tf_val.text = val;
+      return;
+    }
+  }
+
+  if (dpEType == DPEL_STRING)
+  {
+    if (minLen != 0)
+      if (strlen(sTmp) &lt; minLen)
+      {
+        ChildPanelOnCentralModal(&quot;vision/MessageWarning&quot;,
+                                 getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                                 makeDynString(&quot;Введенное значение меньше MIN!&quot;));
+        dpGet($sysName + $dpe, val);
+        tf_val.text = val;
+        return;
+      }
+
+    int ml = maxLen;
+
+    if (ml != 0)
+      if (strlen(sTmp) &gt; ml)
+      {
+        ChildPanelOnCentralModal(&quot;vision/MessageWarning&quot;,
+                                 getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                                 makeDynString(&quot;Введенное значение больше MAX!&quot;));
+        dpGet($sysName + $dpe, val);
+        tf_val.text = val;
+        return;
+      }
+  }
+
+  dpSetWait($sysName + $dpe + &quot;:_original.._value&quot;, sTmp);
+  err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+    errorDialog(err);
+}
+
+// SimpleCtrlScript {EP_textFieldOut}
+// DP {System1:Process.Status.Uncoiler.F_set}
+// Config {:_original.._value}
+// DPType {float}
+// SimpleCtrlScriptEnd {EP_textFieldOut}
+]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  Secur_SetShapeProperty::Enabled(
+    this
+    , Secur_Credentials::IO_Field
+    , Secur_Permissions::Open
+  );
+
+  int lngth = maxLen;
+
+  if (lngth != 0)
+    this.format(&quot;[&quot; + lngth + &quot;s]&quot;);
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

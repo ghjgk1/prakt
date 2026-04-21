@@ -1,0 +1,1289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1918 850</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">80 70</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <shapes>
+  <shape Name="RECTANGLE1" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">25</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">13</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">9.650000000000002 0 0 1 -9.791092853416659 -3.5</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0 10</prop>
+    <prop name="Size">201 31</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">23</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">11</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">30 0</prop>
+    <prop name="End">30 850</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">24</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">32 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">32 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">MotContValve</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF3" referenceId="0">
+   <properties>
+    <prop name="FileName">ProcessObjects/ContValve_Top.xml</prop>
+    <prop name="Location">170 180</prop>
+    <prop name="Geometry">1 0 0 0.8918918918918919 27.80405405405406 -114.0579016516519</prop>
+    <prop name="TabOrder">67</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF4" referenceId="1">
+   <properties>
+    <prop name="FileName">ProcessObjects/ContValve_Top.xml</prop>
+    <prop name="Location">170 180</prop>
+    <prop name="Geometry">5.626755563650001e-17 -1 0.918918918918919 6.123233995736766e-17 32.39189189189185 294.5780780780775</prop>
+    <prop name="TabOrder">68</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF5" referenceId="2">
+   <properties>
+    <prop name="FileName">ProcessObjects/ContValve_Top.xml</prop>
+    <prop name="Location">170 180</prop>
+    <prop name="Geometry">-1.638378825886324e-16 1 -0.8918918918918919 -1.83697019872103e-16 394.6047297297297 -0.9844219219221486</prop>
+    <prop name="TabOrder">69</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF6" referenceId="3">
+   <properties>
+    <prop name="FileName">ProcessObjects/ContValve_Top.xml</prop>
+    <prop name="Location">170 180</prop>
+    <prop name="Geometry">-1 -1.092252550590882e-16 1.224646799147353e-16 -0.8918918918918919 407.5641891891891 320.7942942942939</prop>
+    <prop name="TabOrder">70</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF7" referenceId="4">
+   <properties>
+    <prop name="FileName">ProcessObjects/MotContValve.xml</prop>
+    <prop name="Location">247 230.0624999999999</prop>
+    <prop name="Geometry">1 0 0 1 -170 -186.4844219219219</prop>
+    <prop name="TabOrder">70</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 0 2.842170943040401e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 6.439293542825908e-14 2.486899575160351e-14</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="3" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 -5.684341886080801e-14 -7.105427357601002e-15</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="4" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 187.2499999999999 133.5936561561559</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF8" referenceId="5">
+   <properties>
+    <prop name="FileName">ProcessObjects/MotContValve.xml</prop>
+    <prop name="Location">247 230.0624999999999</prop>
+    <prop name="Geometry">1 0 0 1 -177.5312499999999 -136.0469219219221</prop>
+    <prop name="TabOrder">71</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 -18.23432807807779 190.1718280780778</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736765e-17 -1 1 6.123233995736769e-17 -18.23432807807777 190.1718280780777</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="3" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736765e-17 -1 1 6.123233995736769e-17 -18.23432807807779 190.1718280780778</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="4" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 -18.23432807807779 190.1718280780778</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 0.9687499999999432 -0.6249999999998863</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736762e-17 0.9999999999999996 -0.9999999999999996 6.123233995736762e-17 211.5155780780777 21.76557807807784</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF9" referenceId="6">
+   <properties>
+    <prop name="FileName">ProcessObjects/MotContValve.xml</prop>
+    <prop name="Location">247 230.0624999999999</prop>
+    <prop name="Geometry">1 0 0 1 -163.25 -96.54692192192195</prop>
+    <prop name="TabOrder">72</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 243.1405780780779 88.64057807807794</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 243.1405780780778 88.64057807807802</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="3" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 243.1405780780778 88.64057807807781</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="4" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 243.1405780780779 88.64057807807794</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 -0.3125000000000284 44.87499999999994</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9999999999999997 0 0 0.9999999999999997 -6.609374999999917 29.84543918918918</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF10" referenceId="7">
+   <properties>
+    <prop name="FileName">ProcessObjects/MotContValve.xml</prop>
+    <prop name="Location">247 230.0624999999999</prop>
+    <prop name="Geometry">1 0 0 1 -170.59375 -44.48442192192209</prop>
+    <prop name="TabOrder">73</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 184.8125 348.0311561561556</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 184.8124999999999 348.0311561561555</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="3" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 184.8125 348.0311561561555</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="4" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 184.8125 348.0311561561556</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="5" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">1 0 0 1 -0.9687500000000284 -44.18749999999991</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9999999999999997 0 0 0.9999999999999997 0.7343750000000727 -67.88888888888874</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF11" referenceId="8">
+   <properties>
+    <prop name="FileName">ProcessObjects/ManipValve.xml</prop>
+    <prop name="Location">171 56.00168918918918</prop>
+    <prop name="Geometry">1 0 0 1 136.3888888888889 -12.59543918918916</prop>
+    <prop name="TabOrder">74</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF15" referenceId="9">
+   <properties>
+    <prop name="FileName">ProcessObjects/ManipValve.xml</prop>
+    <prop name="Location">171 56.00168918918918</prop>
+    <prop name="Geometry">1 0 0 1 136.3888888888889 27.85763888888874</prop>
+    <prop name="TabOrder">78</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736765e-17 -1 1 6.123233995736769e-17 220.1233108108109 426.0607169669665</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="3" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736765e-17 -1 1 6.123233995736769e-17 220.123310810811 426.0607169669668</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="4" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 220.1233108108109 426.0607169669668</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="6" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 220.123310810811 426.0607169669665</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF16" referenceId="10">
+   <properties>
+    <prop name="FileName">ProcessObjects/ManipValve.xml</prop>
+    <prop name="Location">171 56.00168918918918</prop>
+    <prop name="Geometry">1 0 0 1 136.3888888888889 65.27777777777759</prop>
+    <prop name="TabOrder">79</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 463.236111111111 -140.5451388888889</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="3" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 463.236111111111 -140.5451388888891</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="4" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 463.2361111111111 -140.5451388888889</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="6" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 463.236111111111 -140.5451388888889</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9999999999999997 0 0 0.9999999999999997 -2.638888888888815 43.12678303303325</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF17" referenceId="11">
+   <properties>
+    <prop name="FileName">ProcessObjects/ManipValve.xml</prop>
+    <prop name="Location">171 56.00168918918918</prop>
+    <prop name="Geometry">1 0 0 1 136.5138888888889 108.4045608108108</prop>
+    <prop name="TabOrder">80</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="2" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 648.4027777777776 322.3159722222222</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="3" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 648.4027777777778 322.3159722222222</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="4" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 648.4027777777778 322.3159722222222</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="6" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 648.4027777777777 322.3159722222222</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9999999999999997 0 0 0.9999999999999997 -0.1249999999999432 -46.04307432432449</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF18" referenceId="12">
+   <properties>
+    <prop name="FileName">ProcessObjects/ShutOffValve.xml</prop>
+    <prop name="Location">235 54.20486111111127</prop>
+    <prop name="Geometry">1 0 0 1 189.5 0.1875</prop>
+    <prop name="TabOrder">81</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF19" referenceId="13">
+   <properties>
+    <prop name="FileName">ProcessObjects/ShutOffValve.xml</prop>
+    <prop name="Location">235 54.20486111111127</prop>
+    <prop name="Geometry">1 0 0 1 189.421090632293 40.18750000000001</prop>
+    <prop name="TabOrder">82</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="51" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 320.1076388888887 548.7351034262832</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="52" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736767e-17 -1 1 6.12323399573677e-17 320.1076388888886 548.7351034262833</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="56" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 320.1076388888887 548.7351034262833</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="59" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 320.1076388888887 548.7351034262833</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="60" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 320.1076388888887 548.7351034262833</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="61" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 320.1076388888887 548.7351034262833</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="62" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 320.1076388888887 548.7351034262833</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="63" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 320.1076388888887 548.7351034262833</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF20" referenceId="14">
+   <properties>
+    <prop name="FileName">ProcessObjects/MotContFlap.xml</prop>
+    <prop name="Location">284 55.31250000000006</prop>
+    <prop name="Geometry">1 0 0 1 265.5254985036686 -10.21874999999997</prop>
+    <prop name="TabOrder">83</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF21" referenceId="15">
+   <properties>
+    <prop name="FileName">ProcessObjects/MotContFlap.xml</prop>
+    <prop name="Location">284 55.31250000000006</prop>
+    <prop name="Geometry">1 0 0 1 255.1504985036686 49.67182807807775</prop>
+    <prop name="TabOrder">83</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 441.2031719219221 673.3223265817462</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="4" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 441.2031719219221 673.3223265817462</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="6" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 441.2031719219221 673.3223265817462</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="7" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">6.123233995736766e-17 -1 1 6.123233995736766e-17 441.2031719219221 673.3223265817462</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9999999999999997 0 0 0.9999999999999997 10.00000000000014 -11.42857142857139</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF22" referenceId="16">
+   <properties>
+    <prop name="FileName">ProcessObjects/MotContFlap.xml</prop>
+    <prop name="Location">284 55.31250000000006</prop>
+    <prop name="Geometry">1 0 0 1 268.8634970073373 110.0430743243237</prop>
+    <prop name="TabOrder">84</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 1142.388995511006 352.6368243243237</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="4" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 1142.388995511006 352.6368243243237</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="6" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 1142.388995511006 352.6368243243237</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="7" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 1142.388995511006 352.6368243243237</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9999999999999997 0 0 0.9999999999999997 -3.337998503668557 -26.41216216216184</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF23" referenceId="17">
+   <properties>
+    <prop name="FileName">ProcessObjects/MotContFlap.xml</prop>
+    <prop name="Location">284 55.31250000000006</prop>
+    <prop name="Geometry">1 0 0 1 274.1504985036686 147.9687499999999</prop>
+    <prop name="TabOrder">85</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+   <shape GroupPath="" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 790.09375 -363.2442485036686</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="4" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 790.09375 -363.2442485036687</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="6" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 790.09375 -363.2442485036686</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="" RefShapeSerial="7" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 790.09375 -363.2442485036687</prop>
+    </properties>
+   </shape>
+   <shape GroupPath="0" RefShapeSerial="1" shapeType="RefShape" layerId="0">
+    <properties>
+     <prop type="TRANSFORM" name="transform">0.9999999999999997 0 0 0.9999999999999997 -17.71428571428552 -12.75000000000005</prop>
+    </properties>
+   </shape>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF24" referenceId="18">
+   <properties>
+    <prop name="FileName">ProcessObjects/ContFlap.xml</prop>
+    <prop name="Location">387 64.69791666666669</prop>
+    <prop name="Geometry">1 0 0 1 267.3333333333333 -16.704861111111</prop>
+    <prop name="TabOrder">86</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF25" referenceId="19">
+   <properties>
+    <prop name="FileName">ProcessObjects/ContFlap.xml</prop>
+    <prop name="Location">387 64.69791666666669</prop>
+    <prop name="Geometry">6.123233995736766e-17 -1 1 6.123233995736766e-17 589.6354166666666 520.2534722222221</prop>
+    <prop name="TabOrder">87</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF26" referenceId="20">
+   <properties>
+    <prop name="FileName">ProcessObjects/ContFlap.xml</prop>
+    <prop name="Location">387 64.69791666666669</prop>
+    <prop name="Geometry">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 758.3295821380136 -189.6733321380135</prop>
+    <prop name="TabOrder">88</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF27" referenceId="21">
+   <properties>
+    <prop name="FileName">ProcessObjects/ContFlap.xml</prop>
+    <prop name="Location">387 64.69791666666669</prop>
+    <prop name="Geometry">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 1081 251.3333333333334</prop>
+    <prop name="TabOrder">89</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF28" referenceId="22">
+   <properties>
+    <prop name="FileName">ProcessObjects/ManipFlap.xml</prop>
+    <prop name="Location">397 54.03124999999997</prop>
+    <prop name="Geometry">1 0 0 1 353.5 -5.332353619217344</prop>
+    <prop name="TabOrder">90</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF29" referenceId="23">
+   <properties>
+    <prop name="FileName">ProcessObjects/ManipFlap.xml</prop>
+    <prop name="Location">397 54.03124999999997</prop>
+    <prop name="Geometry">6.123233995736766e-17 -1 1 6.123233995736766e-17 699.46875 531.2926463807825</prop>
+    <prop name="TabOrder">91</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF30" referenceId="24">
+   <properties>
+    <prop name="FileName">ProcessObjects/ManipFlap.xml</prop>
+    <prop name="Location">397 54.03124999999997</prop>
+    <prop name="Geometry">-1.83697019872103e-16 1 -1 -1.83697019872103e-16 844.8645833333335 -204.0823536192174</prop>
+    <prop name="TabOrder">92</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF31" referenceId="25">
+   <properties>
+    <prop name="FileName">ProcessObjects/ManipFlap.xml</prop>
+    <prop name="Location">397 54.03124999999997</prop>
+    <prop name="Geometry">-1 -1.224646799147353e-16 1.224646799147353e-16 -1 1190.833333333333 236.0391741585605</prop>
+    <prop name="TabOrder">93</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF32" referenceId="26">
+   <properties>
+    <prop name="FileName">ProcessObjects/ShutOffFlap.xml</prop>
+    <prop name="Location">555 90.44791666666666</prop>
+    <prop name="Geometry">1 0 0 1 305 -26.53970723843486</prop>
+    <prop name="TabOrder">94</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF33" referenceId="27">
+   <properties>
+    <prop name="FileName">ProcessObjects/ShutOffFlap.xml</prop>
+    <prop name="Location">555 90.44791666666666</prop>
+    <prop name="Geometry">6.123233995736766e-17 -1 1 6.123233995736766e-17 782.3020833333333 689.2926463807825</prop>
+    <prop name="TabOrder">95</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="LINE10" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">187</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">165 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">96</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">165 0</prop>
+    <prop name="End">165 850</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT2" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">188</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">167 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">97</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">167 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">ContValve</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE11" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">189</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">265 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">98</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">265 0</prop>
+    <prop name="End">265 850</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT3" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">190</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">267 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">99</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">267 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">ManipValve</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE12" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">191</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">378 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">100</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">378 0</prop>
+    <prop name="End">378 850</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT4" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">192</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">380 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">101</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">380 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">ShutOffValve</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE13" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">193</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">504 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">102</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">504 0</prop>
+    <prop name="End">504 850</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT5" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">194</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">506 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">103</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">506 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">MotContFlap</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE14" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">195</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">629 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">104</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">629 0</prop>
+    <prop name="End">629 850</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT6" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">196</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">631 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">105</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">631 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">ContFlap</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE15" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">197</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">719 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">106</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">719 0</prop>
+    <prop name="End">719 850</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT7" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">198</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">721 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">107</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">721 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">ManipFlap</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE16" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">199</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">822 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">108</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">822 0</prop>
+    <prop name="End">822 850</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT8" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">200</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">824 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">109</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">824 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">ShutOffFlap</prop>
+     <prop name="en_US.utf8">CommandButton</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE3" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">202</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Magenta</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">111</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">9.650000000000002 0 0 1 -2 240.3266678619863</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0 10</prop>
+    <prop name="Size">201 31</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1406 671</prop>
+  <prop name="BackColor">White</prop>
+  <prop name="RefPoint">0 20</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[int Kf;
+// Для графиков и осей
+shape barTrendReal = getShape(&quot;realValues&quot;);
+shape barTrendRef = getShape(&quot;refValues&quot;);
+shape barTrendError = getShape(&quot;errorBars&quot;);
+dyn_float dXValue, dYValue, dataXArray;
+dyn_string dLabel, dColor;
+bool pointsInitFlag = false;
+
+// Для столбцов
+dyn_float x1;
+dyn_float x2;
+dyn_float yBar;
+dyn_float yLine;
+dyn_string barColors;
+dyn_string lineColors;
+
+bool realTrendVisibility = false;
+
+
+const string dpeSFNormReal = &quot;System1:Flatness.Status.SF_norm&quot;;
+// const string dpeSFNormRef = &quot;System1:Preset.SF_norm&quot;;
+// Паша сказал так (хмхмхмхмхм)
+const string dpeSFNormRef = &quot;System1:Flatness.Status.SF_norm&quot;;
+
+const string dpeRefValues = &quot;System1:Flatness_Preset.Preset.dY&quot;;
+const string dpeBarsVals = &quot;System1:Flatness.Status.dY&quot;;
+const string dpeErr = &quot;System1:Flatness.Status.dY_err&quot;;
+
+const string dpeYBegZone = &quot;System1:Flatness.Status.Preset_Zone_Beg&quot;;
+const string dpeYEndZone = &quot;System1:Flatness.Status.Preset_Zone_End&quot;;
+
+// const string dpeBarsValsPrfix = &quot;System1:Flatness.Status.dTs_diff.dTs_diff_&quot;;
+const string dpeBarsValsPrfix = &quot;System1:Flatness.Status.dTs.dTs_&quot;;
+const string dpeRefValsPrefix = &quot;System1:Flatness.Preset.dTs.dTs_&quot;;
+
+dyn_string dpesBarVals, dpesRefVals;
+
+const mapping scaleCoefsCorr = makeMapping(
+                                 0, 60.0,
+                                 1, 120.0,
+                                 2, 180.0
+                               );
+
+const mapping barScaleCoefsCorr = makeMapping(
+                                    0, -1.0,
+                                    1, -0.5,
+                                    2, -0.33
+                                  );
+
+
+void formDpesFromPrefixes()
+{
+  for (int i = 1; i &lt;= 58; i++)
+  {
+    dpesBarVals.append(strjoin(makeDynString(dpeBarsValsPrfix, (string) i), &quot;&quot;));
+    dpesRefVals.append(strjoin(makeDynString(dpeRefValsPrefix, (string) i), &quot;&quot;));
+  }
+}
+
+public void initLineTrendPoints()
+{
+  // Точки на графике
+  for (int i = 0; i &lt;= 59; i++)
+  {
+    if (i &lt; 58)
+      dYValue.append(0.0);
+
+    dColor.append(&quot;_Transparent&quot;);
+
+    if (i != 30)
+      dLabel.prepend((string)(i &lt; 30 ? i + 1 : i));
+
+    if (0 &lt;= i &amp;&amp; i &lt;= 24)
+    {
+      if (i != 24)
+        dXValue.append((float)(i + 0.5));
+      else
+        dXValue.append((float)(i + 1));
+
+      dataXArray.append((float)(i));
+    }
+    else if (25 &lt;= i &amp;&amp; i &lt;= 34)
+    {
+      dataXArray.append((float)(i + (i - 24)));
+
+      if (i != 34)
+        dXValue.append((float)(i + (i - 24) + 1));
+      else
+        dXValue.append((float)(i + (i - 24) + 0.5));
+    }
+    else if (35 &lt;= i &amp;&amp; i &lt;= 58)
+    {
+      if (i != 58)
+        dXValue.append((float)(i + 10 + 0.5));
+
+      dataXArray.append((float)(i + 10));
+    }
+  }
+
+}
+
+public void initBarTrend(shape bt)
+{
+  bt.xArrayFont(&quot;Arial,-1,12,5,50,0,0,0,0,0&quot;);
+  bt.xFont(&quot;Arial,-1,1,5,50,0,0,0,0,0&quot;);
+
+  if (bt.Type == 5)
+  {
+    // Установка значений
+    setValue(bt, &quot;data&quot;, dXValue, dYValue);
+    // Линейный график
+    bt.connection = BAR_LINEAR;
+    bt.yGrid(false);
+  }
+
+  bt.xArray(dataXArray, dColor, dLabel);
+  bt.yCenter = 0.0;
+  bt.yOrigin = BAR_CENTER;
+
+  // Обновить столбчатый тренд
+  bt.flush();
+}
+
+public void initErrorBars()
+{
+  const float barWidth1 = 0.8; // ширина для первых и последних столбцов
+  const float barWidth2 = 1.8; // ширина для средних столбцов
+  float barWidth;
+
+  for (int i = 1; i &lt;= 58; i++)
+  {
+    if (i &lt;= 24 || i &gt; 34) barWidth = barWidth1;
+    else barWidth = barWidth2;
+
+    // С учетом сдвига рассчитываем координаты
+    x1.append(dXValue[i] - barWidth / 2);
+    x2.append(dXValue[i] + barWidth / 2);
+    yBar.append(0.0);
+    yLine.append(0.0);
+    barColors.append(&quot;ACH_green&quot;);
+    lineColors.append(&quot;_Transparent&quot;);
+  }
+
+  barTrendError.data(x1, x2, yBar, yLine, barColors, lineColors);
+}
+
+public void trendView(shape barTrend, dyn_string dpName, dyn_anytype dC)
+{
+  float x;
+
+  dyn_float dY, dX, dXNorm;
+  int begZone, endZone;
+  string dpeSFNorm = dpName[1].contains(&quot;Status&quot;) ? dpeSFNormReal : dpeSFNormRef;
+//   dpGet(dpeYBegZone, begZone, dpeYEndZone, endZone, dpeSFNorm, dXNorm);
+//   dpGet(dpeSFNorm, dXNorm);
+  dpGet(dpeYBegZone, begZone, dpeYEndZone, endZone);
+
+  if (begZone &gt; endZone) return;
+
+
+  for (int i = endZone; i &gt;= begZone; i--)
+  {
+    dX.prepend((float)dXValue[i]);
+//     x = dXNorm[i];
+
+//     dY.prepend(barScaleCoefsCorr[Kf] * (0.0 + dC[2]*x + dC[3]*legendrePolynomials(x, 2) + 0.0 * legendrePolynomials(x, 3) + dC[5]*legendrePolynomials(x, 4) + 0.0 * 0));
+    if (barTrend.name == &quot;realValues&quot;)
+    {
+//       dY.prepend(-1 * (0.0 + dC[2]*x + dC[3]*legendrePolynomials(x, 2) + 0.0 * legendrePolynomials(x, 3) + dC[5]*legendrePolynomials(x, 4) + 0.0 * 0));
+      dY.append(-dC[1][i]);
+//       break;
+    }
+    else
+    {
+//       float amp = dC[dynlen(dC)];
+//       dC = dC[1];
+//       dY.prepend(-amp * (dC[1] + dC[2]*x + dC[3]*legendrePolynomials(x, 2) + dC[5]*legendrePolynomials(x, 4) + dC[7]*legendrePolynomials(x, 6) + dC[9]*legendrePolynomials(x, 8)));
+      dY.append(-dC[1][i]);
+    }
+  }
+
+  setValue(barTrend, &quot;data&quot;, dX, dY);
+}
+
+void updateBarTrend(shape barTrend, dyn_anytype values)
+{
+  int begZone, endZone;
+  dpGet(dpeYBegZone, begZone, dpeYEndZone, endZone);
+  if (begZone &gt; endZone) return;
+
+  begZone = begZone &lt; 1 ? 1 : (begZone &gt; 58 ? 58 : begZone);
+  endZone = endZone &lt; 1 ? 1 : (endZone &gt; 58 ? 58 : endZone);
+
+  int mirrorBegZone = 59 - endZone;
+  int mirrorEndZone = 59 - begZone;
+
+  dyn_float dY, dX, dXNorm;
+  for (int i = mirrorEndZone; i &gt;= mirrorBegZone; i--)
+  {
+    dX.prepend((float)dXValue[i]);
+    dY.prepend((float) values[59 - i]);
+  }
+  setValue(barTrend, &quot;data&quot;, dX, dY);
+
+}
+
+public void barsView(string dpName, dyn_float y)
+{
+  int begZone, endZone;
+  dyn_float visibleY;
+  dyn_bool errors;
+
+  dpGet(dpeYBegZone, begZone, dpeYEndZone, endZone, dpeErr, errors);
+
+  if (begZone &gt; endZone) return;
+
+  for (int i = 1; i &lt;= 58; i++)
+  {
+    visibleY[59 - i] = y[i];
+
+    barColors[59 - i] = errors[i] ? &quot;ACH_orange&quot; : &quot;ACH_green&quot;;
+
+    if (i &lt; begZone || i &gt; endZone)
+    {
+      barColors[59 - i] = &quot;_Transparent&quot;;
+    }
+
+  }
+
+
+  barTrendError.data(x1, x2, visibleY, yLine, barColors, lineColors);
+}
+
+
+
+// Рекурсивная функция для вычисления полиномов Лежандра
+float legendrePolynomials(float x, int n)
+{
+  float p;
+
+  if (n == 0)
+    p = 1.0;
+  else if (n == 1)
+    p = x;
+  else
+    p = ((2 * n - 1) * x * legendrePolynomials(x, n - 1) - (n - 1) * legendrePolynomials(x, n - 2)) / n;
+
+  return p;
+}
+
+public void updateScaleCoef(string dpName, int val)
+{
+  dyn_float dCReal, dCRef;
+
+  Kf = val;
+
+  barTrendError.yRange(scaleCoefsCorr[val]);
+  barTrendReal.yRange(scaleCoefsCorr[val]);
+  barTrendRef.yRange(scaleCoefsCorr[val]);
+
+}
+
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  dyn_errClass err;
+  formDpesFromPrefixes();
+  initLineTrendPoints();
+
+  delay(0, 20);
+  initBarTrend(barTrendReal);
+  initBarTrend(barTrendRef);
+  initBarTrend(barTrendError);
+  initErrorBars();
+  dpConnect(&quot;updateScaleCoef&quot;, &quot;System1:Flatness_Preset.NUM_Color_btn&quot;);
+
+
+//   dpConnectUserData(&quot;trendView&quot;, barTrendReal, makeDynString(dpeBarsVals));
+//   dpConnectUserData(&quot;trendView&quot;, barTrendRef, makeDynString(dpeRefValues));
+//   dpConnect(&quot;barsView&quot;, dpeBarsVals);
+  dyn_anytype barVals;
+  dyn_anytype refValues;
+  while (true)
+  {
+    dpGet(dpesBarVals, barVals, dpesRefVals, refValues);
+    updateBarTrend(barTrendReal,barVals);
+    updateBarTrend(barTrendRef,refValues);
+    barsView(&quot;&quot;, barVals);
+    delay(0, 200);
+  }
+
+}
+
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="errorBars" shapeType="BAR_TREND" layerId="0">
+   <properties>
+    <prop name="serialId">13</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">2.918567640923358 6.037878787879208</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_text</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">3 6</prop>
+    <prop name="Size">1396 647</prop>
+    <prop name="XScale">
+     <prop name="OriginPosition">2</prop>
+     <prop name="OriginValue">0</prop>
+     <prop name="Range">68</prop>
+     <prop name="Step">5</prop>
+     <prop name="Format">0</prop>
+     <prop name="TimeFormat">%H:%M</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,17,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="BaseDimension">0</prop>
+     <prop name="GridLineType">[none,oneColor,JoinMiter,CapButt,2]</prop>
+     <prop name="GridColorType">_Transparent</prop>
+    </prop>
+    <prop name="YScale">
+     <prop name="OriginPosition">4</prop>
+     <prop name="OriginValue">0</prop>
+     <prop name="Range">120</prop>
+     <prop name="Step">10</prop>
+     <prop name="Format">0</prop>
+     <prop name="TimeFormat">%H:%M</prop>
+     <prop name="Grid">True</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="BaseDimension">0</prop>
+     <prop name="GridLineType">[solid,oneColor,JoinMiter,CapRound,0]</prop>
+     <prop name="GridColorType">grey</prop>
+    </prop>
+    <prop name="XValueField">
+     <prop name="IsBottom">True</prop>
+     <prop name="Show">True</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Height">20</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="GridLineType">[dashed,oneColor,JoinMiter,CapButt,1]</prop>
+     <prop name="GridColorType">{0,0,0}</prop>
+    </prop>
+    <prop name="XLine">
+     <prop name="LineType">[none,oneColor,JoinMiter,CapButt,0]</prop>
+     <prop name="LineColor">_WindowText</prop>
+    </prop>
+    <prop trendType="1" name="Trend">
+     <prop name="ReferencePosition">4</prop>
+     <prop name="TopTolerancePercent">20</prop>
+     <prop name="BottomTolerancePercent">20</prop>
+     <prop name="TopToleranceColor">{255,0,0}</prop>
+     <prop name="BottomToleranceColor">{255,0,0}</prop>
+     <prop name="ToleranceColor">{102,102,102}</prop>
+     <prop name="BarColorBox">True</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="realValues" shapeType="BAR_TREND" layerId="0">
+   <properties>
+    <prop name="serialId">10</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">3 6</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">3 6</prop>
+    <prop name="Size">1396 647</prop>
+    <prop name="XScale">
+     <prop name="OriginPosition">2</prop>
+     <prop name="OriginValue">0</prop>
+     <prop name="Range">68</prop>
+     <prop name="Step">5</prop>
+     <prop name="Format">0</prop>
+     <prop name="TimeFormat">%H:%M</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,17,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="BaseDimension">0</prop>
+     <prop name="GridLineType">[none,oneColor,JoinMiter,CapButt,2]</prop>
+     <prop name="GridColorType">_Transparent</prop>
+    </prop>
+    <prop name="YScale">
+     <prop name="OriginPosition">4</prop>
+     <prop name="OriginValue">0</prop>
+     <prop name="Range">120</prop>
+     <prop name="Step">10</prop>
+     <prop name="Format">0</prop>
+     <prop name="TimeFormat">%H:%M</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="BaseDimension">0</prop>
+     <prop name="GridLineType">[dash_dot_dot,oneColor,JoinMiter,CapRound,0]</prop>
+     <prop name="GridColorType">{0,0,0}</prop>
+    </prop>
+    <prop name="XValueField">
+     <prop name="IsBottom">True</prop>
+     <prop name="Show">True</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Height">20</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="GridLineType">[dashed,oneColor,JoinMiter,CapButt,1]</prop>
+     <prop name="GridColorType">{0,0,0}</prop>
+    </prop>
+    <prop name="XLine">
+     <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+     <prop name="LineColor">{0,0,0}</prop>
+    </prop>
+    <prop trendType="5" name="Trend">
+     <prop name="ReferencePosition">4</prop>
+     <prop name="TopTolerancePercent">20</prop>
+     <prop name="BottomTolerancePercent">20</prop>
+     <prop name="TopToleranceColor">{255,0,0}</prop>
+     <prop name="BottomToleranceColor">{255,0,0}</prop>
+     <prop name="ToleranceColor">ACH_Inf</prop>
+     <prop name="BarColorBox">False</prop>
+     <prop name="ConnectionType">1</prop>
+     <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,3]</prop>
+     <prop name="LineColor">_WindowText</prop>
+     <prop name="Fill">False</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="refValues" shapeType="BAR_TREND" layerId="0">
+   <properties>
+    <prop name="serialId">12</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">2.918567640923357 6</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">3 6</prop>
+    <prop name="Size">1396 647</prop>
+    <prop name="XScale">
+     <prop name="OriginPosition">2</prop>
+     <prop name="OriginValue">0</prop>
+     <prop name="Range">68</prop>
+     <prop name="Step">5</prop>
+     <prop name="Format">0</prop>
+     <prop name="TimeFormat">%H:%M</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,17,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="BaseDimension">0</prop>
+     <prop name="GridLineType">[none,oneColor,JoinMiter,CapButt,2]</prop>
+     <prop name="GridColorType">_Transparent</prop>
+    </prop>
+    <prop name="YScale">
+     <prop name="OriginPosition">4</prop>
+     <prop name="OriginValue">0</prop>
+     <prop name="Range">120</prop>
+     <prop name="Step">10</prop>
+     <prop name="Format">0</prop>
+     <prop name="TimeFormat">%H:%M</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="BaseDimension">0</prop>
+     <prop name="GridLineType">[dash_dot_dot,oneColor,JoinMiter,CapRound,0]</prop>
+     <prop name="GridColorType">{0,0,0}</prop>
+    </prop>
+    <prop name="XValueField">
+     <prop name="IsBottom">True</prop>
+     <prop name="Show">True</prop>
+     <prop name="Grid">False</prop>
+     <prop name="Height">20</prop>
+     <prop name="Font">
+      <prop name="ru_RU.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+     </prop>
+     <prop name="GridLineType">[dashed,oneColor,JoinMiter,CapButt,1]</prop>
+     <prop name="GridColorType">{0,0,0}</prop>
+    </prop>
+    <prop name="XLine">
+     <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+     <prop name="LineColor">{0,0,0}</prop>
+    </prop>
+    <prop trendType="5" name="Trend">
+     <prop name="ReferencePosition">4</prop>
+     <prop name="TopTolerancePercent">20</prop>
+     <prop name="BottomTolerancePercent">20</prop>
+     <prop name="TopToleranceColor">{255,0,0}</prop>
+     <prop name="BottomToleranceColor">{255,0,0}</prop>
+     <prop name="ToleranceColor">ACH_Inf</prop>
+     <prop name="BarColorBox">False</prop>
+     <prop name="ConnectionType">1</prop>
+     <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,3]</prop>
+     <prop name="LineColor">{253,61,181}</prop>
+     <prop name="Fill">False</prop>
+    </prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

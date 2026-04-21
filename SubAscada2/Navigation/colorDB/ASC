@@ -1,0 +1,25 @@
+25
+"ASC_Oil" N {154,144,0}
+"ASC_Water" N {15,133,88}
+"ASC_NaturalGas" N {247,186,11}
+"ASC_Air" N {158,160,161}
+"ASC_Nitrogen" N {46,48,50}
+"ASC_Waste" N {46,48,50}
+"ASC_Hot" N {255,153,50}
+"ASC_Cold" N {48,138,242}
+"ASC_LightGray" N {230,230,230}
+"ASC_Gray" N {215,215,215}
+"ASC_DarkGray" N {102,102,102}
+"ASC_Blue" N {0,83,178}
+"ASC_Green" N {72,216,43}
+"ASC_Red" N {216,0,3}
+"ASC_Yellow" N {255,238,0}
+"ASC_DarkYellow" N {204,193,0}
+"ASC_Orange" N {255,153,51}
+"ASC_LightBlue" N {107,239,239}
+"ASC_Magenta" N {163,16,133}
+"ASC_LightMagenta" N {255,26,209}
+"ASC_Brown" N {140,58,0}
+"ASC_Interlock" N {215,215,215}
+"ASC_FlyoutBackground" N {242,242,242}
+"ASC_FlashingRed" N <{216,0,3},4,{230,230,230},4>

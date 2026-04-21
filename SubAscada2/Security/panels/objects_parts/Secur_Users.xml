@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1195 376</prop>
+  <prop name="BackColor">black</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">11</prop>
+  <prop name="layoutRightMargin">11</prop>
+  <prop name="layoutTopMargin">11</prop>
+  <prop name="layoutBottomMargin">11</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;classes/userManagement/UserManagementHooks&quot;
+#uses &quot;classes/userManagement/UserManagementUser&quot;
+#uses &quot;classes/userManagement/UserManagement&quot;
+#uses &quot;classes/auth/OaAuthenticationType&quot;
+#uses &quot;classes/auth/OaAuthFactory&quot;
+
+shared_ptr&lt;UserManagement&gt; m_um = nullptr;
+shared_ptr&lt;UserManagementUser&gt; m_user = nullptr;
+shared_ptr&lt;UserManagementGroup&gt; m_group = nullptr;
+dyn_anytype users;
+bool displayBlockedUsers = FALSE;
+bool hasUserEditPermission;
+void SetTableProperty(shape table)
+{
+	table.font(&quot;Arial,-1,15,5,50,0,0,0,0,0&quot;);
+	table.rowHeight(19);
+	table.columnMovingEnabled(false);
+	table.tableMode(TABLE_SELECT_MULTIPLE);
+	table.selectByClick(TABLE_SELECT_LINE);
+	table.sortOnClick(true);
+}
+
+void FillTable()
+{
+	users = m_um.getAllSavedUsers();
+	setValue(&quot;tbl_users&quot;, &quot;deleteAllLines&quot;);
+	for(int i = 1; i &lt;= dynlen(users); i++)
+	{
+		dyn_string groupNames;
+
+		dyn_uint groupIds =	users[i].getGroupIds();
+		for(int j = 1; j &lt;= dynlen(groupIds); j++)
+		{
+			m_group = nullptr;
+			m_group = m_um.getGroup(groupIds[j]);
+			dynAppend(groupNames, m_group.getName());
+
+		}
+		if(!users[i].getEnabled())
+		{
+			setValue(&quot;tbl_users&quot;, &quot;appendLine&quot;, &quot;userName&quot;		,makeDynString(users[i].getName(), &quot;white&quot;, &quot;grey&quot;)
+												,&quot;fullName&quot;		,makeDynString(users[i].getFullName(), &quot;white&quot;, &quot;grey&quot;)
+												,&quot;description&quot;	,makeDynString(users[i].getComment(), &quot;white&quot;, &quot;grey&quot;)
+												,&quot;group&quot;		,makeDynString((string)groupNames, &quot;white&quot;, &quot;grey&quot;)
+												,&quot;id&quot;			,makeDynString(users[i].getId(), &quot;white&quot;, &quot;grey&quot;)
+												,&quot;enabled&quot;		,makeDynString(users[i].getEnabled(), &quot;white&quot;, &quot;grey&quot;)
+												,0				,2
+					);
+		}
+		else
+		{
+			setValue(&quot;tbl_users&quot;, &quot;appendLine&quot;, &quot;userName&quot;		,users[i].getName()
+												,&quot;fullName&quot;		,users[i].getFullName()
+												,&quot;description&quot;	,users[i].getComment()
+												,&quot;group&quot;		,(string)groupNames
+												,&quot;id&quot;			,users[i].getId()
+												,&quot;enabled&quot;		,users[i].getEnabled()
+					);
+		}
+
+	}
+	if(!displayBlockedUsers)
+		setValue(&quot;tbl_users&quot;, &quot;filterRows&quot;, makeDynString(&quot;enabled&quot;), makeDynString(&quot;FALSE&quot;), FALSE);
+	setValue(&quot;tbl_users&quot;, &quot;sort&quot;, TRUE, &quot;userName&quot;);
+    tbl_users.lineVisible(0);
+}
+
+void ChangeUserPassword(string user, uint userId, string newPassword)
+{
+	m_user = nullptr;
+	m_user = m_um.getUserByName(user);
+	if(m_user != nullptr)
+	{
+		m_user.setPassword(newPassword);
+		dyn_string errList;
+		if(!m_um.saveChangesError(errList))
+    	{
+			DebugN(errList);
+		}
+
+	}
+}
+
+/**
+  @brief Открытие окна создания/редактирования пользователя
+  @author Ковешников Е.В.
+  @date 17.08.2023
+  @param parameters - параметры передаваемые в панель
+  */
+void OpenUserPropertiesPanel(dyn_string parameters)
+{
+  dyn_float dreturnf;
+	dyn_string dreturns;
+  ChildPanelOnCentralModalReturn(&quot;vision/ud_users.pnl&quot;,
+                                 &quot;Свойства пользователя&quot;,
+                                 parameters,
+                                 dreturnf,
+                                 dreturns);
+  if (dynlen(dreturns) &gt; 0 &amp;&amp; dreturns[1] == &quot;Update&quot;)
+  {
+    FillTable();
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="tbl_users" shapeType="TABLE" layerId="0">
+   <properties>
+    <prop name="serialId">0</prop>
+    <prop name="Type">UP_tablePlain</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">MS Shell Dlg 2,-1,11,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">802 635</prop>
+    <prop name="ShowColumnHeader">True</prop>
+    <prop name="ShowRowHeader">False</prop>
+    <prop name="SortOnClick">True</prop>
+    <prop name="RowHeight">26</prop>
+    <prop name="RowHeaderWidth">0</prop>
+    <prop name="GridType">Cross</prop>
+    <prop name="VScrollBarMode">Auto</prop>
+    <prop name="HScrollBarMode">Auto</prop>
+    <prop name="Column">
+     <prop name="Name">userName</prop>
+     <prop name="Width">150</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Логин</prop>
+      <prop name="en_US.utf8">Имя</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">fullName</prop>
+     <prop name="Width">150</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Полное имя</prop>
+      <prop name="en_US.utf8">Полное имя</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">description</prop>
+     <prop name="Width">150</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Описание</prop>
+      <prop name="en_US.utf8">Описание</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">group</prop>
+     <prop name="Width">950</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Группа</prop>
+      <prop name="en_US.utf8">#1</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">id</prop>
+     <prop name="Width">15</prop>
+     <prop name="Visible">False</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">id</prop>
+      <prop name="en_US.utf8">id</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">enabled</prop>
+     <prop name="Width">15</prop>
+     <prop name="Visible">False</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">enabled</prop>
+      <prop name="en_US.utf8">enabled</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+
+	m_um = UserManagement::getInstance();
+	SetTableProperty(this);
+	FillTable();
+	getUserPermissionForArea(hasUserEditPermission, 4, &quot;Security&quot;);
+
+}
+]]></script>
+    <script name="DoubleClicked" isEscaped="1"><![CDATA[main(int row, string column)
+{
+  if(!getUserPermission((int)UserPermissions::UsersUsers, getUserId()))
+    return;
+
+	string user;
+	getValue(this, &quot;cellValueRC&quot;, row, &quot;userName&quot;, user);
+  OpenUserPropertiesPanel(makeDynString(user, &quot;mod&quot;, myPanelName()));
+	setValue(this, &quot;selectLineN&quot;, row);
+}
+]]></script>
+    <script name="RightMousePressed" isEscaped="1"><![CDATA[main(int row, string column)
+{
+  if(!getUserPermission((int)UserPermissions::UsersUsers, getUserId()))
+    return;
+	Security_RClickInUserTable(row, column);
+}
+
+void Security_RClickInUserTable(int row, string column)
+{
+  OaAuthFactory factory;
+	mixed authMethod = factory.getAuth();
+
+	dyn_string txt = makeDynString(&quot;CHECK_BUTTON, Отображать заблокированных пользователей, 1, 1, &quot; + (int)displayBlockedUsers
+			,&quot;SEPARATOR&quot;
+			,&quot;PUSH_BUTTON, Добавить пользователя, 2, 1&quot;
+			);
+	int answer, x = 0,y = 0;
+	string s, font, forecolor, backcolor;
+	getCursorPosition(x,y, true);
+	if(row &lt; 0)
+	{
+		if (authMethod.getAuthType() != OaAuthenticationType::Standard)
+		{
+			dynAppend(txt, &quot;PUSH_BUTTON, Добавить пользователя ОС, 3, 1&quot;);
+		}
+		int result = popupMenuXY(txt, x, y, answer);
+		switch(answer)
+		{
+      // Отображение заблокированных пользователей
+			case 1:
+			{
+				displayBlockedUsers = !displayBlockedUsers;
+				if(displayBlockedUsers)
+				{
+					setValue(&quot;tbl_users&quot;, &quot;filterRows&quot;, makeDynString(), makeDynString(), true);
+				}
+				else
+				{
+					setValue(&quot;tbl_users&quot;, &quot;filterRows&quot;, makeDynString(&quot;enabled&quot;), makeDynString(&quot;FALSE&quot;), displayBlockedUsers);
+				}
+				break;
+			}
+      // Создание нового пользователя
+			case 2:
+			{
+        OpenUserPropertiesPanel(makeDynString(&quot;&quot;, &quot;new&quot;, myPanelName()));
+				break;
+			}
+			case 3:
+			{
+				dyn_float df;
+				dyn_string ds;
+				ChildPanelOnCentralModalReturn(&quot;vision/ud_userSelect.pnl&quot;
+											,getCatStr(&quot;userMan&quot;,&quot;userSelect&quot;)
+											,makeDynString()
+											,df
+											,ds);
+				break;
+			}
+		}
+	}
+	else
+	{
+		uint id;
+		bool enabled;
+		string user;
+		getValue(&quot;tbl_users&quot;, 	&quot;cellValueRC&quot;, row, &quot;id&quot;, id
+					,&quot;cellValueRC&quot;, row, &quot;enabled&quot;, enabled
+					,&quot;cellValueRC&quot;, row, &quot;userName&quot;, user
+					);
+		string txtBlockUser = &quot;Заблокировать&quot;;
+		if(!enabled)
+		{
+			txtBlockUser = &quot;Активировать&quot;;
+		}
+		int HasChangePwd = 1;
+		if (authMethod.getAuthType() != OaAuthenticationType::Standard)
+		{
+      m_user = nullptr;
+	    m_user = m_um.getUserByName(user);
+      if(m_user.getDomain() != &quot;&quot;)
+			  HasChangePwd = 0;
+		}
+		dyn_string addedTxt = makeDynString(&quot;PUSH_BUTTON, Сменить пароль, 3, &quot; + HasChangePwd
+						,&quot;PUSH_BUTTON, &quot; + txtBlockUser + &quot;, 4, 1&quot;
+						,&quot;PUSH_BUTTON, Свойства, 5, 1&quot;
+						);
+		if (authMethod.getAuthType() != OaAuthenticationType::Standard)
+		{
+			dynAppend(txt, &quot;PUSH_BUTTON, Добавить пользователя ОС, 6, 1&quot;);
+		}
+		dynAppend(txt, addedTxt);
+		int result = popupMenuXY(txt, x, y, answer);
+		switch(answer)
+		{
+			// Отображение заблокированных пользователей
+			case 1:
+			{
+				displayBlockedUsers = !displayBlockedUsers;
+				if(displayBlockedUsers)
+				{
+					setValue(&quot;tbl_users&quot;, &quot;filterRows&quot;, makeDynString(), makeDynString(), true);
+				}
+				else
+				{
+					setValue(&quot;tbl_users&quot;, &quot;filterRows&quot;, makeDynString(&quot;enabled&quot;), makeDynString(&quot;FALSE&quot;), displayBlockedUsers);
+				}
+				break;
+			}
+			// Создание нового пользователя
+			case 2:
+			{
+        OpenUserPropertiesPanel(makeDynString(&quot;&quot;, &quot;new&quot;, myPanelName()));
+        break;
+			}
+			// Изменение пароля
+			case 3:
+			{
+				dyn_string ds;
+				dyn_float df;
+				ChildPanelOnCentralModalReturn(
+						&quot;vision/changePassword.pnl&quot;
+      					,getCatStr(&quot;STD&quot;, &quot;changepassword&quot;)
+						,makeDynString(&quot;$username:&quot; + user)
+						,df, ds);
+
+// 				ChildPanelOnCentralModalReturn(&quot;objects_parts/Secur_Users_ChangePassword.xml&quot;, &quot;Secur_User_ChangePassword&quot;
+// 											,makeDynString(&quot;$userId:&quot; + id), df, ds);
+// 				if(dynlen(ds) &gt; 0 &amp;&amp; ds[1] != &quot;&quot;)
+// 					ChangeUserPassword(user, id, ds[1]);
+				break;
+			}
+			// Блокировка пользователя
+			case 4:
+			{
+				int err;
+				if(enabled)
+				{
+					if(user == &quot;root&quot; || user == getUserName())
+					{
+					  break;
+					}
+					disableUser(user, err);
+					FillTable();
+				}
+				else
+				{
+					enableUser(user, err);
+					FillTable();
+				}
+				break;
+			}
+			// Свойства пользователя
+			case 5:
+			{
+				OpenUserPropertiesPanel(makeDynString(user, &quot;mod&quot;, myPanelName()));
+				break;
+			}
+			case 6:
+			{
+				dyn_float df;
+				dyn_string ds;
+				ChildPanelOnCentralModalReturn(&quot;vision/ud_userSelect.pnl&quot;
+											,getCatStr(&quot;userMan&quot;, &quot;userSelect&quot;)
+											,makeDynString()
+											,df
+											,ds);
+				break;
+			}
+	  }
+	}
+}
+
+
+
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">0</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

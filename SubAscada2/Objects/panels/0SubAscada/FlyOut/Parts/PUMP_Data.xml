@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">480 360</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">flyout_data</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <shapes>
+  <reference parentSerial="12" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">FlyOut/Parts/State.xml</prop>
+    <prop name="Location">135.499999999999 119</prop>
+    <prop name="Geometry">1 0 0 1 -5.499999999999005 -49</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$conf</prop>
+      <prop name="Value">DRIVE</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe+".Image"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="minimumSize">-1 40</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="9" Name="PANEL_REF2149" referenceId="1">
+   <properties>
+    <prop name="FileName">objects_parts/Button/Button_Status.xml</prop>
+    <prop name="Location">1330 60</prop>
+    <prop name="Geometry">0.6588411365473007 0 0 0.6393852065321801 -816.2587116079101 41.63688760806917</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeStatus</prop>
+      <prop name="Value">PUMP_100MA1.Status.On</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpe_active</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpe_visibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeCmd</prop>
+      <prop name="Value">HSL.Cmd.-100MA1_Start</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="maximumSize">-1 50</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Description">Пуск</prop>
+     <prop type="FONT" name="pointSize">
+      <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,14,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="9" Name="PANEL_REF2150" referenceId="2">
+   <properties>
+    <prop name="FileName">objects_parts/Button/ButtonGrey.xml</prop>
+    <prop name="Location">1540 70</prop>
+    <prop name="Geometry">0.6556291390728477 0 0 0.639344262295082 -833.3168099520021 35.24527727971314</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">HSL.Cmd.-100MA1_Stop</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="maximumSize">-1 50</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Description">Откл</prop>
+     <prop type="FONT" name="pointSize">
+      <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,14,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="10" Name="PANEL_REF2151" referenceId="3">
+   <properties>
+    <prop name="FileName">objects_parts/Button/ButtonGrey.xml</prop>
+    <prop name="Location">1540 70</prop>
+    <prop name="Geometry">1.053511940598034 0 0 0.639344262295082 -1605.136627331092 99.24590163934425</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">HSL.Cmd.-100MA1_On</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="maximumSize">-1 50</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Description">Собрать схему</prop>
+     <prop type="FONT" name="pointSize">
+      <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,14,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="10" Name="PANEL_REF2152" referenceId="4">
+   <properties>
+    <prop name="FileName">objects_parts/Button/ButtonGrey.xml</prop>
+    <prop name="Location">1540 70</prop>
+    <prop name="Geometry">1.053511940598034 0 0 0.639344262295082 -1406.408388520972 99.24715035860649</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">HSL.Cmd.-100MA1_Off</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="maximumSize">-1 50</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Description">Разобрать схему</prop>
+     <prop type="FONT" name="pointSize">
+      <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,14,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="12" Name="PANEL_REF2163" referenceId="5">
+   <properties>
+    <prop name="FileName">objects_parts/Button/Button_Status.xml</prop>
+    <prop name="Location">1330 60</prop>
+    <prop name="Geometry">0.6588411365473007 0 0 0.6393852065321801 -731.4857758280934 166.6368876080692</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeStatus</prop>
+      <prop name="Value">PUMP_100MA1.Status.Select</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpe_active</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpe_visibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeCmd</prop>
+      <prop name="Value">HSL.Cmd.-100MA1_ForUse</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="minimumSize">150 -1</prop>
+    <prop name="maximumSize">150 50</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignHCenter</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Description">Выбор</prop>
+     <prop type="FONT" name="pointSize">
+      <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,14,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="PRIMITIVE_TEXT903" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">13</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">220 540</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">8</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignTrailing|AlignTop</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.5238095238095241 0 0 0.4999999999999999 -20.7380952380953 18.00000000000011</prop>
+    <prop name="Location">220 540</prop>
+    <prop name="Size">211 41</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,20,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Задание [%]</prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="11" Name="PANEL_REF2175" referenceId="8">
+   <properties>
+    <prop name="FileName">Fields/OutputFieldInLayout.xml</prop>
+    <prop name="Location">330 376.5568042748182</prop>
+    <prop name="Geometry">1 0 0 1 -60.14793577981663 26.44319572518197</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">Preset.HSL.Pump1_Speed</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <extended>
+     <prop type="ENUM" name="fontColor">1</prop>
+    </extended>
+   </properties>
+  </reference>
+ </shapes>
+ <groups>
+  <layout parentSerial="12" Name="LAYOUT_GROUP4" serial="9">
+   <properties>
+    <prop idx="0" name="groupSerial">1</prop>
+    <prop idx="1" name="groupSerial">2</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutLeftMargin">0</prop>
+    <prop name="layoutRightMargin">0</prop>
+    <prop name="layoutTopMargin">0</prop>
+    <prop name="layoutBottomMargin">0</prop>
+    <prop name="layoutSpacing">70</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="12" Name="LAYOUT_GROUP5" serial="10">
+   <properties>
+    <prop idx="0" name="groupSerial">3</prop>
+    <prop idx="1" name="groupSerial">4</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutSpacing">70</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="12" Name="LAYOUT_GROUP6" serial="11">
+   <properties>
+    <prop idx="0" name="shapeSerial">13</prop>
+    <prop idx="1" name="groupSerial">8</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP7" serial="12">
+   <properties>
+    <prop idx="0" name="groupSerial">0</prop>
+    <prop idx="3" name="groupSerial">5</prop>
+    <prop idx="1" name="groupSerial">9</prop>
+    <prop idx="2" name="groupSerial">10</prop>
+    <prop idx="4" name="groupSerial">11</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutLeftMargin">10</prop>
+    <prop name="layoutRightMargin">10</prop>
+    <prop name="layoutTopMargin">0</prop>
+    <prop name="layoutBottomMargin">0</prop>
+    <prop name="layoutSpacing">20</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

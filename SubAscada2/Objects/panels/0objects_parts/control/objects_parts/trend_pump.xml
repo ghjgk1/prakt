@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">813 390</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">20 20</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">UP_ach</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+  <prop name="sizePolicy">
+   <sizePolicy vertical="Expanding" horizontal="Fixed"/>
+  </prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string dp = $dp;
+string conf = $conf;]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+    popup_header.text = &quot;Тренды&quot;;
+    int iTimeInterval = 1440;
+  time tNow = getCurrentTime();
+
+    TREND1.timeFormat(0, 0, &quot;%H:%M&quot;, &quot;%d.%m.%y&quot;);
+
+  time tStart = makeTime(year(tNow),month(tNow),day(tNow),hour(tNow),minute(tNow) - iTimeInterval);
+  time tEnd = makeTime(year(tNow),month(tNow),day(tNow),hour(tNow),minute(tNow) + 30);
+//       time tStart = (time)$START;
+//   time tEnd = (time)$END;
+  TREND1.visibleTimeRange(0, tStart, tEnd);
+//----------------------------------------------------------------//Speed
+string DP1, DP2, DP3;
+  if (conf == &quot;ai&quot;)
+  {
+    DP1 = dp + &quot;.value:_original.._value&quot;;
+    initTrend(DP1, &quot;ACH_blue&quot;, 1);
+  }
+  if (conf == &quot;DRIVE&quot;)
+  {
+    strreplace(dp, &quot;.&quot;, &quot;.IN.&quot;);
+    DP1 = dp + &quot;.V_lin:_original.._value&quot;;
+    DP2 = dp + &quot;.Np:_original.._value&quot;;
+    DP3 = dp + &quot;.N:_original.._value&quot;;
+    initTrend(DP1, &quot;ACH_blue&quot;, 1);
+    initTrend(DP2, &quot;ACH_Inf&quot;, 2);
+    initTrend(DP3, &quot;ACH_orange&quot;, 3);
+  }
+}
+
+void initTrend(string DP, string color, string i)
+{
+  string descr = dpGetDescription(DP, 0);
+  TREND1.addCurve(0, &quot;#1_&quot;+i);
+  TREND1.curveColor(&quot;#1_&quot;+i,color);
+  TREND1.connectDirectly(&quot;#1_&quot;+i,DP);
+  TREND1.curveScaleVisibility(&quot;#1_&quot;+i) = TRUE;
+  TREND1.curveGridVisible(&quot;#1_&quot;+i,TRUE);
+  TREND1.curveGridAuto(&quot;#1_&quot;+i,TRUE);
+  TREND1.curveLegendName(&quot;#1_&quot;+i, descr);
+  TREND1.curveLegendVisibility(&quot;#1_&quot;+i, TRUE);
+  TREND1.curveAutoscale(&quot;#1_&quot;+i)=TRUE;
+  TREND1.curveScaleFormat(&quot;#1_&quot;+i,&quot;%2.0f&quot;);
+  TREND1.curveMin(&quot;#1_&quot;+i, -0.5);
+  TREND1.curveMax(&quot;#1_&quot;+i, 30);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE2" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">12</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">850 460</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_textBackCol</prop>
+    <prop name="BackColor">ACH_textBackCol</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">813 10</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9435294117647059 0 0 1.002577319587628 0 -72.18556701030924</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">850 460</prop>
+    <prop name="Size">-851 -389</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="TREND1" shapeType="TREND" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">UP_ach</prop>
+    <prop name="RefPoint">5.234693877551024 51</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">811 10</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">5 49</prop>
+    <prop name="Size">791 334</prop>
+    <prop name="TimeTrend">True</prop>
+    <prop name="Logarithmic">False</prop>
+    <prop name="ShowToolBox">False</prop>
+    <prop name="ShowLegend">True</prop>
+    <prop name="Vertical">False</prop>
+    <prop name="ShowGrid">True</prop>
+    <prop name="ShowBackgroundGrid">True</prop>
+    <prop name="TimeRange">60</prop>
+    <prop name="ScrollPercent">30</prop>
+    <prop name="LegendFont">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="ScaleFont">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="DefaultFont">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="TrendArea">
+     <prop name="PixmapFile"></prop>
+     <prop name="TimeScaleOneLine">False</prop>
+     <prop name="TimeScale">
+      <prop name="Format1">%H:%M:%S</prop>
+      <prop name="Format2">%x</prop>
+      <prop name="AutoFormat">True</prop>
+      <prop name="Visible">True</prop>
+      <prop name="Position">Bottom</prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="CurveLegendClicked" isEscaped="1"><![CDATA[main(string curve)
+{
+  bool on;
+   getValue (this, &quot;curveVisible&quot;, curve, on);
+   setValue (this, &quot;curveScaleVisibility&quot;, curve, on);
+}]]></script>
+   </events>
+  </shape>
+  <reference parentSerial="5" Name="PANEL_REF2" referenceId="1">
+   <properties>
+    <prop name="FileName">objects_parts/control/templates/separator.xml</prop>
+    <prop name="Location">3.73469387755101 -47</prop>
+    <prop name="Geometry">3.833333333333333 0 0 1 29.01700680272118 95</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="5" Name="PANEL_REF3" referenceId="4">
+   <properties>
+    <prop name="FileName">objects_parts/control/objects_parts/close.xml</prop>
+    <prop name="Location">23 19.49999999999997</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+ <groups>
+  <layout parentSerial="6" Name="LAYOUT_GROUP2" serial="3">
+   <properties>
+    <prop idx="0" name="shapeSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutLeftMargin">0</prop>
+    <prop name="layoutRightMargin">0</prop>
+    <prop name="layoutTopMargin">0</prop>
+    <prop name="layoutBottomMargin">0</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="6" Name="LAYOUT_GROUP3" serial="5">
+   <properties>
+    <prop idx="0" name="groupSerial">4</prop>
+    <prop idx="1" name="groupSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="7" Name="LAYOUT_GROUP4" serial="6">
+   <properties>
+    <prop idx="1" name="groupSerial">3</prop>
+    <prop idx="0" name="groupSerial">5</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP5" serial="7">
+   <properties>
+    <prop name="shapeSerial" rowSpan="1" column="0" row="0" colSpan="1">12</prop>
+    <prop name="groupSerial" rowSpan="1" column="0" row="0" colSpan="1">6</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">Grid</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">180 80</prop>
+  <prop name="BackColor">ACH_panelFont</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property string Description
+#property font pointSize
+
+public setPointSize(string s)
+{
+  btn_select.font = s;
+}
+public string getPointSize()
+{
+  return btn_select.font;
+}
+
+public string setDescription(string text)
+{
+  btn_select.text = text;
+}
+
+public string getDescription()
+{
+  return &quot;&quot;;
+}
+
+
+string sysName = $sysName;
+string dpeCmdInt = $dpeCmdInt;
+string desc = $descHeader;
+string desc1 = $desc1;
+string desc2 = $desc2;
+string desc3 = $desc3;
+string desc4 = $desc4;]]></script>
+ </events>
+ <shapes>
+  <shape Name="btn_select" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">btnGrey</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,17,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">161 61</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+    ChildPanelOnCentral(&quot;objects_parts/Button/controlSelect/selectControl.xml&quot;, &quot;Выбор&quot;,  makeDynString(&quot;$sysName:&quot; + sysName, &quot;$dpeCmdInt:&quot; + dpeCmdInt, &quot;$desc:&quot; + desc, &quot;$desc1:&quot; + desc1,
+                                                                       &quot;$desc2:&quot; + desc2, &quot;$desc3:&quot; + desc3, &quot;$desc4:&quot; + desc4));
+}]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  Secur_SetShapeProperty::Enabled(
+			this
+			,Secur_Credentials::Button
+			,Secur_Permissions::Open
+			);
+}]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

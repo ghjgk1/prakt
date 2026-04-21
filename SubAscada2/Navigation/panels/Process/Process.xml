@@ -1,0 +1,218 @@
+V 14
+2
+LANG:10027 0 
+LANG:10001 0 
+PANEL,-1 -1 645 327 N "_3DFace" 1
+"$moduleRoot"
+"main()
+{
+  showPanel(START_SCREEN_ID);
+  setScaleStyle(SCALE_NONE, \"LEFT_PANEL\");
+}
+" 0
+ E E E E 1 -1 -1 0  190 190
+""0  1
+E "#uses \"Navi_conf.ctl\"
+
+private string currentLeftPanel = \"\";
+private string currentRightPanel = \"\";
+private const string MODULE = \"CURRENT_PROCESS\";
+
+public void showPanel(string id, bool changedByBackOrForward = false)
+{
+  if (!changedByBackOrForward && CURRENT_SCREEN_ID != \"\")
+  {
+    BACK_STACK.append(CURRENT_SCREEN_ID);
+    FORWARD_STACK.clear();
+  }
+
+  if (CURRENT_SCREEN_ID != \"\")
+  {
+    mapping currentScreen = NAVI_PANELS[CURRENT_SCREEN_ID];
+    string currentPanel = currentScreen[\"PANEL\"];
+    PanelOffModule(currentPanel, MODULE);
+
+    while (isPanelOpen(currentPanel, MODULE))
+      delay(0, 50);
+  }
+
+  CURRENT_SCREEN_ID = id;
+  mapping screen = NAVI_PANELS[id];
+  showOrHideExtraPanel(screen, \"LEFT_PANEL\", currentLeftPanel);
+  showOrHideExtraPanel(screen, \"RIGHT_PANEL\", currentRightPanel);
+  string panel = screen[\"PANEL\"];
+  dyn_string parameters = screen[\"PARAMETERS\"];
+  parameters.append(\"$moduleRoot:\" + $moduleRoot);
+  delay(0, 50);
+  RootPanelOnModule(panel, panel, MODULE, parameters);
+  invokeMethod(\"FOOTER.Footer:\", \"changeContext\", screen[\"CONTEXT\"]);
+  invokeMethod(\"BREADCRUMB.Breadcrumb:\", \"changeCaption\", screen[\"CAPTION\"]);
+}
+
+private void showExtraPanel(string panel, string extraPanelName)
+{
+  if (extraPanelName == \"LEFT_PANEL\")
+    currentLeftPanel = panel;
+  else
+    currentRightPanel = panel;
+  setValue(extraPanelName, \"visible\", true);
+  RootPanelOnModule(panel, panel, extraPanelName, \"\");
+}
+
+private void hideExtraPanel(string extraPanelName, string currentExtraPanel)
+{
+  setValue(extraPanelName, \"visible\", false);
+  PanelOffModule(currentExtraPanel, extraPanelName);
+}
+
+private void showOrHideExtraPanel(mapping screen, string extraPanelName, string currentExtraPanel)
+{
+  if (screen[extraPanelName] != \"\")
+    showExtraPanel(screen[extraPanelName], extraPanelName);
+  else
+    hideExtraPanel(extraPanelName, currentExtraPanel);
+}
+" 0
+ 4
+"CBRef" "1"
+"EClose" E
+"dpi" "96"
+"pdpi" "127.628"
+1 1 0 0 0 0 1 0
+""
+DISPLAY_LAYER, 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+1
+LANG:10027 0 
+29 1
+"EMBEDDED_MODULE1"
+""
+1 160 0 E E E 1 E 1 E N "_3DText" E N "_3DFace" E E
+ E E
+0 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+10
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string CURRENT_PROCESS"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  160 0 560.0000000000002 400.0000000000002
+15 Canvas.Canvas.1
+0
+E29 2
+"LEFT_PANEL"
+""
+1 1 0 E E E 1 E 1 E N "_3DText" E N "_3DFace" E E
+ E E
+1 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+13
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string LEFT_PANEL"
+"minimumSize" "191 -1"
+"maximumSize" "191 -1"
+"sizePolicy" "Fixed Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  1 0 211 400
+15 Canvas.Canvas.1
+0
+E29 3
+"RIGHT_PANEL"
+""
+1 440 0 E E E 1 E 1 E N "_3DText" E N "_3DFace" E E
+ E E
+2 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+13
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string RIGHT_PANEL"
+"minimumSize" "330 -1"
+"maximumSize" "510 -1"
+"sizePolicy" "Fixed Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  440 0 650 400
+15 Canvas.Canvas.1
+0
+E0
+LAYER, 1 
+1
+LANG:10027 0 
+0
+LAYER, 2 
+1
+LANG:10027 0 
+0
+LAYER, 3 
+1
+LANG:10027 0 
+0
+LAYER, 4 
+1
+LANG:10027 0 
+0
+LAYER, 5 
+1
+LANG:10027 0 
+0
+LAYER, 6 
+1
+LANG:10027 0 
+0
+LAYER, 7 
+1
+LANG:10027 0 
+0
+4 0 "LAYOUT_GROUP2" -1
+3 0 
+1 2 3 
+
+"S 1" "1 0 1 1"
+"S 2" "0 0 1 1"
+"S 3" "2 0 1 1"
+"" ""
+0 1 0 1 0
+0

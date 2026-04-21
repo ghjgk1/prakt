@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">188 61</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property color colorForTrue
+#property color colorForFalse
+#property color colorForClose
+#property color colorForOpen
+#property color colorForError
+#property int bit
+#property font pointSize
+#property string ToolTip
+
+const string dpeNozzleLinesBlockA = &quot;System1:Sprays.Cmd.Coolant.WR_NozzleLinesA_Lock&quot;;
+const string dpeNozzleLinesBlockB = &quot;System1:Sprays.Cmd.Coolant.WR_NozzleLinesB_Lock&quot;;
+const string dpeNozzleLinesBlockC = &quot;System1:Sprays.Cmd.Coolant.WR_NozzleLinesC_Lock&quot;;
+
+const string dpeNozzleLinesBlockD1 = &quot;System1:Sprays.Cmd.Coolant.BR_NozzleLineD1_Lock&quot;;
+
+
+const string dpeNozzleLinesOpenA = &quot;System1:Sprays.Cmd.Coolant.WR_NozzleLinesA_On&quot;;
+const string dpeNozzleLinesOpenB = &quot;System1:Sprays.Cmd.Coolant.WR_NozzleLinesB_On&quot;;
+const string dpeNozzleLinesOpenC = &quot;System1:Sprays.Cmd.Coolant.WR_NozzleLinesC_On&quot;;
+
+const string dpeNozzleLinesOpenD1 = &quot;System1:Sprays.Cmd.Coolant.BR_NozzleLineD_On&quot;;
+
+const mapping dpNameShapeNamePrefixCorr = makeMapping(
+      &quot;sprayA&quot;, dpeNozzleLinesBlockA,
+      &quot;sprayB&quot;, dpeNozzleLinesBlockB,
+      &quot;sprayC&quot;, dpeNozzleLinesBlockC,
+      &quot;sprayD1&quot;, dpeNozzleLinesBlockD1
+    );
+
+const mapping openDpNameShapeNamePrefixCorr = makeMapping(
+      &quot;sprayA&quot;, dpeNozzleLinesOpenA,
+      &quot;sprayB&quot;, dpeNozzleLinesOpenB,
+      &quot;sprayC&quot;, dpeNozzleLinesOpenC,
+      &quot;sprayD1&quot;, dpeNozzleLinesOpenD1
+    );
+
+
+string format, colF, colT, colC, colE, colO;
+int bit;
+
+string name;
+string prefix;
+int num;
+
+public string funcDp;
+
+public setPointSize(string s)
+{
+  tf_val.font = s;
+}
+public string getPointSize()
+{
+  return tf_val.font;
+}
+
+public setToolTip(string s)
+{
+  tf_val.toolTipText = s;
+}
+public string getToolTip()
+{
+  return &quot;&quot;;
+}
+
+public setColorForOpen(string s)
+{
+  colO = s;
+}
+
+public string getColorForOpen()
+{
+  return colO;
+}
+
+public setColorForTrue(string s)
+{
+  colT = s;
+}
+
+public string getColorForTrue()
+{
+  return &quot;&quot;;
+}
+
+public setColorForFalse(string s)
+{
+  colF = s;
+}
+
+public string getColorForFalse()
+{
+  return &quot;&quot;;
+}
+
+public setColorForClose(string s)
+{
+  colC = s;
+}
+
+public string getColorForClose()
+{
+  return &quot;&quot;;
+}
+
+public setColorForError(string s)
+{
+  colE = s;
+}
+
+public string getColorForError()
+{
+  return &quot;&quot;;
+}
+public setBit(int s)
+{
+  bit = s;
+}
+
+public int getBit()
+{
+  return &quot;&quot;;
+}
+
+public void EP_FieldInformOn(bit64 byte)
+{
+  if (getBit(byte, 7))
+    tf_val.backCol(colE);
+
+  else if (getBit(byte, 5))
+    tf_val.backCol(colO);
+
+  else if (getBit(byte, 4))
+    tf_val.backCol(colC);
+
+  else if (getBit(byte, 1))
+    tf_val.backCol(colT);
+
+  else
+    tf_val.backCol(colF);
+}
+
+void extractNumbers(string input, dyn_string &amp;numbers)
+{
+  string temp = &quot;&quot;;
+
+  for (int i = 0; i &lt; strlen(input); i++)
+  {
+    // Проверяем, является ли символ цифрой
+    if (input[i] &gt;= '0' &amp;&amp; input[i] &lt;= '9')
+    {
+      temp += input[i]; // Добавляем цифру к временной строке
+    }
+    else
+    {
+      if (temp != &quot;&quot;)
+      {
+        numbers.append(temp); // Сохраняем найденное число
+        temp = &quot;&quot;; // Сбрасываем временную строку
+      }
+    }
+  }
+
+  // Добавляем последнее число, если оно есть
+  if (temp != &quot;&quot;)
+  {
+    numbers.append(temp);
+  }
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  tf_val.editable(FALSE);
+  dyn_string nums;
+  name = this.name();
+  extractNumbers(name, nums);
+  num = (int) nums[dynlen(nums)];
+  dyn_string temp = strsplit(name, &quot;_&quot;);
+  prefix = temp[1];
+
+}
+
+
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="tf_val" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 -0.1113077167385796</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">White</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">1 1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">188 61</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">False</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  DebugN(name, prefix, !openDpNameShapeNamePrefixCorr.contains(prefix));
+  dyn_bool opens;
+
+  if (!openDpNameShapeNamePrefixCorr.contains(prefix)) return;
+
+  dpGet(openDpNameShapeNamePrefixCorr[prefix], opens);
+  opens[num] = !opens[num];
+  dpSet(openDpNameShapeNamePrefixCorr[prefix], opens);
+}
+]]></script>
+    <script name="RightMousePressed" isEscaped="1"><![CDATA[main(mapping event)
+{
+  DebugN(name, prefix, !dpNameShapeNamePrefixCorr.contains(prefix));
+  dyn_bool locks;
+
+  if (!dpNameShapeNamePrefixCorr.contains(prefix)) return;
+
+  dpGet(dpNameShapeNamePrefixCorr[prefix], locks);
+  locks[num] = !locks[num];
+  dpSet(dpNameShapeNamePrefixCorr[prefix], locks);
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

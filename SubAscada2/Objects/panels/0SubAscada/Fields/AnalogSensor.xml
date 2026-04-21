@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">152 49</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;Navi_Visualization_conf.ctl&quot;
+
+enum FontColor { Black, Blue };
+#property FontColor fontColor
+#property font Font
+enum DecimalPoints {Default = -1, Zero, One, Two, Three, Four, Five, Six};
+#property DecimalPoints DecimalPointsCount
+#property bool PresetReadOnly
+bool presetReadOnly = false;
+string decimalPointsCount = DecimalPoints::Default;
+dyn_string colors = makeDynString(&quot;font_black&quot;, &quot;font_blue&quot;);
+string currentFontColor;
+
+dyn_mapping faultToView = makeDynMapping(makeMapping(&quot;CODE&quot;, &quot;HH&quot;, &quot;BACKGROUND_COLOR&quot;, &quot;ASC_Red&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;BORDER_COLOR&quot;, &quot;Black&quot;),
+                          makeMapping(&quot;CODE&quot;, &quot;LL&quot;, &quot;BACKGROUND_COLOR&quot;, &quot;ASC_Red&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;BORDER_COLOR&quot;, &quot;Black&quot;),
+                          makeMapping(&quot;CODE&quot;, &quot;H&quot;, &quot;BACKGROUND_COLOR&quot;, &quot;ASC_Yellow&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;BORDER_COLOR&quot;, &quot;Black&quot;),
+                          makeMapping(&quot;CODE&quot;, &quot;L&quot;, &quot;BACKGROUND_COLOR&quot;, &quot;ASC_Yellow&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;BORDER_COLOR&quot;, &quot;Black&quot;));
+
+mapping noFaultView = makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;{230,230,230}&quot;, &quot;FONT_COLOR&quot;, &quot;_Transparent&quot;, &quot;BORDER_COLOR&quot;, &quot;{180,180,180}&quot;);
+
+public setFontColor(string text)
+{
+  currentFontColor = colors.at(text);
+  PANEL_REF1.setFontColor(text);
+}
+
+public string getFontColor()
+{
+  return currentFontColor;
+}
+
+public setFont(string value)
+{
+  PANEL_REF1.setFont(value);
+  FAULT_TEXT.font = value;
+  FAULT_TEXT.size(FAULT_BACKGROUND.sizeAsDyn()[1] - 5, FAULT_BACKGROUND.sizeAsDyn()[2]);
+}
+
+public string getFont()
+{
+  return FAULT_TEXT.font;
+}
+
+public setDecimalPointsCount(DecimalPoints value)
+{
+  string strCount = value;
+  int count = strCount;
+  PANEL_REF1.setDecimalPointsCount(count);
+}
+
+public string getDecimalPointsCount()
+{
+  return PANEL_REF1.getDecimalPointsCount();
+}
+
+public setPresetReadOnly(bool value)
+{
+  presetReadOnly = value;
+}
+
+public bool getPresetReadOnly()
+{
+  return presetReadOnly;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  setNoFaultView();
+  dyn_string limitNames;
+
+  for (int i = 1; i &lt;= dynlen(faultToView); i++)
+  {
+
+    string limitName = $sysName + $dpe + &quot;.&quot; + faultToView[i][&quot;CODE&quot;];
+
+    if (dpExists(limitName))
+      limitNames.append(limitName);
+  }
+
+  dpConnect(&quot;update&quot;, limitNames);
+
+  if (dpExists($sysName + $dpe + &quot;.err&quot;))
+      dpConnect(&quot;changeBackground&quot;, $sysName + $dpe + &quot;.err&quot;);
+}
+
+void changeBackground(string dpName, bool dpValue)
+{
+  PANEL_REF1.setBackground(dpValue ? &quot;ASC_Red&quot; : &quot;ASC_LightGray&quot;);
+}
+
+void update(dyn_string faultNames, dyn_bool faultValues)
+{
+  bool isLimit = false;
+
+  for (int i = 1; i &lt;= dynlen(faultValues); i++)
+  {
+    if (!faultValues[i])
+      continue;
+
+    mapping view = getFaultToView(faultNames[i]);
+
+    if (mappingHasKey(view,&quot;CODE&quot;))
+    {
+      FAULT_BACKGROUND.backCol = view[&quot;BACKGROUND_COLOR&quot;];
+      FAULT_BACKGROUND.foreCol = view[&quot;BORDER_COLOR&quot;];
+      FAULT_TEXT.color = view[&quot;FONT_COLOR&quot;];
+      FAULT_TEXT.text = view[&quot;CODE&quot;];
+    }
+    return;
+  }
+
+  setNoFaultView();
+}
+
+
+mapping getFaultToView(string dpName)
+{
+  string dpe = dpSubStr(dpName,  DPSUB_SYS_DP_EL);
+  string dpeEnd = &quot;&quot;;
+  for (int i = 1; i &lt;= dynlen(faultToView); i++)
+  {
+    dpeEnd = &quot;.&quot; + faultToView[i][&quot;CODE&quot;];
+    if (dpe.endsWith(dpeEnd))
+        return faultToView[i];
+  }
+
+  return makeMapping();
+}
+
+void setNoFaultView()
+{
+  FAULT_BACKGROUND.backCol = noFaultView[&quot;BACKGROUND_COLOR&quot;];
+  FAULT_BACKGROUND.foreCol = noFaultView[&quot;BORDER_COLOR&quot;];
+  FAULT_TEXT.color = noFaultView[&quot;FONT_COLOR&quot;];
+  FAULT_TEXT.text = &quot;&quot;;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="FAULT_BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">71 24</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{180,180,180}</prop>
+    <prop name="BackColor">ASC_Red</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.208333333333333 0 0 1 -14.79166666666666 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">71 24</prop>
+    <prop name="Size">25 -25</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="FAULT_TEXT" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">73.5 3</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">White</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.021276595744681 0 0 1.08641975308642 10.12765957446812 8.790123456790123</prop>
+    <prop name="Location">73.5 3</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,75,0,0,0,0,0,Bold</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">HH</prop>
+     <prop name="en_US.utf8">HH</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">Fields/OutputField.xml</prop>
+    <prop name="Location">0 0</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeHighlighting</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe + ".value"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="RECTANGLE2" shapeType="RECTANGLE" layerId="7">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">100 24</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">100 24</prop>
+    <prop name="Size">-101 -25</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+
+  string title = dpGetComment($sysName + $dpe);
+  ChildPanelOnRelativ(&quot;FlyOut/FlyOutWithAlarmsAndTrends.xml&quot;, title, makeDynString(&quot;$title:&quot; + title, &quot;$sysName:&quot; + $sysName, &quot;$dpe:&quot; + $dpe, &quot;$dpePreset:&quot; + $dpePreset, &quot;$moduleRoot:&quot; + myModuleName(), &quot;$conf:&quot; + &quot;AI&quot;), $offsetX, $offsetY);
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

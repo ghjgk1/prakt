@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">195 176</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">105 95</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string sysName = $sysName;
+string dp = $dpe;
+string dpSelect = $dpeSelect;
+string toolTip;
+
+void fanSelect(string dpe, bool select)
+{
+  fan_rdy.backCol = select ? &quot;ASC_Green&quot; : &quot;ASC_Gray&quot;;
+}
+
+void fanState(string dpe, bit32 image)
+{
+  string color;
+  toolTip = dpGetDescription(dp);
+
+  if (getBit(image, 7))
+  {
+    fan_state.backCol(&quot;ASC_Red&quot;);
+    fan_control.toolTipText(toolTip + &quot;. Авария&quot;);
+  }
+  else if (getBit(image, 6))
+  {
+    fan_state.backCol(&quot;ASC_Gray&quot;);
+    fan_control.toolTipText(toolTip + &quot;. Состояние не определено&quot;);
+  }
+  else if (getBit(image, 4) || getBit(image, 5))
+  {
+    fan_state.backCol(&quot;ASC_Green&quot;);
+    fan_control.toolTipText(toolTip + &quot;. Работа&quot;);
+  }
+  else if (getBit(image, 3))
+  {
+    fan_state.backCol(&quot;ASC_Blue&quot;);
+    fan_control.toolTipText(toolTip + &quot;. Готовность&quot;);
+  }
+  else
+  {
+    fan_state.backCol(&quot;ASC_Gray&quot;);
+    fan_control.toolTipText(toolTip + &quot;. Состояние не определено&quot;);
+  }
+}
+
+void openFlyOut()
+{
+  ChildPanelOnRelativ(&quot;FlyOut/FlyOutWithAlarmsAndTrends.xml&quot;, &quot;&quot;,  makeDynString(&quot;$dp:&quot; + dp, &quot;$conf:fan&quot;), 100, 250);
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  makeSelfClickable();
+  if (checkDpExist(dpSelect))
+  {
+    dpConnect(&quot;fanSelect&quot;, dpSelect);
+  }
+
+  if (checkDpExist(dp))
+    dpConnect(&quot;fanState&quot;, dp + &quot;.Image&quot;);
+}
+
+private void makeSelfClickable()
+{
+  dyn_shape shapes = self.shapes;
+
+  for (int i = 0; i &lt; dynlen(shapes); i++)
+  {
+    shape current = shapes.at(i);
+    setValue(current, &quot;script&quot;, &quot;leftClick&quot;, &quot;main(){openFlyOut();}&quot;);
+  }
+}
+
+private bool checkDpExist(string &amp;dpCheck)
+{
+  bool res = FALSE;
+
+  if (dpCheck == &quot;&quot;)
+    return res;
+
+  if (sysName != &quot;&quot;)
+    dpCheck = sysName + dpCheck;
+
+  res = dpExists(dpCheck);
+  return res;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE6" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">12</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">120 150</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">11</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[gradient,[linear,reflect,-0.361,0.554,0.53,0.566,0.0738,{0,0,0},1,{255,255,255}]]</prop>
+    <prop name="Geometry">1.1 0 0 1.040590126634485 -88.17878583800746 -103.5571401369453</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">120 150</prop>
+    <prop name="Size">41 51</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="ELLIPSE6" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">10</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">160 130</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">White</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[gradient,[radial,reflect,0.494,0.482,0.494,0.482,0.375,0.537,{0,0,0},1,{255,255,255}]]</prop>
+    <prop name="Geometry">1.593807205022552 0 0 1.601983166181985 -192.4369579840863 -147.6618592640133</prop>
+    <prop name="Center">160 130</prop>
+    <prop name="X-Radius">20</prop>
+    <prop name="Y-Radius">20</prop>
+   </properties>
+  </shape>
+  <shape Name="fan_state" shapeType="ELLIPSE" layerId="0">
+   <properties>
+    <prop name="serialId">8</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">140 150</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">White</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.208300644749019 0 0 1.231180883952757 -33.27442343139935 -23.20384940507396</prop>
+    <prop name="Center">79.32348515036179 68.06457348141728</prop>
+    <prop name="X-Radius">15</prop>
+    <prop name="Y-Radius">15</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE7" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">13</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">110 200</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">grey</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[gradient,[linear,reflect,-0.349,0.566,0.53,0.578,0,{0,0,0},1,{255,255,255}]]</prop>
+    <prop name="Geometry">0.9186900120739665 0 0 1.560885189951728 -60.49866249817791 -209.1770379903456</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">110 200</prop>
+    <prop name="Size">56 3</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">15</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">103.8212141619926 40.61916321204575</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">14</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">103.8212141619926 40.61916321204575</prop>
+    <prop name="End">113.8217371793416 40.61916321204575</prop>
+   </properties>
+  </shape>
+  <shape Name="LINE2" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">16</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">67.07112263395649 106.1217703799034</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">15</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">67.07112263395649 106.1217703799034</prop>
+    <prop name="End">67.07112263395649 117.8284093045414</prop>
+   </properties>
+  </shape>
+  <shape Name="POLYGON3" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">27</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">113 80.00000000000001</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">26</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[gradient,[linear,reflect,0.494,-0.289,0.494,0.386,0,{0,0,0},1,{255,255,255}]]</prop>
+    <prop name="Geometry">1.361492281044569 0 0 0.8777422055081253 -61.11385074169225 -17.68799758242258</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">113 80.00000000000001</prop>
+     <prop name="Location">88.75 52.75</prop>
+     <prop name="Location">121.1428571428571 52.85714285714285</prop>
+     <prop name="Location">121.1428571428571 80</prop>
+     <prop name="Location">120 80</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE8" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">14</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">50 60</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">13</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[gradient,[linear,reflect,0.494,-0.205,0.494,0.386,0,{0,0,0},1,{255,255,255}]]</prop>
+    <prop name="Geometry">1.000052301734905 0 0 0.7201337404894925 50.81844217004263 -16.99153602711365</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">50 60</prop>
+    <prop name="Size">4 41</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="fan_rdy" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">31</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">110 80</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">29</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9427233998493179 0 0 0.9452899803177838 -4.305332311251039 -1.893382368493921</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">110 80</prop>
+    <prop name="Size">21 21</prop>
+    <prop name="CornerRadius">3</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="fan_control" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">32</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">160 30</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">30</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.86769487653279 0 0 0.8718709055123244 -19.69836501932251 -4.233517467184024</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">160 30</prop>
+    <prop name="Size">-121 111</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <group parentSerial="-1" Name="SHAPE_GROUP1" serial="0">
+   <properties>
+    <prop name="shapeSerial">12</prop>
+    <prop name="shapeSerial">10</prop>
+    <prop name="shapeSerial">8</prop>
+    <prop name="shapeSerial">13</prop>
+    <prop name="shapeSerial">15</prop>
+    <prop name="shapeSerial">16</prop>
+    <prop name="shapeSerial">27</prop>
+    <prop name="shapeSerial">14</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </group>
+ </groups>
+</panel>

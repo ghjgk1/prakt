@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">270 48</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property string FocusShape
+string focusShape;
+
+#property string ExtraFocusShape
+string extraFocusShape;
+
+public void setExtraFocusShape(string text)
+{
+  extraFocusShape = text;
+}
+
+public string getExtraFocusShape()
+{
+  return extraFocusShape;
+}
+
+public void setFocusShape(string fShape)
+{
+  focusShape = fShape;
+}
+
+public string getFocusShape()
+{
+  return focusShape;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  dpConnect(&quot;updateField&quot;, $sysName + $dpe);
+
+  if (isDollarDefined(&quot;$_dpeEnabled&quot; &amp;&amp; $_dpeEnabled != &quot;&quot;))
+    dpConnect(&quot;changeEnabling&quot;, $sysName + $_dpeEnabled);
+}
+
+void updateField(string dpName, string newValue)
+{
+  tf_val.text = newValue;
+}
+
+void changeEnabling(string dpName, bool enabled)
+{
+  tf_val.enabled = enabled;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="tf_val" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">80 90</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">STD_tendency_falling</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 -1</prop>
+    <prop name="Size">200 29</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignRight]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+   <events>
+    <script name="Command" isEscaped="1"><![CDATA[main()
+{
+  dpSetWait($sysName + $dpe, this.text);
+
+  if (focusShape != &quot;&quot;)
+  {
+    shape nextField = getShape(myModuleName(), myPanelName(), focusShape + &quot;.tf_val&quot;);
+    bool enabled;
+    getValue(nextField, &quot;enabled&quot;, enabled);
+
+    if (enabled)
+      setInputFocus(nextField);
+    else if (ExtraFocusShape != &quot;&quot;)
+      setInputFocus(myModuleName(), myPanelName(), ExtraFocusShape + &quot;.tf_val&quot;);
+  }
+}
+]]></script>
+    <script name="KeyboardFocusIn" isEscaped="1"><![CDATA[main()
+{
+  this.select(0, strlen(this.text));
+}]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

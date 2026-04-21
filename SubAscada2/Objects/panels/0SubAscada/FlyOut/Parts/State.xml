@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">230 60</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">Grid</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[mapping confToBitToState = makeMapping(
+                             &quot;PUMP&quot;, makeMapping(
+                               7, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Red&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;TEXT&quot;, &quot;Авария&quot;),
+                               6, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Yellow&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Предупреждение&quot;),
+                               5, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Green&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Работа&quot;),
+                               4, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Green&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Работа&quot;),
+                               3, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Blue&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;TEXT&quot;, &quot;Готовность&quot;),
+                               2, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Magenta&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;TEXT&quot;, &quot;Аппаратная\nошибка&quot;)
+                             ),
+                             &quot;MOTOR&quot;, makeMapping(
+                               7, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Red&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;TEXT&quot;, &quot;Авария&quot;),
+                               6, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Yellow&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Предупреждение&quot;),
+                               5, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Green&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Работа&quot;),
+                               4, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Green&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Работа&quot;),
+                               3, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Blue&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;TEXT&quot;, &quot;Готовность&quot;),
+                               2, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Magenta&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;TEXT&quot;, &quot;Аппаратная\nошибка&quot;)
+                             ),
+                             &quot;DRIVE&quot;, makeMapping(
+                               7, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Red&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;TEXT&quot;, &quot;Авария&quot;),
+                               6, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Yellow&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Предупреждение&quot;),
+                               5, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Green&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Работа&quot;),
+                               4, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Green&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Работа&quot;),
+                               3, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Blue&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;TEXT&quot;, &quot;Готовность&quot;),
+                               2, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Magenta&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;TEXT&quot;, &quot;Аппаратная\nошибка&quot;)
+                             ),
+                             &quot;FAN&quot;, makeMapping(
+                               7, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Red&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;TEXT&quot;, &quot;Авария&quot;),
+                               6, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Yellow&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Предупреждение&quot;),
+                               5, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Green&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Работа&quot;),
+                               4, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Green&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Работа&quot;),
+                               3, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Blue&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;TEXT&quot;, &quot;Готовность&quot;),
+                               2, makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Magenta&quot;, &quot;FONT_COLOR&quot;, &quot;White&quot;, &quot;TEXT&quot;, &quot;Аппаратная\nошибка&quot;)
+                             ));
+
+mapping notDefinedState = makeMapping(&quot;BACKGROUND_COLOR&quot;, &quot;ASC_Gray&quot;, &quot;FONT_COLOR&quot;, &quot;Black&quot;, &quot;TEXT&quot;, &quot;Не\nвключен&quot;);
+
+string dp = $sysName + $dpe;
+string conf = $conf;
+
+#property font Font
+
+public void setFont(string font)
+{
+  STATE.font = font;
+}
+
+public string getFont()
+{
+  return STATE.font;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  dpConnect(&quot;changeState&quot;, dp);
+}
+
+void changeState(string dpName, bit32 image)
+{
+  mapping bitToState = confToBitToState[conf];
+
+  for (int i = mappinglen(bitToState) - 1; i &gt;= 0; i--)
+  {
+    if (!getBit(image, bitToState.keyAt(i)))
+      continue;
+
+    mapping state = bitToState[bitToState.keyAt(i)];
+    BACKGROUND.backCol = state[&quot;BACKGROUND_COLOR&quot;];
+    STATE.foreCol = state[&quot;FONT_COLOR&quot;];
+    STATE.text = state[&quot;TEXT&quot;];
+    return;
+  }
+
+  BACKGROUND.backCol = notDefinedState[&quot;BACKGROUND_COLOR&quot;];
+  STATE.foreCol = notDefinedState[&quot;FONT_COLOR&quot;];
+  STATE.text = notDefinedState[&quot;TEXT&quot;];
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">50 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 60</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">50 50</prop>
+    <prop name="Size">291 51</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="STATE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">72 64.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">72 64.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">State</prop>
+     <prop name="en_US.utf8">State</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop name="shapeSerial">1</prop>
+    <prop name="shapeSerial" rowSpan="1" column="0" row="0" colSpan="1">2</prop>
+    <prop name="isContainerShape">True</prop>
+    <prop name="layoutType">Grid</prop>
+    <prop name="layoutLeftMargin">0</prop>
+    <prop name="layoutRightMargin">0</prop>
+    <prop name="layoutTopMargin">0</prop>
+    <prop name="layoutBottomMargin">0</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

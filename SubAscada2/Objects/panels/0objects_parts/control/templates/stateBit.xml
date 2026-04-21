@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">210 60</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">50 50</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.093</prop>
+  <prop name="layoutType">Grid</prop>
+  <prop name="layoutLeftMargin">30</prop>
+  <prop name="layoutRightMargin">30</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+  <prop name="sizePolicy">
+   <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+  </prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[void MOTORState(string dpe, bit32 image)
+{
+  if (getBit(image, 7))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Авария&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;White&quot;);
+  else if (getBit(image, 6))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Предупреждение&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;Black&quot;);
+  else if (getBit(image, 4) || getBit(image, 5))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Работа&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;White&quot;);
+  else if (getBit(image, 3))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Готовность&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;White&quot;);
+  else if (getBit(image, 2))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Magenta&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Аппаратная ошибка&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;White&quot;);
+  else
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Gray&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Состояние не определено&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;Black&quot;);
+  /*if (getBit(image, 7))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Авария&quot;);
+  else if (getBit(image, 6))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Gray&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Состояние не определено&quot;);
+  else if (getBit(image, 4) || getBit(image, 5))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Работа&quot;);
+  else if (getBit(image, 3))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Готовность&quot;);
+  else
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Gray&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Состояние не определено&quot;);*/
+}
+
+void DRIVEState(string dpe, bit32 image)
+{
+  if (getBit(image, 7))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Авария&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;White&quot;);
+  else if (getBit(image, 6))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Предупреждение&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;Black&quot;);
+  else if (getBit(image, 4) || getBit(image, 5))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Работа&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;White&quot;);
+  else if (getBit(image, 3))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Готовность&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;White&quot;);
+  else if (getBit(image, 2))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Magenta&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Аппаратная ошибка&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;White&quot;);
+  else
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Gray&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Состояние не определено&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;Black&quot;);
+}
+
+void fanState(string dpe, bit32 image)
+{
+  if (getBit(image, 7))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Авария&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;White&quot;);
+  else if (getBit(image, 6))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Предупреждение&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;Black&quot;);
+  else if (getBit(image, 4) || getBit(image, 5))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Работа&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;White&quot;);
+  else if (getBit(image, 3))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Готовность&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;White&quot;);
+  else if (getBit(image, 2))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Magenta&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Аппаратная ошибка&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;White&quot;);
+  else
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Gray&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Состояние не определено&quot;,
+                  &quot;txt_state&quot;, &quot;foreCol&quot;, &quot;Black&quot;);
+  /*if (getBit(image, 7))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Авария&quot;);
+  else if (getBit(image, 6))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Gray&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Состояние не определено&quot;);
+  else if (getBit(image, 4) || getBit(image, 5))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Green&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Работа&quot;);
+  else if (getBit(image, 3))
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Blue&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Готовность&quot;);
+  else
+    setMultiValue(&quot;txt_state&quot;, &quot;backCol&quot;, &quot;ASC_Gray&quot;,
+                  &quot;txt_state&quot;, &quot;text&quot;, &quot;Состояние не определено&quot;);*/
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string dpe = $dp + &quot;.&quot; + $dpe;
+  if (dpExists(dpe) &amp;&amp; isFunctionDefined($conf + &quot;State&quot;))
+  {
+    dpConnect($conf + &quot;State&quot;, dpe);
+    txt_descr.text(dpGetDescription(dpe));
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="txt_descr" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">76 55.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_text</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 30</prop>
+    <prop name="maximumSize">-1 30</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">True</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">4.047619047619047 0 0 1 -128.6190476190476 21.25</prop>
+    <prop name="Location">76 55.75</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">description</prop>
+     <prop name="en_US.utf8">description</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">0</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="txt_state" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 120</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">grey</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 30</prop>
+    <prop name="maximumSize">-1 30</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">True</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Location">205 135</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,17,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">state</prop>
+     <prop name="en_US.utf8">state</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="11">
+   <properties>
+    <prop idx="1" name="shapeSerial">5</prop>
+    <prop idx="0" name="shapeSerial">4</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

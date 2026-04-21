@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="en_US.utf8"></prop>
+   <prop name="ru_RU.utf8"></prop>
+  </prop>
+  <prop name="Size">551 247</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">30 85</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">VBox</prop>
+ </properties>
+ <shapes>
+  <shape Name="PUSH_BUTTON1" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">50 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="en_US.utf8"></prop>
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">50 35</prop>
+    <prop name="Size">451 51</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+     <prop name="ru_RU.utf8">Добавление мультиреперного режима в Json</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main()
+{
+  dyn_string systemNames;
+  dyn_uint systemIds;
+  string rootModuleName = myModuleName();
+  string rootPanelName = myPanelName();
+  getSystemNames(systemNames, systemIds);
+
+  for (int j = 1; j &lt;= dynlen(systemNames); j++)
+  {
+    dyn_string dpTemplates = dpNames(systemNames[j] + &quot;:*&quot;, &quot;_TrendUserConfig&quot;);
+
+    for (int i = 1; i &lt;= dynlen(dpTemplates); i++)
+    {
+      dyn_mapping jsonConfig;
+      string conf;
+      dpGet(dpTemplates[i] + &quot;.JsonConfig&quot;, conf);
+      jsonConfig = jsonDecode(conf);
+
+      if (conf != &quot;&quot;)
+      {
+        for (int k = 1; k &lt;= dynlen(jsonConfig); k++)
+        {
+          jsonConfig[k][&quot;multiRulerMode&quot;] = false;
+          jsonConfig[k][&quot;maxRulers&quot;] = 10;
+        }
+         dpSet(dpTemplates[i] + &quot;.JsonConfig&quot;, jsonEncode(jsonConfig));
+      }
+    }
+  }
+
+  DebugN(&quot;Добавление мультиреперного режима в Json - Завершено&quot;);
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="PUSH_BUTTON2" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">10.00000000000199 118</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="en_US.utf8"></prop>
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">10.00000000000199 109.15</prop>
+    <prop name="Size">531 31</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+     <prop name="ru_RU.utf8">Добавление названия областей а в Json</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main()
+{
+  dyn_string systemNames;
+  dyn_uint systemIds;
+  string rootModuleName = myModuleName();
+  string rootPanelName = myPanelName();
+  getSystemNames(systemNames, systemIds);
+
+  for (int j = 1; j &lt;= dynlen(systemNames); j++)
+  {
+    dyn_string dpTemplates = dpNames(systemNames[j] + &quot;:*&quot;, &quot;_TrendUserConfig&quot;);
+
+    for (int i = 1; i &lt;= dynlen(dpTemplates); i++)
+    {
+      dyn_mapping jsonConfig;
+      string conf;
+      dpGet(dpTemplates[i] + &quot;.JsonConfig&quot;, conf);
+      jsonConfig = jsonDecode(conf);
+
+      if (conf != &quot;&quot;)
+      {
+        for (int k = 1; k &lt;= dynlen(jsonConfig); k++)
+        {
+          dyn_string areas;
+          for (int l = 1; l &lt;= dynlen(jsonConfig[k][&quot;areaSizes&quot;]); l++)
+          {
+            dynAppend(areas, &quot;&quot;);
+          }
+          jsonConfig[k][&quot;areaNames&quot;] = areas;
+        }
+         dpSet(dpTemplates[i] + &quot;.JsonConfig&quot;, jsonEncode(jsonConfig));
+      }
+    }
+  }
+
+  DebugN(&quot;Добавление названия областей в Json - Завершено&quot;);
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="PUSH_BUTTON3" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 170</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="en_US.utf8"></prop>
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">40 161.15</prop>
+    <prop name="Size">531 31</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+     <prop name="ru_RU.utf8">Добавление заливки а в Json</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main()
+{
+  dyn_string systemNames;
+  dyn_uint systemIds;
+  string rootModuleName = myModuleName();
+  string rootPanelName = myPanelName();
+  getSystemNames(systemNames, systemIds);
+
+  for (int j = 1; j &lt;= dynlen(systemNames); j++)
+  {
+    dyn_string dpTemplates = dpNames(systemNames[j] + &quot;:*&quot;, &quot;_TrendUserConfig&quot;);
+
+    for (int i = 1; i &lt;= dynlen(dpTemplates); i++)
+    {
+      dyn_mapping jsonConfig;
+      string conf;
+      dpGet(dpTemplates[i] + &quot;.JsonConfig&quot;, conf);
+      jsonConfig = jsonDecode(conf);
+
+      if (conf != &quot;&quot;)
+      {
+        for (int k = 1; k &lt;= dynlen(jsonConfig); k++)
+        {
+          dyn_string areas;
+
+          for (int l = 1; l &lt;= dynlen(jsonConfig[k][&quot;curves&quot;]); l++)
+          {
+            if (!mappingHasKey(jsonConfig[k][&quot;curves&quot;][l], &quot;curveFilled&quot;))
+              jsonConfig[k][&quot;curves&quot;][l][&quot;curveFilled&quot;] = 0;
+
+            if (!mappingHasKey(jsonConfig[k][&quot;curves&quot;][l], &quot;refValue&quot;))
+              jsonConfig[k][&quot;curves&quot;][l][&quot;refValue&quot;] = &quot;0.0&quot;;
+          }
+        }
+// DebugN(jsonConfig);
+          dpSet(dpTemplates[i] + &quot;.JsonConfig&quot;, jsonEncode(jsonConfig));
+      }
+    }
+  }
+
+  DebugN(&quot;Добавление заливки в Json - Завершено&quot;);
+}]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">1</prop>
+    <prop idx="1" name="shapeSerial">3</prop>
+    <prop idx="2" name="shapeSerial">5</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

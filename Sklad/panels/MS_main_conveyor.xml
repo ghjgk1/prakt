@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name"><prop name="ru_RU.utf8"></prop></prop>
+  <prop name="Size">1920 406</prop>
+  <prop name="BackColor">ACH_textBackCol</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+  <prop name="sizePolicy">
+   <sizePolicy vertical="Expanding" horizontal="Expanding"/>
+  </prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;classes/MS__Messager&quot;
+shared_ptr &lt;MS_Messager&gt; messager;
+
+string normDp(string dpName)
+{
+  if (!patternMatch(&quot;*:*&quot;, dpName))
+    return &quot;System1:&quot; + dpName;
+  return dpName;
+}
+
+// ---------------------------------------------------------------
+// setNewDp — вызывается из MessagesList.xml при смене группы
+// в дереве алармов (через invokeMethod)
+// ---------------------------------------------------------------
+public void setNewDp(string dp, bool acknVisible, string ackDp)
+{
+  if (dp == &quot;&quot;) dp = &quot;System1:Conveyor*&quot;;
+  DebugFTN(&quot;MS_LOG&quot;, &quot;MS_main_conveyor setNewDp: dp=&quot; + dp);
+  messager.from = &quot;'&quot; + dp + &quot;'&quot;;
+  messager.updateTable(getShape(&quot;TABLE&quot;), &quot;noTime&quot;);
+}
+
+// Попытка квитировать один аларм.
+// Если ошибка ещё активна — сообщаем оператору что нужно сначала сбросить.
+void acknowledgeSelected()
+{
+  int n, k;
+  getValue(&quot;TABLE&quot;, &quot;currentCell&quot;, n, k);
+  string dpName;
+  getValue(&quot;TABLE&quot;, &quot;cellValueRC&quot;, n, &quot;#11&quot;, dpName);
+  dpName = normDp(dpName);
+  if (dpName == &quot;System1:&quot; || dpName == &quot;&quot;) return;
+
+  // Проверяем act_state: 0=неактивен/сброшен, 1=активен
+  int actState;
+  dpGet(dpName + &quot;:_alert_hdl.._act_state&quot;, actState);
+  if (actState == 1)
+  {
+    ChildPanelOnCentral(&quot;0SubAscada/UP_question.xml&quot;,
+      &quot;Сначала сбросьте ошибку&quot;,
+      makeDynString(&quot;$text_question:Сначала сбросьте ошибку конвейера (кнопка Сброс ошибки в окне мотора), затем квитируйте аларм.&quot;,
+                   &quot;$1:ОК&quot;));
+    return;
+  }
+
+  dpSet(dpName + &quot;:_alert_hdl.._ack&quot;, true);
+  delay(0, 200);
+  messager.updateTable(getShape(&quot;TABLE&quot;), &quot;noTime&quot;);
+}
+
+// Квитировать все — пропускаем только активные алармы (ошибка ещё не сброшена).
+// dpSet с dyn_string/dyn_bool в WinCC OA CTRL не поддерживается напрямую,
+// поэтому квитируем поштучно через отдельные dpSet.
+void acknowledgeAll()
+{
+  int rows;
+  getValue(&quot;TABLE&quot;, &quot;lineCount&quot;, rows);
+  if (rows == 0) return;
+  int acked = 0;
+  int skipped = 0;
+  for (int r = 0; r &lt; rows; r++)
+  {
+    string dpName;
+    getValue(&quot;TABLE&quot;, &quot;cellValueRC&quot;, r, &quot;#11&quot;, dpName);
+    dpName = normDp(dpName);
+    if (dpName == &quot;System1:&quot; || dpName == &quot;&quot;) continue;
+    // act_state: 0=сброшен, 1=активен
+    int actState;
+    dpGet(dpName + &quot;:_alert_hdl.._act_state&quot;, actState);
+    if (actState == 1) { skipped++; continue; }  // активная ошибка — пропускаем
+    dpSet(dpName + &quot;:_alert_hdl.._ack&quot;, true);
+    acked++;
+  }
+  if (acked &gt; 0)
+  {
+    delay(0, 300);
+    messager.updateTable(getShape(&quot;TABLE&quot;), &quot;noTime&quot;);
+  }
+  if (skipped &gt; 0)
+    ChildPanelOnCentral(&quot;0SubAscada/UP_question.xml&quot;,
+      &quot;Сначала сбросьте ошибку&quot;,
+      makeDynString(&quot;$text_question:&quot; + skipped + &quot; аларм(ов) пропущено: сначала сбросьте ошибку конвейера.&quot;,
+                   &quot;$1:ОК&quot;));
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  TABLE.alternatingRowColors(makeDynString(&quot;messages_table_item_light&quot;, &quot;messages_table_item_dark&quot;));
+  TABLE.tableMode(TABLE_SELECT_BROWSE);
+  TABLE.selectByClick(TABLE_SELECT_LINE);
+
+  if (TABLE.columnCount() == 0)
+  {
+    for (int i = 0; i &lt; dynlen(MS_TABLE_CONF); i++)
+    {
+      TABLE.insertColumn(i);
+      TABLE.columnHeader(i, MS_TABLE_CONF[i + 1]);
+    }
+    TABLE.columnStretchable(3, true);
+  }
+
+  string dp = &quot;System1:Conveyor*&quot;;
+  if (isDollarDefined(&quot;$dp&quot;) &amp;&amp; getDollarValue(&quot;$dp&quot;) != &quot;&quot;)
+    dp = getDollarValue(&quot;$dp&quot;);
+
+  // Ждём готовности архива перед первым запросом.
+  // dpExists на системный DP _Archive появляется когда архив готов.
+  int archWait = 0;
+  while (archWait &lt; 20)
+  {
+    if (dpExists(&quot;_Archive&quot;)) break;
+    delay(0, 500);
+    archWait++;
+  }
+
+  messager = new MS_Messager(dp, getShape(&quot;TABLE&quot;), &quot;noTime&quot;);
+}
+]]></script>
+  <script name="Terminate" isEscaped="1"><![CDATA[main()
+{
+  messager = nullptr;
+}
+]]></script>
+ </events>
+ <shapes>
+  <!-- Таблица алармов — занимает всё доступное пространство кроме строки кнопок -->
+  <shape Name="TABLE" shapeType="TABLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ACH_textBackCol</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="minimumSize">100 40</prop>
+    <prop name="maximumSize">-1 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="Font"><prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop></prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">1920 366</prop>
+    <prop name="DoubleClick">True</prop>
+    <prop name="ShowColumnHeader">True</prop>
+    <prop name="ShowRowHeader">False</prop>
+    <prop name="SortOnClick">True</prop>
+    <prop name="RowHeight">22</prop>
+    <prop name="GridType">None</prop>
+    <prop name="VScrollBarMode">Auto</prop>
+    <prop name="HScrollBarMode">Auto</prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="DoubleClicked"><![CDATA[main(mapping event)
+{
+  acknowledgeSelected();
+}
+]]></script>
+   </events>
+  </shape>
+  <!-- Строка кнопок квитирования — фиксированная высота 40px, прибита к низу через VBox -->
+  <shape Name="BTN_ACK" layerId="0" shapeType="PUSH_BUTTON">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="RefPoint">4 370</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">{0,120,215}</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="minimumSize">220 36</prop>
+    <prop name="maximumSize">220 36</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignVCenter</prop>
+    <prop name="Location">4 370</prop>
+    <prop name="Size">220 36</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text"><prop name="ru_RU.utf8">Квитировать выбранный</prop></prop>
+    <prop name="Font"><prop name="ru_RU.utf8">Arial,-1,13,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop></prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event)
+{
+  acknowledgeSelected();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="BTN_ACK_ALL" layerId="0" shapeType="PUSH_BUTTON">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="RefPoint">228 370</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">{180,0,0}</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="minimumSize">180 36</prop>
+    <prop name="maximumSize">180 36</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignVCenter</prop>
+    <prop name="Location">228 370</prop>
+    <prop name="Size">180 36</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text"><prop name="ru_RU.utf8">Квитировать все</prop></prop>
+    <prop name="Font"><prop name="ru_RU.utf8">Arial,-1,13,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop></prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event)
+{
+  acknowledgeAll();
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">1</prop>
+    <prop idx="1" name="shapeSerial">3</prop>
+    <prop idx="2" name="shapeSerial">4</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">4</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

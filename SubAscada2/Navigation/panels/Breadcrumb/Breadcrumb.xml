@@ -1,0 +1,598 @@
+V 14
+2
+LANG:10027 10 BREADCRUMB
+LANG:10001 0 
+PANEL,-1 -1 1823 40 N "_Transparent" 3
+"$moduleRoot"
+"$panelRoot"
+"$sysName"
+"main()
+{
+  setStatusBars();
+
+
+  string exitButton = ASK_WHEN_EXIT ? \"ExitButton/WhiteExitButtonWithModalDialog.xml\" : \"ExitButton/WhiteExitButton.xml\";
+  RootPanelOnModule(exitButton, \"Exit\", \"BREADCRUMB_EXIT_BUTTON\", makeDynString(\"$moduleRoot:\" + $moduleRoot, \"$panelRoot:\" + $panelRoot));
+}
+
+private void setStatusBars()
+{
+
+  int count = dynlen(STATUS_BARS);
+
+  for (int i = 0; i < count; i++)
+  {
+    string name = STATUS_BAR_NAME + i;
+    mapping statusBar = STATUS_BARS.at(i);
+    string panelName = statusBar[\"PANEL\"];
+    dyn_string parameters = statusBar[\"PARAMETERS\"];
+    parameters.append(\"$flyoutOffsetX:\" + i * 250);
+    parameters.append(\"$sysName:\" + $sysName);
+    addSymbol(myModuleName(), myPanelName(), panelName, name, i + 2, STATUS_BAR_LAYOUT_NAME, parameters);
+    int width = statusBar[\"WIDTH\"];
+    int height = statusBar[\"HEIGHT\"];
+    setValue(name, \"maximumSize\", width, height);
+  }
+
+  /*int count = dynlen(STATUS_BARS) <= MAX_STATUS_BARS_COUNT ? dynlen(STATUS_BARS) : MAX_STATUS_BARS_COUNT;
+
+  for (int i = 0; i < count; i++)
+  {
+    string name = \"STATUS_BAR_\" + i;
+    shape currentShape = getShape(name);
+    currentShape.visible = true;
+    mapping statusBar = STATUS_BARS.at(i);
+    int width = statusBar[\"WIDTH\"];
+    int height = statusBar[\"HEIGHT\"];
+    currentShape.minimumSize(width, height);
+    currentShape.maximumSize(width, height);
+    dyn_string parameters = statusBar[\"PARAMETERS\"];
+    RootPanelOnModule(statusBar[\"PANEL\"], name, name, parameters);
+  }*/
+}
+" 0
+ E E E E 1 -1 -1 0  90 20
+""0  1
+E "#uses \"Navi_conf.ctl\"
+#uses \"Breadcrumb_conf.ctl\"
+
+const string STATUS_BAR_NAME = \"STATUS_BAR\";
+const string STATUS_BAR_LAYOUT_NAME = \"LAYOUT_GROUP16\";
+
+public void changeCaption(string caption)
+{
+  CAPTION.text = caption;
+}
+
+void clickBack()
+{
+  DebugN(\"clicked back. Back stack's count: \" + BACK_STACK.count());
+
+  if (BACK_STACK.count() == 0)
+    return;
+
+  FORWARD_STACK.append(CURRENT_SCREEN_ID);
+  string screenToShowId = BACK_STACK.takeLast();
+  DebugN(\"Back stack's count: \" + BACK_STACK.count());
+  invokeMethod(\"FOOTER.Footer:\", \"handleClick\", screenToShowId, true);
+}
+
+void clickForward()
+{
+  DebugN(\"clicked forward. Forwward stack's count: \" + FORWARD_STACK.count());
+
+  if (FORWARD_STACK.count() == 0)
+    return;
+
+  BACK_STACK.append(CURRENT_SCREEN_ID);
+  string screenToShowId = FORWARD_STACK.takeLast();
+  invokeMethod(\"FOOTER.Footer:\", \"handleClick\", screenToShowId, true);
+}
+" 0
+ 5
+"CBRef" "1"
+"EClose" E
+"type" "breadcrumb"
+"dpi" "96"
+"pdpi" "127.628"
+1 1 0 0 0 0 1 0
+""
+DISPLAY_LAYER, 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+2
+LANG:10027 0 
+LANG:10001 0 
+32 4
+"SPACER1"
+""
+1 345 7.999999999999993 E E E 1 E 1 E N {0,0,0} E N {255,255,255} E E
+ E E
+3 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"transparentForMouse" ""
+"minimumSize" "-1 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Expanding Ignored"
+"layoutAlignment" "AlignNone"
+ 345 7.999999999999993 395 57.99999999999999 1
+2 6
+"CAPTION"
+""
+1 235.75 23.99999999999999 E E E 1 E 1 E N "white" E N "_Window" E E
+ E E
+5 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+6
+"minimumSize" "-1 40"
+"maximumSize" "-1 40"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E U  0 E 235.75 13 327 36
+0 2 2 "0s" 0 0 0 200 0 0  235.75 23.99999999999999 1
+2
+LANG:10027 41 Arial,-1,21,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,27,5,50,0,0,0,0,0,Обычный
+0 2
+LANG:10027 7 CAPTION
+LANG:10001 7 CAPTION
+6 7
+"RECTANGLE2"
+""
+1 50 30 E E E 1 E 1 E N "_Transparent" E N {255,255,255} E E
+ E E
+6 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"minimumSize" "-1 40"
+"maximumSize" "-1 40"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E "main(mapping event)
+{
+  clickBack();
+}" 0
+ -1 0 3 2 1 E 0.5 0 0.5 -17 -7 2  1 0  "pictures/left.svg" 4294967295 E 50 30 98 78
+6 8
+"RECTANGLE3"
+""
+1 50 30 E E E 1 E 1 E N "_Transparent" E N {255,255,255} E E
+ E E
+7 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"minimumSize" "-1 40"
+"maximumSize" "-1 40"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E "main(mapping event)
+{
+  clickForward();
+}" 0
+ -1 1 3 2 1 E 0.5 0 0.5 23 -7.000000000000007 2  1 0  "pictures/right.svg" 4294967295 E 50 30 98 78
+6 9
+"RECTANGLE4"
+""
+1 102 12 E E E 1 E 1 E N "_Transparent" E N "_Transparent" E E
+ E E
+8 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+6
+"minimumSize" "40 40"
+"maximumSize" "40 40"
+"sizePolicy" "Fixed Preferred"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E "main(mapping event)
+{
+  clickBack();
+}" 0
+ 0 1 3 2 1 E 0.7999999999999999 0 0.7999999999999999 -81.60000000000001 -9.599999999999998 1 E 102 12 152 62
+6 10
+"RECTANGLE5"
+""
+1 102 12 E E E 1 E 1 E N "_Transparent" E N "_Transparent" E E
+ E E
+9 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"minimumSize" "40 40"
+"maximumSize" "40 40"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E "main(mapping event)
+{
+  clickForward();
+}" 0
+ 0 1 3 2 1 E 0.7999999999999999 0 0.7999999999999999 -41.59999999999999 -9.6 1 E 102 12 152 62
+29 20
+"EMBEDDED_MODULE4"
+""
+1 1024 12 E E E 1 E 0 E N "_3DText" E N "_3DFace" E E
+ E E
+17 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+13
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string BREADCRUMB_EXIT_BUTTON"
+"minimumSize" "-1 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Fixed Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+0  992 1.77635683940025e-15 1041 49
+15 Canvas.Canvas.1
+0
+E29 23
+"STATUS_BAR_7"
+""
+1 652 10 E E E 1 E 0 E N "_3DText" E N "_3DFace" E E
+ E E
+20 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+11
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string STATUS_BAR_7"
+"maximumSize" "1 -1"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  652 10 662 40
+15 Canvas.Canvas.1
+0
+E29 27
+"STATUS_BAR_6"
+""
+1 674 10 E E E 1 E 0 E N "_3DText" E N "_3DFace" E E
+ E E
+24 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+11
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string STATUS_BAR_6"
+"maximumSize" "1 -1"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  674 10 684 40
+15 Canvas.Canvas.1
+0
+E29 28
+"STATUS_BAR_5"
+""
+1 699 12 E E E 1 E 0 E N "_3DText" E N "_3DFace" E E
+ E E
+25 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+11
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string STATUS_BAR_5"
+"maximumSize" "1 -1"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  699 12 709 42
+15 Canvas.Canvas.1
+0
+E29 29
+"STATUS_BAR_4"
+""
+1 722 10 E E E 1 E 0 E N "_3DText" E N "_3DFace" E E
+ E E
+26 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+11
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string STATUS_BAR_4"
+"maximumSize" "1 -1"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  722 10 732 40
+15 Canvas.Canvas.1
+0
+E29 30
+"STATUS_BAR_3"
+""
+1 749 12 E E E 1 E 0 E N "_3DText" E N "_3DFace" E E
+ E E
+27 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+11
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string STATUS_BAR_3"
+"maximumSize" "1 -1"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  749 12 759 42
+15 Canvas.Canvas.1
+0
+E29 31
+"STATUS_BAR_2"
+""
+1 780 10 E E E 1 E 0 E N "_3DText" E N "_3DFace" E E
+ E E
+28 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+11
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string STATUS_BAR_2"
+"maximumSize" "1 -1"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  780 10 790 40
+15 Canvas.Canvas.1
+0
+E29 32
+"STATUS_BAR_1"
+""
+1 803 10 E E E 1 E 0 E N "_3DText" E N "_3DFace" E E
+ E E
+29 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+11
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string STATUS_BAR_1"
+"maximumSize" "1 -1"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  803 10 813 40
+15 Canvas.Canvas.1
+0
+E29 33
+"STATUS_BAR_0"
+""
+1 830 4.999999999999996 E E E 1 E 0 E N "_3DText" E N "_3DFace" E E
+ E E
+30 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+11
+"newPanelAnimDuration" "int 0"
+"oldPanelAnimDuration" "int 0"
+"newPanelAnimateOpacity" "bool TRUE"
+"oldPanelAnimateOpacity" "bool TRUE"
+"newPanelAnimateSize" "bool TRUE"
+"oldPanelAnimateSize" "bool TRUE"
+"newPanelAnimType" "string TopLeft"
+"oldPanelAnimType" "string BottomRight"
+"ModuleName" "string STATUS_BAR_0"
+"maximumSize" "1 -1"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  830 4.999999999999996 840 35
+15 Canvas.Canvas.1
+0
+E0
+LAYER, 1 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 2 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 3 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 4 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 5 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 6 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 7 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+4 0 "LAYOUT_GROUP8" 2
+2 0 
+9 7 
+
+"S 7" "0 0 1 1"
+"" ""
+1 3 1 9 9 9 9 1 0
+4 1 "LAYOUT_GROUP10" 2
+2 0 
+10 8 
+
+"S 8" "0 0 1 1"
+"" ""
+1 3 1 9 9 9 9 0
+4 2 "LAYOUT_GROUP12" 5
+0 2 
+
+0 1 
+"G 0" "0 0 1 1"
+"G 1" "1 0 1 1"
+"" ""
+0 1 0 1 0
+4 5 "LAYOUT_GROUP15" -1
+0 1 
+
+2 
+"G 2" "0 0 1 1"
+"" ""
+0 1 0 0
+4 6 "LAYOUT_GROUP16" -1
+11 0 
+6 4 23 27 28 29 30 31 32 33 20 
+
+"S 6" "0 0 1 1"
+"S 4" "1 0 1 1"
+"S 23" "2 0 1 1"
+"S 27" "4 0 1 1"
+"S 28" "5 0 1 1"
+"S 29" "6 0 1 1"
+"S 30" "7 0 1 1"
+"S 31" "8 0 1 1"
+"S 32" "9 0 1 1"
+"S 33" "10 0 1 1"
+"S 20" "3 0 1 1"
+"" ""
+0 1 1 6 0 0 0 0
+0

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">184 40</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum dirMode {Output, Input};
+enum Decimal {null, one, two, three};
+#property dirMode Mode
+#property Decimal DecimalPoints
+#property font pointSize
+string mode,
+       format;
+
+public setPointSize(string s)
+{
+  tf.font = s;
+}
+public string getPointSize()
+{
+  return tf.font;
+}
+
+public string setMode(string text)
+{
+  mode = text;
+  return mode;
+}
+public string setDecimalPoints(string text)
+{
+  format = text;
+  return format;
+}
+
+public string getMode()
+{
+  return mode;
+}
+public string getDecimalPoints()
+{
+  return format;
+}
+
+string dp = $dpe;
+
+void enterq(){
+
+  dyn_errClass err;
+  string sTmp;
+  string sFormat, sDp;
+
+  getValue(&quot;&quot;, &quot;text&quot;, sTmp);
+
+  sDp = $sysName + dp + &quot;.value&quot;;
+  if ( strpos(sDp,&quot;.&quot;) &lt; 1 )
+    sDp += &quot;.&quot;;
+
+  sFormat = dpGetFormat(sDp);
+  if( !checkStringFormat(sTmp, sFormat) )
+  {
+    ChildPanelOnCentral( &quot;vision/MessageWarning&quot;,
+                         getCatStr( &quot;e_para&quot;, &quot;warning&quot; ),
+                         makeDynString( getCatStr( &quot;e_para&quot;, &quot;wrongFormat&quot; )));
+    return;
+  }
+
+  dpSetWait(sDp + &quot;:_original.._value&quot;, sTmp);
+  err = getLastError();
+  if (dynlen(err) &gt; 0)
+    errorDialog(err);
+
+  }]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[//    tf.editable(FALSE);
+main()
+{
+  EP_FieldInform();
+}
+
+void EP_FieldInform()
+{
+
+  dpConnect(&quot;EP_FieldInformOn&quot;, $sysName + dp + &quot;.value&quot;, $sysName + dp + &quot;.err&quot;);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;tf&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;, &quot;editable&quot;, &quot;FALSE&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+void EP_FieldInformOn(string dpe1, string val,
+                      string dpe2, bool DpErr)
+{
+  string fieldMode = setMode(mode);
+  string desc1 = dpGetDescription(dpe1);
+  string desc2 = dpGetDescription(dpe2);
+  string tfFormat = setDecimalPoints(format);
+
+  if (fieldMode == &quot;0&quot;)
+  {
+    tf.borderStyle(0);
+    tf.editable(FALSE);
+
+    if (DpErr == 0)
+      setValue(&quot;tf&quot;, &quot;backCol&quot;, &quot;ACH_grey&quot;, &quot;toolTipText&quot;, desc1);
+    else
+      setValue(&quot;tf&quot;, &quot;backCol&quot;, &quot;&lt;ACH_red,4,ACH_grey,4&gt;&quot;, &quot;toolTipText&quot;, desc2);
+
+        if (tfFormat != &quot;&quot;)
+      tf.format = &quot;%15.&quot; + tfFormat + &quot;f&quot;;
+    else
+    {
+      langString sFormat = dpGetFormat(dpe1);
+      tf.format = sFormat[1];
+    }
+
+    tf.text = val;
+  }
+  else if (fieldMode == &quot;1&quot;){
+
+//     Secur_SetShapeProperty::Enabled(
+// 			this
+// 			,Secur_Credentials::IO_Field
+// 			,Secur_Permissions::Open
+// 			);
+
+    tf.editable(TRUE);
+    tf.borderStyle(1);
+    if (tfFormat != &quot;&quot;)
+      tf.format = &quot;%15.&quot; + tfFormat + &quot;f&quot;;
+    else
+    {
+      langString sFormat = dpGetFormat(dpe1);
+      tf.format = sFormat[1];
+    }
+    tf.text = val;
+    setValue(&quot;tf&quot;, &quot;foreCol&quot;, &quot;ACH_blue&quot;);
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="tf" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">-11.52000000000001 0.3409090909090901</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">WF_ParamIncorrect</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">2.879999999999987 2.464905626609947</prop>
+    <prop name="Size">174 27</prop>
+    <prop name="BorderStyle">None</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignRight|AlignVCenter]</prop>
+    <prop name="ulcClientSideWidget">True</prop>
+   </properties>
+   <events>
+    <script name="Command" isEscaped="1"><![CDATA[main()
+{
+enterq();
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="RECTANGLE1" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">10 42</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.5 0 0 0.7435897435897437 -15.00000000000001 -1.230769230769234</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">10 42</prop>
+    <prop name="Size">121 -40</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

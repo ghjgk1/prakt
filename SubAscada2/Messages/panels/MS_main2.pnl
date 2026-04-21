@@ -1,0 +1,545 @@
+V 14
+2
+LANG:10027 0 
+LANG:10001 0 
+PANEL,-1 -1 1337 575 N "ACH_textBackCol" 0
+"main()
+{
+	TABLE.alternatingRowColors(makeDynString(\"ACH_textBackCol\", \"ACH_textBackColAlt\"));
+	for (int i = 0; i < dynlen(MS_TABLE_CONF); i++)
+	{
+		TABLE.insertColumn(i);
+		TABLE.columnHeader(i, MS_TABLE_CONF[i + 1]);
+	}
+	FILTER_SELECT.items(mappingKeys(MS_TABLEFILTER_CONF));
+	SELECT.items(mappingKeys(MS_ALDATE_CONF));
+	string dp;
+	if (isDollarDefined(\"$dp\"))
+		dp = getDollarValue(\"$dp\");
+	messager = new MS_Messager(dp, getShape(\"TABLE\"));
+	for (int i = 1; i <= mappinglen(MS_ALCLASS_CONF); i++)
+	{
+		addSymbol(myModuleName(), myPanelName(), \"objects_parts/MS_filter_alertClass\", \"FILTER_CLASS_\" + i, 5 + i, \"CONTROL_LAYOUT\", makeDynString(\"$alert:\" + i));
+		shape f = getShape(\"FILTER_CLASS_\" + i);
+		f.setMessager(messager);
+	}
+}
+" 0
+ E E E E 1 -1 -1 0  30 31
+""0  1
+E "#uses \"classes/MS__Messager\"
+shared_ptr <MS_Messager> messager;
+
+public void setNewDp(string dp)
+{
+	messager.from = \"'\" + dp + \"*'\";
+	messager.updateTable(getShape(\"TABLE\"));
+}
+
+void setTimeRange()
+{
+	if (MS_ALDATE_CONF[SELECT.text()] == \"CUSTOM\")
+	{
+		strreplace(messager.selection, \"SELECT ALL ALERT\", \"SELECT ALERT\");
+		START.enabled(1);
+		END.enabled(1);
+		messager.setTimeRange(makeDynTime(START.dateTime(), END.dateTime()));
+	}
+	else if (MS_ALDATE_CONF[SELECT.text()] == \"ALL\")
+	{
+		strreplace(messager.selection, \"SELECT ALERT\", \"SELECT ALL ALERT\");
+		START.enabled(0);
+		END.enabled(0);
+		messager.setTimeRange();
+	}
+	else
+	{
+		strreplace(messager.selection, \"SELECT ALL ALERT\", \"SELECT ALERT\");
+		START.enabled(0);
+		END.enabled(0);
+		if (getTypeName(MS_ALDATE_CONF[SELECT.text()]) == \"mapping\")
+		{
+			dyn_string keys = mappingKeys(MS_ALDATE_CONF[SELECT.text()]);
+			dyn_time t;
+			for (int i = 1; i <= 2; i++)
+			{
+				if (MS_ALDATE_CONF[SELECT.text()][keys[i]] == \"now\")
+					t[i] = getCurrentTime();
+				else if (getTypeName(MS_ALDATE_CONF[SELECT.text()][keys[i]]) == \"time\")
+					t[i] = MS_ALDATE_CONF[SELECT.text()][keys[i]];
+				else
+				{
+					unsigned u = MS_ALDATE_CONF[SELECT.text()][keys[i]];
+					t[i] = getCurrentTime() - u;
+				}
+				setValue(keys[i], \"dateTime\", t[i]);
+			}
+			messager.setTimeRange(t);
+		}
+		else
+			messager.setTimeRange();
+	}
+}
+" 0
+ 5
+"CBRef" "1"
+"EClose" E
+"type" "UP_ach"
+"dpi" "120"
+"pdpi" "120"
+3 1 0 0 0 0 0
+""
+NC
+DISPLAY_LAYER, 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+2
+LANG:10027 0 
+LANG:10001 0 
+6 33
+"RECTANGLE2"
+""
+1 40 50 E E E 1 E 1 E N {0,0,0} E N "ACH_textBackCol" E E
+ E E
+61 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+6
+"minimumSize" "-1 48"
+"maximumSize" "-1 48"
+"sizePolicy" "Expanding Preferred"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E -1 1 3 2 1 E 7.858823529411765 0 1.453580508239384 -303.8529411764706 -47.04908821490942 1 E 40 50 210 80
+22 13
+"SELECT"
+"UP_ach"
+1 29.46161437246965 45.01644736842123 E E E 1 E 1 E N "_WindowText" E N "_Window" E E
+ E E
+42 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "140 24"
+"maximumSize" "-1 24"
+"sizePolicy" "Expanding Fixed"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0  27.46161437246965 33.93364482065054 231.4616143724697 60.93364482065054
+0
+
+E
+"main()
+{
+	setTimeRange();
+}
+" 0
+
+E
+ 0 0
+29 15
+"START"
+"UP_ach"
+1 117.4891727462851 4.900868406996423 E E E 0 E 1 E N "_3DText" E N "_3DFace" E E
+ E E
+44 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"calendarPopup" "bool TRUE"
+"buttonSymbols" "enum 2"
+"minimumSize" "180 24"
+"maximumSize" "180 24"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0  222.5025060796155 63.8008684069964 401.5025060796104 86.8008684069964
+16 DateTimeEdit.ewo
+1
+0 "dateTimeChanged" "(time t)"
+"	messager.setTimeRange(makeDynTime(this.dateTime(), END.dateTime()));"
+E2 19
+"TYPE_TEXT"
+"UP_ach"
+1 632.4616143724696 47.32776246770946 E E E 1 E 1 E N "ACH_text" E N "_Window" E E
+ E E
+48 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E U  0 E 620 39 644 55
+0 2 2 "0s" 0 0 0 201 0 0  632.4616143724696 47.32776246770946 1
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0 2
+LANG:10027 6 Тип
+LANG:10001 6 Тип
+2 23
+"FILTER_TEXT"
+"UP_ach"
+1 735.9616143724696 47.53364482065057 E E E 1 E 1 E N "ACH_text" E N "_Window" E E
+ E E
+52 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E U  0 E 711 40 761 56
+0 2 2 "0s" 0 0 0 201 0 0  735.9616143724696 47.53364482065057 1
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0 2
+LANG:10027 12 Фильтр
+LANG:10001 12 Фильтр
+14 24
+"FILTER"
+"UP_ach"
+1 960.0383856275303 46.83496061012443 E E E 1 E 1 E N "_WindowText" E N "_Window" E E
+ E E
+53 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "140 24"
+"maximumSize" "-1 24"
+"layoutAlignment" "AlignVCenter"
+"textChangedCB" "main(string newText)
+{
+	messager.setLikeFilter(MS_TABLEFILTER_CONF[FILTER_SELECT.text()], this.text());
+}
+"
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0  958.0383856275303 34.96653955749299 1148.03838562753 59.90075008380808
+3 "0s" 0 0 0 0 0 -1  E E E
+22 28
+"FILTER_SELECT"
+"UP_ach"
+1 767.6151568825912 45.01644736842123 E E E 1 E 1 E N "_WindowText" E N "_Window" E E
+ E E
+57 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "140 24"
+"maximumSize" "-1 24"
+"sizePolicy" "Expanding Fixed"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0  765.6151568825912 33.93364482065054 955.0383856275303 60.93364482065054
+0
+
+E
+E
+E
+ 0 0
+25 31
+"TABLE"
+"UP_ach"
+1 28.50000000000001 87 E E E 1 E 1 E N "_WindowText" E N "ACH_textBackCol" E E
+ E E
+59 0 0 0 0 0
+E E E
+0
+4
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+LANG:10005 0 
+
+2
+"sizePolicy" "Expanding Expanding"
+"layoutAlignment" "AlignNone"
+3
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 35 Arial,-1,15,5,50,0,0,0,0,0,Standard
+LANG:10000 35 Arial,-1,15,5,50,0,0,0,0,0,Standard
+0  25.06973082309482 85 912.1268158433377 467
+EE 1 0 1 0 1 
+26 26 "" 1 4
+LANG:10027 2 #1
+LANG:10001 2 #1
+LANG:10000 2 #1
+LANG:10005 2 #1
+10 30
+3
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 35 Arial,-1,15,5,50,0,0,0,0,0,Standard
+LANG:10000 35 Arial,-1,15,5,50,0,0,0,0,0,Standard
+0 0 1 1 0 7
+1 0
+13 32
+"PUSH_BUTTON1"
+"UP_upd"
+1 1169.53838562753 2.933644820650542 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+60 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"minimumSize" "24 24"
+"maximumSize" "24 24"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,20,5,50,0,0,0,0,0
+0  1177.53838562753 33.93364482065054 1204.53838562753 60.93364482065054
+
+T 
+2
+LANG:10027 0 
+LANG:10001 12 PUSH_BUTTON1
+"main(mapping event)
+{
+	setTimeRange();
+	messager.updateTable(getShape(\"TABLE\"));
+}
+" 0
+ E E E
+1 49 0 "" 0
+0
+1 51 1 "" 0
+0
+1 53 2 "" 0
+0
+1 55 3 "" 0
+0
+1 57 4 "" 0
+0
+32 45
+"SPACER10"
+""
+1 1229.03838562753 25.7997184309293 E E E 1 E 1 E N {0,0,0} E N {255,255,255} E E
+ E E
+68 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"transparentForMouse" ""
+"sizePolicy" "Expanding Ignored"
+"layoutAlignment" "AlignNone"
+ 1229.03838562753 25.7997184309293 1266.53838562753 69.0675712103718 1
+1 59 5 "" 0
+0
+13 48
+"PRINT"
+"UP_print"
+1 1208.341443731506 41.08631077757465 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+70 0 0 0 0 0
+E E E
+1
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "24 24"
+"maximumSize" "24 24"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0  1302.671718960863 34.08631077757465 1329.53838562753 60.78097886372645
+
+T 
+2
+LANG:10027 0 
+LANG:10001 0 
+"#uses \"UP_main\"
+
+main(mapping event)
+{
+    UP_PrintPanel(myModuleName(), myPanelName());
+}
+" 0
+ E E E
+29 17
+"END"
+"UP_ach"
+1 191.9660142724015 -24.67586840699816 E E E 0 E 1 E N "_3DText" E N "_3DFace" E E
+ E E
+46 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"buttonSymbols" "enum 2"
+"calendarPopup" "bool TRUE"
+"minimumSize" "180 24"
+"maximumSize" "180 24"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0  324.4260142723979 34.1741315930018 503.4260142723929 57.1741315930018
+16 DateTimeEdit.ewo
+1
+0 "dateTimeChanged" "(time t)"
+"	messager.setTimeRange(makeDynTime(START.dateTime(), this.dateTime()));"
+E0
+LAYER, 1 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 2 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 3 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 4 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 5 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 6 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 7 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+3 0 "PANEL_REF2" 6
+"maximumSize" "-1 48"
+"layoutAlignment" "AlignNone"
+"" ""
+"userInterface/objects_parts/UP_lineVertical.xml" 359.5 48.50000000000004 T 63 1 0 1.466666666666667 -116.6116143724697 -40.56635517934954
+0
+3 1 "PANEL_REF3" 6
+"maximumSize" "-1 48"
+"layoutAlignment" "AlignNone"
+"" ""
+"userInterface/objects_parts/UP_lineVertical.xml" 359.5 48.50000000000004 T 64 1 0 1.466666666666667 248.3883856275303 -40.56635517934954
+0
+3 2 "PANEL_REF4" 6
+"maximumSize" "-1 48"
+"layoutAlignment" "AlignNone"
+"" ""
+"userInterface/objects_parts/UP_lineVertical.xml" 359.5 48.50000000000004 T 65 1 0 1.466666666666667 337.2010219101229 -40.56635517934954
+0
+3 3 "PANEL_REF5" 6
+"maximumSize" "-1 48"
+"layoutAlignment" "AlignNone"
+"" ""
+"userInterface/objects_parts/UP_lineVertical.xml" 359.5 48.50000000000004 T 66 1 0 1.466666666666667 801.3883856275303 -40.56635517934954
+0
+3 4 "PANEL_REF6" 6
+"maximumSize" "-1 48"
+"layoutAlignment" "AlignNone"
+"" ""
+"userInterface/objects_parts/UP_lineVertical.xml" 359.5 48.50000000000004 T 67 1 0 1.466666666666667 856.3883856275302 -40.56635517934953
+0
+3 5 "PANEL_REF7" 6
+"maximumSize" "-1 48"
+"layoutAlignment" "AlignNone"
+"" ""
+"userInterface/objects_parts/UP_lineVertical.xml" 359.5 48.50000000000004 T 69 1 0 1.466666666666667 924.3883856275302 -40.56635517934953
+0
+4 6 "CONTROL_LAYOUT" 7
+10 6 
+13 19 23 24 28 32 45 48 15 17 
+0 1 2 3 4 5 
+"S 13" "0 0 1 1"
+"S 19" "5 0 1 1"
+"S 23" "7 0 1 1"
+"S 24" "9 0 1 1"
+"S 28" "8 0 1 1"
+"S 32" "11 0 1 1"
+"S 45" "13 0 1 1"
+"S 48" "15 0 1 1"
+"S 15" "2 0 1 1"
+"S 17" "3 0 1 1"
+"G 0" "1 0 1 1"
+"G 1" "4 0 1 1"
+"G 2" "6 0 1 1"
+"G 3" "10 0 1 1"
+"G 4" "12 0 1 1"
+"G 5" "14 0 1 1"
+"" ""
+0 1 1 16 16 0 0 1 20
+4 7 "LAYOUT_GROUP5" 8
+1 1 
+33 
+6 
+"S 33" "0 0 1 1"
+"G 6" "0 0 1 1"
+"" ""
+0 3 0 0
+4 8 "LAYOUT_GROUP6" -1
+1 1 
+31 
+7 
+"S 31" "1 0 1 1"
+"G 7" "0 0 1 1"
+"" ""
+0 2 0 1 15
+0

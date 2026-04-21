@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">192 101</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">20 20</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum dir {set, reset, invert, SetReset};
+#property dir Action
+#property string DescTrue
+#property string DescFalse
+#property font pointSize
+string act,
+       dTrue,
+       dFalse;
+
+bool ivertVis = false;
+bool ivertAct = false;
+
+#property bool invertVisibility // флаг инверсии видимости
+bool isToggledVis = false; // необходим для контроля кол-ва поднятых соединений к тегу (dpconnect к dpe)
+#property bool invertActivity // флаг инверсии доступности
+
+string dpe = $dpe;
+string dpe_visibility = $_dpe_visibility;
+string dpe_active = $_dpe_active;
+string sysName = $sysName;
+
+public setPointSize(string s)
+{
+  obj_btn.font = s;
+}
+
+public string getPointSize()
+{
+  return obj_btn.font;
+}
+
+public string setDescTrue(string text)
+{
+  dTrue = text;
+  return dTrue;
+}
+
+public string setDescFalse(string text)
+{
+  obj_btn.text(text);
+  dFalse = text;
+  return dFalse;
+}
+
+public string setAction(string text)
+{
+
+  if (text == 0)
+  {
+    obj_btn.styleSheet(&quot;QPushButton{border-image: url(pictures:btnGreenOff.svg) 4 4 8 4; border: solid transparent; border-width: 4px 4px 12px 4px;}&quot; +
+                       &quot;QPushButton:disabled{border-image: url(pictures:btnGreyOn.svg) 4 4 8 4; background: transparent; color: rgb(100,110,120); border: 1px solid rgb(100,110,120); border-radius:  8px;}&quot; +
+                       &quot;QPushButton:pressed,QPushButton:checked{border-image: url(pictures:btnGreenOn.svg) 4 4 4 4; border: 4px solid transparent;}&quot;);
+  }
+
+  else if (text == 1)
+  {
+    obj_btn.styleSheet(&quot;QPushButton{border-image: url(pictures:btnGreyOff.svg) 4 4 8 4; border: solid transparent; border-width: 4px 4px 12px 4px;}&quot; +
+                       &quot;QPushButton:disabled{border-image: url(pictures:btnGreyOn.svg) 4 4 8 4; background: transparent; color: rgb(100,110,120); border: 1px solid rgb(100,110,120); border-radius:  8px;}&quot; +
+                       &quot;QPushButton:pressed,QPushButton:checked{border-image: url(pictures:btnGreyOn.svg) 4 4 4 4; border: 4px transparent;}&quot;);
+  }
+
+  else if (text == 2)
+  {
+    obj_btn.styleSheet(&quot;QPushButton{border-image: url(pictures:btnGreenOff.svg) 4 4 8 4; border: solid transparent; border-width: 4px 4px 12px 4px;}&quot; +
+                       &quot;QPushButton:disabled{border-image: url(pictures:btnGreyOn.svg) 4 4 8 4; background: transparent; color: rgb(100,110,120); border: 1px solid rgb(100,110,120); border-radius:  8px;}&quot; +
+                       &quot;QPushButton:checked:!disabled{border-image: url(pictures:btnGreyOff.svg) 4 4 8 4; border: solid transparent; border-width: 4px 4px 12px 4px;}&quot;);
+  }
+  else if (text == 3)
+  {
+    obj_btn.styleSheet(&quot;QPushButton{border-image: url(pictures:btnGreyOff.svg) 4 4 8 4; border: solid transparent; border-width: 4px 4px 12px 4px;}&quot; +
+                       &quot;QPushButton:disabled{border-image: url(pictures:btnGreyOn.svg) 4 4 8 4; background: transparent; color: rgb(100,110,120); border: 1px solid rgb(100,110,120); border-radius:  8px;}&quot; +
+                       &quot;QPushButton:checked:!disabled{border-image: url(pictures:btnGreyOff.svg) 4 4 8 4; border: solid transparent; border-width: 4px 4px 12px 4px;}&quot; +
+                       &quot;QPushButton:pressed{border-image: url(pictures:btnGreenOn.svg) 4 4 4 4; border: 4px solid transparent;}&quot;);
+  }
+
+
+  act = text;
+  return act;
+}
+
+public string getAction()
+{
+  return &quot;&quot;;
+}
+public string getDescTrue()
+{
+  return &quot;&quot;;
+}
+public string getDescFalse()
+{
+  return &quot;&quot;;
+}
+
+public setInvertActivity(bool value)
+{
+  ivertAct = value;
+}
+
+public bool getInvertActivity()
+{
+  return ivertAct;
+}
+
+public setInvertVisibility(bool value)
+{
+  ivertVis = value;
+}
+
+public bool getInvertVisibility()
+{
+  return ivertVis;
+}
+
+void btnAction()
+{
+  int stAct = setAction(act);
+
+  if (stAct == 0)
+  {
+    dpSet(sysName + dpe, TRUE);
+    obj_btn.toggleState = false;
+  }
+  else if (stAct == 1)
+  {
+    dpSet(sysName + dpe, 0);
+    obj_btn.toggleState = false;
+  }
+  else if (stAct == 2)
+  {
+    bool sost;
+    dpGet(sysName + dpe, sost);
+    bool setSost = (sost == true) ? false : true;
+    obj_btn.toggleState = setSost;
+    dpSet(sysName + dpe, setSost);
+  }
+  else if (stAct == 3)
+  {
+    dpSet(sysName + dpe, 0);
+    obj_btn.toggleState = false;
+  }
+}
+
+void btnPressed()
+{
+  dpSet(sysName + dpe, 1);
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  EP_ButtonInform();
+}
+
+
+void EP_ButtonInform()
+{
+  if (dpe_visibility == &quot;&quot; || !dpExists(sysName + dpe_visibility))
+    dpConnect(&quot;EP_ButtonInformOn&quot;, sysName + dpe);
+  else
+    dpConnect(&quot;setVisibility&quot;, sysName + dpe_visibility);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;obj_btn&quot;, &quot;enabled&quot;, &quot;false&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;, &quot;styleSheet&quot;, &quot;QPushButton:disabled{border-image:none; background: transparent; color: rgb(100,110,120); border: 1px solid rgb(100,110,120); border-radius:  8px;}&quot;);
+  }
+}
+
+void setVisibility(string dp, bool val)
+{
+  if (ivertVis ^ val)
+  {
+    this.visible = true;
+
+    if (!isToggledVis)
+    {
+      isToggledVis = !isToggledVis;
+      dpConnect(&quot;EP_ButtonInformOn&quot;, sysName + dpe);
+    }
+  }
+  else
+  {
+    if (isToggledVis)
+    {
+      isToggledVis = !isToggledVis;
+      dpDisconnect(&quot;EP_ButtonInformOn&quot;, sysName + dpe);
+    }
+
+    this.visible = false;
+  }
+}
+void EP_ButtonInformOn(string dpe1, bool StSel)
+{
+  int stAct = setAction(act);
+  string descT = setDescTrue(dTrue);
+  string descF = setDescFalse(dFalse);
+
+//   if (stAct == 0)
+//     obj_btn.text = descT;
+//
+  if (stAct == 0)
+    obj_btn.text = descT;
+
+  else if (stAct == 2)
+  {
+    string btnText = (StSel == false) ? descF : descT;
+    bool btnTog = (StSel == false) ? true : false;
+    obj_btn.toggleState = btnTog;
+    obj_btn.text = btnText;
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="obj_btn" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">20.28515625 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">20.28515625 20.00390625</prop>
+    <prop name="Size">152 62</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">PUSH_BUTTON1</prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="MousePressed" isEscaped="1"><![CDATA[main(mapping event)
+{
+  int stAct = setAction(act);
+
+  if (act == 2)
+  {
+    bool sost;
+    dpGet(sysName + dpe, sost);
+
+    if (sost == false)
+      obj_btn.styleSheet(&quot;QPushButton:pressed{border-image: url(pictures:btnGreenOn.svg) 4 4 4 4;border-top: 4px transparent; border-bottom: 4px transparent; border-right: 4px transparent; border-left: 4px transparent;}&quot;);
+    else if (sost == true)
+      obj_btn.styleSheet(&quot;QPushButton:pressed{border-image: url(pictures:btnGreyOn.svg) 4 4 4 4; border-top: 4px transparent; border-bottom: 4px transparent; border-right: 4px transparent; border-left: 4px transparent;}&quot;);
+  }
+
+  if (act == 3)
+  {
+    btnPressed();
+  }
+}
+]]></script>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  btnAction();
+}]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  Secur_SetShapeProperty::Enabled(
+    this
+    , Secur_Credentials::Button
+    , Secur_Permissions::Open
+  );
+
+  activityConroller();
+}
+
+void activityConroller()
+{
+  bool val = dpe_active != &quot;&quot; &amp;&amp; dpExists(sysName + dpe_active);
+
+  if (dpe_active != &quot;&quot; &amp;&amp; dpExists(sysName + dpe_active))
+    dpConnect(&quot;setActive&quot;, sysName + dpe_active);
+
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+  }
+}
+
+void setActive(string dp, bool val)
+{
+  this.enabled(ivertAct ^ val);
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

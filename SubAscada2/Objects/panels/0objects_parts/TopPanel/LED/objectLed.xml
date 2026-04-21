@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">561 39</prop>
+  <prop name="BackColor">ACH_textBackCol</prop>
+  <prop name="RefPoint">-7.105427357601002e-15 3.552713678800501e-15</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <shapes>
+  <shape Name="PRIMITIVE_TEXT1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_text</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">350 -1</prop>
+    <prop name="maximumSize">350 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">0 65</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="Distance">1</prop>
+    <prop name="BorderOffset">0</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string desc = dpGetDescription($dpe);
+  this.name = &quot;desc&quot; + $num;
+
+  dyn_string splitDesc = strsplit(desc, &quot; &quot;);
+  string descript = &quot;&quot;;
+
+  for (int i = 1; i &lt;= dynlen(splitDesc); i++)
+  {
+    descript = descript + splitDesc[i] + &quot; &quot;;
+
+    if (strlen(descript) &gt; 75 &amp;&amp; !patternMatch(&quot;*\n*&quot;, descript))
+    {
+      strreplace(descript, splitDesc[i], &quot;\n&quot;);
+      descript = descript + splitDesc[i] + &quot; &quot;;
+    }
+  }
+
+  this.text = descript;
+
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT2" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">270 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">200 -1</prop>
+    <prop name="maximumSize">200 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.6071428571428571 0 0 1.133333333333333 216.0714285714286 -6.666666666666665</prop>
+    <prop name="Location">270 50</prop>
+    <prop name="Size">281 31</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.name = &quot;rezh&quot; + $num;
+  EP_LedInform();
+
+//   if ($typeName == &quot;int&quot;)
+//   {
+//     if ($St == &quot;0&quot;)
+//       setValue(this, &quot;backCol&quot;, &quot;ACH_statusOff&quot;, &quot;text&quot;, &quot;Не включен&quot;);
+//     else if ($St == &quot;1&quot;)
+//       setValue(this, &quot;backCol&quot;, &quot;ACH_green&quot;, &quot;text&quot;, &quot;Включен&quot;);
+//     else if ($St == &quot;2&quot;)
+//       setValue(this, &quot;backCol&quot;, &quot;&lt;ACH_red,4,ACH_statusOff,4&gt;&quot;, &quot;text&quot;, &quot;Неисправность&quot;);
+//     else if ($St == &quot;3&quot;)
+//       setValue(this, &quot;backCol&quot;, &quot;&lt;ACH_red,4,ACH_statusOff,4&gt;&quot;, &quot;text&quot;, &quot;Неисправность&quot;);
+//   }
+//   else if ($typeName == &quot;bool&quot;)
+//   {
+//     this.backCol = $St ? &quot;&lt;ACH_red,4,ACH_statusOff,4&gt;&quot; : &quot;ACH_green&quot;;
+//     this.text = $St ? &quot;Неисправность&quot; : &quot;В норме&quot;;
+//   }
+}
+
+void EP_LedInform()
+{
+  dpConnect(&quot;EP_LedInformOn&quot;, $dpe);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;select&quot;, &quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+
+void EP_LedInformOn(string dpe, mixed val)
+{
+  string typeName = getTypeName(val);
+  string desc = dpGetDescription(dpe);
+  string description = patternMatch(&quot;*редупреждение*&quot;, desc) ? &quot;Предупреждение&quot; : &quot;Неисправность&quot;;
+  string color = patternMatch(&quot;*редупреждение*&quot;, desc) ? &quot;&lt;ACH_yellow,4,ACH_grey,4&gt;&quot; : &quot;&lt;ACH_red,4,ACH_grey,4&gt;&quot;;
+
+  if (typeName == &quot;int&quot;)
+  {
+
+    if (val == &quot;0&quot;)
+      setValue(this, &quot;backCol&quot;, &quot;ACH_grey&quot;, &quot;text&quot;, &quot;Не включен&quot;);
+    else if (val == &quot;1&quot;)
+      setValue(this, &quot;backCol&quot;, &quot;ACH_green&quot;, &quot;text&quot;, &quot;Включен&quot;);
+    else if (val == &quot;2&quot;)
+      setValue(this, &quot;backCol&quot;, color, &quot;text&quot;, description);
+    else if (val == &quot;3&quot;)
+      setValue(this, &quot;backCol&quot;, &quot;ACH_yellow&quot;, &quot;text&quot;, &quot;Прогрев&quot;);
+ //     setValue(this, &quot;backCol&quot;, color, &quot;text&quot;, &quot;Уровень&quot;);
+    else setValue(this, &quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;text&quot;, &quot;Состояние не определено&quot;);
+  }
+  else if (typeName == &quot;bool&quot;)
+  {
+    this.backCol = val ? color : &quot;ACH_green&quot;;
+    this.text = val ? description : &quot;Норма&quot;;
+  }
+
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="1" name="shapeSerial">5</prop>
+    <prop idx="0" name="shapeSerial">4</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutLeftMargin">5</prop>
+    <prop name="layoutRightMargin">0</prop>
+    <prop name="layoutTopMargin">0</prop>
+    <prop name="layoutBottomMargin">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

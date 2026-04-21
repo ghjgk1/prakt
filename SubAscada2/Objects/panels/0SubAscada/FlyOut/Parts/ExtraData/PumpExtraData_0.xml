@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">480 273</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <shapes>
+  <reference parentSerial="-1" Name="PANEL_REF2149" referenceId="0">
+   <properties>
+    <prop name="FileName">objects_parts/Button/Button_Status.xml</prop>
+    <prop name="Location">1330 60</prop>
+    <prop name="Geometry">1.32047263147865 0 0 0.8197246237592053 -1736.228599866604 -29.18347742555233</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeStatus</prop>
+      <prop name="Value">"PumpExtraData" + "." + "PumpExtraData" + "." + $dpe + ".Start_dpeStatus"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpe_active</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpe_visibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeCmd</prop>
+      <prop name="Value">"PumpExtraData" + "." + $dpe + ".Start_dpe"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Description">Пуск</prop>
+     <prop type="FONT" name="pointSize">
+      <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,14,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2150" referenceId="1">
+   <properties>
+    <prop name="FileName">objects_parts/Button/ButtonGrey.xml</prop>
+    <prop name="Location">1540 70</prop>
+    <prop name="Geometry">1.304701986754967 0 0 0.8196721311475411 -1989.896688741722 28.80327868852464</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">"PumpExtraData" + "." + $dpe + ".Stop_dpe"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeStatus</prop>
+      <prop name="Value">$dpeStatus</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Description">Откл</prop>
+     <prop type="FONT" name="pointSize">
+      <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,14,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2151" referenceId="2">
+   <properties>
+    <prop name="FileName">objects_parts/Button/ButtonGrey.xml</prop>
+    <prop name="Location">1540 70</prop>
+    <prop name="Geometry">1.307446646808066 0 0 0.7991803278688525 -1763.816018576687 -35.46311475409841</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">"PumpExtraData" + "." + $dpe + ".Assemble_dpe"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeStatus</prop>
+      <prop name="Value">$dpeStatus</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Description">Собрать схему</prop>
+     <prop type="FONT" name="pointSize">
+      <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,14,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2152" referenceId="3">
+   <properties>
+    <prop name="FileName">objects_parts/Button/ButtonGrey.xml</prop>
+    <prop name="Location">1540 70</prop>
+    <prop name="Geometry">1.310305476118805 0 0 0.8196721311475411 -1769.526062362032 28.80327868852459</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">"PumpExtraData" + "." + $dpe + ".Disassemble"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeStatus</prop>
+      <prop name="Value">$dpeStatus</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Description">Разобрать схему</prop>
+     <prop type="FONT" name="pointSize">
+      <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,14,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF2163" referenceId="4">
+   <properties>
+    <prop name="FileName">objects_parts/Button/Button_Status.xml</prop>
+    <prop name="Location">1330 60</prop>
+    <prop name="Geometry">1.989833331592353 0 0 0.8197246237592053 -2563.319739973416 101.8165225744477</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeStatus</prop>
+      <prop name="Value">"PumpExtraData" + "." + $dpe + ".Select_dpeStatus"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpe_active</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpe_visibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeCmd</prop>
+      <prop name="Value">"PumpExtraData" + "." + $dpe + ".Select_dpe"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="CHAR_STRING" name="Description">Выбор</prop>
+     <prop type="FONT" name="pointSize">
+      <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+      <prop name="en_US.utf8">MS Shell Dlg 2,-1,14,5,50,0,0,0,0,0</prop>
+     </prop>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="PRIMITIVE_TEXT903" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">9</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">220 540</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignTrailing|AlignTop</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.5238095238095241 0 0 0.7249999999999999 34.66809678744562 -170.0569158740053</prop>
+    <prop name="Location">220 540</prop>
+    <prop name="Size">211 41</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,17,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,20,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Задание,%</prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF2164" referenceId="5">
+   <properties>
+    <prop name="FileName">objects_parts/Field/I_Field.xml</prop>
+    <prop name="Location">310 300</prop>
+    <prop name="Geometry">0.3752318978364765 0 0 0.77648033460215 123.5843036962332 -11.50101625465061</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpe_active</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpe_visibility</prop>
+      <prop name="Value"></prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">"PumpExtraData" + "." + $dpe + ".Speed_dpe"</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="colorBackground">White</prop>
+     <prop type="COLOR" name="colorForeground">STD_tendency_falling</prop>
+     <prop type="ENUM" name="DecimalPoints">0</prop>
+     <prop type="FLOAT" name="MIN">0</prop>
+     <prop type="FLOAT" name="MAX">100</prop>
+     <prop type="INT" name="MinLength">1</prop>
+     <prop type="INT" name="MaxLength">5</prop>
+     <prop type="COLOR" name="colorFocus">ACH_InfTransp</prop>
+     <prop type="CHAR_STRING" name="shapeFocus"></prop>
+    </extended>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

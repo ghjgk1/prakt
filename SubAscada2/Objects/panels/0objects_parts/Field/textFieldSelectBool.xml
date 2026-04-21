@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">186 54</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property color colorForTrue
+#property color colorForFalse
+#property font pointSize
+#property string ToolTipTrue
+#property string ToolTipFalse
+
+string colF, colT, toolTipT, toolTipF;
+int bit;
+
+string dpe = $dpe;
+string dpeBool = $dpeBool;
+
+public setPointSize(string s)
+{
+  tf_val.font = s;
+}
+public string getPointSize()
+{
+  return tf_val.font;
+}
+
+public setToolTipTrue(string s)
+{
+  toolTipT = s;
+}
+public string getToolTipTrue()
+{
+  return &quot;&quot;;
+}
+public setToolTipFalse(string s)
+{
+  toolTipF = s;
+}
+public string getToolTipFalse()
+{
+  return &quot;&quot;;
+}
+public setColorForTrue(string s)
+{
+  colT = s;
+}
+
+public string getColorForTrue()
+{
+  return &quot;&quot;;
+}
+
+public setColorForFalse(string s)
+{
+  colF = s;
+}
+
+public string getColorForFalse()
+{
+  return &quot;&quot;;
+}]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[//    tf.editable(FALSE);
+main()
+{
+  EP_FieldInform();
+}
+
+void EP_FieldInform()
+{
+
+  dpConnect(&quot;EP_FieldInformOn&quot;, $sysName + dpe, $sysName + dpeBool);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;tf_val&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;, &quot;editable&quot;, &quot;FALSE&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+void EP_FieldInformOn(string dpe1, mixed val1,
+                      string dpe2, bool val2)
+{
+  tf_val.editable(FALSE);
+  string color = val2? colT:colF;
+  string toolTip = val2? toolTipT:toolTipF;
+
+    tf_val.backCol(color);
+    tf_val.toolTipText(toolTip);
+    tf_val.text(val1);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="tf_val" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">80 30</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">White</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">1 1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">80 30.22261543347716</prop>
+    <prop name="Size">41 40</prop>
+    <prop name="BorderStyle">None</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

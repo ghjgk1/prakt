@@ -1,0 +1,43 @@
+################################################
+# File: 'config.http'  
+# Config-file to set the HTTP-Server standard
+################################################
+
+httpServerPort          = "8081"      # Used HTTP-Server Portnumber
+httpsPort               = "443"     # HTTPS-Server Portnumber or 0 = deactivate
+httpLogin               = "none"    # Use: 'pvss'- Login as WinCC OA-User
+                                     #      'code'- Use Accesscode
+                                     #      'none'- Do not check user
+#httpAccesscode          = ""        # Define- Access code(s) / if httpLogin="code" is set
+#httpMainTitle           = "WinCC OA HTTP-Server / Titel / Title"
+#httpSubTitle            = "WinCC OA HTTP-Server / Untertitel / Subtitle"
+#httpWelcomeText         = "Willkommen beim WinCC OA HTTP-Server<br>Welcome to the WinCC OA HTTP-Server<br><br>Bitte klicken Sie auf eine der Flaggen, um eine Sprache auszuwählen<br>Please click on one of the flags to select a language"
+#httpCopyRightText       = "(c) 2001-2005 ETM professional control GmbH"
+#httpBackColorLight      = "#ffffff"
+#httpFontColorLight      = "#000000"
+#httpBackColorDark       = "#6699cc"
+#httpFontColorDark       = "#ffffff"
+#httpBackColorAnswer     = "#c0c0c0"
+#httpFontColorAnswer     = "#000000"
+#httpFontFamily          = "arial"
+#httpStartPageLogoLink   = "http://www.etm.at/"
+#httpHeaderLogoLeftLink  = "http://www.pvss.com/"
+#httpHeaderLogoRightLink = "http://www.etm.at/"
+#httpHomeLink            = "main.html"
+#httpHelpLink            = "WebHelp/HTTP_Server/http1-02.htm"
+#httpMailTo              = "product_center@etm.at"
+#httpLastChanges         = "14.06.2001"
+
+
+###########################
+# Configs for WAP using   
+###########################
+
+#wapTitle                = "WinCC OA WAP"
+#wapInfoText             = "Welcome to<br/>WinCC OA WAP<br/>Email:<br/><b>product_center@etm.at</b>"
+#wapLanguage             = ""                  # Set default language like "de_AT.iso88591" for WAP
+                                               # or use "" to choose language in WAP
+#wapTitleURL             = "wap.pvss.com"
+#wapRedirectionDelay     = "10"
+#wapGroup                = "WAP-Group"         # DP-Group for WAP
+#wapGroupList            = "WAP-Datasets"      # List of DP-Groups for WAP

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">45 41</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum dir {True, False};
+#property dir VisibleWhen
+string vis;
+
+public string setVisibleWhen(string text)
+{
+  vis = text;
+  return vis;
+}
+
+public string getVisibleWhen()
+{
+  return &quot;&quot;;
+}
+
+string sysName = $sysName;
+string dpe = $dpe;
+
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  EP_Diagnostics();
+}
+
+
+void EP_Diagnostics()
+{
+  dpConnect(&quot;EP_DiagnosticsOn&quot;, $sysName + dpe);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;diagnostics&quot;, &quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+void EP_DiagnosticsOn(string dpe1, bool StSel)
+{
+  int stAct = setVisibleWhen(vis);
+  bool val;
+
+  if (stAct == 0)
+  {
+    dpGet(sysName + dpe, val);
+
+    if (val == 0)
+      diagnostics.visible(false);
+
+    else if (val == 1)
+      diagnostics.visible(true);
+  }
+
+  if (stAct == 1)
+  {
+    dpGet(sysName + dpe, val);
+
+    if (val == 1)
+      diagnostics.visible(false);
+    else if (val == 0)
+      diagnostics.visible(true);
+  }
+}]]></script>
+ </events>
+ <shapes>
+  <shape Name="diagnostics" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">11</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">80 30</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">8</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">30 30</prop>
+    <prop name="maximumSize">40 40</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType" SharedPixmap="1">[pattern,[fit,any,pictures/noСonnection.svg]]</prop>
+    <prop name="Geometry">0.4142857142857143 0 0 0.4142857142857143 -33.14285714285715 -12.42857142857143</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">80 30</prop>
+    <prop name="Size">71 71</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

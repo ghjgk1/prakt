@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">400 400</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">160 120</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">trends_list</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">Grid</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">1</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;TrendsList.ctl&quot;
+
+const string PANEL_PATH = &quot;Trend_mainTrend.xml&quot;;
+const string PANEL_NAME = &quot;NAVI_PANELNAME_TREND&quot;;
+const string MODULE = &quot;NAVI_MODULENAME_TREND&quot;;
+mapping idToTrend = makeMapping();
+
+void setTrendsGroup(string id)
+{
+  PanelOffModule(PANEL_NAME, MODULE);
+
+  while (isPanelOpen(PANEL_NAME, MODULE))
+    delay(0, 50);
+
+  mapping trend = idToTrend[id];
+  dyn_string parameters = makeDynString(&quot;$id:&quot; + id, &quot;$dp:&quot; + trend[&quot;DP&quot;], &quot;$moduleRoot:&quot; + $moduleRoot);
+  RootPanelOnModule(PANEL_PATH, PANEL_NAME, MODULE, parameters);
+}
+]]></script>
+  <script name="Terminate" isEscaped="1"><![CDATA[main()
+{
+  TREE.clear();
+}]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  setScaleStyle(SCALE_NONE);
+  TREE.addColumn(&quot;Тренды&quot;);
+  TREE.addColumn(&quot;Тренды&quot;);
+  TREE.headerHidden(true);
+
+  for (int i = 0; i &lt; dynlen(TRENDS); i++)
+  {
+    mapping trend = TRENDS.at(i);
+    TREE.appendItemNC(trend[&quot;PARENT_ID&quot;], trend[&quot;ID&quot;], trend[&quot;NAME&quot;]);
+    string id = trend[&quot;ID&quot;];
+    idToTrend[id] = trend;
+  }
+
+  setFirstTrendsGroupSelected();
+  TREE.horizontalScrollBarPolicy(&quot;ScrollBarAlwaysOff&quot;);
+}
+
+private void setFirstTrendsGroupSelected()
+{
+  mapping firstTrendsGroup = TRENDS.at(0);
+  TREE.setSelectedItem(firstTrendsGroup[&quot;ID&quot;]);
+  setTrendsGroup(firstTrendsGroup[&quot;ID&quot;]);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="TREE" shapeType="TREE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">tree_view</prop>
+    <prop name="RefPoint">160 120</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,21,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">160 120</prop>
+    <prop name="Size">121 121</prop>
+    <extended>
+     <script name="clicked" isEscaped="1"><![CDATA[clicked(string id, int column)
+{
+  if (id == &quot;&quot;)
+    return;
+
+  setTrendsGroup(id);
+}
+]]></script>
+    </extended>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop name="shapeSerial" rowSpan="1" column="0" row="0" colSpan="1">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">Grid</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

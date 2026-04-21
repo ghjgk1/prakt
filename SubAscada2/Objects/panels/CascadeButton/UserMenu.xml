@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">100 31</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 -4.440892098500626e-16</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">HBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+ </properties>
+ <shapes>
+  <shape Name="CASCADE_BUTTON1" shapeType="CASCADE_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">user_menu</prop>
+    <prop name="RefPoint">320 -4</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">-1.13686837721616e-13 -0.3999999999999986</prop>
+    <prop name="Size">100 31</prop>
+    <prop name="PopupItemId"></prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="PopupMenu">
+     <prop name="PopupItem">
+      <prop name="PopupItemId">4</prop>
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Сменить пользователя</prop>
+       <prop name="en_US.utf8">Сменить пользователя</prop>
+      </prop>
+     </prop>
+     <prop name="PopupItem">
+      <prop name="PopupItemId">5</prop>
+      <prop name="Text">
+       <prop name="ru_RU.utf8">Изменить пароль</prop>
+       <prop name="en_US.utf8">Изменить пароль</prop>
+      </prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[#uses &quot;classes/loginFramework/LoginFrameworkController&quot;
+#uses &quot;classes/loginFramework/LoginFrameworkView&quot;
+
+string m_dollar = &quot;&quot;;
+string m_panel = &quot;&quot;;
+string m_module = &quot;&quot;;
+string m_closeModules = &quot;0&quot;;
+string m_loginPanel = &quot;&quot;;
+
+main(string id)
+{
+  if (id == 4)
+  {
+    dpSet(&quot;username.current:_original.._value&quot;, &quot;&quot;);
+    ModuleOnWithPanel(
+      &quot;login&quot;,
+      0, 0, 0, 0, 0, 0, &quot;&quot;,
+      &quot;Auth/Login.pnl&quot;,
+      &quot;login&quot;,
+      makeDynString()
+    );
+    dyn_anytype params;
+    params[1] = $moduleRoot;
+    params[2] = $panelRoot;
+    params[3] = makeDynString();
+    panelOff(params);
+  }
+
+  else if (id == 5)
+  {
+     ChildPanelOnCentralModal(&quot;Auth/ChangePassword.xml&quot;, &quot;ChangePassword&quot;, makeDynString(&quot;$moduleRoot:&quot; + $moduleRoot));
+  }
+}
+]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  string username;
+  dpGet(&quot;username.current:_original.._value&quot;, username);
+  this.text = username;
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

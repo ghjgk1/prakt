@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">1281 437</prop>
+  <prop name="BackColor">{232,233,234}</prop>
+  <prop name="RefPoint">33 24</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">11</prop>
+  <prop name="layoutRightMargin">11</prop>
+  <prop name="layoutTopMargin">11</prop>
+  <prop name="layoutBottomMargin">11</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;classes/Trend_configViewJson&quot;
+#uses &quot;classes/Trend_configView&quot;
+shared_ptr &lt;Trend_configView&gt; configView;
+shared_ptr &lt;Trend_configViewJson&gt; configViewJson;
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  configView = invokeMethod($moduleConfig + &quot;.&quot; + $panelConfig + &quot;:&quot;, &quot;GetInstanceConfigView&quot;);
+  configViewJson = new Trend_configViewJson(configView, makeMapping(&quot;txtEdit_configJson&quot;, getShape(&quot;txtEdit_configJson&quot;)));
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="txtEdit_configJson" shapeType="TEXT_EDIT" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">-34.87671232876608 -57.14285714285714</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">9.999999999999986 11.00000000000001</prop>
+    <prop name="Size">1261 370</prop>
+    <extended>
+     <prop type="FLOAT" name="tabStopDistance">12</prop>
+     <prop type="INT" name="tabStopWidth">12</prop>
+     <prop type="BOOL" name="ulcClientSideWidget">False</prop>
+    </extended>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  mapping displaySettings = jsonDecode(myDisplayName(1));
+
+  if (displaySettings[&quot;model&quot;] == &quot;ulc&quot;)
+  {
+    this.backCol(&quot;White&quot;);
+    this.foreCol(&quot;{49,59,67}&quot;);
+  }
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="btn_apply" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">8</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">9.999999999999998 400</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8">Применить конфигурацию</prop>
+     <prop name="en_US.utf8">Применить конфигурацию</prop>
+    </prop>
+    <prop name="minimumSize">40 40</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">9.999999999999998 388.725</prop>
+    <prop name="Size">161 42</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Сохранить</prop>
+     <prop name="en_US.utf8">ок</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  configView.SetFlagChangedJson();
+  configViewJson.SaveNewConfigJson();
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP7" serial="0">
+   <properties>
+    <prop name="shapeSerial">1</prop>
+    <prop name="shapeSerial">8</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

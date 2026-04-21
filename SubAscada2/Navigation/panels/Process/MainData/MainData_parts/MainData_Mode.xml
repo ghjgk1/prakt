@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">200 147</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">9 159</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">main_data_object</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">127.6278095701936</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <shapes>
+  <shape Name="PRIMITIVE_TEXT1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">150 30</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">150 30</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,75,0,0,0,0,0,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Режим</prop>
+     <prop name="en_US.utf8">Режим</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="2" Name="PANEL_REF2" referenceId="0">
+   <properties>
+    <prop name="FileName">objects_parts/TopPanel/MODE/objects_parts/mode.xml</prop>
+    <prop name="Location">-200.4571582892012 -45</prop>
+    <prop name="Geometry">1 0 0 1 200.4571582892015 95</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeMode1</prop>
+      <prop name="Value">Process.Status.Process.WR_Change</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeMode10</prop>
+      <prop name="Value">Process.Status.Process.Emerg_Stop</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeMode11</prop>
+      <prop name="Value">Process.Status.Process.Feed_Mode</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeMode2</prop>
+      <prop name="Value">Process.Status.Process.Mill_is_Stopped</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeMode3</prop>
+      <prop name="Value">Process.Status.Process.RollCleaning_Mode</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeMode4</prop>
+      <prop name="Value">Process.Status.Process.Run_Mode</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeMode5</prop>
+      <prop name="Value">Process.Status.Process.Hold_Mode</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeMode6</prop>
+      <prop name="Value">Process.Status.Process.Reg_STO</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeMode7</prop>
+      <prop name="Value">Process.Status.Process.Auto_slow</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeMode8</prop>
+      <prop name="Value">Process.Status.Process.Normal_Stop</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeMode9</prop>
+      <prop name="Value">Process.Status.Process.Fast_Stop</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeNumMode</prop>
+      <prop name="Value">Process.Status.Process.Num</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="minimumSize">200 34</prop>
+    <prop name="maximumSize">200 34</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="PRIMITIVE_TEXT2" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">152.5000000000003 112</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">152.5000000000003 112</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,75,0,0,0,0,0,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Останов</prop>
+     <prop name="en_US.utf8">Режим</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="2" Name="PANEL_REF1" referenceId="1">
+   <properties>
+    <prop name="FileName">objects_parts/TopPanel/MODE/objects_parts/shutdown.xml</prop>
+    <prop name="Location">-205 -147.95</prop>
+    <prop name="Geometry">1 0 0 1 214.5 287.95</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeEmerg</prop>
+      <prop name="Value">Process.Status.Process.Emerg_Stop</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeFast</prop>
+      <prop name="Value">Process.Status.Process.Fast_Stop</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpeNormal</prop>
+      <prop name="Value">Process.Status.Process.Normal_Stop</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="minimumSize">-1 35</prop>
+    <prop name="maximumSize">200 35</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="2">
+   <properties>
+    <prop idx="0" name="shapeSerial">5</prop>
+    <prop idx="2" name="shapeSerial">7</prop>
+    <prop idx="1" name="groupSerial">0</prop>
+    <prop idx="3" name="groupSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

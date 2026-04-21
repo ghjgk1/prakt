@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">100 100</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum ArrowDirection {Up, Down, Left, Right};
+
+#property color ColorFalse
+#property color ColorTrue
+#property ArrowDirection Direction
+
+string falseColor = &quot;ASC_Gray&quot;;
+string trueColor = &quot;ASC_Green&quot;;
+ArrowDirection direction = ArrowDirection::Up;
+string currentShapeName = &quot;UP&quot;;
+
+private mapping directionToShapeName = makeMapping(ArrowDirection::Up, &quot;UP&quot;, ArrowDirection::Down, &quot;DOWN&quot;,
+                                       ArrowDirection::Left, &quot;LEFT&quot;, ArrowDirection::Right, &quot;RIGHT&quot;);
+
+private string invisibleColor = &quot;{0,0,0,0}&quot;;
+
+public void setColorFalse(string color)
+{
+  falseColor = color;
+}
+
+public string getColorFalse()
+{
+  return falseColor;
+}
+
+public void setColorTrue(string color)
+{
+  trueColor = color;
+}
+
+public string getColorTrue()
+{
+  return trueColor;
+}
+
+public void setDirection(ArrowDirection dir)
+{
+  direction = dir;
+  changeDirection();
+}
+
+public ArrowDirection getDirection()
+{
+  return direction;
+}
+
+private void changeDirection()
+{
+  for (int i = 0; i &lt; 4; i++)
+  {
+    ArrowDirection dir = directionToShapeName.keyAt(i);
+    string shapeName = directionToShapeName[dir];
+    currentShapeName = dir == direction ? shapeName : currentShapeName;
+    changeVisibility(shapeName, dir == direction);
+  }
+}
+
+private void changeVisibility(string shapeName, bool visible)
+{
+  string foreCol = visible ? &quot;Black&quot; : invisibleColor;
+  string backCol = visible ? &quot;White&quot; : invisibleColor;
+  setValue(shapeName, &quot;foreCol&quot;, foreCol);
+  setValue(shapeName, &quot;backCol&quot;, backCol);
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if(dpExists($dpe))
+  dpConnect(&quot;update&quot;, $dpe);
+  else setValue(currentShapeName, &quot;backCol&quot;, &quot;_dpdoesnotexist&quot;);
+}
+
+private void update(string dpName, bool value)
+{
+  setValue(currentShapeName, &quot;backCol&quot;, value ? trueColor : falseColor);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="UP" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 299</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.09547738693467336 0 0 0.09547738693467336 -3.819095477386952 -8.547738693467331</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">40 299</prop>
+     <prop name="Location">40 199.5</prop>
+     <prop name="Location">139.5 100</prop>
+     <prop name="Location">239 199.5</prop>
+     <prop name="Location">239 299</prop>
+     <prop name="Location">140 200</prop>
+     <prop name="Location">139.5 199.5</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="LEFT" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 299</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">-5.846303815025053e-18 0.09547738693467336 0.09547738693467336 5.846303815025053e-18 -9.547738693467352 -2.819095477386931</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">40 299</prop>
+     <prop name="Location">40 199.5</prop>
+     <prop name="Location">139.5 100</prop>
+     <prop name="Location">239 199.5</prop>
+     <prop name="Location">239 299</prop>
+     <prop name="Location">140 200</prop>
+     <prop name="Location">139.5 199.5</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="DOWN" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 299</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.09547738693467336 0 0 -0.09547738693467336 -3.81909547738695 29.54773869346734</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">40 299</prop>
+     <prop name="Location">40 199.5</prop>
+     <prop name="Location">139.5 100</prop>
+     <prop name="Location">239 199.5</prop>
+     <prop name="Location">239 299</prop>
+     <prop name="Location">140 200</prop>
+     <prop name="Location">139.5 199.5</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="RIGHT" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 299</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">5.846303815025053e-18 0.09547738693467336 -0.09547738693467336 5.846303815025053e-18 28.54773869346734 -3.819095477386938</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">40 299</prop>
+     <prop name="Location">40 199.5</prop>
+     <prop name="Location">139.5 100</prop>
+     <prop name="Location">239 199.5</prop>
+     <prop name="Location">239 299</prop>
+     <prop name="Location">140 200</prop>
+     <prop name="Location">139.5 199.5</prop>
+    </prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

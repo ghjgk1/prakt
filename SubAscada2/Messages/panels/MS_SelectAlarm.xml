@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">226 38</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">95.60270547243287</prop>
+  <prop name="layoutType">Grid</prop>
+  <prop name="layoutLeftMargin">9</prop>
+  <prop name="layoutRightMargin">9</prop>
+  <prop name="layoutTopMargin">4</prop>
+  <prop name="layoutBottomMargin">4</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property string Description
+#property string Dpe
+#property string ToggleState
+
+string descr, dpe;
+
+
+public setDescription(string text)
+{
+	 descr = text;
+	 setValue(&quot;btnSelect&quot;, &quot;text&quot;, descr);
+}
+
+public setDpe(string text)
+{
+	dpe = text;
+}
+
+public setToggleState(bool value)
+{
+	btnSelect.toggleState = value;
+}
+
+public string getDescription()
+{
+	return descr;
+}
+public string getDpe()
+{
+	return dpe;
+}
+
+public bool getToggleState(bool value)
+{
+	 return btnSelect.toggleState;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+ string sys_dpe = dpe;
+ if ($group == &quot;ALL&quot;)
+ {
+   almIndicator.backCol = &quot;Black&quot;;
+   return;
+ }
+	if(dpExists(sys_dpe))
+	{
+		dpConnect(&quot;workCB&quot;,  sys_dpe);
+	}
+	else
+	{
+		DebugN(descr + &quot;. Точки данных не существует: &quot; + sys_dpe);
+	}
+}
+
+void workCB(string format, bool value)
+{
+ if (value)
+   almIndicator.backCol = &quot;ASC_Red&quot;;
+ else
+   almIndicator.backCol = &quot;White&quot;;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="btnSelect" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">0</prop>
+    <prop name="Type">UP_tmkAlarmGroup</prop>
+    <prop name="RefPoint">0 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 30</prop>
+    <prop name="maximumSize">-1 30</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">MS Shell Dlg 2,-1,10,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">161 31</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">АЛАРМ 1</prop>
+     <prop name="en_US.utf8">АЛАРМ 1</prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="MouseReleased" isEscaped="1"><![CDATA[main(mapping event)
+{
+  //  DebugTN(myModuleName(),myPanelName(),&quot;SwitchAlarm&quot;,$module);
+  invokeMethod(myModuleName() + &quot;.&quot; + myPanelName() + &quot;:&quot;, &quot;SwitchAlarm&quot;, $group);
+}
+]]></script>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+		//cnsTreeView.ChangeStatus(1);
+		//cnsTreeView.SwitchPanel();
+  //btnSelect.toggleState = !btnSelect.toggleState;
+
+
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="almIndicator" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">170 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">10 30</prop>
+    <prop name="maximumSize">10 30</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">170 0</prop>
+    <prop name="Size">31 31</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">0</prop>
+    <prop idx="1" name="shapeSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutSpacing">5</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

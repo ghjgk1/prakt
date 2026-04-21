@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">210 31</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">3</prop>
+  <prop name="layoutRightMargin">3</prop>
+  <prop name="layoutTopMargin">3</prop>
+  <prop name="layoutBottomMargin">3</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum dirFalse {grey, green, yellow, red};
+enum dirTrue {grey, green, yellow, red};
+#property dirTrue ColorTrue
+#property dirFalse ColorFalse
+#property string TooltipTrue
+#property string TooltipFalse
+#property string Description
+#property font pointSize
+#property bool CornerRadius
+#property bool VisibleBackgroung
+string colorF,
+colorT,
+descT,
+descF,
+desc;
+
+string dpe = $dpe;
+
+public setPointSize(string s)
+{
+  txt_descStLeft.font = s;
+}
+public string getPointSize()
+{
+  return txt_descStLeft.font;
+}
+public string setColorFalse(string text)
+{
+  colorF = text;
+  return colorF;
+}
+public string setColorTrue(string text)
+{
+  colorT = text;
+  return colorT;
+}
+public string setTooltipTrue(string text)
+{
+  descT = text;
+  return descT;
+}
+public string setTooltipFalse(string text)
+{
+  descF = text;
+  return descF;
+}
+public void setDescription(string Description)
+{
+  txt_descStLeft.text(Description);
+}
+public string setCornerRadius(bool existRadius)
+{
+  if (existRadius == true)
+    stateLeft.cornerRadius(4);
+  else stateLeft.cornerRadius(0);
+}
+public string setVisibleBackgroung(bool backVisible)
+{
+  if (backVisible == true)
+    stateLeft.foreCol(&quot;ACH_text&quot;);
+  else stateLeft.foreCol(&quot;_Transparent&quot;);
+}
+
+
+public string getColorFalse()
+{
+  return colorF;
+}
+
+public string getColorTrue()
+{
+  return colorT;
+}
+public string getTooltipTrue()
+{
+  return descT;
+}
+
+public string getTooltipFalse()
+{
+  return descF;
+}
+public string getDescription()
+{
+  return &quot;&quot;;
+}
+public string getCornerRadius()
+{
+  bool existRadius;
+  int cornerRadius = stateLeft.cornerRadius;
+  if (cornerRadius == 0)
+    existRadius = false;
+  else existRadius = true;
+
+  return existRadius;
+}
+public string getVisibleBackgroung()
+{
+  bool backVisible;
+  string foreCol = stateLeft.foreCol;
+  if (foreCol == &quot;_Transparent&quot;)
+    backVisible = false;
+  else backVisible = true;
+
+  return backVisible;
+}]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+    EP_SelectInform();
+}
+
+
+void EP_SelectInform()
+{
+  dpConnect(&quot;EP_SelectInformOn&quot;, $sysName + dpe);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;stateLeft&quot;, &quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+void EP_SelectInformOn(string dpe1, bool StSel)
+{
+  string SelColorF = setColorFalse(colorF);
+  string SelColorT = setColorTrue(colorT);
+  string SelDescF = setTooltipFalse(descF);
+  string SelDescT = setTooltipTrue(descT);
+  string ColF,
+         ColT;
+
+  if (SelColorF == &quot;0&quot;)
+    ColF = &quot;ACH_grey&quot;;
+  else if (SelColorF == &quot;1&quot;)
+    ColF = &quot;ACH_green&quot;;
+  else if (SelColorF == &quot;2&quot;)
+    ColF = &quot;ACH_yellow&quot;;
+  else if (SelColorF == &quot;3&quot;)
+    ColF = &quot;ACH_red&quot;;
+
+  if (SelColorT == &quot;0&quot;)
+    ColT = &quot;ACH_grey&quot;;
+  else if (SelColorT == &quot;1&quot;)
+    ColT = &quot;ACH_green&quot;;
+  else if (SelColorT == &quot;2&quot;)
+    ColT = &quot;ACH_yellow&quot;;
+  else if (SelColorT == &quot;3&quot;)
+    ColT = &quot;ACH_red&quot;;
+
+  if (StSel == 0){
+  setValue(&quot;stateLeft&quot;,&quot;backCol&quot;, ColF, &quot;toolTipText&quot;, SelDescF);
+}
+  else {
+  setValue(&quot;stateLeft&quot;,&quot;backCol&quot;, ColT, &quot;toolTipText&quot;, SelDescT);
+}
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="stateLeft" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">49.99999999999999 49.99999999999999</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="maximumSize">25 25</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapRound,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.2 0 0 1.2 -57 -57</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">50 50</prop>
+    <prop name="Size">21 21</prop>
+    <prop name="CornerRadius">4</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="txt_descStLeft" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">6</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">-20 -17</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_text</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="Draggable">True</prop>
+    <prop name="AcceptDrops">True</prop>
+    <prop name="minimumSize">100 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Ignored" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.133333333333334 0 0 1.153846153846154 -9.866666666666685 0</prop>
+    <prop name="Location">44 0</prop>
+    <prop name="Size">151 27</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Description</prop>
+     <prop name="en_US.utf8">Description</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

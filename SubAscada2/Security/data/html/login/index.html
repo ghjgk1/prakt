@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1">
+
+    <title>ULC-UX Login</title>
+
+    <link href="/data/html/js/vendor/bootstrap/4.0.0/bootstrap.min.css" rel="stylesheet"/>
+    <link href="/data/html/login/login.css" rel="stylesheet"/>
+
+    <script src="/data/html/js/vendor/jquery-3.5.1.min.js"></script>
+    <script src="/data/html/js/vendor/bootstrap/4.0.0/bootstrap.min.js"></script>
+    <script src="/data/html/js/etmAlert.js"></script>
+    <link rel="stylesheet" type="text/css" href="/data/html/etmAlert.css">
+    <script src="/data/html/js/util.js"></script>
+    <script src="/data/html/login/login.js"></script>
+    <script>let initData = {DATA};</script>
+    <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
+</head>
+<body>
+
+<div class="d-flex align-items-center flex-column justify-content-center h-100" id="header">
+	<img id="login_background" src="/data/html/login/login_background.jpg" />
+    <div class="maindiv" style="display:none" id="mainDiv">
+        <div class="row no-gutters" style="display:block">
+            <div class="col-md-6">
+			<img id="login_logo" style="width: 120px; margin-left: 140px;" src="/data/html/login/logo.svg" />
+                <div class="creditentials-group form-group">
+                    <div><input class="form-control lng usernameEmptyText" type="text" id="username" placeholder=""/>
+                    </div>
+                    <div>
+					<input class="form-control lng passwordEmptyText" id="password" placeholder="" type="password"></div>
+					<div> <input type="button" class="password-control" style="width: 40px; height: 40px; border: none;" id="password-control">
+					</div>
+                </div>
+            </div>
+        </div>
+        <div class="row no-gutters footerRow">
+            <div class="col-md-12 footer">
+                <input type="button" class="btn btn-default" id="loginButton" value="Войти"/>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- ================ ERROR PAGE - WEBBROWSER NOT SUPPORTED PREREQUISITES checked ============= -->
+    <div id="ETMTEMP_WEBSOCKET_NOT_SUPPORTED" style="display: none; color: rgb(80,90,100);">
+        <div class="etmAlert_INFO">Simatic WinCC Open Architecture</div>
+        <div class="etmAlert_INFO_note">This Webbrowser is not supported.</div>
+
+        <div style="text-align: center; padding-top: 50px; padding-bottom: 40px;">
+            <div class="etmAlertBrowsers">
+                <div class="etmAlertBrowser-type" id="firefoxBox">
+                    <a href="http://www.mozilla.org/firefox/" style="color: rgb(80,90,100);">
+                        <img src="/pictures/Firefox.png" width="64" alt="Firefox" style="padding-bottom:10px">
+                        <br>Firefox V67.0.2+ 64Bit
+                    </a>
+                </div>
+
+                <div class="etmAlertBrowser-type" id="chromeBox">
+                    <a href="https://www.google.com/chrome" style="color: rgb(80,90,100);">
+                        <img src="/pictures/Chrome.png" width="64" alt="Google Chrome" style="padding-bottom:10px">
+                        <br>Chrome V74.0+ 64Bit
+                    </a>
+                </div>
+
+                <div class="etmAlertBrowser-type" id="ieBox">
+                    <a href="http://windows.microsoft.com/en-us/internet-explorer/download-ie"
+                       style="color: rgb(80,90,100);">
+                        <img src="/pictures/IE11.png" width="62" alt="Microsoft Internet Explorer" style="padding-bottom:10px">
+                        <br>Internet Explorer V11+
+                    </a>
+                </div>
+
+                <div class="etmAlertBrowser-type" id="edgeBox">
+                    <a href="https://www.microsoft.com/en-us/windows/microsoft-edge"
+                       style="color: rgb(80,90,100);">
+                        <img src="/pictures/EDGE.png" width="64" alt="Microsoft EDGE" style="padding-bottom:10px">
+                        <br>EDGE<br>V41+
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="etmAlert_DETAIL_note">Sorry, this Webbrowser does not support HTML5 <span id="notSupportedList"></span>.<br>
+            Please use one of the supported Webbrowsers.
+        </div>
+    </div>
+
+    <!-- ================ ERROR PAGE - WEBBROWSER NOT SUPPORTED PREREQUISITES checked Mobile============= -->
+    <div id="ETMTEMP_WEBSOCKET_NOT_SUPPORTED_MOBILE" style="display: none; color: rgb(80,90,100);">
+        <div class="etmAlert_INFO">Simatic WinCC Open Architecture</div>
+        <div class="etmAlert_INFO_note">This Webbrowser is not supported.</div>
+
+        <div style="text-align: center; padding-top: 50px; padding-bottom: 40px;">
+            <div class="etmAlertBrowsers">
+
+                <div class="etmAlertBrowser-type" id="chromeBoxMobile">
+                    <a href="https://www.google.com/chrome" style="color: rgb(80,90,100);">
+                        <img src="/pictures/Chrome.png" width="64" alt="Google Chrome" style="padding-bottom:10px">
+                        <br>Chrome V78.0+
+                    </a>
+                </div>
+
+                <div class="etmAlertBrowser-type" id="safariBox">
+                    <a href="https://support.apple.com/"
+                       style="color: rgb(80,90,100);">
+                        <img src="/pictures/Safari.png" width="64" alt="Apple Safari" style="padding-bottom:10px">
+                        <br>Apple Safari V11+
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="etmAlert_DETAIL_note">Sorry, this Webbrowser does not support HTML5 <span id="notSupportedListMobile"></span>.<br />
+            Please use one of the supported Webbrowsers.
+        </div>
+    </div>
+
+
+
+</div>
+
+</body>
+</html>

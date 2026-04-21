@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">75 54</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property color ColorFalse
+#property color ColorTrue
+#property bool VisibleBackground
+#property string ToolTip
+#property string Letter
+#property font Font
+
+string falseColor = &quot;ASC_Gray&quot;;
+string trueColor = &quot;ASC_Green&quot;;
+bool visibleBackground = true;
+
+public setColorFalse(string col)
+{
+  falseColor = col;
+  PANEL_REF1.setColorFalse(col);
+}
+
+public string getColorFalse()
+{
+  return falseColor;
+}
+
+public setColorTrue(string col)
+{
+  trueColor = col;
+  PANEL_REF1.setColorTrue(col);
+}
+
+public string getColorTrue()
+{
+  return trueColor;
+}
+
+public setVisibleBackground(bool value)
+{
+  visibleBackground = value;
+  STATUS.foreCol = value ? &quot;Black&quot; : &quot;_Transparent&quot;;
+  PANEL_REF1.setVisibleBackground(value);
+}
+
+public bool getVisibleBackground()
+{
+  return visibleBackground;
+}
+
+public void setToolTip(string toolTip)
+{
+  STATUS.toolTipText = toolTip;
+  LETTER.toolTipText = toolTip;
+  PANEL_REF1.setToolTip(toolTip);
+}
+
+public string getToolTip()
+{
+  return STATUS.toolTipText;
+}
+
+public void setLetter(string letter)
+{
+  LETTER.text = letter;
+}
+
+public string getLetter()
+{
+  return LETTER.text;
+}
+
+public void setFont(string font)
+{
+  LETTER.font = font;
+}
+
+public string getFont()
+{
+  return LETTER.font;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (isDollarDefined(&quot;$_dpeVisibility&quot;) &amp;&amp; $_dpeVisibility != &quot;&quot;)
+  {
+      string dpeVisibility = $sysName + $_dpeVisibility;
+
+      if (dpExists(dpeVisibility))
+        dpConnect(&quot;changeVisibility&quot;, dpeVisibility);
+      else
+      {
+        DebugTN(&quot;StatusSquareLetter - dp_visibility not exist&quot;, dpeVisibility);
+      }
+  }
+}
+
+void changeVisibility(string dpName, bool dpValue)
+{
+  LETTER.visible = dpValue;
+}]]></script>
+ </events>
+ <shapes>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">Status/StatusSquare.xml</prop>
+    <prop name="Location">110 100</prop>
+    <prop name="Geometry">1 0 0 1 -110 -100</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$_dpeVisibility</prop>
+      <prop name="Value">$_dpeVIsibility</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$sysName</prop>
+      <prop name="Value">$sysName</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="LETTER" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.9333333333333333 0 0 0.9333333333333333 2 1</prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">31 31</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">L</prop>
+     <prop name="en_US.utf8">L</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

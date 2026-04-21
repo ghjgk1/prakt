@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">192 67</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 1.499999999999989</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property font Font
+#property color TextColor
+#property int CharsCountLimit
+
+int charsCountLimit = 50;
+
+string backgroundColor = &quot;White&quot;;
+string textColor = &quot;Black&quot;;
+string mistakeBackgroundColor = &quot;ASC_Red&quot;;
+string mistakeTextColor = &quot;White&quot;;
+
+public void setFont(string font)
+{
+  TEXT_FIELD.font = font;
+}
+
+public string getFont()
+{
+  return TEXT_FIELD.font;
+}
+
+public void setTextColor(string color)
+{
+  TEXT_FIELD.foreCol = color;
+  textColor = color;
+}
+
+public string getTextColor()
+{
+  return textColor;
+}
+
+public void setCharsCountLimit(int count)
+{
+  charsCountLimit = count;
+}
+
+public int getCharsCountLimit()
+{
+  return charsCountLimit;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (!dpExists($dpe))
+  {
+    BACKGROUND.backCol = &quot;_dpdoesnotexist&quot;;
+    TEXT_FIELD.toolTipText = &quot;Точка данных &quot; + $dpe + &quot; не существует&quot;;
+    return;
+  }
+
+  dpConnect(&quot;update&quot;, $dpe);
+  dpConnect(&quot;changeBecauseOfInvalidBit&quot;, $dpe + &quot;:_online.._status&quot;);
+}
+
+private void update(string dpName, string dpValue)
+{
+  TEXT_FIELD.text = dpValue;
+}
+
+private void changeBecauseOfInvalidBit(string dpName, bit32 bit)
+{
+  TEXT_FIELD.enabled = getBit(bit, 6) == 0;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">89 24.00000000000001</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">White</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.887640449438202 0 0 1.166666666666666 1 1</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">89 24.00000000000001</prop>
+    <prop name="Size">-90 -25.00000000000001</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="INDICATOR" shapeType="CASCADE_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type">t</prop>
+    <prop name="RefPoint">0 0.4999999999999893</prop>
+    <prop name="Enable">False</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">170 30</prop>
+    <prop name="PopupItemId"></prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="PopupMenu"/>
+   </properties>
+  </shape>
+  <shape Name="TEXT_FIELD" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type">input_field</prop>
+    <prop name="RefPoint">0 10.49999999999999</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,75,0,0,0,0,0,Полужирный</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">170 30</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignRight]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+   <events>
+    <script name="TextChanged" isEscaped="1"><![CDATA[main(string newText)
+{
+  bool limitExceeded = strlen(newText) &gt; charsCountLimit;
+  BACKGROUND.backCol = limitExceeded ? mistakeBackgroundColor : backgroundColor;
+  TEXT_FIELD.foreCol = limitExceeded ? mistakeTextColor : textColor;
+  TEXT_FIELD.toolTipText = limitExceeded ? &quot;Превышен лимит по количеству символов&quot; : &quot;&quot;;
+}
+]]></script>
+    <script name="Command" isEscaped="1"><![CDATA[main()
+{
+  dpSet($dpe, this.text);
+}]]></script>
+    <script name="KeyboardFocusOut" isEscaped="1"><![CDATA[main()
+{
+  dpSet($dpe, this.text);
+}]]></script>
+   </events>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">InvalidBitIcon/InvalidBitIcon.xml</prop>
+    <prop name="Location">64.5 1.579999999999927</prop>
+    <prop name="Geometry">1.45 0 0 1.45 -28.52499999999999 -2.290999999999894</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

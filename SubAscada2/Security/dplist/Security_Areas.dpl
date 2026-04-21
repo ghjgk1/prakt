@@ -1,0 +1,23 @@
+# ascii dump of database
+
+# Datapoint/DpId
+DpName	TypeName	ID
+_Areas	_Users	274
+
+# DpValue
+Manager/User	ElementName	TypeName	_original.._value	_original.._status64	_original.._stime
+CTL (1)/0	_Areas.AreaIds	_Users	"", "", "", "", "", "", "", ""	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.AreaPermissions	_Users	"", "", "", "", "", "", "", ""	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.Comment	_Users	lt:2 LANG:10027 "Безопасность" LANG:10001 "Безопасность" , lt:2 LANG:10027 "Тренды" LANG:10001 "Тренды" , lt:2 LANG:10027 "Таблицы" LANG:10001 "Таблицы" , lt:2 LANG:10027 "Производство" LANG:10001 "Производство" , lt:2 LANG:10027 "Цифровая модель" LANG:10001 "Цифровая модель" , lt:2 LANG:10027 "События" LANG:10001 "События" , lt:2 LANG:10027 "Сообщения" LANG:10001 "Сообщения" , lt:2 LANG:10027 "Отчеты" LANG:10001 "Отчеты" 	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.Enabled	_Users	0, 0, 0, 0, 0, 0, 0, 0	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.ForceSet	_Users	0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.FullName	_Users	lt:2 LANG:10027 "Безопасность" LANG:10001 "Безопасность" , lt:2 LANG:10027 "Тренды" LANG:10001 "Тренды" , lt:2 LANG:10027 "Таблицы" LANG:10001 "Таблицы" , lt:2 LANG:10027 "Производство" LANG:10001 "Производство" , lt:2 LANG:10027 "Цифровая модель" LANG:10001 "Цифровая модель" , lt:2 LANG:10027 "События" LANG:10001 "События" , lt:2 LANG:10027 "Сообщения" LANG:10001 "Сообщения" , lt:2 LANG:10027 "Отчеты" LANG:10001 "Отчеты" 	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.GroupIds	_Users	"", "", "", "", "", "", "", ""	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.Language	_Users	"", "", "", "", "", "", "", ""	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.OSIDs	_Users	"", "", "", "", "", "", "", ""	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.Password	_Users	"", "", "", "", "", "", "", ""	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.PermissionSet	_Users	0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.UserId	_Users	1, 2, 3, 4, 5, 6, 7, 8	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.UserName	_Users	"Security", "Trend", "Tables", "Production", "DigitModel", "Events", "Messages", "Reports"	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.PrimaryGroupOSID	_Users	"", "", "", "", "", "", "", ""	0x8300000000000101	25.01.2022 11:05:34.840
+CTL (1)/0	_Areas.DomainName	_Users	"", "", "", "", "", "", "", ""	0x8300000000000101	25.01.2022 11:05:34.840

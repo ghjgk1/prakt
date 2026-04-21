@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">317 80</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum dir {yes, no};
+enum colT {green, grey, red, yellow};
+enum colF {green, grey, red, yellow};
+#property dir Visibility
+#property colT ColorTrue
+#property colF ColorFalse
+#property string DescriptTrue
+#property string DescriptFalse
+#property font pointSize
+string visib,
+       descTrue,
+       descFalse,
+       colTrue,
+       colFalse;
+
+#property bool Border
+
+public void setBorder(bool isThereBorder)
+{
+  BORDER.visible = isThereBorder;
+}
+
+public bool getBorder()
+{
+  return BORDER.visible;
+}
+
+public setPointSize(string s)
+{
+  txt_bool.font = s;
+}
+public string getPointSize()
+{
+  return txt_bool.font;
+}
+public string setVisibility(string newVisib)
+{
+  visib = newVisib;
+  return visib;
+}
+public string setDescriptTrue(string text)
+{
+  descTrue = text;
+  txt_bool.text(text);
+  return descTrue;
+}
+public string setDescriptFalse(string text)
+{
+  descFalse = text;
+  return descFalse;
+}
+public string setColorTrue(string text)
+{
+  if (text == &quot;0&quot;)
+    colTrue = &quot;ASC_Green&quot;;
+  else if (text == &quot;1&quot;)
+    colTrue = &quot;ASC_Gray&quot;;
+  else if (text == &quot;2&quot;)
+    colTrue = &quot;ASC_Red&quot;;
+  else if (text == &quot;3&quot;)
+    colTrue = &quot;ASC_Yellow&quot;;
+
+  return colTrue;
+}
+public string setColorFalse(string text)
+{
+    if (text == &quot;0&quot;)
+    colFalse = &quot;ASC_Green&quot;;
+  else if (text == &quot;1&quot;)
+    colFalse = &quot;ASC_Gray&quot;;
+  else if (text == &quot;2&quot;)
+    colFalse = &quot;ASC_Red&quot;;
+  else if (text == &quot;3&quot;)
+    colFalse = &quot;ASC_Yellow&quot;;
+
+  return colFalse;
+}
+
+public string getVisibility()
+{
+  return &quot;&quot;;
+}
+public string getDescriptTrue()
+{
+  return &quot;&quot;;
+}
+public string getDescriptFalse()
+{
+  return &quot;&quot;;
+}
+public string getColorTrue()
+{
+  return &quot;&quot;;
+}
+public string getColorFalse()
+{
+  return &quot;&quot;;
+}
+
+string sysName = $sysName;
+string dpe = $dpe;
+
+void txtBool(string dp, bool alarm)
+{
+  int visible = setVisibility(visib);
+  string txtTrue = setDescriptTrue(descTrue);
+  string txtFalse = setDescriptFalse(descFalse);
+  string colorT = setColorTrue(colTrue);
+  string colorF = setColorFalse(colFalse);
+
+  if (visible == &quot;1&quot;){
+    setMultiValue(&quot;txt_bool&quot;, &quot;visible&quot;, alarm,
+                  &quot;txt_bool&quot;, &quot;text&quot;, txtTrue);
+    if (alarm == 1)
+      txt_bool.backCol(colorT);
+  }
+  else if (visible == &quot;0&quot;){
+   txt_bool.backCol = alarm ? colorT : colorF;
+   txt_bool.text = alarm ? txtTrue : txtFalse;
+  }
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (checkDpExist(dpe))
+    dpConnect(&quot;txtBool&quot;, dpe);
+}
+
+private bool checkDpExist(string &amp;dpCheck)
+{
+  bool res = FALSE;
+  if (dpCheck == &quot;&quot;)
+    return res;
+  if (sysName != &quot;&quot;)
+    dpCheck = sysName + dpCheck;
+  res = dpExists(dpCheck);
+  return res;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="txt_bool" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">60 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ASC_Gray</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.4 0 0 0.625 -84 -31.25</prop>
+    <prop name="Location">60 50</prop>
+    <prop name="Size">201 81</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">desc</prop>
+     <prop name="en_US.utf8">desc</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="BORDER" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">2 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.003533568904593 0 0 1.058823529411765 -2 -2</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">282.8 51.25</prop>
+    <prop name="Size">-283.8 -52.25</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

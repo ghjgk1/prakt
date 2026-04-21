@@ -1,0 +1,2622 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8">Конвейеры</prop>
+  </prop>
+  <prop name="Size">1830 827</prop>
+  <prop name="BackColor">{25,32,44}</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="sizePolicy">
+   <sizePolicy horizontal="Expanding" vertical="Expanding"/>
+  </prop>
+ </properties>
+ <events>
+  <script isEscaped="1" name="Initialize"><![CDATA[global float g_lastHz1 = 0.0;
+global float g_lastHz2 = 0.0;
+global int   g_buf2Level = 0;
+global int   g_bufCapacity = 15;  // читается из Buffer.maxLevel
+global dyn_float g_stripe1 = makeDynFloat(50, 210, 370, 530, 690);
+global dyn_float g_stripe2 = makeDynFloat(50, 212, 374, 536, 698);
+
+// Коробки: по 1 штуке на линию для демонстрации (-1 = не активна)
+const int BOX_COUNT   = 1;
+const int BOX_W       = 40;
+const int C1_BELT_START = 18;
+const int C1_BELT_END   = 815;
+const int C2_BELT_START   = 978;
+const int C2_BELT_END   = 1750;
+const int BOX_GAP       = 60;   // мин. зазор между коробками
+
+// Параметры симуляции (должны совпадать с ConveyorSimulation.ctl)
+const float HZ_MIN_WORK = 8.0;
+const float HZ_MAX_WORK = 50.0;
+const float MAX_SPEED_ITEMS_PM = 60.0;
+const float ANIM_TICK_SEC = 0.08;  // 80 мс — интервал animLoop
+const float ANIM_SPEED_MULT = 1.1; // визуальный множитель скорости (не влияет на счётчик)
+
+// Реальные длины лент задаются через константы C1_BELT_START/END и C2_BELT_START/END.
+
+global dyn_float g_boxes1;
+global dyn_float g_boxes2;
+global float     g_spawn1 = 0.0;
+global float     g_spawn2 = 0.0;
+
+// Счётчики из DP — только для отображения в UI
+global int g_dpCount1 = 0;
+global int g_dpCount2 = 0;
+
+// Флаги запуска конвейеров — обновляются из onC1Running/onC2Running мгновенно.
+// Используются в moveAll() для остановки коробок без задержки рампы Hz.
+global bool g_isRunning1 = false;
+global bool g_isRunning2 = false;
+
+// Автономный спаун: накапливаем прогресс по заданной скорости оператора (items/min)
+// Когда прогресс &gt;= 1.0 — запускаем новую коробку и сбрасываем прогресс.
+// Скорость задания оператора (items/min), читается из DP control.speed
+global float g_opSpeed1 = 10.0;  // задание оператора Л1, items/min
+global float g_opSpeed2 = 10.0;  // задание оператора Л2, items/min
+
+// Синхронизируется с DP status.progress при загрузке и запуске/остановке.
+global float g_spawnProgress1 = 0.0;
+global float g_spawnProgress2 = 0.0;
+
+// Последний считанный progress из DP (дробная часть, 0.0..1.0)
+global float g_dpProgress1 = 0.0;
+global float g_dpProgress2 = 0.0;
+
+// Сколько спаунов коробок уже было запущено (чтобы не запускать лишних)
+global int g_spawnedCount1 = 0;
+global int g_spawnedCount2 = 0;
+
+// Вычислить скорость движения коробок (пикс/тик) по заданной скорости оператора (items/min).
+// Формула: коробка должна пройти  пикселей ровно за время одного изделия (60/speed сек).
+// pixelSpeed_per_sec =  * speed / 60
+// pixelSpeed_per_tick = pixelSpeed_per_sec * ANIM_TICK_SEC
+float speedToPixelSpeed(float speedItemsPm, float beltLen)
+{
+  if (speedItemsPm &lt;= 0.0) return 0.0;
+  return beltLen * (speedItemsPm / 60.0) * ANIM_TICK_SEC * ANIM_SPEED_MULT;
+}
+
+// Обратная совместимость: для полос ленты используем hzActual (визуальный разгон/торможение).
+float hzToPixelSpeed(float hz, float beltLen)
+{
+  if (hz &lt;= HZ_MIN_WORK) return 0.0;
+  float speed = (hz - HZ_MIN_WORK) * (MAX_SPEED_ITEMS_PM - 1.0) / (HZ_MAX_WORK - HZ_MIN_WORK) + 1.0;
+  if (speed &lt; 1.0) speed = 1.0;
+  if (speed &gt; MAX_SPEED_ITEMS_PM) speed = MAX_SPEED_ITEMS_PM;
+  return beltLen * (speed / 60.0) * ANIM_TICK_SEC * ANIM_SPEED_MULT;
+}
+
+main()
+{
+  string sys = &quot;System1:&quot;;
+  bool e1;
+  bool e2;
+  int a1;
+  int a2;
+  int bi;
+
+  // Инициализация массивов коробок
+  dynClear(g_boxes1);
+  dynClear(g_boxes2);
+  for (bi = 1; bi &lt;= BOX_COUNT; bi++)
+  {
+    dynAppend(g_boxes1, -1.0);
+    dynAppend(g_boxes2, -1.0);
+  }
+
+  dpConnect(&quot;onC1Running&quot;,  sys + &quot;Conveyor1.status.running&quot;);
+  dpConnect(&quot;onC1Error&quot;,    sys + &quot;Conveyor1.status.errorActive&quot;);
+  dpConnect(&quot;onC1AckState&quot;, sys + &quot;Conveyor1.status.errorActive:_alert_hdl.._ack_state&quot;);
+  dpConnect(&quot;onC1Message&quot;,  sys + &quot;Conveyor1.status.errorMessage&quot;);
+  dpConnect(&quot;onC1Hz&quot;,       sys + &quot;Conveyor1.motor.hzActual&quot;);
+  dpConnect(&quot;onC1Count&quot;,    sys + &quot;Conveyor1.counters.itemCount&quot;);
+  dpConnect(&quot;onC1Total&quot;,    sys + &quot;Conveyor1.counters.totalProcessed&quot;);
+  dpConnect(&quot;onC1Speed&quot;,    sys + &quot;Conveyor1.control.speed&quot;);
+
+  dpConnect(&quot;onC2Running&quot;,  sys + &quot;Conveyor2.status.running&quot;);
+  dpConnect(&quot;onC2Error&quot;,    sys + &quot;Conveyor2.status.errorActive&quot;);
+  dpConnect(&quot;onC2AckState&quot;, sys + &quot;Conveyor2.status.errorActive:_alert_hdl.._ack_state&quot;);
+  dpConnect(&quot;onC2Message&quot;,  sys + &quot;Conveyor2.status.errorMessage&quot;);
+  dpConnect(&quot;onC2Hz&quot;,       sys + &quot;Conveyor2.motor.hzActual&quot;);
+  dpConnect(&quot;onC2Count&quot;,    sys + &quot;Conveyor2.counters.itemCount&quot;);
+  dpConnect(&quot;onC2Total&quot;,    sys + &quot;Conveyor2.counters.totalProcessed&quot;);
+  dpConnect(&quot;onC2Speed&quot;,    sys + &quot;Conveyor2.control.speed&quot;);
+  dpConnect(&quot;onBuffer2Level&quot;, sys + &quot;Buffer.level&quot;);
+  dpConnect(&quot;onBufferMaxLevel&quot;, sys + &quot;Buffer.maxLevel&quot;);
+
+  // Считать начальные значения скоростей оператора
+  float spd1;
+  float spd2;
+  dpGet(sys + &quot;Conveyor1.control.speed&quot;, spd1,
+        sys + &quot;Conveyor2.control.speed&quot;, spd2);
+  if (spd1 &gt; 0.0) g_opSpeed1 = spd1;
+  if (spd2 &gt; 0.0) g_opSpeed2 = spd2;
+
+  // Считать начальные значения счётчиков для инициализации UI
+  int initCount1;
+  int initTotal1;
+  int initCount2;
+  int initTotal2;
+  float initProgress1;
+  float initProgress2;
+  bool initRunning1;
+  bool initRunning2;
+  dpGet(sys + &quot;Conveyor1.counters.itemCount&quot;,      initCount1,
+        sys + &quot;Conveyor1.counters.totalProcessed&quot;,  initTotal1,
+        sys + &quot;Conveyor1.status.progress&quot;,          initProgress1,
+        sys + &quot;Conveyor1.status.running&quot;,           initRunning1,
+        sys + &quot;Conveyor2.counters.itemCount&quot;,      initCount2,
+        sys + &quot;Conveyor2.counters.totalProcessed&quot;,  initTotal2,
+        sys + &quot;Conveyor2.status.progress&quot;,          initProgress2,
+        sys + &quot;Conveyor2.status.running&quot;,           initRunning2);
+  g_dpCount1 = initCount1;
+  g_dpCount2 = initCount2;
+  g_dpProgress1 = initProgress1;
+  g_dpProgress2 = initProgress2;
+  g_isRunning1 = initRunning1;
+  g_isRunning2 = initRunning2;
+  C1_COUNT_VAL.text = (string)initCount1;
+  C1_TOTAL_VAL.text = (string)initTotal1;
+  C2_COUNT_VAL.text = (string)initCount2;
+  C2_TOTAL_VAL.text = (string)initTotal2;
+
+  // Восстановить позицию коробок из DP progress при загрузке страницы.
+  // g_spawnProgress синхронизируем с dp progress чтобы коробка
+  // продолжала движение с того же места, где остановилась.
+  g_spawnProgress1 = initProgress1;
+  g_spawnProgress2 = initProgress2;
+  if (initProgress1 &gt; 0.0)
+    g_boxes1[1] = (float)C1_BELT_START + initProgress1 * (float)(C1_BELT_END - C1_BELT_START);
+  // Для Л2: показываем коробку только если буфер не пуст
+  if (initProgress2 &gt; 0.0 &amp;&amp; g_buf2Level &gt; 0)
+    g_boxes2[1] = (float)C2_BELT_START + initProgress2 * (float)(C2_BELT_END - C2_BELT_START);
+
+  delay(0, 150);
+  dpGet(sys + &quot;Conveyor1.status.errorActive&quot;, e1,
+        sys + &quot;Conveyor1.status.errorActive:_alert_hdl.._ack_state&quot;, a1,
+        sys + &quot;Conveyor2.status.errorActive&quot;, e2,
+        sys + &quot;Conveyor2.status.errorActive:_alert_hdl.._ack_state&quot;, a2,
+        sys + &quot;Buffer.level&quot;, g_buf2Level);
+  int initMax = 15;
+  dpGet(sys + &quot;Buffer.maxLevel&quot;, initMax);
+  if (initMax &gt; 0) g_bufCapacity = initMax;
+
+  updateStartBtn(getShape(&quot;C1_BTN_START&quot;), e1, a1);
+  updateStartBtn(getShape(&quot;C2_BTN_START&quot;), e2, a2);
+  applyStripes1();
+  applyStripes2();
+  renderBufferBar(getShape(&quot;BUF_C2_FILL&quot;), getShape(&quot;BUF_C2_VAL&quot;), g_buf2Level, g_bufCapacity, 1160, 270, 108);
+  moveAll();
+
+  startThread(&quot;animLoop&quot;);
+}
+
+void animLoop()
+{
+  while (true)
+  {
+    delay(0, 80);
+    moveAll();
+  }
+}
+
+void moveAll()
+{
+  float v1;
+  float v2;
+  float stripeV1;
+  float stripeV2;
+  int i;
+
+  // Скорость коробок — строго по заданию оператора (items/min).
+  // Это гарантирует, что коробка проходит  пикселей
+  // ровно за то же время, за которое симуляция засчитывает 1 изделие.
+  v1 = speedToPixelSpeed(g_opSpeed1, (float)(C1_BELT_END - C1_BELT_START));
+  v2 = speedToPixelSpeed(g_opSpeed2, (float)(C2_BELT_END - C2_BELT_START));
+
+  // Полосы ленты — по hzActual (показывают физический разгон/торможение привода)
+  stripeV1 = hzToPixelSpeed(g_lastHz1, (float)(C1_BELT_END - C1_BELT_START));
+  stripeV2 = hzToPixelSpeed(g_lastHz2, (float)(C2_BELT_END - C2_BELT_START));
+
+  // --- Полосы ленты Л1 ---
+  if (stripeV1 &gt; 0.0)
+  {
+    for (i = 1; i &lt;= 5; i++)
+    {
+      g_stripe1[i] = g_stripe1[i] + stripeV1;
+      if (g_stripe1[i] &gt; (float)(C1_BELT_END - C1_BELT_START))
+        g_stripe1[i] = g_stripe1[i] - (float)(C1_BELT_END - C1_BELT_START);
+    }
+    applyStripes1();
+  }
+
+  // --- Полосы ленты Л2 ---
+  if (stripeV2 &gt; 0.0)
+  {
+    for (i = 1; i &lt;= 5; i++)
+    {
+      g_stripe2[i] = g_stripe2[i] + stripeV2;
+      if (g_stripe2[i] &gt; (float)(C2_BELT_END - C2_BELT_START))
+        g_stripe2[i] = g_stripe2[i] - (float)(C2_BELT_END - C2_BELT_START);
+    }
+    applyStripes2();
+  }
+
+  // -------------------------------------------------------
+  // --- Коробки Л1: автономный спаун по заданию оператора ---
+  // g_spawnProgress1 накапливается со скоростью g_opSpeed1 items/min.
+  // При накоплении &gt;= 1.0 — спауним коробку и сбрасываем прогресс.
+  // Коробка движется со скоростью v1 (по заданию оператора).
+  // Счётчик g_dpCount1 обновляется из DP и используется только для UI.
+  // -------------------------------------------------------
+  // Коробка Л1: двигаем только если конвейер работает (g_lastHz1 &gt; 0).
+  float effV1 = speedToPixelSpeed(g_opSpeed1, (float)(C1_BELT_END - C1_BELT_START));
+  if (effV1 &lt;= 0.0) effV1 = speedToPixelSpeed(10.0, (float)(C1_BELT_END - C1_BELT_START));
+  if (g_isRunning1)
+  {
+    // Конвейер запущен — двигаем коробку
+    if (g_boxes1[1] &gt;= 0.0)
+    {
+      g_boxes1[1] += effV1;
+      if (g_boxes1[1] &gt;= (float)C1_BELT_END)
+        g_boxes1[1] = -1.0;  // доехала — убираем
+    }
+
+    // Накапливаем прогресс спауна сразу после запуска (не ждём HZ_MIN_WORK)
+    g_spawnProgress1 += (g_opSpeed1 / 60.0) * ANIM_TICK_SEC;
+
+    if (g_spawnProgress1 &gt;= 1.0 &amp;&amp; g_boxes1[1] &lt; 0.0)
+    {
+      g_spawnProgress1 -= 1.0;
+      if (g_spawnProgress1 &gt; 0.99) g_spawnProgress1 = 0.0;
+      g_boxes1[1] = (float)C1_BELT_START;
+    }
+  }
+  // Если g_isRunning1 == false — коробка стоит на месте мгновенно
+
+  // ---------------------------------------------------------------
+  // --- Коробки Л2: автономный спаун по заданию оператора ---
+  // Коробка на Л2 появляется только если буфер не пуст (g_buf2Level &gt; 0).
+  // Лента (полосы) едет всегда при работающем конвейере — это нормально.
+  // Спаун прогресс накапливается только при наличии товара в буфере.
+  // ---------------------------------------------------------------
+  // Коробка Л2: двигаем только если конвейер работает (g_lastHz2 &gt; 0).
+  float effV2 = speedToPixelSpeed(g_opSpeed2, (float)(C2_BELT_END - C2_BELT_START));
+  if (effV2 &lt;= 0.0) effV2 = speedToPixelSpeed(10.0, (float)(C2_BELT_END - C2_BELT_START));
+  if (g_isRunning2)
+  {
+    // Конвейер запущен — двигаем коробку
+    if (g_boxes2[1] &gt;= 0.0)
+    {
+      g_boxes2[1] += effV2;
+      if (g_boxes2[1] &gt;= (float)C2_BELT_END)
+        g_boxes2[1] = -1.0;
+    }
+
+    // Прогресс накапливаем сразу после запуска (не ждём HZ_MIN_WORK).
+    // Буфер может кратко проскочить через 1 и снова стать 0 —
+    // прогресс не сбрасываем, ждём следующего пополнения.
+    g_spawnProgress2 += (g_opSpeed2 / 60.0) * ANIM_TICK_SEC;
+
+    // Спаун только если прогресс набрался, лента свободна, И в буфере есть товар.
+    // Ограничиваем прогресс до [0..1) чтобы исключить двойной спаун за один тик.
+    if (g_spawnProgress2 &gt; 1.0) g_spawnProgress2 = 1.0;
+    if (g_spawnProgress2 &gt;= 1.0 &amp;&amp; g_boxes2[1] &lt; 0.0)
+    {
+      if (g_buf2Level &gt; 0)
+      {
+        // Товар есть — спауним, сбрасываем прогресс полностью
+        g_spawnProgress2 = 0.0;
+        g_boxes2[1] = (float)C2_BELT_START;
+      }
+      else
+      {
+        // Буфер пуст — фиксируем прогресс на 1.0, ждём товара
+        g_spawnProgress2 = 1.0;
+      }
+    }
+  }
+  // Если g_isRunning2 == false — коробка стоит на месте мгновенно
+
+  // --- Отрисовка ---
+  setBox(getShape(&quot;C1_BOX_A&quot;), g_boxes1[1], 74);
+  setBox(getShape(&quot;C2_BOX_A&quot;), g_boxes2[1], 74);
+}
+
+void applyStripes1()
+{
+  setStripe(getShape(&quot;C1_STR1&quot;), 18 + (int)g_stripe1[1], 62);
+  setStripe(getShape(&quot;C1_STR2&quot;), 18 + (int)g_stripe1[2], 62);
+  setStripe(getShape(&quot;C1_STR3&quot;), 18 + (int)g_stripe1[3], 62);
+  setStripe(getShape(&quot;C1_STR4&quot;), 18 + (int)g_stripe1[4], 62);
+  setStripe(getShape(&quot;C1_STR5&quot;), 18 + (int)g_stripe1[5], 62);
+}
+
+void applyStripes2()
+{
+  setStripe(getShape(&quot;C2_STR1&quot;), 978 + (int)g_stripe2[1], 62);
+  setStripe(getShape(&quot;C2_STR2&quot;), 978 + (int)g_stripe2[2], 62);
+  setStripe(getShape(&quot;C2_STR3&quot;), 978 + (int)g_stripe2[3], 62);
+  setStripe(getShape(&quot;C2_STR4&quot;), 978 + (int)g_stripe2[4], 62);
+  setStripe(getShape(&quot;C2_STR5&quot;), 978 + (int)g_stripe2[5], 62);
+}
+
+void setShapePosition(shape s, int x, int y)
+{
+  setValue(s, &quot;position&quot;, x, y);
+}
+
+void setStripe(shape s, int x, int y)
+{
+  s.visible = (x &gt;= 18 &amp;&amp; x &lt;= 818) || (x &gt;= 978 &amp;&amp; x &lt;= 1788);
+  setShapePosition(s, x, y);
+}
+
+void setBox(shape box, float x, int y)
+{
+  if (x &lt; 0)
+  {
+    box.visible = false;
+    return;
+  }
+  box.visible = true;
+  setShapePosition(box, (int)x, y);
+}
+
+void updateStartBtn(shape btn, bool errActive, int ackState)
+{
+  bool canStart = !errActive &amp;&amp; (ackState == 0);
+  btn.enabled = canStart;
+  btn.backCol = canStart ? &quot;{0,160,80}&quot; : &quot;{80,80,80}&quot;;
+}
+
+void onC1Running(string dp, bool val)
+{
+  g_isRunning1 = val;  // мгновенно — moveAll() перестаёт двигать коробку
+  C1_BELT.backCol      = val ? &quot;{50,65,50}&quot; : &quot;{40,40,45}&quot;;
+  C1_MOTOR.backCol     = val ? &quot;ASC_Green&quot; : &quot;ACH_grey&quot;;
+  C1_STATE_RUN.backCol = val ? &quot;{0,140,60}&quot; : &quot;{60,65,75}&quot;;
+  C1_STATE_RUN.foreCol = val ? &quot;white&quot; : &quot;{140,150,165}&quot;;
+  C1_STATE_LBL.foreCol = val ? &quot;white&quot; : &quot;{140,150,165}&quot;;
+  C1_STATE_LBL.text    = val ? &quot;Выполняется&quot; : &quot;Остановлена&quot;;
+  if (val)
+  {
+    // Запуск: считываем актуальный progress из DP и восстанавливаем позицию коробки.
+    string sys = &quot;System1:&quot;;
+    float curProgress1;
+    dpGet(sys + &quot;Conveyor1.status.progress&quot;, curProgress1);
+    g_dpProgress1 = curProgress1;
+    g_spawnProgress1 = curProgress1;
+    if (g_boxes1[1] &lt; 0.0)
+    {
+      if (curProgress1 &gt; 0.0)
+        g_boxes1[1] = (float)C1_BELT_START + curProgress1 * (float)(C1_BELT_END - C1_BELT_START);
+      else
+        g_boxes1[1] = (float)C1_BELT_START;
+    }
+  }
+  else
+  {
+    // Полосы ленты стоп
+    applyStripes1();
+    g_spawn1 = 0.0;
+    // При остановке: фиксируем позицию коробки на текущем месте.
+    string sys = &quot;System1:&quot;;
+    float curProgress1;
+    dpGet(sys + &quot;Conveyor1.status.progress&quot;, curProgress1);
+    g_dpProgress1 = curProgress1;
+    g_spawnProgress1 = curProgress1;
+    if (curProgress1 &gt; 0.0 &amp;&amp; g_boxes1[1] &lt; 0.0)
+      g_boxes1[1] = (float)C1_BELT_START + curProgress1 * (float)(C1_BELT_END - C1_BELT_START);
+    C1_COUNT_VAL.text = (string)g_dpCount1;
+  }
+}
+
+void onC1Speed(string dp, float val)
+{
+  if (val &gt; 0.0 &amp;&amp; val &lt;= MAX_SPEED_ITEMS_PM)
+    g_opSpeed1 = val;
+}
+
+void onC1Error(string dp, bool val)
+{
+  string sys = &quot;System1:&quot;;
+  int ackState;
+  C1_MOTOR.backCol   = val ? &quot;ASC_Red&quot; : &quot;ACH_grey&quot;;
+  C1_MSG_BOX.backCol = val ? &quot;{80,20,20}&quot; : &quot;{35,42,58}&quot;;
+  C1_MSG_TXT.foreCol = val ? &quot;{255,160,160}&quot; : &quot;{160,175,200}&quot;;
+  dpGet(sys + &quot;Conveyor1.status.errorActive:_alert_hdl.._ack_state&quot;, ackState);
+  updateStartBtn(getShape(&quot;C1_BTN_START&quot;), val, ackState);
+}
+
+void onC1AckState(string dp, int ackState)
+{
+  string sys = &quot;System1:&quot;;
+  bool errActive;
+  dpGet(sys + &quot;Conveyor1.status.errorActive&quot;, errActive);
+  updateStartBtn(getShape(&quot;C1_BTN_START&quot;), errActive, ackState);
+  if (!errActive &amp;&amp; ackState == 0)
+  {
+    string curMsg;
+    dpGet(sys + &quot;Conveyor1.status.errorMessage&quot;, curMsg);
+    if (strpos(curMsg, &quot;Квитируйте&quot;) &gt;= 0)
+      dpSet(sys + &quot;Conveyor1.status.errorMessage&quot;, &quot;Готов к запуску.&quot;);
+  }
+}
+
+void onC1Message(string dp, string val)
+{
+  C1_MSG_TXT.text = val;
+  // Визуальная индикация состояния буфера по тексту сообщения
+  if (patternMatch(&quot;*заполняется*&quot;, val))
+  {
+    C1_MSG_BOX.backCol = &quot;{70,55,10}&quot;;
+    C1_MSG_TXT.foreCol = &quot;{255,220,80}&quot;;
+  }
+  else if (patternMatch(&quot;*ПАУЗА*&quot;, val))
+  {
+    C1_MSG_BOX.backCol = &quot;{60,40,10}&quot;;
+    C1_MSG_TXT.foreCol = &quot;{255,180,40}&quot;;
+  }
+  else if (patternMatch(&quot;*работает*&quot;, val))
+  {
+    C1_MSG_BOX.backCol = &quot;{35,42,58}&quot;;
+    C1_MSG_TXT.foreCol = &quot;{160,175,200}&quot;;
+  }
+}
+// Счётчик сессии Л1: всегда напрямую из DP
+void onC1Count(string dp, int val)
+{
+  g_dpCount1 = val;
+  C1_COUNT_VAL.text = (string)val;
+}
+void onC1Total(string dp, int val) { C1_TOTAL_VAL.text = (string)val; }
+
+void onC1Hz(string dp, float val)
+{
+  string s;
+  g_lastHz1 = val;
+  sprintf(s, &quot;%.1f&quot;, val);
+  C1_HZ_TXT.text    = s + &quot; Гц&quot;;
+  C1_HZ_TXT.foreCol = val &gt; 58 ? &quot;{255,80,80}&quot; : val &gt; 52 ? &quot;{255,200,80}&quot; : &quot;{150,200,255}&quot;;
+  if (val &gt; 58)       C1_MOTOR.backCol = &quot;ASC_Red&quot;;
+  else if (val &gt; 52)  C1_MOTOR.backCol = &quot;ASC_Yellow&quot;;
+  else if (val &gt; 0.1) C1_MOTOR.backCol = &quot;ASC_Green&quot;;
+  else                C1_MOTOR.backCol = &quot;ACH_grey&quot;;
+}
+
+void onC2Running(string dp, bool val)
+{
+  g_isRunning2 = val;  // мгновенно — moveAll() перестаёт двигать коробку
+  C2_BELT.backCol      = val ? &quot;{45,65,50}&quot; : &quot;{40,40,45}&quot;;
+  C2_MOTOR.backCol     = val ? &quot;ASC_Green&quot; : &quot;ACH_grey&quot;;
+  C2_STATE_RUN.backCol = val ? &quot;{0,140,60}&quot; : &quot;{60,65,75}&quot;;
+  C2_STATE_RUN.foreCol = val ? &quot;white&quot; : &quot;{140,150,165}&quot;;
+  C2_STATE_LBL.foreCol = val ? &quot;white&quot; : &quot;{140,150,165}&quot;;
+  C2_STATE_LBL.text    = val ? &quot;Выполняется&quot; : &quot;Остановлена&quot;;
+  if (val)
+  {
+    // Запуск: считываем актуальный progress из DP и восстанавливаем позицию коробки.
+    string sys = &quot;System1:&quot;;
+    float curProgress2;
+    dpGet(sys + &quot;Conveyor2.status.progress&quot;, curProgress2);
+    g_dpProgress2 = curProgress2;
+    g_spawnProgress2 = curProgress2;
+    if (g_boxes2[1] &lt; 0.0 &amp;&amp; g_buf2Level &gt; 0)
+    {
+      if (curProgress2 &gt; 0.0)
+        g_boxes2[1] = (float)C2_BELT_START + curProgress2 * (float)(C2_BELT_END - C2_BELT_START);
+      else
+        g_boxes2[1] = (float)C2_BELT_START;
+    }
+  }
+  else
+  {
+    // Полосы ленты стоп
+    applyStripes2();
+    g_spawn2 = 0.0;
+    // При остановке: фиксируем позицию коробки на текущем месте.
+    string sys = &quot;System1:&quot;;
+    float curProgress2;
+    dpGet(sys + &quot;Conveyor2.status.progress&quot;, curProgress2);
+    g_dpProgress2 = curProgress2;
+    g_spawnProgress2 = curProgress2;
+    if (curProgress2 &gt; 0.0 &amp;&amp; g_boxes2[1] &lt; 0.0 &amp;&amp; g_buf2Level &gt; 0)
+      g_boxes2[1] = (float)C2_BELT_START + curProgress2 * (float)(C2_BELT_END - C2_BELT_START);
+    C2_COUNT_VAL.text = (string)g_dpCount2;
+  }
+}
+
+void onC2Speed(string dp, float val)
+{
+  if (val &gt; 0.0 &amp;&amp; val &lt;= MAX_SPEED_ITEMS_PM)
+    g_opSpeed2 = val;
+}
+
+void onC2Error(string dp, bool val)
+{
+  string sys = &quot;System1:&quot;;
+  int ackState;
+  C2_MOTOR.backCol   = val ? &quot;ASC_Red&quot; : &quot;ACH_grey&quot;;
+  C2_MSG_BOX.backCol = val ? &quot;{80,20,20}&quot; : &quot;{35,42,58}&quot;;
+  C2_MSG_TXT.foreCol = val ? &quot;{255,160,160}&quot; : &quot;{160,175,200}&quot;;
+  dpGet(sys + &quot;Conveyor2.status.errorActive:_alert_hdl.._ack_state&quot;, ackState);
+  updateStartBtn(getShape(&quot;C2_BTN_START&quot;), val, ackState);
+}
+
+void onC2AckState(string dp, int ackState)
+{
+  string sys = &quot;System1:&quot;;
+  bool errActive;
+  dpGet(sys + &quot;Conveyor2.status.errorActive&quot;, errActive);
+  updateStartBtn(getShape(&quot;C2_BTN_START&quot;), errActive, ackState);
+  if (!errActive &amp;&amp; ackState == 0)
+  {
+    string curMsg;
+    dpGet(sys + &quot;Conveyor2.status.errorMessage&quot;, curMsg);
+    if (strpos(curMsg, &quot;Квитируйте&quot;) &gt;= 0)
+      dpSet(sys + &quot;Conveyor2.status.errorMessage&quot;, &quot;Готов к запуску.&quot;);
+  }
+}
+
+void onC2Message(string dp, string val) { C2_MSG_TXT.text = val; }
+// Счётчик сессии Л2: всегда напрямую из DP
+void onC2Count(string dp, int val)
+{
+  g_dpCount2 = val;
+  C2_COUNT_VAL.text = (string)val;
+}
+void onC2Total(string dp, int val) { C2_TOTAL_VAL.text = (string)val; }
+
+void onC2Hz(string dp, float val)
+{
+  string s;
+  g_lastHz2 = val;
+  sprintf(s, &quot;%.1f&quot;, val);
+  C2_HZ_TXT.text    = s + &quot; Гц&quot;;
+  C2_HZ_TXT.foreCol = val &gt; 58 ? &quot;{255,80,80}&quot; : val &gt; 52 ? &quot;{255,200,80}&quot; : &quot;{150,200,255}&quot;;
+  if (val &gt; 58)
+  {
+    C2_MOTOR.backCol = &quot;ASC_Red&quot;;
+  }
+  else if (val &gt; 52)
+  {
+    C2_MOTOR.backCol = &quot;ASC_Yellow&quot;;
+  }
+  else if (val &gt; 0.1)
+  {
+    C2_MOTOR.backCol = &quot;ASC_Green&quot;;
+  }
+  else
+  {
+    C2_MOTOR.backCol = &quot;ACH_grey&quot;;
+  }
+}
+
+void onBuffer2Level(string dp, int val)
+{
+  g_buf2Level = val;
+  renderBufferBar(getShape(&quot;BUF_C2_FILL&quot;), getShape(&quot;BUF_C2_VAL&quot;), val, g_bufCapacity, 1160, 270, 108);
+}
+
+void onBufferMaxLevel(string dp, int val)
+{
+  if (val &gt; 0)
+  {
+    g_bufCapacity = val;
+    renderBufferBar(getShape(&quot;BUF_C2_FILL&quot;), getShape(&quot;BUF_C2_VAL&quot;), g_buf2Level, g_bufCapacity, 1160, 270, 108);
+  }
+}
+
+void openBufferMaxInput()
+{
+  string input;
+  string prompt = &quot;Введите новую вместимость буфера (текущая: &quot; + g_bufCapacity + &quot; шт.):&quot;;
+  int newMax;
+  if (InputDialog(&quot;Буфер — вместимость&quot;, prompt, input) == 0)
+  {
+    newMax = (int)input;
+    if (newMax &gt; 0 &amp;&amp; newMax &lt;= 1000)
+    {
+      dpSet(&quot;System1:Buffer.maxLevel&quot;, newMax);
+    }
+  }
+}
+
+void renderBufferBar(shape barFill, shape valTxt, int level, int maxLevel, int x, int y, int h)
+{
+  string txt;
+  int safeLevel;
+  int capMax;
+  int percent;
+  float ratio;
+
+  capMax = maxLevel;
+  if (capMax &lt;= 0) capMax = 1;
+
+  safeLevel = level;
+  if (safeLevel &lt; 0) safeLevel = 0;
+  if (safeLevel &gt; capMax) safeLevel = capMax;
+
+  ratio = (float)safeLevel / (float)capMax;
+  if (ratio &gt; 1.0) ratio = 1.0;
+
+  if (safeLevel &lt;= 0)
+  {
+    barFill.visible = false;
+    setValue(barFill, &quot;scale&quot;, 1.0, 0.01);
+  }
+  else
+  {
+    barFill.visible = true;
+    setShapePosition(barFill, x, y);
+    setValue(barFill, &quot;scale&quot;, 1.0, ratio);
+  }
+
+  percent = (safeLevel * 100) / capMax;
+  sprintf(txt, &quot;%d/%d (%d%%)&quot;, safeLevel, capMax, percent);
+  valTxt.text = txt;
+
+  if (percent &gt;= 90)
+    barFill.backCol = &quot;{205,55,55}&quot;;
+  else if (percent &gt;= 70)
+    barFill.backCol = &quot;{235,170,40}&quot;;
+  else
+    barFill.backCol = &quot;{35,135,255}&quot;;
+}]]></script>
+ </events>
+ <shapes>
+  <shape Name="C1_SECTION_BG" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">10 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">{160,175,190}</prop>
+    <prop name="BackColor">{232,233,234}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9041980624327234 0 0 1 0.9580193756727662 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">10 10</prop>
+    <prop name="Size">930 370</prop>
+    <prop name="CornerRadius">4</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE2" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">313</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">960 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{66,156,230}</prop>
+    <prop name="BackColor">{0,119,255}</prop>
+    <prop name="TabOrder">207</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.8956796628029504 0 0 1 -854.8524762908322 -2.131628207280301e-14</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">960 10</prop>
+    <prop name="Size">950 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE1" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">311</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">10 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">{160,175,190}</prop>
+    <prop name="BackColor">{232,233,234}</prop>
+    <prop name="TabOrder">205</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9149623250807318 0 0 1 950.8503767491926 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">10 10</prop>
+    <prop name="Size">930 370</prop>
+    <prop name="CornerRadius">4</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_RAIL_TOP" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">18 58</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{160,175,190}</prop>
+    <prop name="BackColor">{70,80,95}</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9536921151439299 0 0 1 37.83354192740925 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">18 58</prop>
+    <prop name="Size">800 10</prop>
+    <prop name="CornerRadius">2</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_RAIL_BOT" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">18 108</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{160,175,190}</prop>
+    <prop name="BackColor">{70,80,95}</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9668335419274093 0 0 1 27.09699624530657 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">18 108</prop>
+    <prop name="Size">800 10</prop>
+    <prop name="CornerRadius">2</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_BELT" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">6</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">18 68</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{160,175,190}</prop>
+    <prop name="BackColor">{40,40,45}</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9668335419274093 0 0 1 27.09699624530657 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">18 68</prop>
+    <prop name="Size">800 40</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_STR1" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">101</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">68 62</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{60,70,70}</prop>
+    <prop name="BackColor">{55,70,65}</prop>
+    <prop name="TabOrder">100</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">68 62</prop>
+    <prop name="Size">4 56</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_STR2" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">102</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">228 62</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{60,70,70}</prop>
+    <prop name="BackColor">{55,70,65}</prop>
+    <prop name="TabOrder">101</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">228 62</prop>
+    <prop name="Size">4 56</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_STR3" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">103</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">388 62</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{60,70,70}</prop>
+    <prop name="BackColor">{55,70,65}</prop>
+    <prop name="TabOrder">102</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">388 62</prop>
+    <prop name="Size">4 56</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_STR4" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">104</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">548 62</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{60,70,70}</prop>
+    <prop name="BackColor">{55,70,65}</prop>
+    <prop name="TabOrder">103</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">548 62</prop>
+    <prop name="Size">4 56</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_STR5" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">105</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">708 62</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{65,64,47}</prop>
+    <prop name="BackColor">{55,70,65}</prop>
+    <prop name="TabOrder">104</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 0 1.000000000000007</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">708 62</prop>
+    <prop name="Size">4 56</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_ROLLER1" layerId="0" shapeType="ELLIPSE">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">-1 -1</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{40,50,60}</prop>
+    <prop name="BackColor">{75,85,100}</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,3]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 26.49999999999994 -0.4999999999999964</prop>
+    <prop name="Center">18 88</prop>
+    <prop name="X-Radius">30</prop>
+    <prop name="Y-Radius">30</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_ROLLER2" layerId="0" shapeType="ELLIPSE">
+   <properties>
+    <prop name="serialId">8</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">-1 -1</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{40,50,60}</prop>
+    <prop name="BackColor">{75,85,100}</prop>
+    <prop name="TabOrder">7</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,3]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Center">818 88</prop>
+    <prop name="X-Radius">30</prop>
+    <prop name="Y-Radius">30</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_MOTOR" layerId="0" shapeType="ELLIPSE">
+   <properties>
+    <prop name="serialId">10</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">858 60</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{30,40,50}</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,2]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -848.5000000000008 1.500000000000014</prop>
+    <prop name="Center">893 88</prop>
+    <prop name="X-Radius">32</prop>
+    <prop name="Y-Radius">32</prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event)
+{ 
+  string sys = &quot;System1:&quot;;
+  ChildPanelOnRelativ(&quot;Sklad/MotorFlyOut.xml&quot;, &quot;Мотор — Conveyor1&quot;, makeDynString(&quot;$dp:Conveyor1&quot;, &quot;$sysName:&quot; + sys), 863, 124); 
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="C1_MOTOR_LBL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">11</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">36.4999999999992 81.50000000000001</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">10</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">36.4999999999992 81.50000000000001</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,17,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">M</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event)
+{
+  string sys = &quot;System1:&quot;;
+  ChildPanelOnRelativ(&quot;Sklad/MotorFlyOut.xml&quot;, &quot;Мотор — Conveyor1&quot;, makeDynString(&quot;$dp:Conveyor1&quot;, &quot;$sysName:&quot; + sys), 863, 124); 
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="C1_HZ_TXT" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">12</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">45.4999999999992 125.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{150,200,255}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">11</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">31.49999999999909 125.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,11,5,400,0,0,0,0,0,0,0,0,0,0,1,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">0.0 Гц</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_MSG_BOX" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">13</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">18 150</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{45,55,75}</prop>
+    <prop name="BackColor">{35,42,58}</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9132821075740943 0 0 1 1.560922063666302 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">18 150</prop>
+    <prop name="Size">912 26</prop>
+    <prop name="CornerRadius">2</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_MSG_TXT" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">14</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 152</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{160,175,200}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">13</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">30 152</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,400,0,0,0,0,0,0,0,0,0,0,1,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">—</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_CTRL_BG" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">15</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">18 185</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{232,233,234}</prop>
+    <prop name="BackColor">{232,233,234}</prop>
+    <prop name="TabOrder">14</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.902305159165752 0 0 1 2.758507135016478 9.500000000000028</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">18 185</prop>
+    <prop name="Size">912 168</prop>
+    <prop name="CornerRadius">2</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_BTN_START" layerId="0" shapeType="PUSH_BUTTON">
+   <properties>
+    <prop name="serialId">16</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">28 205</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">{0,160,80}</prop>
+    <prop name="TabOrder">15</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Location">28 205</prop>
+    <prop name="Size">88 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">▶ ПУСК</prop>
+    </prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event) { 
+  string sys = &quot;System1:&quot;;
+  dpSet(sys + &quot;Conveyor1.control.start&quot;, true); 
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="C1_BTN_STOP" layerId="0" shapeType="PUSH_BUTTON">
+   <properties>
+    <prop name="serialId">17</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">124 205</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">{200,40,40}</prop>
+    <prop name="TabOrder">16</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Location">124 205</prop>
+    <prop name="Size">88 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">■ СТОП</prop>
+    </prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event) { 
+  string sys = &quot;System1:&quot;;
+  dpSet(sys + &quot;Conveyor1.control.stop&quot;, true); 
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="C1_STATE_RUN" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">19</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">28 245</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{50,65,85}</prop>
+    <prop name="BackColor">{60,65,75}</prop>
+    <prop name="TabOrder">18</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">28 245</prop>
+    <prop name="Size">120 24</prop>
+    <prop name="CornerRadius">3</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_STATE_LBL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">20</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">34 250</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{140,150,165}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">19</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">34 250</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,11,5,400,0,0,0,0,0,0,0,0,0,0,1,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Остановлена</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_LBL_COUNT" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">22</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">260 290</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{110,125,150}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">21</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">260 290</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,11,5,400,0,0,0,0,0,0,0,0,0,0,1,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Сессия:</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_COUNT_VAL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">23</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">338 282</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{80,160,255}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">22</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">338 282</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,28,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">0</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_LBL_TOTAL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">24</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">260 323</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{110,125,150}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">23</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">260 323</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,11,5,400,0,0,0,0,0,0,0,0,0,0,1,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Всего:</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_TOTAL_VAL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">25</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">338 315</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{80,160,255}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">24</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">338 315</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,28,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">0</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="C1_BOX_A" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">55</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">55 74</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">{100,60,10}</prop>
+    <prop name="BackColor">{215,160,55}</prop>
+    <prop name="TabOrder">51</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,2]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">55 74</prop>
+    <prop name="Size">40 26</prop>
+    <prop name="CornerRadius">2</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_HDR" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">31</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">960 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,110,50}</prop>
+    <prop name="BackColor">{0,130,60}</prop>
+    <prop name="TabOrder">27</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.8956796628029504 0 0 1 100.1475237091674 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">960 10</prop>
+    <prop name="Size">950 36</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_HDR_LBL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">32</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">976 27</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">28</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">976 27</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">▶  ЛИНИЯ 2</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_RAIL_TOP" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">33</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">968 58</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{160,175,190}</prop>
+    <prop name="BackColor">{70,80,95}</prop>
+    <prop name="TabOrder">29</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9728059332509268 0 0 1 48.3238566131031 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">968 58</prop>
+    <prop name="Size">810 10</prop>
+    <prop name="CornerRadius">2</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_RAIL_BOT" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">34</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">968 108</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{160,175,190}</prop>
+    <prop name="BackColor">{70,80,95}</prop>
+    <prop name="TabOrder">30</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9728059332509268 0 0 1 48.3238566131031 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">968 108</prop>
+    <prop name="Size">810 10</prop>
+    <prop name="CornerRadius">2</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_BELT" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">35</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">968 68</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{50,55,60}</prop>
+    <prop name="BackColor">{40,40,45}</prop>
+    <prop name="TabOrder">31</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.972805933250927 0 0 1 48.32385661310271 1</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">968 68</prop>
+    <prop name="Size">810 40</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_STR1" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">201</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1028 62</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{60,70,70}</prop>
+    <prop name="BackColor">{55,70,65}</prop>
+    <prop name="TabOrder">200</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">1028 62</prop>
+    <prop name="Size">4 56</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_STR2" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">202</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1190 62</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{60,70,70}</prop>
+    <prop name="BackColor">{55,70,65}</prop>
+    <prop name="TabOrder">201</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">1190 62</prop>
+    <prop name="Size">4 56</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_STR3" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">203</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1352 62</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{60,70,70}</prop>
+    <prop name="BackColor">{55,70,65}</prop>
+    <prop name="TabOrder">202</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">1352 62</prop>
+    <prop name="Size">4 56</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_STR4" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">204</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1514 62</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{60,70,70}</prop>
+    <prop name="BackColor">{55,70,65}</prop>
+    <prop name="TabOrder">203</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">1514 62</prop>
+    <prop name="Size">4 56</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_STR5" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">205</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1676 62</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{60,70,70}</prop>
+    <prop name="BackColor">{55,70,65}</prop>
+    <prop name="TabOrder">204</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">1676 62</prop>
+    <prop name="Size">4 56</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_ROLLER1" layerId="0" shapeType="ELLIPSE">
+   <properties>
+    <prop name="serialId">36</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">-1 -1</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{40,50,60}</prop>
+    <prop name="BackColor">{75,85,100}</prop>
+    <prop name="TabOrder">32</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,3]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 26.49999999999994 -0.4999999999999964</prop>
+    <prop name="Center">968 88</prop>
+    <prop name="X-Radius">30</prop>
+    <prop name="Y-Radius">30</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_ROLLER2" layerId="0" shapeType="ELLIPSE">
+   <properties>
+    <prop name="serialId">37</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">-1 -1</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{40,50,60}</prop>
+    <prop name="BackColor">{75,85,100}</prop>
+    <prop name="TabOrder">33</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,3]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Center">1778 88</prop>
+    <prop name="X-Radius">30</prop>
+    <prop name="Y-Radius">30</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_MOTOR" layerId="0" shapeType="ELLIPSE">
+   <properties>
+    <prop name="serialId">39</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">-1 -1</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{30,40,50}</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">35</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,2]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -848.4999999999999 -0.4999999999999858</prop>
+    <prop name="Center">1845 88</prop>
+    <prop name="X-Radius">32</prop>
+    <prop name="Y-Radius">32</prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event)
+{
+  string sys = &quot;System1:&quot;;
+  ChildPanelOnRelativ(&quot;Sklad/MotorFlyOut.xml&quot;, &quot;Мотор — Conveyor2&quot;, makeDynString(&quot;$dp:Conveyor2&quot;, &quot;$sysName:&quot; + sys), 1823, 124); 
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="C2_MOTOR_LBL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">40</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">988.5000000000001 79.50000000000001</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">36</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">988.5000000000001 79.50000000000001</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,17,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">M</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event)
+{ 
+  string sys = &quot;System1:&quot;;
+  ChildPanelOnRelativ(&quot;Sklad/MotorFlyOut.xml&quot;, &quot;Мотор — Conveyor2&quot;, makeDynString(&quot;$dp:Conveyor2&quot;, &quot;$sysName:&quot; + sys), 1823, 124); 
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="C2_HZ_TXT" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">41</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">981.5000000000001 123.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{150,200,255}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">37</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">981.5000000000001 123.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,11,5,400,0,0,0,0,0,0,0,0,0,0,1,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">0.0 Гц</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_MSG_BOX" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">42</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">968 150</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{45,55,75}</prop>
+    <prop name="BackColor">{35,42,58}</prop>
+    <prop name="TabOrder">38</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9033659066232356 0 0 1 93.54180238870785 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">968 150</prop>
+    <prop name="Size">922 26</prop>
+    <prop name="CornerRadius">2</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_MSG_TXT" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">43</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">980 152</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{160,175,200}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">39</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">980 152</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,400,0,0,0,0,0,0,0,0,0,0,1,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">—</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_CTRL_BG" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">44</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">968 185</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{232,233,234}</prop>
+    <prop name="BackColor">{232,233,234}</prop>
+    <prop name="TabOrder">40</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9033659066232356 0 0 1 93.54180238870774 0</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">968 185</prop>
+    <prop name="Size">922 168</prop>
+    <prop name="CornerRadius">2</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_BTN_START" layerId="0" shapeType="PUSH_BUTTON">
+   <properties>
+    <prop name="serialId">45</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">978 205</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">{0,160,80}</prop>
+    <prop name="TabOrder">41</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Location">978 205</prop>
+    <prop name="Size">88 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">▶ ПУСК</prop>
+    </prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event) { 
+  string sys = &quot;System1:&quot;;
+  dpSet(sys + &quot;Conveyor2.control.start&quot;, true); 
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="C2_BTN_STOP" layerId="0" shapeType="PUSH_BUTTON">
+   <properties>
+    <prop name="serialId">46</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1074 205</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">{200,40,40}</prop>
+    <prop name="TabOrder">42</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Location">1074 205</prop>
+    <prop name="Size">88 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">■ СТОП</prop>
+    </prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event) { 
+  string sys = &quot;System1:&quot;;
+  dpSet(sys + &quot;Conveyor2.control.stop&quot;, true); 
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="C2_STATE_RUN" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">48</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">978 245</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{50,65,85}</prop>
+    <prop name="BackColor">{60,65,75}</prop>
+    <prop name="TabOrder">43</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">978 245</prop>
+    <prop name="Size">120 24</prop>
+    <prop name="CornerRadius">3</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_STATE_LBL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">49</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">984 250</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{140,150,165}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">44</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">984 250</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,11,5,400,0,0,0,0,0,0,0,0,0,0,1,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Остановлена</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_LBL_COUNT" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">51</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1210 290</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{110,125,150}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">47</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">1210 290</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,11,5,400,0,0,0,0,0,0,0,0,0,0,1,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Сессия:</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_COUNT_VAL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">52</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1290 282</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{60,200,120}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">48</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">1290 282</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,28,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">0</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_LBL_TOTAL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">53</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1210 323</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{110,125,150}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">49</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">1210 323</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,11,5,400,0,0,0,0,0,0,0,0,0,0,1,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Всего:</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_TOTAL_VAL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">54</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1290 315</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{60,200,120}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">50</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">1290 315</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,28,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">0</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="C2_BOX_A" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">58</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1020 74</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">{100,60,10}</prop>
+    <prop name="BackColor">{215,160,55}</prop>
+    <prop name="TabOrder">54</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,2]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">1020 74</prop>
+    <prop name="Size">40 26</prop>
+    <prop name="CornerRadius">2</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="BUF_C2_BG" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">307</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">1160 270</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{60,70,85}</prop>
+    <prop name="BackColor">{45,52,65}</prop>
+    <prop name="TabOrder">63</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1 0 0 1 -279 -233</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">1160 270</prop>
+    <prop name="Size">34 108</prop>
+    <prop name="CornerRadius">2</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event) { openBufferMaxInput(); }]]></script>
+   </events>
+  </shape>
+  <shape Name="BUF_C2_VAL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">309</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">881.0000000000001 163</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">Black</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">65</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">881.0000000000001 163</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,10,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">0/15 (0%)</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Clicked"><![CDATA[main(mapping event) { openBufferMaxInput(); }]]></script>
+   </events>
+  </shape>
+  <shape Name="ALARMS_HDR_BG" layerId="0" shapeType="RECTANGLE">
+   <properties>
+    <prop name="serialId">60</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 390</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{20,26,36}</prop>
+    <prop name="BackColor">{20,26,36}</prop>
+    <prop name="TabOrder">52</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9379885356956749 0 0 1 14 -1.999999999999943</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0 390</prop>
+    <prop name="Size">1920 24</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="ALARMS_HDR_TXT" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">61</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">16 402</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{140,155,180}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">53</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinMiter,CapButt,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">16 402</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Журнал алармов</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="ALARMS_MODULE" layerId="0" shapeType="EMBEDDED_MODULE">
+   <properties>
+    <prop name="serialId">62</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">14 411</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">ACH_textBackCol</prop>
+    <prop name="TabOrder">54</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 406</prop>
+    <prop name="maximumSize">1920 406</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,400,0,0,0,0,0,0,0,0,0,0,1,Обычный</prop>
+    </prop>
+    <prop name="Location">14 411</prop>
+    <prop name="Size">1801 406</prop>
+    <extended>
+     <prop name="newPanelAnimDuration" type="INT">0</prop>
+     <prop name="oldPanelAnimDuration" type="INT">0</prop>
+     <prop name="newPanelAnimateOpacity" type="BOOL">True</prop>
+     <prop name="oldPanelAnimateOpacity" type="BOOL">True</prop>
+     <prop name="newPanelAnimateSize" type="BOOL">True</prop>
+     <prop name="oldPanelAnimateSize" type="BOOL">True</prop>
+     <prop name="newPanelAnimType" type="CHAR_STRING">TopLeft</prop>
+     <prop name="oldPanelAnimType" type="CHAR_STRING">BottomRight</prop>
+     <prop name="ModuleName" type="CHAR_STRING">ALARMS_MODULE</prop>
+    </extended>
+   </properties>
+   <events>
+    <script isEscaped="1" name="Initialize"><![CDATA[main()
+{
+  string sys = &quot;System1:&quot;;
+  RootPanelOnModule(&quot;MS_main_conveyor.xml&quot;, &quot;&quot;, &quot;ALARMS_MODULE&quot;,
+    makeDynString(&quot;$dp:&quot; + sys + &quot;Conveyor*&quot;));
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="C1_HDR_LBL" layerId="0" shapeType="PRIMITIVE_TEXT">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">26 27</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="BorderScalable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">26 27</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,700,0,0,0,0,0,0,0,0,0,0,1,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">▶  ЛИНИЯ 1</prop>
+    </prop>
+    <prop name="Distance">0</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">True</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

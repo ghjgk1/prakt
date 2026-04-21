@@ -1,0 +1,83 @@
+# ascii dump of database
+
+# DpType
+TypeName
+COLD_CUT_RECIPE.COLD_CUT_RECIPE	1#1
+	RECIPE_1	1#2
+		DEPACK_ANNEALING	1#3
+			Inserted	23#4
+			Count	21#5
+			Thickness	22#6
+			FlatTolerance	22#7
+		MC10	1#8
+			CycleType	23#9
+			BarDiam	22#10
+			FwdLowSpeed	22#11
+			FwdHighSpeed	22#12
+			LayBarNum	22#13
+			BwdSpdSet	22#14
+		MK200	1#15
+			LowSpdSet	22#16
+			HiSpdSet	22#17
+			LayColTd	22#18
+			LayChgPosOffs	22#19
+			LayDchPasOffs	22#20
+	RECIPE_2	1#21
+		GENERAL	1#22
+			HiSpd	22#31
+			LowSpd	22#32
+			MagnVal	22#33
+		MR20	1#23
+			LayAlgSpd	22#34
+			LayAlgTime	22#35
+		MS100	1#24
+			SawCut	23#36
+			HeadCutEnb	23#37
+			NumCutLub	21#38
+			NumLubCycle	21#39
+			HeadCutLen	21#40
+			ColdCutLen	21#41
+		MS130	1#25
+			VertWaitPos	21#42
+			VertWrkPos	21#43
+			VertHighSpd	22#44
+			VertLowSpd	22#45
+			HorStartPos	21#46
+			HorFwdPos	21#47
+			HorHighSpd	22#48
+			HorLowSpd	22#49
+		MP10_MP20	1#26
+			Always	23#50
+			Never	23#51
+			OnlyTail	23#52
+			MP10ColdCutLen	21#53
+			MP10OStrokeAlign	21#54
+			MP20ColdCutLen	21#55
+			MP20OStrokeAlign	21#56
+		MR30	1#27
+			Stop1Dly	22#57
+			Stop2Dly	22#58
+		MO10	1#28
+			MagVal	22#59
+			Height	21#60
+		SAW1	1#29
+			BarDiam	21#61
+			HorOffset	21#62
+			VertOffset	21#63
+		MS30	1#30
+			CutWidth	21#64
+			Distance	21#65
+			Wide	21#66
+			Square	21#67
+			PiecePerLayer	21#68
+			StartPos	21#69
+			PieceForm	21#70
+			PieceAngle	21#71
+
+# Datapoint/DpId
+DpName	TypeName	ID
+COLD_CUT_RECIPE	COLD_CUT_RECIPE	629
+
+# CNS
+CNSpath	name	displaySeparators	displayNames	data	CNSDataIdentifierType	UserData	ViewId
+	"View1"	lt:2 LANG:10027 "." LANG:10001 "." 	lt:2 LANG:10027 "Новое представление 1" LANG:10001 "Новое представление 1" 				1

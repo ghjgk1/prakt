@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">500 450</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">-10 60</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">flyout</prop>
+  <prop name="DPI">120</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">9</prop>
+  <prop name="layoutRightMargin">9</prop>
+  <prop name="layoutTopMargin">9</prop>
+  <prop name="layoutBottomMargin">9</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;DataForFlyOuts.ctl&quot;
+
+int initWidth = 500;
+int height = 450;
+
+void showRightPanel(string rightPanel, shape btnPnl, dyn_string parameters)
+{
+  changeWindow(initWidth + 600, true, true);
+
+  if (shapeExists(&quot;right_panel&quot;))
+    removeSymbol(myModuleName(), myPanelName(), &quot;right_panel&quot;);
+
+  for (;;)
+    if (!shapeExists(&quot;right_panel&quot;))
+      break;
+
+  if (btnPnl.toggleState())
+    addSymbol(self, rightPanel, &quot;right_panel&quot;, parameters, 490, 40);
+  else
+    changeWindow(initWidth, false, false);
+
+}
+
+void hideRightPanel()
+{
+  ALERT_BUTTON.toggleState = false;
+  TREND_BUTTON.toggleState = false;
+  SETTINGS_BUTTON.toggleState = false;
+  removeSymbol(self, &quot;right_panel&quot;);
+  changeWindow(initWidth, false, false);
+}
+
+private void changeWindow(int width, bool showRightPanel, bool showHideButton)
+{
+  TITLE_RECTANGLE.size(width - 2, 40);
+  self.size(width, height);
+  HIDE_BUTTON.visible = showHideButton;
+}
+
+void SwitchBtn(int num)
+{
+  string shapeName = (num == 0) ? &quot;ALERT_BUTTON&quot; : num == 1 ? &quot;TREND_BUTTON&quot; : &quot;SETTINGS_BUTTON&quot;;
+  shape btnPnl = getShape(shapeName);
+
+  if (btnPnl.toggleState())
+  {
+    bit32 state = 1;
+    state = state &lt;&lt; num;
+    setMultiValue(
+      &quot;ALERT_BUTTON&quot;, &quot;toggleState&quot;	, getBit(state, 0),
+      &quot;TREND_BUTTON&quot;, &quot;toggleState&quot;	, getBit(state, 1),
+      &quot;SETTINGS_BUTTON&quot;, &quot;toggleState&quot;	, getBit(state, 2)
+    );
+  }
+  else btnPnl.toggleState = false;
+}
+
+public void close()
+{
+  PanelOff();
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  init();
+}
+
+private init()
+{
+  this.windowFlags(&quot;CustomizeWindowHint|WindowTitleHint|WindowCloseButtonHint&quot;);
+  dyn_string parameters = makeDynString(&quot;$sysName:&quot; + $sysName, &quot;$dpe:&quot; + $dpe);
+  if (isDollarDefined(&quot;$dpePreset&quot;) &amp;&amp; ($dpePreset != &quot;&quot;))
+    parameters.append(&quot;$dpePreset:&quot; + $dpePreset);
+  addSymbol(this, &quot;FlyOut/Parts/&quot; + $conf + &quot;_Data.xml&quot;, &quot;DATA&quot;, parameters, 10, 40);
+  TITLE.text = $title;
+  HIDE_BUTTON.visible = false;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="TITLE_RECTANGLE" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[gradient,[linear,pad,1.01,-0.482,1.01,0.988,0.00336,White,0.99,{191,191,191}]]</prop>
+    <prop name="Geometry">9.98 0 0 0.8 -398.2000000000001 -16</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">40 20</prop>
+    <prop name="Size">51 51</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="TITLE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">12 11</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">15.98671096345515 0 0 0.9999999999999999 -178.8405315614619 9.000000000000002</prop>
+    <prop name="Location">12 11</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,20,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Title</prop>
+     <prop name="en_US.utf8">Title</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF2" referenceId="0">
+   <properties>
+    <prop name="FileName">ExitButton/ExitButtonWithoutBorders.xml</prop>
+    <prop name="Location">287 170.5</prop>
+    <prop name="Geometry">0.2063492063492063 0 0 0.2052631578947368 400.7777777777778 -33.99736842105262</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$moduleRoot</prop>
+      <prop name="Value">$moduleRoot</prop>
+     </prop>
+     <prop name="dollarParameter">
+      <prop name="Dollar">$panelRoot</prop>
+      <prop name="Value">FlyOut\FlyOutWithAlarmsAndTrends.xml</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="RECTANGLE1" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">20 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_FlyoutBackground</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.333333333333333 0 0 1.209090909090909 -16.66666666666668 -20.45454545454544</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">20 50</prop>
+    <prop name="Size">361 331</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="ALERT_BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">16</prop>
+    <prop name="Type">UP_alertControl</prop>
+    <prop name="RefPoint">40 374</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">20 390</prop>
+    <prop name="Size">40 40</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  SwitchBtn(0);
+  showRightPanel(&quot;FlyOut/Parts/Alarms&quot;, this, makeDynString(&quot;$sysName:&quot; + $sysName, &quot;$dpe:&quot; + $dpe, &quot;$conf:&quot; + $conf));
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="TREND_BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">17</prop>
+    <prop name="Type">UP_trendControl</prop>
+    <prop name="RefPoint">89.99999999999986 374</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">13</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">69.99999999999986 390</prop>
+    <prop name="Size">40 40</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  SwitchBtn(1);
+  showRightPanel(&quot;FlyOut/Parts/Trends&quot;, this, makeDynString(&quot;$sysName:&quot; + $sysName, &quot;$dpe:&quot; + $dpe, &quot;$conf:&quot; + $conf));
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="HIDE_BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">19</prop>
+    <prop name="Type">UP_removeControl</prop>
+    <prop name="RefPoint">460.2876437528149 374</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">15</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">440.2876437528149 390</prop>
+    <prop name="Size">40 40</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  hideRightPanel();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="SETTINGS_BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">23</prop>
+    <prop name="Type">UP_settings</prop>
+    <prop name="RefPoint">138.9999999999999 374</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">16</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">118.9999999999999 390</prop>
+    <prop name="Size">40 40</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  SwitchBtn(2);
+  showRightPanel(&quot;FlyOut/Parts/Presets&quot;, this, makeDynString(&quot;$sysName:&quot; + $sysName, &quot;$dpePreset:&quot; + $dpePreset, &quot;$conf:&quot; + $conf));
+}
+]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (!isDollarDefined(&quot;$dpePreset&quot;) || $dpePreset == &quot;&quot;)
+    this.visible = false;
+}]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

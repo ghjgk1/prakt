@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">181 101</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property string Description
+#property font pointSize
+string desc;
+
+public setPointSize(string s)
+{
+  obj_btn.font = s;
+}
+
+public string getPointSize()
+{
+  return obj_btn.font;
+}
+
+public string setDescription(string text)
+{
+  desc = text;
+  obj_btn.text = desc;
+}
+
+public string getDescription()
+{
+  return &quot;&quot;;
+}
+
+string sysName = $sysName;
+string dpe = $dpe;]]></script>
+ </events>
+ <shapes>
+  <shape Name="obj_btn" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">btnGrey</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0.001953125</prop>
+    <prop name="Size">152 62</prop>
+    <prop name="BorderStyle">None</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">PUSH_BUTTON1</prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  dpSet(sysName + dpe, true);
+}]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  Secur_SetShapeProperty::Enabled(
+    this
+    , Secur_Credentials::Button
+    , Secur_Permissions::Open
+  );
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

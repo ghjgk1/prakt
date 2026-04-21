@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">185 101</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0.046875 0.00390625</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property string Description
+#property font pointSize
+#property bool invertVisibility // флаг инверсии видимости
+#property bool invertActivity // флаг инверсии доступности
+
+string desc;
+bool useStatus = true;
+bool ivertVis = false;
+bool ivertAct = false;
+bool isToggledVis = false; // необходим для контроля кол-ва поднятых соединений к тегу (dpconnect к dpe)
+
+string sysName = $sysName;
+string dpeCmd = $dpeCmd;
+string dpeStatus = $_dpeStatus;
+string dpe_visibility = $_dpe_visibility;
+string dpe_active = $_dpe_active;
+
+public setPointSize(string s)
+{
+  obj_btn.font = s;
+}
+
+public string getPointSize()
+{
+  return obj_btn.font;
+}
+
+public string setDescription(string text)
+{
+  desc = text;
+  obj_btn.text = desc;
+}
+
+public string getDescription()
+{
+  return &quot;&quot;;
+}
+
+public setInvertActivity(bool value)
+{
+  ivertAct = value;
+}
+
+public bool getInvertActivity()
+{
+  return ivertAct;
+}
+
+public setInvertVisibility(bool value)
+{
+  ivertVis = value;
+}
+
+public bool getInvertVisibility()
+{
+  return ivertVis;
+}
+
+void btnClicked()
+{
+  bool status = false;
+
+  if (useStatus)
+    dpGet(sysName + dpeStatus, status);
+
+  obj_btn.toggleState = status;
+}
+
+void EP_ButtonInform()
+{
+  if (dpe_visibility == &quot;&quot; || !dpExists(sysName + dpe_visibility))
+  {
+    if (useStatus)
+      dpConnect(&quot;EP_ButtonInformOn&quot;, $sysName + dpeStatus);
+  }
+  else
+    dpConnect(&quot;setVisibility&quot;, sysName + dpe_visibility);
+
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;obj_btn&quot;, &quot;enabled&quot;, &quot;false&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;, &quot;styleSheet&quot;, &quot;QPushButton:disabled{border-image:none; background: transparent; color: rgb(100,110,120); border: 1px solid rgb(100,110,120); border-radius:  8px;}&quot;);
+  }
+}
+
+void setVisibility(string dp, bool val)
+{
+  if (ivertVis ^ val)
+  {
+    this.visible = true;
+
+    if (!isToggledVis)
+    {
+      isToggledVis = !isToggledVis;
+
+      if (useStatus)
+        dpConnect(&quot;EP_ButtonInformOn&quot;, sysName + dpeStatus);
+    }
+  }
+  else
+  {
+    if (isToggledVis)
+    {
+      isToggledVis = !isToggledVis;
+
+      if (useStatus)
+        dpDisconnect(&quot;EP_ButtonInformOn&quot;, sysName + dpeStatus);
+    }
+
+    this.visible = false;
+  }
+}
+void EP_ButtonInformOn(string dpe2, bool status)
+{
+  obj_btn.toggleState = status;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if ((strlen(dpeStatus) &lt;= 0) || (!dpExists(sysName + dpeStatus)))
+    useStatus  = false;
+
+  EP_ButtonInform();
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="obj_btn" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">btnGreyGreen</prop>
+    <prop name="RefPoint">0.046875 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0.046875 0.00390625</prop>
+    <prop name="Size">152 62</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">PUSH_BUTTON1</prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="MousePressed" isEscaped="1"><![CDATA[main(mapping event)
+{
+  bool toggleSt = obj_btn.toggleState;
+  obj_btn.styleSheet(&quot;QPushButton:pressed{border-image: url(pictures:btnGreenOn.svg) 4 4 4 4;border: 4px solid transparent;}&quot;);
+  dpSet(sysName + dpeCmd, 1);
+}
+]]></script>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  btnClicked();
+}]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  Secur_SetShapeProperty::Enabled(
+    this
+    , Secur_Credentials::Button
+    , Secur_Permissions::Open
+  );
+
+  activityConroller();
+}
+
+void activityConroller()
+{
+  if (dpe_active != &quot;&quot; &amp;&amp; dpExists(sysName + dpe_active))
+    dpConnect(&quot;setActive&quot;, sysName + dpe_active);
+
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+  }
+}
+
+void setActive(string dp, bool val)
+{
+  this.enabled(ivertAct ^ val);
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

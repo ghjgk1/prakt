@@ -1,0 +1,1118 @@
+V 14
+2
+LANG:10027 0 
+LANG:10001 0 
+PANEL,-1 -1 418 431 N "_3DFace" 2
+"$dpe"
+"$sysName"
+"int x, y;
+main()
+{
+  getValue(\"lineBar\", \"position\", x, y);
+  EP_Indicator();
+}
+
+
+void EP_Indicator()
+{
+  dpConnect(\"EP_IndicatorOn\", $sysName + dpe);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) > 0)
+  {
+    DebugN(\"An error has occurred:\", err);
+    setValue(\"lineBar\", \"foreCol\", \"_dpdoesnotexist\", \"toolTipText\", \"точка данных не существует\");
+  }
+}
+void EP_IndicatorOn(string dpe1, float value)
+{
+  if (value >= maxValErr || value <= minValErr)
+    lineBar.backCol(colBarErr);
+  else lineBar.backCol(color);
+
+  float minScale;
+
+  if (maxValueSet - minValueSet == 0.0)
+    return;
+
+  if (minValueSet < 0)
+    minScale = -maxScale;
+  else minScale = 0;
+
+  float scale = (1.0 * (maxScale - minScale) / ((float)maxValueSet - (float)minValueSet)) * (value - (float)minValueSet) + minScale;
+
+  if (scale > maxScale)
+    scale = maxScale;
+  else if (scale < minScale)
+    scale = minScale;
+
+  if (scale == 0)
+    scale = 0.0001;
+
+  float oldX, oldY;
+  getValue(\"lineBar\", \"scale\", oldX, oldY);
+
+  // Now do the actual vertical scaling
+  setValue(\"lineBar\", \"scale\", oldX, scale);
+
+  lineBar.toolTipText(value);
+  lineBackground.toolTipText(value);
+}
+" 0
+ E E E E 1 -1 -1 0  29 399
+""0  1
+E "enum Side {right, left};
+enum Multiplicity {one, two, three, four, five};
+enum Orient {vertical, gorizont};
+#property color colorBackground
+#property color colorBar
+#property color colorScale
+#property color colorBarErr
+#property font pointSize
+#property float minValue
+#property float maxValue
+#property int minValueErr
+#property int maxValueErr
+#property int widthLine
+#property int widthScale
+#property bool showScale
+#property Side ShowScaleSide
+#property Multiplicity MultiplicityScale
+#property Orient Orientation
+dyn_shape shLine = makeDynShape(getShape(\"line_1\"), getShape(\"line_1_1\"), getShape(\"line_1_2\"),
+                                getShape(\"line_2\"), getShape(\"line_2_1\"), getShape(\"line_2_2\"),
+                                getShape(\"line_3\"), getShape(\"line_3_1\"), getShape(\"line_3_2\"),
+                                getShape(\"line_4\"), getShape(\"line_4_1\"), getShape(\"line_4_2\"),
+                                getShape(\"line_5\"), getShape(\"line_5_1\"), getShape(\"line_5_2\"),
+                                getShape(\"line_6\"));
+
+bool showScaleSet;
+int widthLineSet = 50;
+int widthScaleSet = 50;
+int showScaleSide, orient, minValErr, maxValErr;
+int multiple = 3;
+float minValueSet, maxValueSet, maxScale;
+string color, colBarErr;
+
+string sysName = $sysName;
+string dpe = $dpe;
+
+#property bool InvertVerticalBar
+bool invertBar = false;
+
+public void setInvertVerticalBar(bool invert)
+{
+  invertBar = invert;
+}
+
+public bool getInvertVerticalBar()
+{
+  return invertBar;
+}
+
+public setOrientation(int n)
+{
+  orient = n;
+  orientationSettings();
+}
+public int getOrientation()
+{
+  return 0;
+}
+public setMinValueErr(int n)
+{
+  minValErr = n;
+}
+public int getMinValueErr()
+{
+  return 0;
+}
+public setMaxValueErr(int n)
+{
+  maxValErr = n;
+}
+public int getMaxValueErr()
+{
+  return 0;
+}
+public setShowScaleSide(int n)
+{
+  showScaleSide = n;
+  orientationSettings();
+}
+public int getShowScaleSide()
+{
+  return 0;
+}
+
+public setMultiplicityScale(int n)
+{
+  multiple = n;
+  orientationSettings();
+}
+public int getMultiplicityScale()
+{
+  return 3;
+}
+
+public setPointSize(string s)
+{
+  minVal_txt.font = s;
+  maxVal_txt.font = s;
+  Val1_txt.font = s;
+  Val2_txt.font = s;
+  Val3_txt.font = s;
+  Val4_txt.font = s;
+}
+public string getPointSize()
+{
+  return maxVal_txt.font;
+}
+
+public bool setShowScale(bool showSc)
+{
+  showScaleSet = showSc;
+  orientationSettings();
+}
+public bool getShowScale()
+{
+  return 0;
+}
+
+public setWidthLine(int n)
+{
+  widthLineSet = n;
+  orientationSettings();
+}
+public int getWidthLine()
+{
+  return 50;
+}
+
+public setColorScale(string fCol)
+{
+  for (int i = 1; i <= dynlen(shLine); i++)
+  {
+    setValue(shLine[i], \"foreCol\", fCol);
+  }
+
+  minVal_txt.foreCol = fCol;
+  maxVal_txt.foreCol = fCol;
+  Val1_txt.foreCol = fCol;
+  Val2_txt.foreCol = fCol;
+  Val3_txt.foreCol = fCol;
+  Val4_txt.foreCol = fCol;
+}
+public string getColorScale()
+{
+  return line_1.foreCol;
+}
+
+public setColorBackground(string s)
+{
+  lineBackground.backCol = s;
+}
+public string getColorBackground()
+{
+  return lineBackground.backCol;
+}
+public setColorBarErr(string s)
+{
+  colBarErr = s;
+}
+public string getColorBarErr()
+{
+  return lineBackground.backCol;
+}
+
+public setColorBar(string fCol)
+{
+  lineBar.backCol = fCol;
+  color = fCol;
+}
+public string getColorBar()
+{
+  return lineBar.backCol;
+}
+
+public void setMinValue(float n)
+{
+  minValueSet = n;
+  orientationSettings();
+}
+public float getMinValue()
+{
+  return 0;
+}
+
+public setMaxValue(float n)
+{
+  maxValueSet = n;
+  orientationSettings();
+}
+public float getMaxValue()
+{
+  return \"\";
+}
+
+public setWidthScale(int n)
+{
+  widthScaleSet = n;
+  orientationSettings();
+}
+public int getWidthScale()
+{
+  return 50;
+}
+public orientationSettings()
+{
+  if (orient == 0)
+    generalSettingsForVertical();
+  else generalSettingsForGorizont();
+}
+public generalSettingsForVertical()
+{
+  float angle;
+  getValue(\"lineBar\", \"rotation\", angle);
+  lineBar.rotation(0);
+  lineBackground.rotation(0);
+  //размеры для lineBar и lineBackground
+  float scaleLineBarX, scaleLineBackX, scaleLineBarY, scaleLineBackY;
+  float  oldScaleLineBarX, oldScaleLineBarY, oldScaleLineBckX, oldScaleLineBckY;
+
+  getValue(\"lineBar\", \"scale\", oldScaleLineBarX, oldScaleLineBarY);
+  getValue(\"lineBackground\", \"scale\", oldScaleLineBckX, oldScaleLineBckY);
+
+  scaleLineBarX = (float)widthLineSet / 50.0;
+  scaleLineBackX = (float)widthLineSet / 50.0;
+  scaleLineBarY = oldScaleLineBarY;
+  scaleLineBackY = oldScaleLineBckY;
+
+  //Позиции для линий шкалы
+  float posConst1, posConstR2, posConstL2;
+  dyn_int pos, oldSizeLineBck;
+  dynAppend(pos, lineBackground.positionAsDyn());
+  dynAppend(oldSizeLineBck, lineBackground.sizeAsDyn());
+
+  posConst1 = (oldSizeLineBck[2]) / 60.00;
+  posConstR2 = pos[1] + widthLineSet / 2 + 8;
+  posConstL2 = pos[1] - widthLineSet / 2 - 8;
+
+  //Позиции для lineBar
+  int posLineBarX, posLineBarY, posLineBarMiddleX, posLineBarMiddleY;
+  posLineBarX = pos[1];
+  posLineBarY = pos[2];
+  posLineBarMiddleX = pos[1];
+  posLineBarMiddleY = pos[2] - oldSizeLineBck[2] / 2;;
+
+  generalSettings(scaleLineBarX, scaleLineBackX, scaleLineBarY, scaleLineBackY,
+                  posConst1, posConstR2, posConstL2,
+                  posLineBarX, posLineBarY, posLineBarMiddleX, posLineBarMiddleY);
+}
+
+public generalSettingsForGorizont()
+{
+  float angle;
+  getValue(\"lineBar\", \"rotation\", angle);
+  lineBar.rotation(270);
+  lineBackground.rotation(270);
+
+  //размеры для lineBar и lineBackground
+  float scaleLineBarX, scaleLineBackX, scaleLineBarY, scaleLineBackY;
+  float  oldScaleLineBarX, oldScaleLineBarY, oldScaleLineBckX, oldScaleLineBckY;
+
+  getValue(\"lineBar\", \"scale\", oldScaleLineBarX, oldScaleLineBarY);
+  getValue(\"lineBackground\", \"scale\", oldScaleLineBckX, oldScaleLineBckY);
+
+  scaleLineBarX = (float)widthLineSet / 50.0;
+  scaleLineBackX = (float)widthLineSet / 50.0;
+  scaleLineBarY = oldScaleLineBarY;
+  scaleLineBackY = oldScaleLineBckY;
+
+  //Позиции для линий шкалы
+  float posConst1, posConstR2, posConstL2;
+  dyn_int pos, oldSizeLineBck;
+  dynAppend(pos, lineBackground.positionAsDyn());
+  dynAppend(oldSizeLineBck, lineBackground.sizeAsDyn());
+
+  posConst1 = (oldSizeLineBck[1]) / 60.00;
+  posConstR2 = pos[2] + widthLineSet / 2 + 5;
+  posConstL2 = pos[2] - widthLineSet / 2 - 5;
+
+  //Позиции для lineBar
+  int posLineBarX, posLineBarY, posLineBarMiddleX, posLineBarMiddleY;
+  posLineBarX = pos[1];
+  posLineBarY = pos[2];
+  posLineBarMiddleX = pos[1] + oldSizeLineBck[1] / 2;
+  posLineBarMiddleY = pos[2];
+
+  generalSettings(scaleLineBarX, scaleLineBackX, scaleLineBarY, scaleLineBackY,
+                  posConst1, posConstR2, posConstL2,
+                  posLineBarX, posLineBarY, posLineBarMiddleX, posLineBarMiddleY);
+}
+
+public generalSettings(float scaleLineBarX, float scaleLineBackX, float scaleLineBarY, float scaleLineBackY,
+                       float posConst1, float posConstR2, float posConstL2,
+                       int posLineBarX, int posLineBarY, int posLineBarMiddleX, int posLineBarMiddleY)
+{
+  dyn_int pos, size, sizeLine, massPos, oldSizeLineBar, oldSizeLineBck, sizeMinVal, sizeMaxVal, sizeVal1, sizeVal2, sizeVal3, sizeVal4;
+  dyn_bool massVisible;
+  float pos1, angle, addAngle, oldX, oldY;
+  int pos2, ratio;
+  int posXR, posXL,
+      posX1R, posX2R, posX3R, posX4R, posX5R, posX6R,
+      posX1L, posX2L, posX3L, posX4L, posX5L, posX6L,
+      posY1R, posY2R, posY3R, posY4R, posY5R, posY6R,
+      posY1L, posY2L, posY3L, posY4L, posY5L, posY6L;
+
+  for (int i = 1; i <= dynlen(shLine); i++)
+  {
+    setValue(shLine[i], \"rotation\", 0);
+  }
+
+  int minWidth = widthScaleSet / 2;
+
+  for (int i = 1; i <= dynlen(shLine); i = i + 3)
+  {
+    setValue(shLine[i], \"size\", widthScaleSet, 1);
+
+    if (i != dynlen(shLine))
+    {
+      setValue(shLine[i + 1], \"size\", minWidth, 1);
+      setValue(shLine[i + 2], \"size\", minWidth, 1);
+    }
+  }
+
+  minVal_txt.text = minValueSet;
+  maxVal_txt.text = maxValueSet;
+
+  lineBar.scale(scaleLineBarX, scaleLineBarY);
+  lineBackground.scale(scaleLineBackX, scaleLineBackY);
+
+  dynAppend(pos, lineBackground.positionAsDyn());
+  dynAppend(size, lineBackground.sizeAsDyn());
+  getValue(\"lineBar\", \"scale\", oldX, oldY);
+
+  if (multiple == 0)
+  {
+    ratio = 1;
+    massVisible = makeDynBool(showScaleSet, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, showScaleSet);
+    massPos = makeDynInt(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 60);
+  }
+  else if (multiple == 1)
+  {
+    ratio = 2;
+    massVisible = makeDynBool(showScaleSet, showScaleSet, showScaleSet, 0, 0, 0, showScaleSet, showScaleSet, showScaleSet, 0, 0, 0, 0, 0, 0, showScaleSet);
+    massPos = makeDynInt(0, 10, 20, 0, 0, 0, 30, 40, 50, 0, 0, 0, 0, 0, 0, 60);
+  }
+  else if (multiple == 2)
+  {
+    ratio = (minValueSet >= 0) ? 3 : 6;
+    massVisible = makeDynBool(showScaleSet, 0, showScaleSet, showScaleSet, 0, showScaleSet, 0, 0, 0, showScaleSet, 0, showScaleSet, 0, 0, 0, showScaleSet);
+    massPos = makeDynInt(0, 0, 10, 20, 0, 30, 0, 0, 0, 40, 0, 50, 0, 0, 0, 60);
+  }
+  else if (multiple == 3)
+  {
+    ratio = 4;
+    massVisible = makeDynBool(showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, 0, 0, 0, showScaleSet);
+    massPos = makeDynInt(0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 0, 0, 0, 60);
+  }
+  else if (multiple == 4)
+  {
+    ratio = (minValueSet >= 0) ? 5 : 10;
+    massVisible = makeDynBool(showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet, showScaleSet);
+    massPos = makeDynInt(0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60);
+  }
+
+  if (minValueSet >= 0)
+  {
+    maxScale = 1;
+    lineBar.scale(oldX, 1);
+    lineBar.position(posLineBarX, posLineBarY);
+
+    Val1_txt.text = (maxValueSet - minValueSet) / (float)ratio * 1 + minValueSet;
+    Val2_txt.text = (maxValueSet - minValueSet) / (float)ratio * (ratio / 2) + minValueSet;
+    Val3_txt.text = (maxValueSet - minValueSet) / (float)ratio * ((ratio / 2) + 1) + minValueSet;
+    Val4_txt.text = (maxValueSet - minValueSet) / (float)ratio * 4 + minValueSet;
+  }
+  else
+  {
+    maxScale = 0.5;
+    lineBar.position(posLineBarMiddleX, posLineBarMiddleY);
+    lineBar.scale(oldX, 0.001);
+
+    int factor = (ratio == 10) ? 3 : 1;
+    int factorNULL = (ratio == 10) ? 1 : 0;
+
+    Val1_txt.text = (minValueSet - maxValueSet) * factor / (float)ratio;
+    Val2_txt.text = (minValueSet - maxValueSet) * factorNULL / (float)ratio;;
+    Val3_txt.text = (maxValueSet - minValueSet) / (float)ratio;;
+    Val4_txt.text = (maxValueSet - minValueSet) * factor / (float)ratio;
+  }
+
+  dynAppend(sizeLine, line_1.sizeAsDyn());
+  dynAppend(sizeMinVal, minVal_txt.sizeAsDyn());
+  dynAppend(sizeMaxVal, maxVal_txt.sizeAsDyn());
+  dynAppend(sizeVal1, Val1_txt.sizeAsDyn());
+  dynAppend(sizeVal2, Val2_txt.sizeAsDyn());
+  dynAppend(sizeVal3, Val3_txt.sizeAsDyn());
+  dynAppend(sizeVal4, Val4_txt.sizeAsDyn());
+
+  if (orient == 0)
+  {
+    addAngle = 0;
+    posXR = posConstR2 + sizeLine[1] + 8;
+    posXL = posConstL2 - sizeLine[1] - 8;
+    posX1R = posXR;
+    posX2R = posXR;
+    posX3R = posXR;
+    posX4R = posXR;
+    posX5R = posXR;
+    posX6R = posXR;
+    posX1L = posXL - sizeMinVal[1];
+    posX2L = posXL - sizeMaxVal[1];
+    posX3L = posXL - sizeVal1[1];
+    posX4L = posXL - sizeVal2[1];
+    posX5L = posXL - sizeVal3[1];
+    posX6L = posXL - sizeVal4[1];
+    posY1R = pos[2] - posConst1 * massPos[1];
+    posY2R = pos[2] - posConst1 * massPos[16];
+    posY3R = pos[2] - posConst1 * massPos[4];
+    posY4R = pos[2] - posConst1 * massPos[7];
+    posY5R = pos[2] - posConst1 * massPos[10];
+    posY6R = pos[2] - posConst1 * massPos[13];
+    posY1L = pos[2] - posConst1 * massPos[1];
+    posY2L = pos[2] - posConst1 * massPos[16];
+    posY3L = pos[2] - posConst1 * massPos[4];
+    posY4L = pos[2] - posConst1 * massPos[7];
+    posY5L = pos[2] - posConst1 * massPos[10];
+    posY6L = pos[2] - posConst1 * massPos[13];
+  }
+  else
+  {
+    addAngle = 270;
+    posXR = posConstR2 + sizeLine[1] + 5;
+    posXL = posConstL2 - sizeLine[1] - 5;
+    posY1R = posXR + 6;
+    posY2R = posXR + 6;
+    posY3R = posXR + 6;
+    posY4R = posXR + 6;
+    posY5R = posXR + 6;
+    posY6R = posXR + 6;
+    posY1L = posXL - 6;
+    posY2L = posXL - 6;
+    posY3L = posXL - 6;
+    posY4L = posXL - 6;
+    posY5L = posXL - 6;
+    posY6L = posXL - 6;
+    posX1R = pos[1] + posConst1 * massPos[1] - sizeMinVal[1] / 2;
+    posX2R = pos[1] + posConst1 * massPos[16] - sizeMaxVal[1] / 2;
+    posX3R = pos[1] + posConst1 * massPos[4] - sizeVal1[1] / 2;
+    posX4R = pos[1] + posConst1 * massPos[7] - sizeVal2[1] / 2;
+    posX5R = pos[1] + posConst1 * massPos[10] - sizeVal3[1] / 2;
+    posX6R = pos[1] + posConst1 * massPos[13] - sizeVal4[1] / 2;
+    posX1L = pos[1] + posConst1 * massPos[1] - sizeMinVal[1] / 2;
+    posX2L = pos[1] + posConst1 * massPos[16] - sizeMaxVal[1] / 2;
+    posX3L = pos[1] + posConst1 * massPos[4] - sizeVal1[1] / 2;
+    posX4L = pos[1] + posConst1 * massPos[7] - sizeVal2[1] / 2;
+    posX5L = pos[1] + posConst1 * massPos[10] - sizeVal3[1] / 2;
+    posX6L = pos[1] + posConst1 * massPos[13] - sizeVal4[1] / 2;
+  }
+
+  int posLine;
+
+  if (showScaleSide == 0)
+  {
+    angle = 0;
+    posLine = posConstR2;
+
+    if (invertBar)
+    {
+      maxVal_txt.position(posX1R, lineBackground.positionAsDyn[2] + lineBackground.sizeAsDyn[2]);
+      minVal_txt.position(posX2R, posY1R);
+      Val1_txt.position(posX3R, lineBackground.positionAsDyn[2] + lineBackground.sizeAsDyn[2] * 0.2);
+      Val2_txt.position(posX4R, lineBackground.positionAsDyn[2] + lineBackground.sizeAsDyn[2] * 0.4);
+      Val3_txt.position(posX5R, lineBackground.positionAsDyn[2] + lineBackground.sizeAsDyn[2] * 0.6);
+      Val4_txt.position(posX6R, lineBackground.positionAsDyn[2] + lineBackground.sizeAsDyn[2] * 0.8);
+    }
+    else
+    {
+      minVal_txt.position(posX1R, posY1R);
+      maxVal_txt.position(posX2R, posY2R);
+      Val1_txt.position(posX3R, posY3R);
+      Val2_txt.position(posX4R, posY4R);
+      Val3_txt.position(posX5R, posY5R);
+      Val4_txt.position(posX6R, posY6R);
+    }
+  }
+  else
+  {
+    angle = 180;
+    posLine = posConstL2;
+
+    if (invertBar)
+    {
+      minVal_txt.position(posX1L, posY1L);
+      maxVal_txt.position(posX2L, lineBackground.positionAsDyn[2] + lineBackground.sizeAsDyn[2]);
+      Val1_txt.position(posX3L, lineBackground.positionAsDyn[2] + lineBackground.sizeAsDyn[2] * 0.2);
+      Val2_txt.position(posX4L, lineBackground.positionAsDyn[2] + lineBackground.sizeAsDyn[2] * 0.4);
+      Val3_txt.position(posX5L, lineBackground.positionAsDyn[2] + lineBackground.sizeAsDyn[2] * 0.6);
+      Val4_txt.position(posX6L, lineBackground.positionAsDyn[2] + lineBackground.sizeAsDyn[2] * 0.8);
+    }
+    else
+    {
+      minVal_txt.position(posX1L, posY1L);
+      maxVal_txt.position(posX2L, posY2L);
+      Val1_txt.position(posX3L, posY3L);
+      Val2_txt.position(posX4L, posY4L);
+      Val3_txt.position(posX5L, posY5L);
+      Val4_txt.position(posX6L, posY6L);
+    }
+  }
+
+  for (int i = 1; i <= dynlen(shLine); i++)
+  {
+    setValue(shLine[i], \"rotation\", angle + addAngle);
+  }
+
+  float m = 0;
+
+  for (int i = 1; i <= dynlen(shLine); i++)
+  {
+    if (invertBar)
+    {
+      setValue(shLine[i], \"position\", posLine, lineBackground.positionAsDyn[2] + lineBackground.sizeAsDyn[2] * m);
+      m += 0.065;
+      continue;
+    }
+
+    if (orient == 0)
+      setValue(shLine[i], \"position\", posLine, pos[2] - posConst1 * massPos[i] + 1);
+    else setValue(shLine[i], \"position\", pos[1] + posConst1 * massPos[i] - 1, posLine);
+  }
+
+  for (int i = 1; i <= dynlen(shLine); i++)
+  {
+    setValue(shLine[i], \"visible\", massVisible[i]);
+  }
+
+  minVal_txt.visible = massVisible[1];
+  maxVal_txt.visible = massVisible[16];
+  Val1_txt.visible = massVisible[4];
+  Val2_txt.visible = massVisible[7];
+  Val3_txt.visible = massVisible[10];
+  Val4_txt.visible = massVisible[13];
+}
+" 0
+ 4
+"CBRef" "1"
+"EClose" E
+"dpi" "96"
+"pdpi" "96"
+0 0 0
+""
+DISPLAY_LAYER, 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+2
+LANG:10027 0 
+LANG:10001 0 
+6 30
+"lineBackground"
+""
+1 25.51020408163265 400 E E E 1 E 1 E N {0,0,0} E N "ACH_text" E E
+ E E
+29 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 3 2 1 E 0.98 0 1.565217391304348 4 -227.0869565217392 1 E 0 170 50 400
+6 29
+"lineBar"
+""
+1 26.01020408163266 400.0000000000001 E E E 1 E 1 E N {0,0,0} E N "ACH_red" E E
+ E E
+28 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 3 2 1 E 0.98 0 1.565217391304348 3.509999999999991 -227.0869565217394 1 E 0 170 50 400
+2 21
+"Val4_txt"
+""
+1 124 38.99999999999998 E E E 1 E 0 E N "ACH_text" E N "_Window" E E
+ E E
+20 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"sizePolicy" "Expanding Expanding"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E 1 0 3.176470588235293 0.01687202383052977 -11.47058823529409 0 E 124.187736358725 31 171 48
+0 0 0 "0d" 0 0 0 200 0 0  124.187736358725 38.52771313729629 1
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0 2
+LANG:10027 6 value5
+LANG:10001 0 
+2 23
+"minVal_txt"
+""
+1 123.62452728255 397.9999999999997 E E E 1 E 0 E N "ACH_text" E N "_Window" E E
+ E E
+22 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"sizePolicy" "Expanding Expanding"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E 1 0 3.179930795847816 0 -866.6124567474301 0 E 124 389 171 406
+0 0 0 "0d" 0 0 0 200 0 0  124 397.4999999999997 1
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0 2
+LANG:10027 6 value1
+LANG:10001 0 
+2 18
+"Val3_txt"
+""
+1 124.2214804063861 124.5 E E E 1 E 0 E N "ACH_text" E N "_Window" E E
+ E E
+17 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"sizePolicy" "Expanding Expanding"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E 1 0 3.176470588235294 0 -211.6470588235294 0 E 124.2214804063861 117 171 134
+0 0 0 "0d" 0 0 0 200 0 0  124.2214804063861 124.5 1
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0 2
+LANG:10027 6 value4
+LANG:10001 0 
+2 19
+"Val2_txt"
+""
+1 125 216.0000000000001 E E E 1 E 0 E N "ACH_text" E N "_Window" E E
+ E E
+18 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"sizePolicy" "Expanding Expanding"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E 1 0 3.176470588235294 0 -429.529411764706 0 E 124.2214804063861 207 171 224
+0 0 0 "0d" 0 0 0 200 0 0  124.2214804063861 215.4999999999999 1
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0 2
+LANG:10027 6 value3
+LANG:10001 0 
+2 20
+"Val1_txt"
+""
+1 124 305.9999999999999 E E E 1 E 0 E N "ACH_text" E N "_Window" E E
+ E E
+19 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+6
+"sizePolicy" "Preferred Preferred"
+"layoutAlignment" "AlignNone"
+"snapMode" "None"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E 1 0 3.176470588235294 0 -642.9999999999995 0 E 124 297 171 314
+0 0 0 "0d" 0 0 0 200 0 0  124 305.4999999999999 1
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0 2
+LANG:10027 6 value2
+LANG:10001 0 
+4 5
+"line_6"
+""
+1 60.53846153846149 39.99999999999999 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+4 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.53846153846149 39.99999999999998 109.5384615384616 39.99999999999998
+4 4
+"line_1"
+""
+1 60.53846153846149 398.9999999999998 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+3 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.53846153846149 398.9999999999997 109.5384615384616 398.9999999999997
+4 12
+"line_1_2"
+""
+1 60.5327160493826 352.9999999999997 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+11 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.5327160493826 352.9999999999997 89.5327160493826 352.9999999999997
+4 14
+"line_1_1"
+""
+1 60.5327160493826 376.9999999999997 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+13 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.5327160493826 376.9999999999997 89.5327160493826 376.9999999999997
+4 31
+"line_5"
+""
+1 60.53846153846149 111.9999999999998 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+30 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.53846153846149 111.9999999999997 109.5384615384616 111.9999999999997
+4 33
+"line_4"
+""
+1 60.53846153846149 184.9999999999998 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+32 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.53846153846149 184.9999999999997 109.5384615384616 184.9999999999997
+4 34
+"line_3"
+""
+1 60.53846153846149 256.9999999999998 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+33 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.53846153846149 256.9999999999997 109.5384615384616 256.9999999999997
+4 35
+"line_2"
+""
+1 60.53846153846149 328.9999999999998 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+34 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.53846153846149 328.9999999999997 109.5384615384616 328.9999999999997
+4 37
+"line_2_2"
+""
+1 60.53846153846149 280.9999999999997 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+36 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.53846153846149 280.9999999999997 89.53846153846149 280.9999999999997
+4 38
+"line_2_1"
+""
+1 60.53846153846149 304.9999999999997 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+37 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.53846153846149 304.9999999999997 89.53846153846149 304.9999999999997
+4 40
+"line_3_2"
+""
+1 60.5327160493826 208.9999999999997 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+39 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.5327160493826 208.9999999999997 89.5327160493826 208.9999999999997
+4 41
+"line_3_1"
+""
+1 60.5327160493826 232.9999999999997 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+40 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.5327160493826 232.9999999999997 89.5327160493826 232.9999999999997
+4 43
+"line_4_2"
+""
+1 60.5327160493826 135.9999999999997 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+42 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.5327160493826 135.9999999999997 89.5327160493826 135.9999999999997
+4 44
+"line_4_1"
+""
+1 60.5327160493826 159.9999999999997 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+43 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.5327160493826 159.9999999999997 89.5327160493826 159.9999999999997
+4 46
+"line_5_2"
+""
+1 60.5327160493826 64 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+45 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.5327160493826 64 89.5327160493826 64
+4 47
+"line_5_1"
+""
+1 60.5327160493826 88 E E E 1 E 0 E N "ACH_text" E N {255,255,255} E E
+ E E
+46 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+E E 0 1 2 1 1 E  60.5327160493826 88 89.5327160493826 88
+2 49
+"maxVal_txt"
+""
+1 124 38.99999999999998 E E E 1 E 0 E N "ACH_text" E N "_Window" E E
+ E E
+48 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"sizePolicy" "Expanding Expanding"
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E 1 0 3.176470588235293 0.01687202383052977 -83.88235294117638 0 E 124.187736358725 31 171 48
+0 0 0 "0d" 0 0 0 200 0 0  124.187736358725 38.52771313729629 1
+2
+LANG:10027 41 Arial,-1,16,5,50,0,0,0,0,0,Обычный
+LANG:10001 30 Noto Sans,-1,16,5,50,0,0,0,0,0
+0 2
+LANG:10027 6 value6
+LANG:10001 0 
+0
+LAYER, 1 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 2 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 3 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 4 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 5 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 6 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 7 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+0

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">513 643</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">6 24</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="KeepInMemory">False</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;classes/Secur_nodePermissionsView&quot;
+#uses &quot;application/services/tree_view/Secur_cnsTreeViewService&quot;
+shared_ptr&lt;Secur_cnsTreeView&gt; cnsTreeView;
+shared_ptr&lt;Secur_nodePermissionsView&gt; nodePermissionsView;
+shape tblGroups = getShape(&quot;tbl_groups&quot;);
+dyn_string q = makeDynString(&quot;1&quot;, &quot;2&quot;, &quot;3&quot;);
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+	while(cnsTreeView == nullptr)
+	{
+		cnsTreeView = invokeMethod(&quot;treeModuleSecurity.cnsTree:&quot;, &quot;GetInstance&quot;);
+		delay(0, 100);
+	}
+	nodePermissionsView = new Secur_nodePermissionsView(makeMapping(&quot;tblGroups&quot;, tblGroups), cnsTreeView);
+	nodePermissionsView.FillTablePermission();
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="tbl_groups" shapeType="TABLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">UP_tablePlain</prop>
+    <prop name="RefPoint">6 24</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">6 24</prop>
+    <prop name="Size">494 544</prop>
+    <prop name="ShowColumnHeader">True</prop>
+    <prop name="ShowRowHeader">False</prop>
+    <prop name="SortOnClick">True</prop>
+    <prop name="RowHeight">25</prop>
+    <prop name="RowHeaderWidth">0</prop>
+    <prop name="GridType">Cross</prop>
+    <prop name="VScrollBarMode">Auto</prop>
+    <prop name="HScrollBarMode">Auto</prop>
+    <prop name="Column">
+     <prop name="Name">GroupName</prop>
+     <prop name="Width">0</prop>
+     <prop name="Visible">False</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">GroupName</prop>
+      <prop name="en_US.utf8">#1</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">Visible</prop>
+     <prop name="Width">30</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">True</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8">#1</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+    <prop name="Column">
+     <prop name="Name">Groups</prop>
+     <prop name="Width">250</prop>
+     <prop name="Visible">True</prop>
+     <prop name="Editable">False</prop>
+     <prop name="Label">
+      <prop name="ru_RU.utf8">Видимость объекта для групп</prop>
+      <prop name="en_US.utf8">#1</prop>
+     </prop>
+     <prop name="ToolTipText">
+      <prop name="ru_RU.utf8"></prop>
+      <prop name="en_US.utf8"></prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(int row, string column, string value)
+{
+	if(column == &quot;Visible&quot;)
+	{
+		nodePermissionsView.ChangeGroupVisible(row, value);
+	}
+}
+]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+	setValue(&quot;&quot;, &quot;columnStretchable&quot;, 2, true,
+               &quot;tableMode&quot;, TABLE_SELECT_BROWSE,
+               &quot;selectByClick&quot;, TABLE_SELECT_LINE);
+}
+]]></script>
+    <script name="RightMousePressed" isEscaped="1"><![CDATA[main(int row, string column)
+{
+	if(row &gt;= 0)
+	{
+		string groupName;
+		getValue(&quot;tbl_groups&quot;, &quot;cellValueRC&quot;, row, &quot;GroupName&quot;, groupName);
+		dyn_string txt = makeDynString(
+			&quot;PUSH_BUTTON, Установить группу для всех дочерних элементов, 1, 1&quot;
+			,&quot;PUSH_BUTTON, Снять группу для всех дочерних элементов, 2, 1&quot;
+		);
+		int answer;
+		popupMenu(txt, answer);
+		if(answer == 1)
+		{
+			nodePermissionsView.ChangeGroupVisibleChilds(groupName, TRUE);
+   dyn_float vals;
+   dyn_string text;
+   ChildPanelOnCentralModalReturn(&quot;userInterface/objects/UP_question.xml&quot;, &quot;Удалить таблицу&quot;, makeDynString(&quot;$1:Ok&quot;, &quot;$text_question:Настройки доступа сохранены&quot;), vals, text);
+		}
+		if(answer == 2)
+		{
+			nodePermissionsView.ChangeGroupVisibleChilds(groupName, FALSE);
+   dyn_float vals;
+   dyn_string text;
+   ChildPanelOnCentralModalReturn(&quot;userInterface/objects/UP_question.xml&quot;, &quot;Удалить таблицу&quot;, makeDynString(&quot;$1:Ok&quot;, &quot;$text_question:Настройки доступа сохранены&quot;), vals, text);
+		}
+	}
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP3" serial="1">
+   <properties>
+    <prop idx="0" name="shapeSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

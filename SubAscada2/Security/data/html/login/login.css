@@ -1,0 +1,114 @@
+body, html {
+    height: 100%;
+	min-width: 450px;
+	font-size: 14px;
+}
+.maindiv {
+    position:absolute;
+}
+.creditentials-group input {
+    width: 360px;
+	height:50px;
+    margin: 10px 20px 10px 20px;
+    border-radius: 25px;
+    border-color: #EFF3F6;
+}
+
+.form-control {
+    background: rgba(183, 187, 189, 0.5);
+    color: #313b43;
+	font-size: 14px;
+	font-family: Arial;
+}
+
+.form-control:focus {
+    color: #495057;
+    background-color: rgba(183, 187, 189, 0.5);
+    border-color: #93969b;
+    outline: 0;
+    box-shadow: none;
+}
+
+input:focus-visible {
+    outline-offset: 0px;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:focus{
+	transition: background-color 600000s 0s, color 600000s 0s;
+}
+.password-control {
+    position: absolute;
+    top: 220px;
+    left: 310px;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: url(/data/html/login/eye.svg) 0 0 no-repeat;
+	cursor: pointer;
+}
+.password-control:hover {
+    background: url(/data/html/login/eyeHover.svg) 0 0 no-repeat;
+}
+.password-control.view {
+	background: url(/data/html/login/eyeHover.svg) 0 0 no-repeat;
+}
+
+.footer {
+    text-align: center;
+    padding-right: 30px;
+}
+
+.footer input {
+
+    border-radius: 25px;
+    padding: 2px 10px 2px 10px;
+    margin: 30px 0px 10px 0px;
+}
+
+.btn:focus {
+    outline: 0;
+    box-shadow: none;
+}
+
+.btn:active, .btn:hover {
+    background: #293138;
+}
+
+.btn-default {
+    background: #eb6608;
+    color: white;
+    font-size: 14px;
+	font-family: Arial;
+    width: 300px;
+	height:50px;
+}
+
+.titleRow {
+    width: 648px;
+    height: 20px;
+    background: #F1F4F7;
+}
+
+.welcomeText {
+    padding: 80px 0 0 0;
+    font-weight: bold;
+    font-size: 120%;
+}
+
+.productVersion {
+    font-size: 75%;
+}
+
+.creditentials-group {
+    padding: 30px 0 0 0;
+}
+
+#login_background {
+    display: block;
+    width: 100%;
+	height:100%
+}
+#login_background_portait {
+    display: none;
+}

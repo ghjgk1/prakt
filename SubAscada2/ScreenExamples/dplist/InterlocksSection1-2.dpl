@@ -1,0 +1,370 @@
+# DpType
+TypeName
+Stacker.Stacker	1#1
+	Interlocks	1#2
+		Section1-2	1#3
+			ZoneA1	1#4
+				CoopMode	1#5
+					Interlock0	23#6
+					Interlock1	23#7
+					Interlock2	23#8
+					Interlock3	23#9
+					Interlock4	23#10
+					OK	23#11
+				AutoReady	1#12
+					Interlock0	23#13
+					Interlock1	23#14
+					Interlock2	23#15
+					Interlock3	23#16
+					Interlock4	23#17
+					Interlock5	23#18
+					OK	23#19
+				StartConditions	1#20
+					Interlock0	23#21
+					Interlock1	23#22
+					Interlock2	23#23
+					OK	23#24
+			ZoneA2	1#25
+				CoopMode	1#26
+					Interlock0	23#27
+					Interlock1	23#28
+					Interlock2	23#29
+					Interlock3	23#30
+					Interlock4	23#31
+					Interlock5	23#32
+					Interlock6	23#33
+					OK	23#34
+				AutoReady	1#35
+					Interlock0	23#36
+					Interlock1	23#37
+					Interlock2	23#38
+					Interlock3	23#39
+					Interlock4	23#40
+					Interlock5	23#41
+					Interlock6	23#42
+					Interlock7	23#43
+					OK	23#44
+			ZoneA3	1#45
+				AutoReady	1#46
+					Interlock0	23#47
+					Interlock1	23#48
+					Interlock2	23#49
+					Interlock3	23#50
+					OK	23#51
+				StartConditions	1#52
+					Interlock0	23#53
+					Interlock1	23#54
+					Interlock2	23#55
+					Interlock3	23#56
+					Interlock4	23#57
+					OK	23#58
+				CoopMode	1#59
+					Interlock0	23#60
+					Interlock1	23#61
+					Interlock2	23#62
+					Interlock3	23#63
+					Interlock4	23#64
+					Interlock5	23#65
+					OK	23#66
+			ZoneA4	1#67
+				CoopMode	1#68
+					Interlock0	23#69
+					Interlock1	23#70
+					Interlock2	23#71
+					OK	23#72
+				AutoReady	1#73
+					Interlock0	23#74
+					Interlock1	23#75
+					OK	23#76
+				StartConditions	1#77
+					Interlock0	23#78
+					Interlock1	23#79
+					Interlock2	23#80
+					Interlock3	23#81
+					OK	23#82
+			ZoneA5	1#83
+				CoopMode	1#84
+					Interlock0	23#85
+					Interlock1	23#86
+					Interlock2	23#87
+					OK	23#88
+				AutoReady	1#89
+					Interlock0	23#90
+					Interlock1	23#91
+					Interlock2	23#92
+					Interlock3	23#93
+					Interlock4	23#94
+					Interlock5	23#95
+					Interlock6	23#96
+					Interlock7	23#97
+					OK	23#98
+					
+# Datapoint/DpId
+DpName	TypeName
+Stacker	Stacker
+
+# Aliases/Comments
+AliasId	AliasName	CommentName
+Stacker.Interlocks.Section1-2.ZoneA1.CoopMode	""	lt:2 LANG:10001 "Секции 1-2 — Зона A1 — Совместная работа@%s@" LANG:10027 "Секции 1-2 — Зона A1 — Совместная работа@%s@"
+Stacker.Interlocks.Section1-2.ZoneA1.AutoReady	""	lt:2 LANG:10001 "Секции 1-2 — Зона A1 — Готовность автоматики@%s@" LANG:10027 "Секции 1-2 — Зона A1 — Готовность автоматики@%s@"
+Stacker.Interlocks.Section1-2.ZoneA1.StartConditions	""	lt:2 LANG:10001 "Секции 1-2 — Зона A1 — Условия старта автоматики@%s@" LANG:10027 "Секции 1-2 — Зона A1 — Условия старта автоматики@%s@"
+Stacker.Interlocks.Section1-2.ZoneA2.CoopMode	""	lt:2 LANG:10001 "Секции 1-2 — Зона A2 — Совместная работа@%s@" LANG:10027 "Секции 1-2 — Зона A2 — Совместная работа@%s@"
+Stacker.Interlocks.Section1-2.ZoneA3.AutoReady	""	lt:2 LANG:10001 "Секции 1-2 — Зона A3 — Готовность автоматики@%s@" LANG:10027 "Секции 1-2 — Зона A3 — Готовность автоматики@%s@"
+Stacker.Interlocks.Section1-2.ZoneA3.StartConditions	""	lt:2 LANG:10001 "Секции 1-2 — Зона A3 — Условия запуска автоматики@%s@" LANG:10027 "Секции 1-2 — Зона A3 — Условия запуска автоматики@%s@"
+Stacker.Interlocks.Section1-2.ZoneA4.CoopMode	""	lt:2 LANG:10001 "Секции 1-2 — Зона A4 — Совместная работа@%s@" LANG:10027 "Секции 1-2 — Зона A4 — Совместная работа@%s@"
+Stacker.Interlocks.Section1-2.ZoneA4.AutoReady	""	lt:2 LANG:10001 "Секции 1-2 — Зона A4 — Совместная работа@%s@" LANG:10027 "Секции 1-2 — Зона A4 — Совместная работа@%s@"
+Stacker.Interlocks.Section1-2.ZoneA4.StartConditions	""	lt:2 LANG:10001 "Секции 1-2 — Зона A4 — Условия запуска автоматики@%s@" LANG:10027 "Секции 1-2 — Зона A4 — Условия запуска автоматики@%s@"
+Stacker.Interlocks.Section1-2.ZoneA5.CoopMode	""	lt:2 LANG:10001 "Секции 1-2 — Зона A5 — Совместная работа@%s@" LANG:10027 "Секции 1-2 — Зона A5 — Совместная работа@%s@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady	""	lt:2 LANG:10001 "Секции 1-2 — Зона A5 — Готовность автоматики@%s@" LANG:10027 "Секции 1-2 — Зона A5 — Готовность автоматики@%s@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady	""	lt:2 LANG:10001 "Секции 1-2 — Зона A2 — Готовность автоматики@%s@" LANG:10027 "Секции 1-2 — Зона A2 — Готовность автоматики@%s@"
+Stacker.Interlocks.Section1-2.ZoneA3.CoopMode	""	lt:2 LANG:10001 "Секции 1-2 — Зона A3 — Совместная работа@%s@" LANG:10027 "Секции 1-2 — Зона A3 — Совместная работа@%s@"
+
+# Aliases/Comments
+AliasId	AliasName	CommentName
+Stacker.Interlocks.Section1-2.ZoneA1.CoopMode	""	lt:2 LANG:10027 "Секции 1-2 — Зона A1 — Совместная работа@@" LANG:10001 "Секции 1-2 — Зона A1 — Совместная работа@@"
+Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock0	""	lt:2 LANG:10027 "Станция гидравлики в норме@@" LANG:10001 "Станция гидравлики в норме@@"
+Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock1	""	lt:2 LANG:10027 "Тележечный перекладыватель. Секция 1 — в нижн. поз.@@" LANG:10001 "Тележечный перекладыватель. Секция 1 — в нижн. поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock2	""	lt:2 LANG:10027 "Тележечный перекладыватель. Секция 2 — в нижн. поз.@@" LANG:10001 "Тележечный перекладыватель. Секция 2 — в нижн. поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock3	""	lt:2 LANG:10027 "Тележечный перекладыватель. Секция 1 — в поз. приёма слоя@@" LANG:10001 "Тележечный перекладыватель. Секция 1 — в поз. приёма слоя@@"
+Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock4	""	lt:2 LANG:10027 "Тележечный перекладыватель. Секция 2 — в поз. приёма слоя@@" LANG:10001 "Тележечный перекладыватель. Секция 2 — в поз. приёма слоя@@"
+Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+Stacker.Interlocks.Section1-2.ZoneA1.AutoReady	""	lt:2 LANG:10027 "Секции 1-2 — Зона A1 — Готовность автоматики@@" LANG:10001 "Секции 1-2 — Зона A1 — Готовность автоматики@@"
+Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock0	""	lt:2 LANG:10027 "Станция гидравлики в работе@@" LANG:10001 "Станция гидравлики в работе@@"
+Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock1	""	lt:2 LANG:10027 "Зона безопасности активирована@@" LANG:10001 "Зона безопасности активирована@@"
+Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock2	""	lt:2 LANG:10027 "Привод подъёмн. тележечн. перекладывателя готов к работе@@" LANG:10001 "Привод подъёмн. тележечн. перекладывателя готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock3	""	lt:2 LANG:10027 "Энкодер подъёмн. тележечн. перекладывателя готов к работе@@" LANG:10001 "Энкодер подъёмн. тележечн. перекладывателя готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock4	""	lt:2 LANG:10027 "Подъёмн. тележечн. перекладыватель выровнен с ведущей секцией@@" LANG:10001 "Подъёмн. тележечн. перекладыватель выровнен с ведущей секцией@@"
+Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock5	""	lt:2 LANG:10027 "Подъёмн. тележечн. перекладыватель в нижн. поз.@@" LANG:10001 "Подъёмн. тележечн. перекладыватель в нижн. поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+Stacker.Interlocks.Section1-2.ZoneA1.StartConditions	""	lt:2 LANG:10027 "Секции 1-2 — Зона A1 — Условия старта автоматики@@" LANG:10001 "Секции 1-2 — Зона A1 — Условия старта автоматики@@"
+Stacker.Interlocks.Section1-2.ZoneA1.StartConditions.Interlock0	""	lt:2 LANG:10027 "Рольганг остановлен (CPU8)@@" LANG:10001 "Рольганг остановлен (CPU8)@@"
+Stacker.Interlocks.Section1-2.ZoneA1.StartConditions.Interlock1	""	lt:2 LANG:10027 "Захват слоя разрешён (CPU8)@@" LANG:10001 "Захват слоя разрешён (CPU8)@@"
+Stacker.Interlocks.Section1-2.ZoneA1.StartConditions.Interlock2	""	lt:2 LANG:10027 "Наличие материала (CPU8)@@" LANG:10001 "Наличие материала (CPU8)@@"
+Stacker.Interlocks.Section1-2.ZoneA1.StartConditions.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+Stacker.Interlocks.Section1-2.ZoneA2.CoopMode	""	lt:2 LANG:10027 "Секции 1-2 — Зона A2 — Совместная работа@@" LANG:10001 "Секции 1-2 — Зона A2 — Совместная работа@@"
+Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock0	""	lt:2 LANG:10027 "Станция гидравлики в норме@@" LANG:10001 "Станция гидравлики в норме@@"
+Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock1	""	lt:2 LANG:10027 "Секция 1: Выравнив. рольганг в нижн. поз.@@" LANG:10001 "Секция 1: Выравнив. рольганг в нижн. поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock2	""	lt:2 LANG:10027 "Секция 2: Выравнив. рольганг в нижн. поз.@@" LANG:10001 "Секция 2: Выравнив. рольганг в нижн. поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock3	""	lt:2 LANG:10027 "Секция 1: Разделительный палец в нижн. и задн. поз.@@" LANG:10001 "Секция 1: Разделительный палец в нижн. и задн. поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock4	""	lt:2 LANG:10027 "Секция 2: Разделительный палец в нижн. и задн. поз.@@" LANG:10001 "Секция 2: Разделительный палец в нижн. и задн. поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock5	""	lt:2 LANG:10027 "Секция 1: Сепараторы #1–5 в нижн. поз.@@" LANG:10001 "Секция 1: Сепараторы #1–5 в нижн. поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock6	""	lt:2 LANG:10027 "Секция 2: Сепараторы #1–5 в нижн. поз.@@" LANG:10001 "Секция 2: Сепараторы #1–5 в нижн. поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+Stacker.Interlocks.Section1-2.ZoneA3.AutoReady	""	lt:2 LANG:10027 "Секции 1-2 — Зона A3 — Готовность автоматики@@" LANG:10001 "Секции 1-2 — Зона A3 — Готовность автоматики@@"
+Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.Interlock0	""	lt:2 LANG:10027 "Станция гидравлики в работе@@" LANG:10001 "Станция гидравлики в работе@@"
+Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.Interlock1	""	lt:2 LANG:10027 "Зона безопасности активирована@@" LANG:10001 "Зона безопасности активирована@@"
+Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.Interlock2	""	lt:2 LANG:10027 "Привод цепн.транспортёра #5 готов к работе@@" LANG:10001 "Привод цепн.транспортёра #5 готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.Interlock3	""	lt:2 LANG:10027 "Привод упора #1 готов к работе@@" LANG:10001 "Привод упора #1 готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+Stacker.Interlocks.Section1-2.ZoneA3.StartConditions	""	lt:2 LANG:10027 "Секции 1-2 — Зона A3 — Условия запуска автоматики@@" LANG:10001 "Секции 1-2 — Зона A3 — Условия запуска автоматики@@"
+Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock0	""	lt:2 LANG:10027 "Не круглый прокат@@" LANG:10001 "Не круглый прокат@@"
+Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock1	""	lt:2 LANG:10027 "Последовательность остановлена@@" LANG:10001 "Последовательность остановлена@@"
+Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock2	""	lt:2 LANG:10027 "Наличие материала NC162_SBE_01, NC262_SBE_01@@" LANG:10001 "Наличие материала NC162_SBE_01, NC262_SBE_01@@"
+Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock3	""	lt:2 LANG:10027 "Разделитель слоёв в нижн.поз.@@" LANG:10001 "Разделитель слоёв в нижн.поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock4	""	lt:2 LANG:10027 "Упор 1 в верх.поз.@@" LANG:10001 "Упор 1 в верх.поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+Stacker.Interlocks.Section1-2.ZoneA4.CoopMode	""	lt:2 LANG:10027 "Секции 1-2 — Зона A4 — Совместная работа@@" LANG:10001 "Секции 1-2 — Зона A4 — Совместная работа@@"
+Stacker.Interlocks.Section1-2.ZoneA4.CoopMode.Interlock0	""	lt:2 LANG:10027 "Станция гидравлики в норме@@" LANG:10001 "Станция гидравлики в норме@@"
+Stacker.Interlocks.Section1-2.ZoneA4.CoopMode.Interlock1	""	lt:2 LANG:10027 "Секция 1 Штанговое устройство перемещ в задн. поз.@@" LANG:10001 "Секция 1 Штанговое устройство перемещ в задн. поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA4.CoopMode.Interlock2	""	lt:2 LANG:10027 "Секция 2 Штанговое устройство перемещ в задн. поз.@@" LANG:10001 "Секция 2 Штанговое устройство перемещ в задн. поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA4.CoopMode.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+Stacker.Interlocks.Section1-2.ZoneA4.AutoReady	""	lt:2 LANG:10027 "Секции 1-2 — Зона A4 — Совместная работа@@" LANG:10001 "Секции 1-2 — Зона A4 — Совместная работа@@"
+Stacker.Interlocks.Section1-2.ZoneA4.AutoReady.Interlock0	""	lt:2 LANG:10027 "Станция гидравлики в работе@@" LANG:10001 "Станция гидравлики в работе@@"
+Stacker.Interlocks.Section1-2.ZoneA4.AutoReady.Interlock1	""	lt:2 LANG:10027 "Зона безопасности активирована@@" LANG:10001 "Зона безопасности активирована@@"
+Stacker.Interlocks.Section1-2.ZoneA4.AutoReady.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+Stacker.Interlocks.Section1-2.ZoneA4.StartConditions	""	lt:2 LANG:10027 "Секции 1-2 — Зона A4 — Условия запуска автоматики@@" LANG:10001 "Секции 1-2 — Зона A4 — Условия запуска автоматики@@"
+Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.Interlock0	""	lt:2 LANG:10027 "Штанг. устройство вставлено в рецепт@@" LANG:10001 "Штанг. устройство вставлено в рецепт@@"
+Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.Interlock1	""	lt:2 LANG:10027 "Последовательность остановлена@@" LANG:10001 "Последовательность остановлена@@"
+Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.Interlock2	""	lt:2 LANG:10027 "Слой выровнен на упоре 2@@" LANG:10001 "Слой выровнен на упоре 2@@"
+Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.Interlock3	""	lt:2 LANG:10027 "Штанг. устройство в задн. позиции@@" LANG:10001 "Штанг. устройство в задн. позиции@@"
+Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+Stacker.Interlocks.Section1-2.ZoneA5.CoopMode	""	lt:2 LANG:10027 "Секции 1-2 — Зона A5 — Совместная работа@@" LANG:10001 "Секции 1-2 — Зона A5 — Совместная работа@@"
+Stacker.Interlocks.Section1-2.ZoneA5.CoopMode.Interlock0	""	lt:2 LANG:10027 "﻿Станция гидравлики в норме@@" LANG:10001 "﻿Станция гидравлики в норме@@"
+Stacker.Interlocks.Section1-2.ZoneA5.CoopMode.Interlock1	""	lt:2 LANG:10027 "Пакет в поз.балки выравнен@@" LANG:10001 "Пакет в поз.балки выравнен@@"
+Stacker.Interlocks.Section1-2.ZoneA5.CoopMode.Interlock2	""	lt:2 LANG:10027 "Пакет в поз.кармана выравнен@@" LANG:10001 "Пакет в поз.кармана выравнен@@"
+Stacker.Interlocks.Section1-2.ZoneA5.CoopMode.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady	""	lt:2 LANG:10027 "Секции 1-2 — Зона A5 — Готовность автоматики@@" LANG:10001 "Секции 1-2 — Зона A5 — Готовность автоматики@@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock0	""	lt:2 LANG:10027 "﻿Станция гидравлики в работе@@" LANG:10001 "﻿Станция гидравлики в работе@@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock1	""	lt:2 LANG:10027 "Зона безопасности активирована@@" LANG:10001 "Зона безопасности активирована@@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock2	""	lt:2 LANG:10027 "Привод балки формирования пакетов готов к работе@@" LANG:10001 "Привод балки формирования пакетов готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock3	""	lt:2 LANG:10027 "Балка формирования пакетов выравнена с ведущей секцией@@" LANG:10001 "Балка формирования пакетов выравнена с ведущей секцией@@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock4	""	lt:2 LANG:10027 "Энкодер балки формирования пакетов готов к работе@@" LANG:10001 "Энкодер балки формирования пакетов готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock5	""	lt:2 LANG:10027 "Привод кармана формирования пакетов готов к работе@@" LANG:10001 "Привод кармана формирования пакетов готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock6	""	lt:2 LANG:10027 "Карман формирования пакетов выравнен с ведущей секцией@@" LANG:10001 "Карман формирования пакетов выравнен с ведущей секцией@@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock7	""	lt:2 LANG:10027 "Энкодер кармана формирования пакетов готов к работе@@" LANG:10001 "Энкодер кармана формирования пакетов готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+Stacker.Interlocks.Section1-2.ZoneA5.AutoReady	""	lt:2 LANG:10027 "Секции 1-2 — Зона A2 — Готовность автоматики@@" LANG:10001 "Секции 1-2 — Зона A2 — Готовность автоматики@@"
+Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock0	""	lt:2 LANG:10027 "Станция гидравлики в работе@@" LANG:10001 "Станция гидравлики в работе@@"
+Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock1	""	lt:2 LANG:10027 "Зона безопасности активирована@@" LANG:10001 "Зона безопасности активирована@@"
+Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock2	""	lt:2 LANG:10027 "Привод цепн.транспортёра #1 готов к работе@@" LANG:10001 "Привод цепн.транспортёра #1 готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock3	""	lt:2 LANG:10027 "Привод цепн. транспортёра #2 готов к работе@@" LANG:10001 "Привод цепн. транспортёра #2 готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock4	""	lt:2 LANG:10027 "Привод цепн.транспортёра #3 готов к работе@@" LANG:10001 "Привод цепн.транспортёра #3 готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock5	""	lt:2 LANG:10027 "Привод цепн. транспортёра #4 готов к работе@@" LANG:10001 "Привод цепн. транспортёра #4 готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock6	""	lt:2 LANG:10027 "Привод выравнив. рольганга готов к работе@@" LANG:10001 "Привод выравнив. рольганга готов к работе@@"
+Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock7	""	lt:2 LANG:10027 "Выравнив. рольганг в нижн. поз.@@" LANG:10001 "Выравнив. рольганг в нижн. поз.@@"
+Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+Stacker.Interlocks.Section1-2.ZoneA3.CoopMode	""	lt:2 LANG:10027 "Секции 1-2 — Зона A3 — Совместная работа@@" LANG:10001 "Секции 1-2 — Зона A3 — Совместная работа@@"
+Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock0	""	lt:2 LANG:10027 "Станция гидравлики в норме@@" LANG:10001 "Станция гидравлики в норме@@"
+Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock1	""	lt:2 LANG:10027 "Секция 1 Разделитель слоёв внизу@@" LANG:10001 "Секция 1 Разделитель слоёв внизу@@"
+Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock2	""	lt:2 LANG:10027 "Секция 2 Разделитель слоёв внизу@@" LANG:10001 "Секция 2 Разделитель слоёв внизу@@"
+Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock3	""	lt:2 LANG:10027 "Упор 1 Передн./задн.поз. выравнены@@" LANG:10001 "Упор 1 Передн./задн.поз. выравнены@@"
+Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock4	""	lt:2 LANG:10027 "Упор 1 Верхн./нижн.поз. выравнены@@" LANG:10001 "Упор 1 Верхн./нижн.поз. выравнены@@"
+Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock5	""	lt:2 LANG:10027 "Упор 2 Верхн./нижн.поз. выравнены@@" LANG:10001 "Упор 2 Верхн./нижн.поз. выравнены@@"
+Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.OK	""	lt:2 LANG:10027 "OK@@" LANG:10001 "OK@@"
+
+# DbArchiveInfo
+Manager/User	ElementName	TypeName	DetailNr	_archive.._type	_archive.._archive	_archive.._class	_archive.._interv	_archive.._interv_type	_archive.._std_type	_archive.._std_tol	_archive.._std_time	_archive.._round_val	_archive.._round_inv
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock2	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock2	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock3	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock3	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock4	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.Interlock4	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.CoopMode.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock2	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock2	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock3	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock3	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock4	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock4	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock5	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.Interlock5	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.AutoReady.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.StartConditions.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.StartConditions.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.StartConditions.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.StartConditions.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.StartConditions.Interlock2	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.StartConditions.Interlock2	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.StartConditions.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA1.StartConditions.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock2	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock2	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock3	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock3	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock4	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock4	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock5	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock5	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock6	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.Interlock6	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.CoopMode.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.Interlock2	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.Interlock2	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.Interlock3	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.Interlock3	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.AutoReady.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock2	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock2	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock3	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock3	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock4	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.Interlock4	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.StartConditions.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.CoopMode.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.CoopMode.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.CoopMode.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.CoopMode.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.CoopMode.Interlock2	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.CoopMode.Interlock2	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.CoopMode.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.CoopMode.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.AutoReady.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.AutoReady.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.AutoReady.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.AutoReady.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.AutoReady.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.AutoReady.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.Interlock2	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.Interlock2	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.Interlock3	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.Interlock3	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA4.StartConditions.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.CoopMode.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.CoopMode.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.CoopMode.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.CoopMode.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.CoopMode.Interlock2	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.CoopMode.Interlock2	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.CoopMode.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.CoopMode.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock2	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock2	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock3	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock3	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock4	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock4	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock5	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock5	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock6	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock6	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock7	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.Interlock7	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA5.AutoReady.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock2	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock2	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock3	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock3	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock4	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock4	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock5	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock5	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock6	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock6	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock7	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.Interlock7	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA2.AutoReady.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock0	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock0	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock1	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock1	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock2	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock2	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock3	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock3	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock4	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock4	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock5	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.Interlock5	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.OK	Stacker		45	1
+UI (1)/0	Stacker.Interlocks.Section1-2.ZoneA3.CoopMode.OK	Stacker	1	3		_NGA_G_EVENT	0	0	4	0	01.01.1970 00:00:00.000	0	0

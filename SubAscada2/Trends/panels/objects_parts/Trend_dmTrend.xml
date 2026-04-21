@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">504 290</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 5</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses  &quot;Trend_conf&quot;
+
+string dp = $dp;
+
+
+void Add_Curve(string dp)
+{
+  string kurv = dp;
+  dp = dp + &quot;:_original.._value&quot;;
+  setValue (&quot;trend&quot;, &quot;addCurve&quot;, 0, kurv);
+  setValue (&quot;trend&quot;,&quot;connectDirectly&quot;, kurv, dp,
+                    &quot;curveScaleVisibility&quot;, kurv, true, // //вертикальная шкала
+                    &quot;curveType&quot;, kurv, 2, // тип графика 0-точки 1-ступеньки 2-линии
+                    &quot;pointType&quot;, kurv, 7, //  тип точек графика тренда 7-круги с заливкой
+                    &quot;curveColor&quot;, kurv, g_Trend_curve_colors[&quot;TmkTrend_Red&quot;], //цвет линии
+                    &quot;curveGridAuto&quot;, kurv, true,   //автомасштаб
+                    &quot;curveLegendName&quot;, kurv, dpGetDescription(dp), //легенда
+                    &quot;curveGridVisible&quot;, kurv, true); //отоборажение сетки
+  int begin = -3600;
+  int interval = 7200;
+  time endtime =makeTime(0, 0, 0, 2);
+  time timeNow = getCurrentTime();
+  setValue(&quot;trend&quot;, &quot;timeBegin&quot;, (time)((float)timeNow + begin));
+  setValue(&quot;trend&quot;, &quot;timeInterval&quot;, (time)interval);
+}
+
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+	Add_Curve(dp);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="trend" shapeType="TREND" layerId="0">
+   <properties>
+    <prop name="serialId">0</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="AcceptDrops">True</prop>
+    <prop name="minimumSize">-1 281</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">508 299</prop>
+    <prop name="TimeTrend">True</prop>
+    <prop name="Logarithmic">False</prop>
+    <prop name="ShowToolBox">False</prop>
+    <prop name="ShowLegend">False</prop>
+    <prop name="Vertical">False</prop>
+    <prop name="ShowGrid">True</prop>
+    <prop name="ShowBackgroundGrid">True</prop>
+    <prop name="TimeRange">7200</prop>
+    <prop name="ScrollPercent">90</prop>
+    <prop name="LegendFont">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="ScaleFont">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="DefaultFont">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="TrendArea">
+     <prop name="PixmapFile"></prop>
+     <prop name="TimeScaleOneLine">True</prop>
+     <prop name="TimeScale">
+      <prop name="Format1">%H:%M:%S</prop>
+      <prop name="Format2">%x</prop>
+      <prop name="AutoFormat">True</prop>
+      <prop name="Visible">True</prop>
+      <prop name="Position">Bottom</prop>
+     </prop>
+    </prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">0</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

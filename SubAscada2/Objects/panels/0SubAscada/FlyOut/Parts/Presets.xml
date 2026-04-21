@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">720 460</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[mapping fieldProperties = makeMapping(&quot;colorBackground&quot;, &quot;White&quot;, &quot;colorFocus&quot;, &quot;White&quot;, &quot;colorForeground&quot;, &quot;ASC_Blue&quot;,
+                                      &quot;pointSize&quot;, &quot;Arial,-1,20,5,50,0,0,0,0,0&quot;, &quot;MAX&quot;, 99999, &quot;MaxLength&quot;, 5,
+                                      &quot;MIN&quot;, &quot;-9999&quot;, &quot;MinLength&quot;, &quot;1&quot;, &quot;DecimalPoints&quot;, &quot;1&quot;);
+
+dyn_mapping dpesToShowProperties = makeDynMapping(makeMapping(&quot;DPE&quot;, $dpePreset + &quot;.HH&quot;, &quot;TEXT&quot;, &quot;Аварийно высокое&quot;, &quot;FIELD_NAME&quot;, &quot;HH_FIELD&quot;, &quot;TEXT_NAME&quot;, &quot;HH_TEXT&quot;),
+                                   makeMapping(&quot;DPE&quot;, $dpePreset + &quot;.H&quot;, &quot;TEXT&quot;, &quot;Высокое&quot;, &quot;FIELD_NAME&quot;, &quot;H_FIELD&quot;, &quot;TEXT_NAME&quot;, &quot;H_TEXT&quot;),
+                                   makeMapping(&quot;DPE&quot;, $dpePreset + &quot;.L&quot;, &quot;TEXT&quot;, &quot;Низкое&quot;, &quot;FIELD_NAME&quot;, &quot;L_FIELD&quot;, &quot;TEXT_NAME&quot;, &quot;L_TEXT&quot;),
+                                   makeMapping(&quot;DPE&quot;, $dpePreset + &quot;.LL&quot;, &quot;TEXT&quot;, &quot;Аварийно низкое&quot;, &quot;FIELD_NAME&quot;, &quot;LL_FIELD&quot;, &quot;TEXT_NAME&quot;, &quot;LL_TEXT&quot;));
+
+dyn_string addedFields;
+
+const string FIELD_PANEL = &quot;objects_parts/Field/I_Field.xml&quot;;
+
+int x = 25 + 490;
+int y = 70 + 40;
+int dy = 50;
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+
+  for (int i = 0; i &lt; dynlen(dpesToShowProperties); i++)
+  {
+    mapping dpeToShowProperties = dpesToShowProperties.at(i);
+
+    if (!dpExists(dpeToShowProperties[&quot;DPE&quot;]))
+      continue;
+
+    showDpe(dpeToShowProperties);
+    setFocuses();
+  }
+}
+
+void showDpe(mapping dpeToShowProperties)
+{
+  addSymbol(myModuleName(), myPanelName(), FIELD_PANEL, dpeToShowProperties[&quot;FIELD_NAME&quot;], makeDynString(&quot;$dpe:&quot; + dpeToShowProperties[&quot;DPE&quot;], &quot;$sysName:&quot;, $sysName), x, y);
+  shape field = getShape(dpeToShowProperties[&quot;FIELD_NAME&quot;]);
+
+  field.setWidth(95);
+  field.setHeight(30);
+
+  field.setDecimalPoints(fieldProperties[&quot;DecimalPoints&quot;]);
+  field.setColorBackground(fieldProperties[&quot;colorBackground&quot;]);
+  field.setColorFocus(fieldProperties[&quot;colorFocus&quot;]);
+  field.setColorForeground(fieldProperties[&quot;colorForeground&quot;]);
+  field.setPointSize(fieldProperties[&quot;pointSize&quot;]);
+  field.setMAX(fieldProperties[&quot;MAX&quot;]);
+  field.setMaxLength(fieldProperties[&quot;MaxLength&quot;]);
+  field.setMIN(fieldProperties[&quot;MIN&quot;]);
+  field.setMinLength(fieldProperties[&quot;MinLength&quot;]);
+
+  addedFields.append(dpeToShowProperties[&quot;FIELD_NAME&quot;]);
+
+  addShape(myModuleName(), myPanelName(), 1, &quot;PRIMITIVE_TEXT&quot;, dpeToShowProperties[&quot;TEXT_NAME&quot;]);
+  shape text = getShape(dpeToShowProperties[&quot;TEXT_NAME&quot;]);
+  text.position(x + 120, y + 3);
+  text.text = dpeToShowProperties[&quot;TEXT&quot;] + &quot;, &quot; + dpGetUnit(dpeToShowProperties[&quot;DPE&quot;]);
+  text.font = fieldProperties[&quot;pointSize&quot;];
+
+  y += dy;
+}
+
+void setFocuses()
+{
+  for (int i = 0; i &lt; dynlen(addedFields); i++)
+  {
+    shape currentField = getShape(addedFields.at(i));
+    string focusFieldName = i == dynlen(addedFields) - 1 ? addedFields.at(0) : addedFields.at(i + 1);
+    currentField.setShapeFocus(focusFieldName);
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE1" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">10 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_FlyoutBackground</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.032758620689655 0 0 1.05 -9.827586206896552 -10</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">10 10</prop>
+    <prop name="Size">581 381</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT5" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">14</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">20 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">9</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">20 20</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,24,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Установка значений</prop>
+     <prop name="en_US.utf8">Установка значений</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

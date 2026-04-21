@@ -1,0 +1,1120 @@
+﻿PanelQT
+{
+  border:none;
+  background: #e6e6e6;
+}
+/*------------------------------------------------------------------------*/
+/*Appication Menu*/
+/*------------------------------------------------------------------------*/
+PanelQT[type = "ContentWindow"]
+{
+  background-color: #013571;
+}
+
+PanelQT[type = "RecipeToolWindow"]
+{
+  background-color: #333333;
+}
+
+PanelQT[type="titleContentWindow"]
+{
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+}
+
+PanelQT[type = "menu"]
+{
+    border-bottom: 1px solid black;
+}
+QMenu[type = "menu_button"] {
+    background-color: #e5e5e5;
+    border: 1px solid black;
+	font-size: 16px;
+}
+
+QMenu[type = "menu_button"]::item {
+    background-color: transparent;
+}
+
+QMenu[type = "menu_button"]::item:selected {
+    background-color: #0053b2;
+}
+
+QPushButton[type = "menu_button"]
+{
+	border:transparent;
+	padding: 6px;
+	padding-right: 0px;
+	font-size: 16px;
+}
+
+QPushButton[type = "menu_button"]::hover
+{
+    background-color: #0053b2;
+	color: white;
+}
+
+QPushButton[type = "menu_button"]::menu-indicator 
+{
+	image: none;
+}
+/*------------------------------------------------------------------------*/
+/*Header*/
+/*------------------------------------------------------------------------*/
+PanelQT[type = "header"]
+{
+	background-color: #EDEDED;
+    border-bottom: 1px solid black;
+}
+/*------------------------------------------------------------------------*/
+/*Order Information*/
+/*------------------------------------------------------------------------*/
+TableQT[type = "order_information"] 
+{
+	font-size: 24px;
+	background-color: #e6e6e6;
+	border: 1px solid black;
+	border-top:transparent;
+}
+
+TableQT[type = "order_information"]  QHeaderView[type = "order_information"] 
+{
+	font-size: 24px;
+	background-color: #d6d6d6;
+	border: 1px solid black;
+	border-left:transparent;
+	border-right:transparent;
+}
+
+TableQT[type = "order_information"]  QHeaderView[type = "order_information"] ::section
+{
+  background-color: #d6d6d6;
+  border:transparent;
+  padding-left: 6px;
+  padding-top: 6px;
+  padding-right: 6px;
+}
+
+TableQT[type = "order_information"] ::item
+{
+	padding-left: 6px;
+}
+/*------------------------------------------------------------------------*/
+/*Breadcrumb*/
+/*------------------------------------------------------------------------*/
+PanelQT[type = "breadcrumb"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #626262, stop: 1 #3e3e3e);
+    border-bottom: 1px solid black;
+}
+
+QLineEdit[type = "states"]
+{
+	border-radius:  15px;
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #5f5f5f, stop: 1 #212121);
+	border: 1px solid black;
+}
+
+QPushButton[type = "indicator"]
+{
+    border: 0px solid black;
+}
+/*------------------------------------------------------------------------*/
+/*Process*/
+/*------------------------------------------------------------------------*/
+PanelQT[type = "process"]
+{
+	background-color: #e5e5e5;
+}
+
+PanelQT[type = "left_panel"]
+{
+	background-color: #d9d9d9;
+	border-right: 1px solid black;
+}
+
+PanelQT[type = "right_panel"]
+{
+	background-color: #d9d9d9;
+	border-left: 1px solid black;
+}
+
+PanelQT[type = "main_data"]
+{
+	background-color: #cccccc;
+	border-right: 1px solid black;
+}
+
+PanelQT[type = "main_data_object"]
+{
+	background-color: #cccccc;
+	border: none;
+}
+
+PanelQT[type = "main_data_title"]
+{
+	background-color: #cccccc;
+	border-bottom: 1px solid #b1b1b1;
+	outline: 1px white;
+}
+
+PanelQT[type = "main_data_states"]
+{
+	background-color: #cccccc;
+	border-bottom: 1px solid #b1b1b1;
+}
+
+PanelQT[type = "main_data_state"]
+{
+    border: 1px solid #b1b1b1;
+	background-color: #e6e6e6;
+}
+
+PanelQT[type = "messages_list_and_count"]
+{
+	border: 1px solid black;
+}
+
+PanelQT[type = "trends_list"]
+{
+	border: 1px solid black;
+}
+/*------------------------------------------------------------------------*/
+/*Messages table*/
+/*------------------------------------------------------------------------*/
+TableQT[type = "UP_tmk"]
+{
+  background: #e8e9ea;
+  font-family: "Arial";
+  font-size: 19px;
+  color: #313b43;
+  border: 5px solid #e8e9ea;
+  outline: none;
+}
+TableQT[type = "UP_tmk"]::item
+{
+  padding-left: 6px;
+}
+TableQT[type = "UP_tmk"]:disabled
+{
+  border: 1px solid rgba(80,90,100,80);
+}
+TableQT[type = "UP_tmk"] QHeaderView
+{
+  background-color: #e8e9ea;
+  color: #313b43;
+  border: none;
+}
+TableQT[type = "UP_tmk"] QHeaderView::section
+{
+  background-color: #e8e9ea;
+  color: rgb(49,59,67);
+  padding-left: 6px;
+  padding-top: 4px;
+  border: none;
+}
+TableQT[type = "UP_tmk"] QHeaderView::section:hover,
+TableQT[type = "UP_tmk"] QHeaderView::section:enabled:pressed
+{
+  background: rgb(211, 210, 210);
+  color: rgb(49,59,67);
+}
+TableQT[type = "UP_tmk"] QHeaderView::section:disabled
+{
+  background-color: rgba(212,217,221,80);
+  color: rgba(80,90,100,80);
+}
+/* style the sort indicator */
+TableQT[type = "UP_tmk"] QHeaderView::down-arrow
+{
+  image: url(pictures:wf/stylesheet/downarrow.svg);
+  height: 16px;
+  width: 16px;
+}
+TableQT[type = "UP_tmk"] QHeaderView::up-arrow
+{
+  image: url(pictures:wf/stylesheet/uparrow.svg);
+  height: 16px;
+  width: 16px;
+}
+QLineEdit[type = "alarms_count"]
+{
+	padding:5px;
+	border: 1px solid #666666;
+}
+/*------------------------------------------------------------------------*/
+/*Message Line*/
+/*------------------------------------------------------------------------*/
+PanelQT[type = "message_line"]
+{
+	border-top: 1px solid black;
+    border-bottom: 1px solid black;
+	background: #e5e5e5;
+}
+/*------------------------------------------------------------------------*/
+/*Footer*/
+/*------------------------------------------------------------------------*/
+PanelQT[type = "footer"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #626262, stop: 1 #3e3e3e);
+    border-bottom: 1px solid black;
+}
+
+QPushButton[type = "main_button"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #7c7d7d, stop: 1 #585858);
+	color: white;
+    border: 1px solid black;
+	border-left:transparent;
+	border-top:transparent;
+	font-size: 16px;
+	padding: 0px 2px;
+}
+
+QPushButton[type = "main_button"]:pressed
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #585858, stop: 1 #7c7d7d);
+	color: white;
+    border: 1px solid black;
+	border-left:transparent;
+	border-top:transparent;
+	font-size: 16px;
+	padding: 0px 2px;
+}
+
+QPushButton[type = "main_button"]:checked
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #585858, stop: 1 #7c7d7d);
+	color: white;
+    border: 1px solid black;
+	border-left:transparent;
+	border-top:transparent;
+	font-size: 16px;
+	padding: 0px 2px;
+}
+
+QPushButton[type = "context_button"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #626262, stop: 1 #3e3e3e);
+	color: black;
+    border: 1px solid black;
+	border-left:transparent;
+	border-top:transparent;
+	font-size: 16px;
+	padding: 0px 10px;
+}
+
+QPushButton[type = "context_button"]:pressed
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #3e3e3e, stop: 1 #626262);
+	color: black;
+    border: 1px solid black;
+	font-size: 16px;
+	padding: 0px 10px;
+}
+QPushButton[type = "context_button"]:checked
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #3e3e3e, stop: 1 #626262);
+	color: black;
+    border: 1px solid black;
+	font-size: 16px;
+	padding: 0px 10px;
+}
+/*------------------------------------------------------------------------*/
+/*Drop down menu*/
+/*------------------------------------------------------------------------*/
+QComboBox[type = "ASC_drop_down_menu"]:on
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #979797, stop: 1 #EFEFEF);
+}
+QComboBox[type = "ASC_drop_down_menu"]
+{
+  border:	1px solid black;
+  background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #ededed, stop: 1 #c3c3c3);
+  font: Arial 14px;
+  padding-left: 10px;
+}
+QComboBox[type = "ASC_drop_down_menu"]::drop-down 
+{
+  image: url(pictures:arrowDnRnd.svg);
+  width: 21px;
+  right: 2px; 
+}
+QComboBox[type = "ASC_drop_down_menu"]::drop-down:disabled
+{
+  image: url(pictures:disabled/arrowDnRndDisabled.svg);
+}
+QComboBox[type = "ASC_drop_down_menu"]::drop-down:hover,
+QComboBox[type = "ASC_drop_down_menu"]::drop-down:pressed
+{
+  image: url(pictures:hover/arrowDnRnd.svg);
+}
+QComboBox[type = "ASC_drop_down_menu"] QAbstractItemView
+{
+  border:	1px solid black;
+  background: #e6e6e6;
+  padding: 2px 2px 2px 2px;
+  outline: none;
+}
+QComboBox[type = "ASC_drop_down_menu"] QAbstractItemView::item
+{
+	font: Arial 12px;
+  padding: 2px 0px 2px 0px;
+}
+QComboBox[type = "ASC_drop_down_menu"] QAbstractItemView::item:hover,
+QComboBox[type = "ASC_drop_down_menu"] QAbstractItemView::item:selected
+{ 
+     border: 1px solid black;
+    background: #0053b2;
+}
+/*------------------------------------------------------------------------*/
+
+QPushButton[type = "ASC_button"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #ededed, stop: 1 #c3c3c3);
+	border: 1px solid black;
+	height: 40px;
+}
+
+QPushButton[type = "ASC_button"]:pressed
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #979797, stop: 1 #EFEFEF);
+	border: 1px solid black;
+}
+
+
+PanelQT[type = "modal_dialog"]
+{
+	background-color: #323232;
+}
+
+QPushButton[type = "modal_dialog"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #f6f6f6, stop: 1 #cdcdcd);
+}
+
+PanelQT[type = "flyout"]
+{
+	background-color: #bfbfbf;
+	border: 1px solid black;
+}
+
+PanelQT[type = "flyout_data"]
+{
+	background-color: #f2f2f2;
+}
+
+PanelQT[type = "safety_flyout"]
+{
+	background-color: #bfbfbf;
+	border: 1px solid black;
+}
+/*------------------------------------------------------------------------*/
+/*Go to another screen button*/
+/*------------------------------------------------------------------------*/
+QPushButton[type = "go_to_button"]::menu-indicator
+{
+	image: url(pictures:triangleRU.svg);
+	width: 15px;
+	padding-top: 5px;
+	subcontrol-position: top right;
+}
+
+QPushButton[type = "go_to_button"]::disabled
+{
+	color: black;
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #ececec, stop: 1 #c5c5c5);
+}
+/*------------------------------------------------------------------------*/
+/*Input Field*/
+/*------------------------------------------------------------------------*/
+QLineEdit[type = "input_field"]
+{
+	border: none;
+	border: 1px solid #B4B4B4;
+}
+
+QLineEdit[type = "input_field"]:focus
+{
+	border-bottom: 3px solid #0053b2;
+	
+}
+
+QLineEdit[type = "input_field"]:disabled
+{
+	background-color: #E6E6E6;
+}
+/*------------------------------------------------------------------------*/
+/*TreeView*/
+QTreeView[type = "tree_view"]
+{
+	padding-top: 10px;
+	border: transparent;
+	background-color: #E6E6E6;
+	font: Arial 14px;
+}
+
+QTreeView[type = "tree_view"]::item
+{
+	padding: 10px;
+}
+
+QTreeView[type = "tree_view"]::item:hover
+{
+	background-color: #cccccc;
+}
+
+QTreeView[type = "tree_view"]::item:selected
+{
+	background-color: #cccccc;
+	color: black;
+}
+/*------------------------------------------------------------------------*/
+/*###########################    Table alert    ##########################*/
+TableQT[type = "UP_achAlert"]
+{
+  background: #e8e9ea;
+  font-family: "Arial";
+  font-size: 14px;
+  color: #313b43;
+  border: 1px solid #e8e9ea;
+  outline: none;
+}
+TableQT[type = "UP_achAlert"]::item
+{
+  padding-left: 6px;
+}
+TableQT[type = "UP_achAlert"]:disabled
+{
+  border: 1px solid rgba(80,90,100,80);
+}
+TableQT[type = "UP_achAlert"] QHeaderView
+{
+  background-color: #e8e9ea;
+  color: #313b43;
+  border: none;
+}
+TableQT[type = "UP_achAlert"] QHeaderView::section
+{
+  background-color: #e8e9ea;
+  color: rgb(49,59,67);
+  padding-left: 6px;
+  padding-top: 4px;
+  border: none;
+}
+TableQT[type = "UP_achAlert"] QHeaderView::section:disabled
+{
+  background-color: rgba(212,217,221,80);
+  color: rgba(80,90,100,80);
+}
+
+
+/*------------------------------------------------------------------------*/
+/*Buttons*/
+/*------------------------------------------------------------------------*/
+/*-- Button Acknowledge*/
+QPushButton[type = "ASC_ack"]
+{
+	image: url(pictures:ack.svg);
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #626262, stop: 1 #3e3e3e);
+	padding: 10px;
+	border: 1px solid black;
+}
+/*-- Button "Add"*/
+QPushButton[type = "UP_add"]
+{
+  image: url(pictures:plus.svg);
+  background: none;
+  border: none;
+}
+QPushButton[type = "UP_add"]:disabled
+{
+  image: url(pictures:disabled/plus.svg);
+}
+QPushButton[type = "UP_add"]:hover,
+QPushButton[type = "UP_add"]:pressed
+{ 
+  image: url(pictures:hover/plus.svg);
+}
+/*-- Button "Delete"*/
+QPushButton[type = "UP_del"]
+{
+  image: url(pictures:cross.svg);
+  background: none;
+  border: none;
+}
+QPushButton[type = "UP_del"]:disabled
+{
+  image: url(pictures:disabled/cross.svg);
+}
+QPushButton[type = "UP_del"]:hover,
+QPushButton[type = "UP_del"]:pressed
+{ 
+  image: url(pictures:hover/cross.svg);
+}
+/*-- Button "Save"*/
+QPushButton[type = "UP_save"]
+{
+  image: url(pictures:save.svg);
+  background: none;
+  border: none;
+}
+QPushButton[type = "UP_save"]:disabled
+{
+  image: url(pictures:disabled/save.svg);
+}
+QPushButton[type = "UP_save"]:hover,
+QPushButton[type = "UP_save"]:pressed
+{ 
+  image: url(pictures:hover/save.svg);
+}
+/*-- Button "Play"*/
+QPushButton[type = "UP_play"]
+{
+  image: url(pictures:play.svg);
+  background: none;
+  border: none;
+}
+QPushButton[type = "UP_play"]:disabled
+{
+  image: url(pictures:disabled/play.svg);
+}
+QPushButton[type = "UP_play"]:hover,
+QPushButton[type = "UP_play"]:pressed
+{ 
+  image: url(pictures:hover/play.svg);
+}
+/*-- Button "Setting"*/
+QPushButton[type = "UP_settings"]
+{
+  image: url(pictures:settings.svg);
+  background: none;
+  border: 1px solid #505a64;
+  border-radius:  12px;
+}
+QPushButton[type = "UP_settings"]:disabled
+{
+  image: url(pictures:disabled/settings.svg);
+}
+QPushButton[type = "UP_settings"]:hover,
+QPushButton[type = "UP_settings"]:pressed
+{ 
+  image: url(pictures:hover/settings.svg);
+  border: 1px solid #eb6608;
+}
+/*-- Button "List"*/
+QPushButton[type = "UP_list"]
+{
+  image: url(pictures:list.svg);
+  background: none;
+  border: none;
+}
+QPushButton[type = "UP_list"]:disabled
+{
+  image: url(pictures:disabled/list.svg);
+}
+QPushButton[type = "UP_list"]:hover,
+QPushButton[type = "UP_list"]:pressed
+{ 
+  image: url(pictures:hover/list.svg);
+}
+/*-- Button "Print"*/
+QPushButton[type = "UP_print"]
+{
+  image: url(pictures:print.svg);
+  background: none;
+  border: none;
+}
+QPushButton[type = "UP_print"]:disabled
+{
+  image: url(pictures:disabled/print.svg);
+}
+QPushButton[type = "UP_print"]:hover,
+QPushButton[type = "UP_print"]:pressed
+{ 
+  image: url(pictures:hover/print.svg);
+}
+/*-- Button "Update"*/
+QPushButton[type = "UP_upd"]
+{
+  image: url(pictures:update.svg);
+  background: none;
+  border: none;
+}
+QPushButton[type = "UP_upd"]:disabled
+{
+  image: url(pictures:disabled/update.svg);
+}
+QPushButton[type = "UP_upd"]:hover,
+QPushButton[type = "UP_upd"]:pressed
+{ 
+  image: url(pictures:hover/update.svg);
+}
+/*-- Button "Change Tree"*/
+QPushButton[type = "UP_treeTrend"]
+{
+  image: url(pictures:treeTrend.svg);
+  background: none;
+  border: none;
+}
+QPushButton[type = "UP_treeTrend"]:disabled
+{
+  image: url(pictures:disabled/treeTrend.svg);
+}
+QPushButton[type = "UP_treeTrend"]:hover,
+QPushButton[type = "UP_treeTrend"]:pressed,
+QPushButton[type = "UP_treeTrend"]:checked
+{ 
+  image: url(pictures:hover/treeTrend.svg);
+}
+/*-- Button "Add Area"*/
+QPushButton[type = "UP_areaTrend"]
+{
+  image: url(pictures:areaTrend.svg);
+  background: none;
+  border: none;
+}
+QPushButton[type = "UP_areaTrend"]:disabled
+{
+  image: url(pictures:disabled/areaTrend.svg);
+}
+QPushButton[type = "UP_areaTrend"]:hover,
+QPushButton[type = "UP_areaTrend"]:pressed,
+QPushButton[type = "UP_areaTrend"]:checked
+{ 
+  image: url(pictures:hover/areaTrend.svg);
+}
+/*-- Button Trend Text*/
+QPushButton[type = "UP_trendText"]
+{
+  image: url(pictures:trendText.svg);
+  background: none;
+  border: none;
+}
+QPushButton[type = "UP_trendText"]:disabled
+{
+  image: url(pictures:disabled/trendText.svg);
+}
+QPushButton[type = "UP_trendText"]:hover,
+QPushButton[type = "UP_trendText"]:pressed,
+QPushButton[type = "UP_trendText"]:checked
+{ 
+  image: url(pictures:hover/trendText.svg);
+}
+/*-- Button JSON*/
+QPushButton[type = "UP_json"]
+{
+  image: url(pictures:json.svg);
+  background: none;
+  border: none;
+}
+QPushButton[type = "UP_json"]:disabled
+{
+  image: url(pictures:disabled/json.svg);
+}
+QPushButton[type = "UP_json"]:hover,
+QPushButton[type = "UP_json"]:pressed,
+QPushButton[type = "UP_json"]:checked
+{ 
+  image: url(pictures:hover/json.svg);
+}
+/*-- Button AlertControl*/
+QPushButton[type = "UP_alertControl"]
+{
+  image: url(pictures:alarmContr.svg);
+  background: none;
+  border: 1px solid #505a64;
+  border-radius:  12px;
+}
+QPushButton[type = "UP_alertControl"]:hover,
+QPushButton[type = "UP_alertControl"]:pressed,
+QPushButton[type = "UP_alertControl"]:checked
+{ 
+  image: url(pictures:hover/alarmnavContr.svg);
+  border: 1px solid #eb6608;
+}
+/*-- Button TrendControl*/
+QPushButton[type = "UP_trendControl"]
+{
+  image: url(pictures:trendContr.svg);
+  background: none;
+  border: 1px solid #505a64;
+  border-radius:  12px;
+}
+QPushButton[type = "UP_trendControl"]:hover,
+QPushButton[type = "UP_trendControl"]:pressed,
+QPushButton[type = "UP_trendControl"]:checked
+{ 
+  image: url(pictures:hover/trendnavContr.svg);
+  border: 1px solid #eb6608;
+}
+/*-- Button RemoveControl*/
+QPushButton[type = "UP_removeControl"]
+{
+  image: url(pictures:removeContr.svg);
+  background: none;
+  border: none;
+}
+QPushButton[type = "UP_removeControl"]:hover,
+QPushButton[type = "UP_removeControl"]:pressed
+{ 
+  image: url(pictures:hover/removenavContr.svg);
+}
+
+QPushButton[type = "ASC_GrayGreenButton"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #ededed, stop: 1 #c3c3c3);
+	border: 1px solid black;
+	color: black;
+	padding: 5px;
+}
+
+QPushButton[type = "ASC_GrayGreenButton"]:disabled
+{
+  background: transparent;
+  color: rgb(100,110,120);
+  border: 1px solid black;
+}
+QPushButton[type = "ASC_GrayGreenButton"]:checked:!disabled
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #1d5911, stop: 1 #1eb700);
+	border: 1px solid black;
+	color: white;
+}
+
+QPushButton[type = "ASC_GrayButton"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #ededed, stop: 1 #c3c3c3);
+	border: 1px solid black;
+}
+QPushButton[type = "ASC_GrayButton"]:pressed
+{ 
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #979797, stop: 1 #EFEFEF);
+	border: 1px solid black;
+}
+
+QPushButton[type = "ASC_GrayButton"]:disabled
+{
+	background: transparent;
+	color: rgb(100,110,120);
+	border: 1px solid black;
+}
+QPushButton[type = "ASC_GrayButton"]:checked:!disabled
+{ 
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #979797, stop: 1 #EFEFEF);
+	border: 1px solid black;
+}
+
+/*------------------------------------------------------------------------*/
+/************************* Кнопка Серая/Зеленая ********************************/
+QPushButton[type = "btnGreyGreen"]
+{
+  border-image: url(pictures:btnGreyOff.svg) 4 4 8 4; 
+  border: solid transparent; 
+  border-width: 4px 4px 12px 4px;
+}
+
+QPushButton[type = "btnGreyGreen"]:disabled
+{
+  border-image:none;
+  background: transparent;
+  color: rgb(100,110,120);
+  border: 1px solid rgb(100,110,120);
+  border-radius:  8px;
+}
+QPushButton[type = "btnGreyGreen"]:checked:!disabled
+{ 
+  border-image: url(pictures:btnGreenOff.svg) 4 4 8 4; 
+  border: solid transparent; 
+  border-width: 4px 4px 12px 4px;
+}
+/************************* Кнопка Серая ********************************/
+QPushButton[type = "btnGrey"]
+{
+  border-image: url(pictures:btnGreyOff.svg) 4 4 8 4; 
+  border: solid transparent; 
+  border-width: 4px 4px 12px 4px;
+}
+
+QPushButton[type = "btnGrey"]:disabled
+{
+  border-image:none;
+  background: transparent;
+  color: rgb(100,110,120);
+  border: 1px solid rgb(100,110,120);
+  border-radius:  8px;
+}
+QPushButton[type = "btnGrey"]:pressed
+{ 
+  border-image: url(pictures:btnGreyOn.svg) 4 4 4 4; 
+  border: solid transparent; 
+  border-width: 4px 4px 4px 4px;
+}
+/************************* Кнопка SelectDeselect ********************************/
+
+QPushButton[type="btnSelectDeselect"] {  
+  border: 1px solid #000000;
+  padding: 1px 1px 3px 1px;  
+  text-align: top; 
+}
+/*####################   TrendQT   ############################*/
+
+TrendQT
+{
+	border: 0px;
+}
+/*------------------------------------------------------------------------*/
+/*Blackout*/
+/*------------------------------------------------------------------------*/
+QPushButton[type = "blackout"]
+{
+	background-color: rgba(0, 0, 0, 172);
+}
+
+QPushButton[type="colored_main_button"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 transparent, stop: 1 rgba(0, 0, 0, 82));
+	border: 1px solid black;
+}
+QPushButton[type="colored_main_button"]:pressed
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 rgba(0, 0, 0, 82), stop: 1 transparent);
+	border: 1px solid black;
+}
+QPushButton[type="colored_main_button"]:checked
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 rgba(0, 0, 0, 82), stop: 1 transparent);
+	border: 3px solid #afffa9;
+}
+
+
+QPushButton[type="colored_context_button"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 rgba(255, 255, 255, 152), stop: 1 transparent);
+	border: 1px solid black;
+}
+QPushButton[type="colored_context_button"]:pressed
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 transparent, stop: 1 rgba(255, 255, 255, 152));
+	border: 1px solid black;
+}
+QPushButton[type="colored_context_button"]:checked
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 transparent, stop: 1 rgba(255, 255, 255, 152));
+	border: 3px solid #afffa9;
+}
+
+QPushButton[type="ASC_custom_button"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 transparent, stop: 1 rgba(0, 0, 0, 82));
+	border: 1px solid black;
+}
+QPushButton[type="ASC_custom_button"]:pressed
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 rgba(0, 0, 0, 82), stop: 1 transparent);
+	border: 1px solid black;
+}
+QPushButton[type="ASC_custom_button"]:checked
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 rgba(0, 0, 0, 82), stop: 1 transparent);
+	border: 1px solid black;
+}
+QPushButton[type="ASC_custom_button"]:disabled
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 transparent, stop: 1 rgba(0, 0, 0, 82));
+	border: 1px solid black;
+	color: gray;
+}
+
+QPushButton[type = "invisible"]
+{
+	background-color: transparent;
+	color: transparent;
+}
+
+QPushButton[type = "invisible"]::menu-indicator
+{
+	background-color: transparent;
+	color: transparent;
+}
+
+MultiLabeledParent[type = "sayanCheckBox"] CheckBoxQT::indicator
+{
+	height: 30px;
+	width: 30px;
+}
+MultiLabeledParent[type = "sayanCheckBox"] CheckBoxQT::indicator:unchecked
+{
+	image: url(pictures:checkboxUnchecked.svg);
+}
+MultiLabeledParent[type = "sayanCheckBox"] CheckBoxQT::indicator:unchecked:hover
+{
+	image: url(pictures:hover/checkboxUncheckedHover.svg);
+}
+MultiLabeledParent[type = "sayanCheckBox"] CheckBoxQT::indicator:checked
+{
+	image: url(pictures:checkboxChecked.svg);
+}
+MultiLabeledParent[type = "sayanCheckBox"] CheckBoxQT::indicator:checked:hover
+{
+	image: url(pictures:hover/checkboxCheckedHover.svg);
+}
+
+QPushButton[type = "t"]::disabled
+{
+	color: transparent;
+	background-color: transparent;
+}
+
+QPushButton[type = "t"]::menu-indicator
+{
+	image: url(pictures:triangleLD.svg);
+	width: 15px;
+	padding-bottom: 5px;
+	subcontrol-position: bottom left;
+}
+
+QMenu[type = "ASC_drop_down_menu"]
+{
+	border: 1px solid black;
+}
+QPushButton[type = "ASC_drop_down_menu"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #f2f2f2, stop: 1 #bfbfbf);
+	border: 1px solid black;
+}
+QPushButton[type = "ASC_drop_down_menu"]:pressed
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #bfbfbf, stop: 1 #f2f2f2);
+	border: 1px solid black;
+}
+
+QMenu[type = "ASC_trends_settings"]
+{
+    background-color: #e5e5e5;
+	border: 1px solid black;
+}
+QMenu[type = "ASC_trends_settings"]::item {
+    background-color: transparent;
+}
+
+QMenu[type = "ASC_trends_settings"]::item:selected {
+    background-color: #0053b2;
+}
+QPushButton[type = "ASC_trends_settings"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 transparent, stop: 1 #bfbfbf);
+	image: url(pictures:settings.png);
+	border: 1px solid black;
+}
+QPushButton[type = "ASC_trends_settings"]:pressed
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #bfbfbf, stop: 1 transparent);
+	border: 1px solid black;
+}
+
+QPushButton[type = "generate_password"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 white, stop: 1 #bfbfbf);
+	image: url(pictures:magic_wand.svg);
+	padding: 3px;
+	border: 1px solid black;
+}
+QPushButton[type = "generate_password"]:pressed
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #bfbfbf, stop: 1 white);
+	border: 1px solid black;
+}
+
+QPushButton[type = "show_password"]
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 white, stop: 1 #bfbfbf);
+	image: url(pictures:show.svg);
+	padding: 3px;
+	border: 1px solid black;
+}
+QPushButton[type = "show_password"]:pressed
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #bfbfbf, stop: 1 white);
+	image: url(pictures:hidden.svg);
+	border: 1px solid black;
+}
+QPushButton[type = "show_password"]:checked
+{
+	background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #bfbfbf, stop: 1 white);
+	image: url(pictures:hidden.svg);
+	border: 1px solid black;
+}
+
+QMenu[type = "user_menu"] {
+    background-color: #e5e5e5;
+    border: 1px solid black;
+	font-size: 16px;
+}
+
+QMenu[type = "user_menu"]::item {
+    background-color: transparent;
+}
+
+QMenu[type = "user_menu"]::item:selected {
+    background-color: #0053b2;
+}
+
+QPushButton[type = "user_menu"]
+{
+	border: transparent;
+	border-left: 1px solid black;
+	padding: 6px;
+	padding-left: 16px;
+	font-size: 16px;
+}
+
+QPushButton[type = "user_menu"]::hover
+{
+    background-color: #0053b2;
+	color: white;
+}
+
+QPushButton[type = "user_menu"]::menu-indicator 
+{
+	image: none;
+}

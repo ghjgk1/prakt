@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">166 104</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">30 60</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum dir {up, right, left, down};
+#property dir direction
+
+string dpeArrowColor = $dpeArrowColor;
+string dpeArrowRotate = $dpeArrowRotate;
+
+void arrowColor(string dp, bool value)
+{
+  arr_line1.backCol(value ? &quot;ASC_Green&quot; : &quot;ASC_Air&quot;);
+  arr_line2.backCol(value ? &quot;ASC_Green&quot; : &quot;ASC_Air&quot;);
+}
+
+void arrowRotate(string dp, int rotate)
+{
+  arr_line1.rotation(rotate);
+  arr_line2.rotation(rotate);
+}
+
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (dpExists(dpeArrowColor))
+  {
+    dpConnect(&quot;arrowColor&quot;, dpeArrowColor);
+    dpConnect(&quot;arrowRotate&quot;, dpeArrowRotate);
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="arr_line2" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">70 98.8</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.7371678194393885 0 0 1.359375 -21.60174736075719 -74.30625000000001</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">70 90</prop>
+    <prop name="Size">111 18</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="arr_line1" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">148.508245243129 110</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.8404406538734897 0 0 2.71875 -94.790524728275 -239.509375</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">230 110</prop>
+     <prop name="Location">230 100</prop>
+     <prop name="Location">280 110</prop>
+     <prop name="Location">230 120</prop>
+    </prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

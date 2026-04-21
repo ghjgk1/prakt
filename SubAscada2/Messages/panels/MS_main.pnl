@@ -1,0 +1,719 @@
+V 14
+2
+LANG:10027 0 
+LANG:10001 0 
+PANEL,-1 -1 1822 544 N "TMK_panelFont" 2
+"$_font"
+"$screen"
+"main()
+{
+  acknBtn.enabled = true;
+  ACK_EVERYTHING_BUTTON.enabled = true;
+  //TABLE.alternatingRowColors(makeDynString(\"TMK_textBackCol\", \"TMK_textBackColAlt\"));
+  TABLE.alternatingRowColors(makeDynString(\"messages_table_item_light\", \"messages_table_item_dark\"));
+
+  /*TABLE.tableMode(TABLE_SELECT_NOTHING); //TABLE_SELECT_LINE,TABLE_SELECT_LINE_COLUMN
+  TABLE.selectByClick(TABLE_SELECT_NOTHING);*/
+
+  TABLE.tableMode(TABLE_SELECT_BROWSE);
+  TABLE.selectByClick(TABLE_SELECT_LINE);
+
+
+  string scr = \"noTime\";
+
+  if (isDollarDefined(\"$screen\"))
+  {
+    if ($screen != \"\")
+      scr = $screen;
+  }
+
+  for (int i = 0; i < dynlen(MS_TABLE_CONF); i++)
+  {
+    TABLE.insertColumn(i);
+    TABLE.columnHeader(i, MS_TABLE_CONF[i + 1]);
+
+    if ((MS_TABLE_CONF[i + 1]) == \"Время\")
+    {
+      TABLE.columnFormat(TABLE.columnName(i), \"[%ct,False,,AlignLeft]\");
+
+      if (scr == \"drive\" || scr == \"drive_flyout\")
+        TABLE.columnFormat(TABLE.columnName(i), \"[%H:%M:%St,False,,AlignLeft]\");
+    }
+  }
+
+  FILTER_SELECT.items(mappingKeys(MS_TABLEFILTER_CONF));
+  SELECT.items(mappingKeys(MS_ALDATE_CONF));
+  string dp;
+
+  if (isDollarDefined(\"$dp\"))
+  {
+    dp = getDollarValue(\"$dp\");
+    DebugFTN(\"MS\", \"Message $dp=\", dp);
+  }
+
+
+  if (scr == \"drive\" || scr == \"drive_flyout\")
+  {
+    hideButtons();
+
+    if (scr == \"drive_flyout\")
+      TABLE.font(\"Arial,-1,24,5,50,0,0,0,0,0\");
+
+    if (scr == \"drive\")
+      TABLE.font(\"Arial,-1,16,5,50,0,0,0,0,0\");
+  }
+
+  if (isDollarDefined(\"$_font\") && $_font != \"\")
+    TABLE.font($_font);
+
+
+  messager = new MS_Messager(dp, getShape(\"TABLE\"), scr);
+  START.dateTime(getCurrentTime() - 24 * 60 * 60);
+  END.dateTime(getCurrentTime());
+  delay(0, 10);
+  messager.setTimeRange();
+
+  ALERTS_FILTER.setMessager(messager);
+  ALARMS_FILTER.setMessager(messager);
+  INFORMATION_FILTER.setMessager(messager);
+
+  TABLE.adjustColumn(2);
+
+// 	for (int i = 1; i <= mappinglen(MS_ALCLASS_CONF); i++)
+// 	{
+// 		addSymbol(myModuleName(), myPanelName(), \"objects_parts/MS_filter_alertClass\", \"FILTER_CLASS_\" + i, 5 + i, \"CONTROL_LAYOUT\", makeDynString(\"$alert:\" + i));
+// 		shape f = getShape(\"FILTER_CLASS_\" + i);
+// 		f.setMessager(messager);
+// 	}
+// messager.updateTable();
+
+
+}
+
+private void hideButtons()
+{
+  dyn_string n = makeDynString(\"SELECT\", \"START\", \"END\", \"FILTER_TEXT\", \"FILTER\", \"FILTER_SELECT\", \"acknBtn\", \"PUSH_BUTTON5\", \"PUSH_BUTTON6\", \"ACK_EVERYTHING_BUTTON\", \"PANEL_REF3\", \"PANEL_REF4\", \"PANEL_REF7\",
+                               \"PANEL_REF8\", \"PANEL_REF9\", \"PANEL_REF11\", \"ALARMS_FILTER\", \"ALERTS_FILTER\", \"INFORMATION_FILTER\");
+
+  for (int i = 0; i < dynlen(n); i++)
+    setValue(n.at(i), \"visible\", false);
+}
+" 0
+ E E E E 1 -1 -1 0  30 31
+""0  1
+E "#uses \"classes/MS__Messager\"
+#uses \"classes/Secur_SetShapeProperty\"
+shared_ptr <MS_Messager> messager;
+string ackDpPLC = \"\";
+
+public void setNewDp(string dp, bool acknVisible, string ackDp)
+{
+  string dpfilter;
+
+  if (dp == \"\") dpfilter = \"Conveyor*\";
+  else dpfilter = dp;
+
+  messager.from = \"'\" + dpfilter + \"'\";
+
+  DebugTN(\"MS\", \"setNewDp\", dp);
+  messager.updateTable(getShape(\"TABLE\"), \"noTime\");
+
+  //acknBtn.enabled = acknVisible;
+  ackDpPLC = ackDp;
+}
+
+void setTimeRange()
+{
+  DebugFTN(\"MS\", \"setTimeRange\", MS_ALDATE_CONF[SELECT.text()]);
+
+  if (MS_ALDATE_CONF[SELECT.text()] == \"CUSTOM\")
+  {
+    acknBtn.enabled = false;
+    ACK_EVERYTHING_BUTTON.enabled = false;
+    strreplace(messager.selection, \"SELECT ALL ALERT\", \"SELECT ALERT\");
+    START.enabled(1);
+    END.enabled(1);
+
+    dyn_time period = getPeriod(START.dateTime(), END.dateTime());
+    changePeriodsAppearance(period);
+    messager.setTimeRange(period);
+  }
+  else if (MS_ALDATE_CONF[SELECT.text()] == \"ACTIVE\")
+  {
+    acknBtn.enabled = true;
+    ACK_EVERYTHING_BUTTON.enabled = true;
+    strreplace(messager.selection, \"SELECT ALERT\", \"SELECT ALL ALERT\");
+    START.enabled(0);
+    END.enabled(0);
+    messager.setTimeRange();
+  }
+}
+
+private dyn_time getPeriod(time start, time end)
+{
+  dyn_time result;
+  result.append(start);
+
+  if (MS_IGNORE_MAX_PERIOD || (int)(end - start) / 24 / 60 / 60 <= MS_MAX_PERIOD_IN_DAYS)
+    result.append(end);
+  else
+    result.append(start + MS_MAX_PERIOD_IN_DAYS * 24 * 60 * 60);
+
+  return result;
+}
+
+private void changePeriodsAppearance(dyn_time period)
+{
+  START.dateTime = period.at(0);
+  END.dateTime = period.at(1);
+}
+" 0
+ 4
+"CBRef" "1"
+"EClose" E
+"dpi" "120"
+"pdpi" "120"
+2 1 10 10 10 0 1 0
+""
+NC
+DISPLAY_LAYER, 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+2
+LANG:10027 0 
+LANG:10001 0 
+22 13
+"SELECT"
+"ASC_drop_down_menu"
+1 347.647517893118 26.15907419913267 E E E 1 E 1 E N "_WindowText" E N "_Window" E E
+ E E
+42 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "180 40"
+"maximumSize" "180 40"
+"sizePolicy" "Expanding Fixed"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0  345.647517893118 17.05795018580978 550.0243274228123 39.03982873567585
+0
+
+E
+"main()
+{
+  setTimeRange();
+  //messager.updateTable(getShape(\"TABLE\"),\"\");
+}
+" 0
+
+E
+ 0 0
+29 15
+"START"
+"UP_tmk"
+1 555.4679215615502 -21.06789457788851 E E E 0 E 1 E N "_3DText" E N "_3DFace" E E
+ E E
+44 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"calendarPopup" "bool TRUE"
+"buttonSymbols" "enum 2"
+"minimumSize" "200 40"
+"maximumSize" "-1 40"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0  660.6791050186055 24.98135092589889 840.016349547677 42.96322947576497
+16 DateTimeEdit.ewo
+1
+0 "dateTimeChanged" "(time t)"
+"  messager.setTimeRange(makeDynTime(this.dateTime(), END.dateTime()));"
+E2 23
+"FILTER_TEXT"
+""
+1 735.9616143724696 47.53364482065057 E E E 1 E 1 E N "Black" E N "_Window" E E
+ E E
+52 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"layoutAlignment" "AlignNone"
+"dashclr"N "_Transparent"
+"antiAliased" "0"
+"transformable" "0"
+E E 0 1 3 2 1 E 1.001884047648473 0 0.7818208065159158 378.7253648056073 -1.910965922362206 0 E 704 38 768 59
+0 2 2 "0s" 0 0 0 201 0 0  735.9616143724696 47.53364482065057 1
+2
+LANG:10027 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0 2
+LANG:10027 12 Фильтр
+LANG:10001 12 Фильтр
+14 24
+"FILTER"
+"UP_tmk"
+1 1330.252161824661 37.36708057248212 E E E 1 E 1 E N "_WindowText" E N "_Window" E E
+ E E
+53 0 0 0 0 0
+E "main()
+{
+  messager.setLikeFilter(MS_TABLEFILTER_CONF[FILTER_SELECT.text()], this.text());
+}" 0
+ E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"minimumSize" "140 40"
+"maximumSize" "-1 40"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0  1328.252161824661 27.65174366607517 1471.895216687781 50.0992017178411
+3 "0s" 0 0 0 0 0 -1  E E "main()
+{
+  messager.setLikeFilter(MS_TABLEFILTER_CONF[FILTER_SELECT.text()], this.text());
+  setTimeRange();
+  //messager.updateTable(getShape(\"TABLE\"));
+}
+" 0
+
+22 28
+"FILTER_SELECT"
+"ASC_drop_down_menu"
+1 1176.786745219455 34.94532908319385 E E E 1 E 1 E N "_WindowText" E N "_Window" E E
+ E E
+57 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "100 40"
+"maximumSize" "175 40"
+"sizePolicy" "Expanding Fixed"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0  1174.786745219455 25.84420506987096 1317.99677803949 47.82608361973703
+0
+
+E
+E
+E
+ 0 0
+25 31
+"TABLE"
+"UP_tmk"
+1 125.0343445731636 157 E E E 1 E 1 E N "_WindowText" E N "_Window" E E
+ E E
+59 0 0 0 0 0
+E E E
+0
+4
+LANG:10027 0 
+LANG:10001 0 
+LANG:10000 0 
+LANG:10005 0 
+
+2
+"sizePolicy" "Expanding Expanding"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 30 Noto Sans,-1,20,5,50,0,0,0,0,0
+LANG:10001 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+0  121.6040753962584 155 1008.661160416501 537
+"main()
+{
+  /*this.tableMode(TABLE_SELECT_NOTHING);
+  this.selectByClick(TABLE_SELECT_NOTHING);*/
+
+}
+" 0
+E 1 0 1 0 1 
+26 26 "" 1 4
+LANG:10027 2 #1
+LANG:10001 2 #1
+LANG:10000 2 #1
+LANG:10005 2 #1
+10 30
+2
+LANG:10027 30 Noto Sans,-1,20,5,50,0,0,0,0,0
+LANG:10001 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+0 0 1 1 0 7
+1 0
+1 123 1 "" 0
+0
+1 125 2 "" 0
+0
+1 127 5 "" 0
+0
+29 17
+"END"
+"UP_tmk"
+1 699.0579778316342 -21.04567342799631 E E E 0 E 1 E N "_3DText" E N "_3DFace" E E
+ E E
+46 0 0 0 0 0
+E E E
+0
+2
+LANG:10027 0 
+LANG:10001 0 
+
+5
+"buttonSymbols" "enum 2"
+"calendarPopup" "bool TRUE"
+"minimumSize" "200 40"
+"maximumSize" "-1 40"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0  831.7675387831473 24.9644810354653 1011.104783312219 42.94635958533136
+16 DateTimeEdit.ewo
+1
+0 "dateTimeChanged" "(time t)"
+"  messager.setTimeRange(makeDynTime(START.dateTime(), this.dateTime()));"
+E1 129 12 "" 0
+0
+13 63
+"acknBtn"
+"ASC_button"
+1 217.0653597167965 -93.9323058037827 E E E 0 E 0 E N "_ButtonText" E N "_Button" E E
+ E E
+72 0 0 0 0 0
+E E E
+1
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "140 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0  2.978213427734488 8.823247324133217 125.9782134277345 31.5869466805152
+
+T 
+2
+LANG:10027 22 Квитировать
+LANG:10001 0 
+"main(mapping event)
+{
+  int n, k;
+  string result;
+  getValue(\"TABLE\", \"currentCell\", n, k);
+  getValue(\"TABLE\", \"cellValueRC\", n, \"#11\", result);
+  int x, e, q;
+  e = dpGet(result + \":_alert_hdl.._type\", x);
+
+  if (x != 0)
+  {
+    dpGet(result + \":_alert_hdl.._act_state\", q);
+
+    if (q == 1 || q == 3)
+      dpSet(result + \":_alert_hdl.._ack\", 2);
+  }
+}" 0
+ E E E
+13 108
+"PUSH_BUTTON5"
+"ASC_button"
+1 1563.945997363636 43.05359075251892 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+76 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"minimumSize" "125 -1"
+"maximumSize" "-1 40"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+0  1505.945997363636 26.05359075251892 1629.945997363636 69.05359075251891
+
+T 
+2
+LANG:10027 16 Обновить
+LANG:10001 12 PUSH_BUTTON5
+"main(mapping event)
+{
+  setTimeRange();
+  messager.updateTable(getShape(\"TABLE\"), \"noTime\");
+}
+" 0
+ E E E
+13 109
+"PUSH_BUTTON6"
+"ASC_button"
+1 1699.945997363636 43.09777892148563 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+77 0 0 0 0 0
+E E E
+8
+2
+LANG:10027 0 
+LANG:10001 0 
+
+3
+"minimumSize" "100 -1"
+"maximumSize" "-1 40"
+"layoutAlignment" "AlignNone"
+2
+LANG:10027 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+LANG:10001 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+0  1641.945997363636 26.09777892148563 1765.945997363636 69.09777892148563
+
+T 
+2
+LANG:10027 12 Печать
+LANG:10001 12 PUSH_BUTTON5
+"#uses \"UP_main\"
+
+main(mapping event)
+{
+  UP_PrintPanel(myModuleName(), myPanelName());
+}" 0
+ E E E
+1 131 13 "" 0
+0
+13 122
+"ACK_EVERYTHING_BUTTON"
+"ASC_button"
+1 360.710993563636 -90.18676782959186 E E E 0 E 0 E N "_ButtonText" E N "_Button" E E
+ E E
+79 0 0 0 0 0
+E E E
+1
+2
+LANG:10027 0 
+LANG:10001 0 
+
+4
+"minimumSize" "180 40"
+"maximumSize" "-1 40"
+"sizePolicy" "Fixed Fixed"
+"layoutAlignment" "AlignVCenter"
+2
+LANG:10027 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+LANG:10001 50 MS Shell Dlg 2,-1,16,5,50,0,0,0,0,0,Обычный
+0  146.6238472745739 12.56878529832406 269.623847274574 35.33248465470602
+
+T 
+2
+LANG:10027 29 Квитировать всё
+LANG:10001 0 
+"main(mapping event)
+{
+  int x, e, q;
+  dyn_anytype res, t;
+  dyn_string dpsToAsk;
+  dyn_int valToAsk;
+  getValue(\"TABLE\", \"getColumnN\", 10, res);
+  DebugFTN(\"MS\", res);
+
+  for (int i = 1; i <= dynlen(res); i++)
+  {
+    string w = i;
+    e = dpGet(res[w] + \":_alert_hdl.._type\", x);
+
+    if (x != 0)
+    {
+      dpGet(res[w] + \":_alert_hdl.._act_state\", q);
+
+      if (q == 1 || q == 3)
+      {
+        dpsToAsk.append(res[w] + \":_alert_hdl.._ack\");
+        valToAsk.append(2);
+      }
+
+      //dpSet(res[w] + \":_alert_hdl.._ack\", 2);
+    }
+  }
+
+  if (ackDpPLC != \"\")
+  {
+    dpsToAsk.append(ackDpPLC);
+    valToAsk.append(1);
+  }
+
+  if (dynlen(dpsToAsk) > 0)
+  {
+    dpSet(dpsToAsk, valToAsk);
+  }
+
+  delay(0, 100);
+  messager.updateTable(getShape(\"TABLE\"), \"noTime\");
+}
+" 0
+ E E E
+1 133 16 "" 16
+0
+1 136 17 "" 16
+0
+1 139 18 "" 16
+0
+1 142 21 "" 0
+0
+0
+LAYER, 1 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 2 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 3 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 4 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 5 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 6 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+LAYER, 7 
+2
+LANG:10027 0 
+LANG:10001 0 
+0
+3 1 "PANEL_REF3" 22
+"maximumSize" "-1 48"
+"layoutAlignment" "AlignNone"
+"" ""
+"SeparatorLine/UP_lineVertical.xml" 359.5 48.50000000000004 T 64 1.001884047648473 0 1.146670516223343 684.5986824158234 -34.82794077256873
+0
+3 2 "PANEL_REF4" 22
+"maximumSize" "-1 48"
+"layoutAlignment" "AlignNone"
+"" ""
+"SeparatorLine/UP_lineVertical.xml" 359.5 48.50000000000004 T 65 1.001884047648473 0 1.146670516223343 1027.205642473865 -24.35631548503136
+0
+3 5 "PANEL_REF7" 22
+"maximumSize" "-1 48"
+"layoutAlignment" "AlignNone"
+"" ""
+"SeparatorLine/UP_lineVertical.xml" 359.5 48.50000000000004 T 69 1.001884047648473 0 1.146670516223343 282.1916618524042 -34.80584668808537
+0
+3 12 "PANEL_REF8" 22
+"maximumSize" "-1 48"
+"layoutAlignment" "AlignNone"
+"" ""
+"SeparatorLine/UP_lineVertical.xml" 359.5 48.50000000000004 T 71 1.001884047648473 0 1.146670516223343 156.9392422814083 -27.56463057608937
+0
+3 13 "PANEL_REF9" 22
+"maximumSize" "-1 48"
+"layoutAlignment" "AlignNone"
+"" ""
+"SeparatorLine/UP_lineVertical.xml" 359.5 48.50000000000004 T 78 1.001884047648473 0 1.146670516223343 875.9342984556547 -18.48180420568508
+0
+3 16 "ALERTS_FILTER" 19
+"layoutAlignment" "AlignNone"
+"" ""
+"objects_parts/MS_filter_alertClass.xml" 46 73.2805421352754 T 81 1 0 1 485.7790151744002 -45.43715511464032
+1
+"$alert""1"
+3 17 "ALARMS_FILTER" 19
+"layoutAlignment" "AlignNone"
+"" ""
+"objects_parts/MS_filter_alertClass.xml" 75.33181615971399 61.50808952018399 T 82 1 0 1 494.8008017466657 -33.66470249954831
+1
+"$alert""2"
+3 18 "INFORMATION_FILTER" 19
+"layoutAlignment" "AlignNone"
+"" ""
+"objects_parts/MS_filter_alertClass.xml" 113.9891067138671 59.04730329907798 T 83 1 0 1 494.8008017466657 -33.66470249954831
+1
+"$alert""3"
+4 19 "LAYOUT_GROUP5" 22
+0 3 
+
+16 17 18 
+"G 16" "0 0 1 1"
+"G 17" "1 0 1 1"
+"G 18" "2 0 1 1"
+"" ""
+0 1 0 0
+3 21 "PANEL_REF11" 22
+"maximumSize" "-1 48"
+"layoutAlignment" "AlignNone"
+"" ""
+"SeparatorLine/UP_lineVertical.xml" 359.5 48.50000000000004 T 85 1.001884047648473 0 1.146670516223343 -24.58037503004769 -35.46774631869461
+0
+4 22 "LAYOUT_GROUP6" 23
+10 7 
+13 15 23 24 28 17 63 108 109 122 
+1 2 5 12 13 19 21 
+"S 13" "3 0 1 1"
+"S 15" "7 0 1 1"
+"S 23" "10 0 1 1"
+"S 24" "13 0 1 1"
+"S 28" "11 0 1 1"
+"S 17" "8 0 1 1"
+"S 63" "0 0 1 1"
+"S 108" "15 0 1 1"
+"S 109" "16 0 1 1"
+"S 122" "1 0 1 1"
+"G 1" "9 0 1 1"
+"G 2" "14 0 1 1"
+"G 5" "6 0 1 1"
+"G 12" "4 0 1 1"
+"G 13" "12 0 1 1"
+"G 19" "5 0 1 1"
+"G 21" "2 0 1 1"
+"" ""
+0 1 0 0
+4 23 "LAYOUT_GROUP7" -1
+1 1 
+31 
+22 
+"S 31" "1 0 1 1"
+"G 22" "0 0 1 1"
+"" ""
+0 2 0 0
+0

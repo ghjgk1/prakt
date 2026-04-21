@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">307 159</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property string Description
+#property string DescriptYes
+#property string DescriptNo
+#property font pointSizeDescript
+#property font pointSizeButton
+string desc,
+       descYes,
+       descNo;
+
+public setPointSizeDescript(string s)
+{
+  txt_desc.font = s;
+}
+public string getPointSizeDescript()
+{
+  return txt_desc.font;
+}
+
+public setPointSizeButton(string s)
+{
+  btnYes.font = s;
+  btnNo.font = s;
+}
+public string getPointSizeButton()
+{
+  return btnYes.font;
+}
+
+public string setDescription(string text)
+{
+  desc = text;
+  txt_desc.text(text);
+}
+public string setDescriptYes(string text)
+{
+  descYes = text;
+  btnYes.text(text);
+}
+public string setDescriptNo(string text)
+{
+  descNo = text;
+  btnNo.text(text);
+}
+
+public string getDescription()
+{
+  return &quot;&quot;;
+}
+public string getDescriptYes()
+{
+  return &quot;&quot;;
+}
+public string getDescriptNo()
+{
+  return &quot;&quot;;
+}
+
+
+string sysName = $sysName;
+string dpeYes = $dpeYes;
+string dpeNo = $dpeNo;
+string dpe = $dpe;
+
+public void txtSelect(string dpe, bool st)
+{
+btnYes.visible(st);
+btnNo.visible(st);
+rect.visible(st);
+txt_desc.visible(st);
+}]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (checkDpExist(dpe))
+    dpConnect(&quot;txtSelect&quot;,dpe);
+}
+
+private bool checkDpExist(string &amp;dpCheck)
+{
+  bool res = FALSE;
+  if (dpCheck == &quot;&quot;)
+    return res;
+  if (sysName != &quot;&quot;)
+    dpCheck = sysName + dpCheck;
+  res = dpExists(dpCheck);
+  return res;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="rect" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">20 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_text</prop>
+    <prop name="BackColor">ACH_textBackColAlt</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 0.7368421052631579 -13 -5.736842105263157</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">20 20</prop>
+    <prop name="Size">291 191</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="txt_desc" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">6</prop>
+    <prop name="Type">UP_ach</prop>
+    <prop name="RefPoint">50 50</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_text</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,0]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.04 0 0 1 -32.92 -33</prop>
+    <prop name="Location">50 50</prop>
+    <prop name="Size">251 51</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,21,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Description</prop>
+     <prop name="en_US.utf8">Description</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+   </properties>
+  </shape>
+  <shape Name="btnYes" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">10</prop>
+    <prop name="Type">btnGrey</prop>
+    <prop name="RefPoint">7 19</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,17,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">17 79</prop>
+    <prop name="Size">130 60</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+ dpSet(sysName + dpeYes, true);
+}]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  dpConnect(&quot;workColor&quot;, sysName + dpeYes);
+}
+
+workColor(string dpe, bool b)
+{
+  setColor(b, dpe);
+}
+
+setColor(bool color, string dpe)
+{
+  while (color)
+  {
+    dpGet(dpe, color);
+    btnYes.styleSheet(&quot;QPushButton{border-image: url(pictures:btnGreenOff.svg) 4 4 8 4; border: solid transparent; border-width: 4px 4px 12px 4px;}&quot;);
+    delay(0, 500);
+    btnYes.styleSheet(&quot;QPushButton{border-image: url(pictures:btnGreyOff.svg) 4 4 8 4; border: solid transparent; border-width: 4px 4px 12px 4px;}&quot;);
+    delay(0, 500);
+  }
+  btnYes.styleSheet(&quot;QPushButton{border-image: url(pictures:btnGreyOff.svg) 4 4 8 4; border: solid transparent; border-width: 4px 4px 12px 4px;}QPushButton:pressed{border-image: url(pictures:btnGreyOn.svg) 4 4 4 4; border: solid transparent; border-width: 4px 4px 4px 4px;}&quot;);
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="btnNo" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">11</prop>
+    <prop name="Type">btnGrey</prop>
+    <prop name="RefPoint">7 19</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">6</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,17,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">157 79</prop>
+    <prop name="Size">130 60</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  dpSet(sysName + dpeNo, true);
+}]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

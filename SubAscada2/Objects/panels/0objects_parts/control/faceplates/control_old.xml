@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">263 230</prop>
+  <prop name="BackColor">ACH_panelFont</prop>
+  <prop name="RefPoint">30 10</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">UP_ach</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">HBox</prop>
+  <prop name="layoutLeftMargin">5</prop>
+  <prop name="layoutRightMargin">5</prop>
+  <prop name="layoutTopMargin">5</prop>
+  <prop name="layoutBottomMargin">5</prop>
+  <prop name="layoutSpacing">5</prop>
+  <prop name="sizePolicy">
+   <sizePolicy vertical="Preferred" horizontal="Fixed"/>
+  </prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;TPL_conf&quot;
+
+void SwitchBtn(int num)
+	{
+  string shapeName =(num == 0) ? &quot;rect_alarm&quot; : &quot;rect_trend&quot;;
+  shape btnPnl = getShape(shapeName);
+  if (btnPnl.toggleState()){
+		bit32 state = 1;
+		state = state &lt;&lt; num;
+		setMultiValue(
+			&quot;rect_alarm&quot;, &quot;toggleState&quot;	,getBit(state, 0),
+      &quot;rect_trend&quot;, &quot;toggleState&quot;	,getBit(state, 1)
+		);
+	}
+  else btnPnl.toggleState = false;
+}
+void openRefInfo(string pnl)
+{
+  if (shapeExists(&quot;ref_info&quot;))
+    removeSymbol(myModuleName(),myPanelName(),&quot;ref_info&quot;);
+  for (;;)
+    if (!shapeExists(&quot;ref_info&quot;))
+      break;
+
+  shape btnPnl = getShape(&quot;rect_&quot;+pnl);
+  if (btnPnl.toggleState())
+  addSymbol(myModuleName(), myPanelName(), &quot;objects_parts/control/objects_parts/&quot; + pnl + &quot;_pump.xml&quot;, &quot;ref_info&quot;, 1, &quot;lt_main&quot;, makeDynString(&quot;$dp:&quot; + $dp));
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.windowFlags(&quot;WindowSystemMenuHint | WindowCloseButtonHint&quot;);//&quot;WindowSystemMenuHint | WindowCloseButtonHint&quot;);(&quot;FramelessWindowHint | WindowStaysOnTopHint&quot;)
+  dyn_anytype conf = TPL_FACEPLATE_CONF[$conf];
+  int index = 0;
+
+  for (int i = 1; i &lt; dynlen(conf) - 1; i = i + 2)
+  {
+    dyn_string splitDpe = strsplit(conf[i + 1], &quot;|&quot;);
+
+    for (int j = 1; j &lt;= dynlen(splitDpe); j++)
+    {
+      string dpe;
+      if (patternMatch(&quot;*{dpName}*&quot;, splitDpe[j]))
+      {
+        dyn_string source = strsplit($dp, &quot;.&quot;);
+        strreplace(splitDpe[j],&quot;{dpName}&quot;, source[2]);
+        strreplace(splitDpe[j],&quot;{dpeName}&quot;, source[dynlen(source)]);
+        dpe = $sysName + splitDpe[j];
+      }
+      else
+      dpe = $dp + &quot;.&quot; + splitDpe[j];
+
+      if (dpExists(dpe))
+      {
+        index++;
+        addSymbol(myModuleName(), myPanelName(), &quot;objects_parts/control/templates/&quot; + conf[i], conf[i] + i, index - 1, &quot;lt_states&quot;, makeDynString(&quot;$dp:&quot; + $dp, &quot;$sysName:&quot; + $sysName, &quot;$conf:&quot; + $conf, &quot;$dpe:&quot; + conf[i + 1]));
+        j = dynlen(splitDpe)+1;
+      }
+    }
+  }
+
+  for (int i = 1; i &lt;= dynlen(conf[dynlen(conf)]); i++){
+    setValue(conf[dynlen(conf)][i], &quot;visible&quot;, 1);
+   }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECTANGLE2" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_textBackCol</prop>
+    <prop name="BackColor">ACH_textBackCol</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">10 -1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.6272668752127482 0 0 0.368421052631579 -1.907393811696977 21.00000000000001</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">291 381</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">False</prop>
+   </properties>
+  </shape>
+  <shape Name="SPACER1" shapeType="SPACER" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">14.60441285409694 32</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="TransparentForMouse">True</prop>
+    <prop name="minimumSize">-1 0</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Expanding" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Location">14.60441285409694 32</prop>
+    <prop name="Size">38 61</prop>
+    <prop name="Orientation">vertical</prop>
+   </properties>
+  </shape>
+  <shape Name="rect_alarm" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type">UP_alertControl</prop>
+    <prop name="RefPoint">9.49350785325707 122</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">45 45</prop>
+    <prop name="maximumSize">45 45</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">9.49350785325707 112</prop>
+    <prop name="Size">39 41</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  SwitchBtn(0);
+    openRefInfo(&quot;alarm&quot;);
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="rect_trend" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type">UP_trendControl</prop>
+    <prop name="RefPoint">59.66006840619083 122</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">False</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">45 45</prop>
+    <prop name="maximumSize">45 45</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">59.66006840619083 112</prop>
+    <prop name="Size">39 41</prop>
+    <prop name="BorderStyle">None</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+    <prop name="IsToggle">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+      SwitchBtn(1);
+    openRefInfo(&quot;trend&quot;);
+}]]></script>
+   </events>
+  </shape>
+  <reference parentSerial="6" Name="PANEL_REF2" referenceId="0">
+   <properties>
+    <prop name="FileName">objects_parts/control/templates/separator.xml</prop>
+    <prop name="Location">-305.2500028398887 -644.2410283197208</prop>
+    <prop name="Geometry">0.9414348452924244 0 0 0.9329169270382165 315.45168894482 709.0233604119745</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="minimumSize">200 3</prop>
+    <prop name="maximumSize">-1 3</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="PRIMITIVE_TEXT1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">15</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">110 120</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">8</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 40</prop>
+    <prop name="maximumSize">-1 40</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">140 120</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">True</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter]</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="6" Name="lt_states" serial="4">
+   <properties>
+    <prop idx="0" name="shapeSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutLeftMargin">5</prop>
+    <prop name="layoutRightMargin">5</prop>
+    <prop name="layoutTopMargin">5</prop>
+    <prop name="layoutBottomMargin">5</prop>
+    <prop name="layoutSpacing">5</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="6" Name="LAYOUT_GROUP35" serial="5">
+   <properties>
+    <prop idx="2" name="shapeSerial">15</prop>
+    <prop idx="1" name="shapeSerial">3</prop>
+    <prop idx="0" name="shapeSerial">2</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="7" Name="LAYOUT_GROUP36" serial="6">
+   <properties>
+    <prop idx="2" name="groupSerial">5</prop>
+    <prop idx="1" name="groupSerial">0</prop>
+    <prop idx="0" name="groupSerial">4</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="8" Name="LAYOUT_GROUP37" serial="7">
+   <properties>
+    <prop name="shapeSerial" rowSpan="1" column="0" row="0" colSpan="1">7</prop>
+    <prop name="groupSerial" rowSpan="1" column="0" row="0" colSpan="1">6</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">Grid</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="-1" Name="lt_main" serial="8">
+   <properties>
+    <prop idx="0" name="groupSerial">7</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

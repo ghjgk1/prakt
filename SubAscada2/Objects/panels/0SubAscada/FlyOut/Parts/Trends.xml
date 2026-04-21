@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">600 400</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">9</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string dp = $sysName + $dpe;
+string conf = $conf;
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  int iTimeInterval = 1440;
+  time tNow = getCurrentTime();
+
+  DATA.timeFormat(0, 0, &quot;%H:%M&quot;, &quot;%d.%m.%y&quot;);
+
+  time tStart = makeTime(year(tNow), month(tNow), day(tNow), hour(tNow), minute(tNow) - iTimeInterval);
+  time tEnd = makeTime(year(tNow), month(tNow), day(tNow), hour(tNow), minute(tNow) + 30);
+//       time tStart = (time)$START;
+//   time tEnd = (time)$END;
+  DATA.visibleTimeRange(0, tStart, tEnd);
+//----------------------------------------------------------------//Speed
+  string DP1, DP2, DP3;
+
+  if (conf == &quot;AI&quot;)
+  {
+    DP1 = dp + &quot;.value:_original.._value&quot;;
+    initTrend(DP1, &quot;ASC_Blue&quot;, 1);
+  }
+
+  if (conf == &quot;DRIVE&quot;)
+  {
+    //DP1 = $dpe + &quot;.IN.V_lin:_original.._value&quot;;
+    DP2 = $dpe + &quot;.IN.Np:_original.._value&quot;;
+    //DP3 = $dpe + &quot;.IN.N:_original.._value&quot;;
+    //initTrend(DP1, &quot;ASC_Blue&quot;, 1);
+    initTrend(DP2, &quot;ASC_Green&quot;, 2);
+    //initTrend(DP3, &quot;ASC_Orange&quot;, 3);
+
+  }
+
+  if(conf == &quot;MOTOR&quot; || conf == &quot;PUMP&quot;)
+  {
+    DP1 = $dpe + &quot;.IN.I:_original.._value&quot;;
+    DP2 = $dpe + &quot;.IN.Np:_original.._value&quot;;
+    DP3 = $dpe + &quot;.IN.N:_original.._value&quot;;
+    initTrend(DP1, &quot;ASC_Blue&quot;, 1);
+    initTrend(DP2, &quot;ASC_Green&quot;, 2);
+    initTrend(DP3, &quot;ASC_Orange&quot;, 3);
+  }
+
+  string font = &quot;Arial,-1,16,5,50,0,0,0,0,0&quot;;
+  setFont(font);
+}
+
+void setFont(string font)
+{
+  DATA.defaultFont(font);
+  DATA.legendFont(font);
+  DATA.scaleFont(font);
+  DATA.font(font);
+}
+
+void initTrend(string DP, string color, string i)
+{
+  string descr = dpGetDescription(DP, 0);
+  DATA.addCurve(0, &quot;#1_&quot; + i);
+  DATA.curveColor(&quot;#1_&quot; + i, color);
+  DATA.connectDirectly(&quot;#1_&quot; + i, DP);
+  DATA.curveScaleVisibility(&quot;#1_&quot; + i) = TRUE;
+  DATA.curveGridVisible(&quot;#1_&quot; + i, TRUE);
+  DATA.curveGridAuto(&quot;#1_&quot; + i, TRUE);
+  DATA.curveLegendName(&quot;#1_&quot; + i, descr);
+  DATA.curveLegendVisibility(&quot;#1_&quot; + i, TRUE);
+  DATA.curveAutoscale(&quot;#1_&quot; + i) = TRUE;
+  DATA.curveScaleFormat(&quot;#1_&quot; + i, &quot;%2.0f&quot;);
+  DATA.curveMin(&quot;#1_&quot; + i, -0.5);
+  DATA.curveMax(&quot;#1_&quot; + i, 30);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="DATA" shapeType="TREND" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">600 400</prop>
+    <prop name="TimeTrend">True</prop>
+    <prop name="Logarithmic">False</prop>
+    <prop name="ShowToolBox">False</prop>
+    <prop name="ShowLegend">True</prop>
+    <prop name="Vertical">False</prop>
+    <prop name="ShowGrid">False</prop>
+    <prop name="ShowBackgroundGrid">True</prop>
+    <prop name="TimeRange">300</prop>
+    <prop name="ScrollPercent">90</prop>
+    <prop name="LegendFont">
+     <prop name="ru_RU.utf8">Arial,-1,11,5,50,0,0,0,0,0,Regular</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="ScaleFont">
+     <prop name="ru_RU.utf8">Arial,-1,11,5,50,0,0,0,0,0,Regular</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="DefaultFont">
+     <prop name="ru_RU.utf8">Arial,-1,11,5,50,0,0,0,0,0,Regular</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="TrendArea">
+     <prop name="PixmapFile"></prop>
+     <prop name="TimeScaleOneLine">True</prop>
+     <prop name="TimeScale">
+      <prop name="Format1">%H:%M:%S</prop>
+      <prop name="Format2">%x</prop>
+      <prop name="AutoFormat">True</prop>
+      <prop name="Visible">True</prop>
+      <prop name="Position">Bottom</prop>
+     </prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  /*bool on;
+  getValue(this, &quot;curveVisible&quot;, curve, on);
+  setValue(this, &quot;curveScaleVisibility&quot;, curve, on);*/
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop name="shapeSerial" rowSpan="1" column="0" row="0" colSpan="1">2</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">Grid</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

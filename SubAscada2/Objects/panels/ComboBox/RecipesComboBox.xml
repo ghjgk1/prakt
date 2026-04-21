@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">200 100</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 3</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string recipeDpe = &quot;RECIPE_TABLE_&quot; + $recipeType + &quot;.SELECTED.Recipe&quot;;
+mapping nameToRecipe;
+
+public void updateRecipesList()
+{
+  nameToRecipe.clear();
+  dyn_string recipeDpes = dpNames(&quot;*&quot; + $recipeType + &quot;*&quot;, &quot;RECIPE&quot;);
+
+  dyn_string recipeNames;
+
+  for (int i = 0; i &lt; dynlen(recipeDpes); i++)
+  {
+    string recipeDpe = recipeDpes.at(i);
+    string id, name, date, json, comment;
+    dpGet(recipeDpe + &quot;.Id&quot;, id);
+    dpGet(recipeDpe + &quot;.Name&quot;, name);
+    dpGet(recipeDpe + &quot;.Date&quot;, date);
+    dpGet(recipeDpe + &quot;.Json&quot;, json);
+    dpGet(recipeDpe + &quot;.Comment&quot;, comment);
+    nameToRecipe[name] = makeMapping(&quot;Id&quot;, id, &quot;Name&quot;, name, &quot;Date&quot;, date, &quot;Json&quot;, json, &quot;Comment&quot;, comment);
+    recipeNames.append(name);
+  }
+
+  COMBO_BOX1.items = recipeNames;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  updateRecipesList();
+  dpConnect(&quot;update&quot;, recipeDpe + &quot;.Name&quot;);
+}
+
+void update(string dpName, string dpValue)
+{
+  COMBO_BOX1.text = dpValue;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="COMBO_BOX1" shapeType="COMBO_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 3</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">200 30</prop>
+    <prop name="Listitems"/>
+    <prop name="Editable">False</prop>
+   </properties>
+   <events>
+    <script name="Changed" isEscaped="1"><![CDATA[main()
+{
+  if (this.text == &quot;&quot;)
+    return;
+
+  mapping recipe = nameToRecipe[this.text];
+  dpSet(recipeDpe + &quot;.Id&quot;, recipe[&quot;Id&quot;]);
+  dpSet(recipeDpe + &quot;.Name&quot;, recipe[&quot;Name&quot;]);
+  dpSet(recipeDpe + &quot;.Date&quot;, recipe[&quot;Date&quot;]);
+  dpSet(recipeDpe + &quot;.Json&quot;, recipe[&quot;Json&quot;]);
+  dpSet(recipeDpe + &quot;.Comment&quot;, recipe[&quot;Comment&quot;]);
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

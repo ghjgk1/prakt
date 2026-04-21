@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">121 30</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property string ButtonName
+#property font Font
+#property string WindowTitle
+#property string Title
+
+string GlobalWindowTitle;
+string GlobalTitle;
+
+public void setButtonName(string buttonName) {
+  BUTTON.text = buttonName;
+}
+
+public string getButtonName() {
+  return BUTTON.text;
+}
+
+public void setFont(string font) {
+  BUTTON.font = font;
+}
+
+public string getFont() {
+  return BUTTON.font;
+}
+
+public void setWindowTitle(string windowTitle) {
+  GlobalWindowTitle = windowTitle;
+}
+
+public string getWindowTitle() {
+  return GlobalWindowTitle;
+}
+
+public void setTitle(string title) {
+  GlobalTitle = title;
+  BUTTON.text = title;
+}
+
+public string getTitle() {
+  return GlobalTitle;
+}
+
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">120 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">PUSH_BUTTON1</prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  dyn_string parameters = makeDynString(
+      makeMapping(&quot;$path&quot;, $path),
+      makeMapping(&quot;$width&quot;, $width),
+      makeMapping(&quot;$height&quot;, $height),
+      makeMapping(&quot;$windowTitle&quot;, GlobalWindowTitle),
+      makeMapping(&quot;$title&quot;, GlobalTitle)
+  );
+  ChildPanelOn(&quot;SecondaryWindow/ContentWindow.xml&quot;, GlobalWindowTitle, parameters, $_offsetX, $_offsetY);
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">10 24</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[dyn_string colors;
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  colors = strsplit($colors, &quot;,&quot;);
+  string fullDpe = $sysName + $dpe;
+  if (dpExists(fullDpe))
+    dpConnect(&quot;update&quot;, fullDpe);
+  else
+    DebugTN(&quot;Indicator.xml: DP does not exist: &quot; + fullDpe);
+}
+
+void update(string dpName, anytype dpValue)
+{
+  INDICATOR.backCol = colors.at(dpValue);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="INDICATOR" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">indicator</prop>
+    <prop name="RefPoint">158 123</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_dpdoesnotexist</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">10 24</prop>
+    <prop name="maximumSize">10 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">11 27</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  PanelOffPanel($flyoutTitle);
+
+  while (isPanelOpen($flyoutTitle))
+    delay(0, 50);
+  ChildPanelOn(&quot;FlyOut/StatusBarFlyOut.xml&quot;, $flyoutTitle, makeDynString(&quot;$title:&quot; + $flyoutTitle, &quot;$width:&quot; + $width, &quot;$moduleRoot:&quot; + myModuleName()), $flyoutOffsetX, 50);
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

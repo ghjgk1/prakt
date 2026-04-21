@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">96 114</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">120 110</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum dir {up, right};
+#property dir direction
+
+public void setDirection(string newDirection)
+{
+    dyn_int pos1, pos2, pos3;
+    dynAppend(pos1, filter.positionAsDyn());
+    dynAppend(pos2, filter.sizeAsDyn());
+    if (newDirection == &quot;0&quot;){
+      setMultiValue(&quot;filt_line1&quot;, &quot;rotation&quot;, 0,
+                    &quot;filt_line1&quot;, &quot;position&quot;, pos1[1]+(pos2[1]/2), pos1[2]-(pos2[2]/2));
+      setMultiValue(&quot;filt_line2&quot;, &quot;rotation&quot;, 0,
+                    &quot;filt_line2&quot;, &quot;position&quot;, pos1[1]+(pos2[1]/2), pos1[2]+(pos2[2]/2));
+      setMultiValue(&quot;filt_line3&quot;, &quot;rotation&quot;, 0,
+                    &quot;filt_line3&quot;, &quot;position&quot;, pos1[1], pos1[2],
+                    &quot;filt_line3&quot;, &quot;size&quot;, pos2[1], 1);
+    }
+
+    else if (newDirection == &quot;1&quot;)
+    {
+        setMultiValue(&quot;filt_line1&quot;, &quot;rotation&quot;, 270,
+                      &quot;filt_line1&quot;, &quot;position&quot;, pos1[1] + pos2[1], pos1[2]);
+        setMultiValue(&quot;filt_line2&quot;, &quot;rotation&quot;, 270,
+                      &quot;filt_line2&quot;, &quot;position&quot;, pos1[1], pos1[2]);
+              setMultiValue(&quot;filt_line3&quot;, &quot;size&quot;, pos2[2],1,
+                  &quot;filt_line3&quot;, &quot;rotation&quot;, 90,
+                    &quot;filt_line3&quot;, &quot;position&quot;, pos1[1]+(pos2[1]/2), pos1[2]+(pos2[2]/2));
+    }
+}
+
+string sysName = $sysName;
+string dpe = $dpe;
+
+void filterState(string dp, bool alarm)
+{
+  string toolTip;
+  toolTip = dpGetDescription(dp);
+  if (alarm == 1)
+  {
+    filter.backCol(&quot;ASC_Red&quot;);
+    filter.toolTipText(toolTip + &quot;. Загрязнен&quot;);
+  }
+  else if (alarm == 0)
+  {
+    filter.backCol(&quot;ASC_Green&quot;);
+//     filter.backCol(&quot;ACH_green&quot;);
+    filter.toolTipText(toolTip + &quot;. Не загрязнен&quot;);
+  }
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if (checkDpExist(dpe))
+    dpConnect(&quot;filterState&quot;, dpe);
+}
+
+private bool checkDpExist(string &amp;dpCheck)
+{
+  bool res = FALSE;
+  if (dpCheck == &quot;&quot;)
+    return res;
+  if (sysName != &quot;&quot;)
+    dpCheck = sysName + dpCheck;
+  res = dpExists(dpCheck);
+  return res;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="filter" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">120 110</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.9833333333333331 0 0 0.9833333333333333 -108 -48.16666666666666</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">120 110</prop>
+     <prop name="Location">150 80</prop>
+     <prop name="Location">180 110</prop>
+     <prop name="Location">150 140</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="filt_line3" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">10 60</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="Draggable">True</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[dashed,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">10 60</prop>
+    <prop name="End">69 60</prop>
+   </properties>
+  </shape>
+  <shape Name="filt_line1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 30.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">40 30.5</prop>
+    <prop name="End">40 20.5</prop>
+   </properties>
+  </shape>
+  <shape Name="filt_line2" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">6</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 89.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ACH_grey</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">40 89.5</prop>
+    <prop name="End">40 99.5</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <group parentSerial="-1" Name="sh_filter" serial="0">
+   <properties>
+    <prop name="shapeSerial">1</prop>
+    <prop name="shapeSerial">3</prop>
+    <prop name="shapeSerial">5</prop>
+    <prop name="shapeSerial">6</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </group>
+ </groups>
+</panel>

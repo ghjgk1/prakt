@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8">button</prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">94 44</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">50 120</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="ConnectorPoints">
+   <prop name="Location" id="1">220 230</prop>
+  </prop>
+  <prop name="layoutType">HBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+  <prop name="sizePolicy">
+   <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+  </prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string SystemName = $SystemName;
+string dp = $dp;
+bool state1;
+bool state2;
+bool alarmVis;
+bool trendVis;
+int counterAlarm, counterTrend;
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="btn_alarm" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type">UP_ach</prop>
+    <prop name="RefPoint">50 120</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="HoverForeCol">ACH_orange</prop>
+    <prop name="HoverBackCol">_Transparent</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType" SharedPixmap="1">[pattern,[fit,any,pictures/alarm.svg]]</prop>
+    <prop name="Geometry">0.82 0 0 0.82 -41 -98.39999999999999</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">50 120</prop>
+    <prop name="Size">51 51</prop>
+    <prop name="CornerRadius">15</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  state1 = true;
+  state2 = false;
+
+  if(shapeExists(&quot;pnl_trend&quot;)){
+    removeSymbol(myModuleName(),myPanelName(),&quot;pnl_trend&quot;);
+  }
+
+  if (state1 == true &amp;&amp; shapeExists(&quot;pnl_alarm&quot;) == false){
+  addSymbol(myModuleName(),myPanelName(),&quot;objects_parts/alarm_pump.xml&quot;,&quot;pnl_alarm&quot;,makeDynString(&quot;$SystemName:&quot;+ SystemName,&quot;$dp:&quot;+ dp),325,15,0,1,1);
+  setPanelSize(myModuleName(), myPanelName(), false, 1170, 399);
+  state1 = false;
+  }
+
+    if(state1 == true &amp;&amp; shapeExists(&quot;pnl_alarm&quot;) == true){
+    removeSymbol(myModuleName(),myPanelName(),&quot;pnl_alarm&quot;);
+    setPanelSize(myModuleName(), myPanelName(), false, 315, 399);
+    state1 = false;
+  }
+}
+]]></script>
+    <script name="MouseOver" isEscaped="1"><![CDATA[main(bool enter)
+{
+	if(enter)
+		this.fill(&quot;[pattern,[fit,any,pictures/alarmnav.svg]]&quot;);
+  else this.fill(&quot;[pattern,[fit,any,pictures/alarm.svg]]&quot;);
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="btn_trend" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">14</prop>
+    <prop name="Type">UP_ach</prop>
+    <prop name="RefPoint">50 120</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">ACH_grey</prop>
+    <prop name="HoverForeCol">ACH_orange</prop>
+    <prop name="TabOrder">10</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignLeft|AlignLeading</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType" SharedPixmap="1">[pattern,[fit,any,pictures/trend.svg]]</prop>
+    <prop name="Geometry">0.82 0 0 0.82 8.749997160111263 -98.39999999999999</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">50 120</prop>
+    <prop name="Size">51 51</prop>
+    <prop name="CornerRadius">15</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+
+    state2 = true;
+  state1 = false;
+
+    if(shapeExists(&quot;pnl_alarm&quot;)){
+    removeSymbol(myModuleName(),myPanelName(),&quot;pnl_alarm&quot;);
+  }
+
+  if (state2 == true &amp;&amp; shapeExists(&quot;pnl_trend&quot;) == false){
+  addSymbol(myModuleName(),myPanelName(),&quot;objects_parts/trend_pump.xml&quot;,&quot;pnl_trend&quot;,makeDynString(&quot;$SystemName:&quot;+ SystemName,&quot;$dp:&quot;+ dp),335,25,0,1,1);
+  setPanelSize(myModuleName(), myPanelName(), false, 1120, 399);
+  state2 = false;
+  }
+
+    if(state2 == true &amp;&amp; shapeExists(&quot;pnl_trend&quot;) == true){
+    removeSymbol(myModuleName(),myPanelName(),&quot;pnl_trend&quot;);
+    setPanelSize(myModuleName(), myPanelName(), false, 315, 399);
+    state2 = false;
+  }
+//       getValue(this, &quot;toggleState&quot;, state2);
+//
+//   if (trendVis == &quot;TRUE&quot; &amp;&amp; state2 == &quot;FALSE&quot;){
+//       pnl_trend.visible(&quot;FALSE&quot;);
+// }
+//  else if (alarmVis == &quot;TRUE&quot; &amp;&amp; state1 == &quot;TRUE&quot;){
+//     pnl_alarm.visible(&quot;FALSE&quot;);
+//     PUSH_BUTTON1.toggleState= FALSE;
+//     pnl_trend.visible(state2);
+//     state1 = FALSE;
+//   }
+// else if (state1 == &quot;FALSE&quot; &amp;&amp; trendVis == &quot;FALSE&quot;){
+//     pnl_trend.visible(state2);
+//   }
+//     getValue(&quot;pnl_alarm&quot;, &quot;visible&quot;, alarmVis);
+//     getValue(&quot;pnl_trend&quot;, &quot;visible&quot;, trendVis);
+
+}]]></script>
+    <script name="MouseOver" isEscaped="1"><![CDATA[main(bool enter)
+{
+	if(enter)
+		this.fill(&quot;[pattern,[fit,any,pictures/trendnav.svg]]&quot;);
+    else this.fill(&quot;[pattern,[fit,any,pictures/trend.svg]]&quot;);
+}]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">7</prop>
+    <prop idx="1" name="shapeSerial">14</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">199 52</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">HBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property color colorBit0
+#property color colorBit1
+#property color colorBit2
+#property color colorBit3
+#property color colorBit4
+#property color colorBit5
+#property color colorBit6
+#property color colorBit7
+#property color colorBitNAN
+#property font pointSize
+#property string descBit0
+#property string descBit1
+#property string descBit2
+#property string descBit3
+#property string descBit4
+#property string descBit5
+#property string descBit6
+#property string descBit7
+#property string descBitNAN
+
+string dpe = $dpe;
+
+string colBit0, colBit1, colBit2, colBit3, colBit4, colBit5, colBit6, colBit7, colBitNan,
+       descrBit0, descrBit1, descrBit2, descrBit3, descrBit4, descrBit5, descrBit6, descrBit7, descrBitNan;
+
+public setPointSize(string s)
+{
+  tf_val.font = s;
+}
+public string getPointSize()
+{
+  return tf_val.font;
+}
+
+public setColorBit0(string s)
+{
+  colBit0 = s;
+}
+public string getColorBit0()
+{
+  return &quot;&quot;;
+}
+public setColorBit1(string s)
+{
+  colBit1 = s;
+}
+public string getColorBit1()
+{
+  return &quot;&quot;;
+}
+public setColorBit2(string s)
+{
+  colBit2 = s;
+}
+public string getColorBit2()
+{
+  return &quot;&quot;;
+}
+public setColorBit3(string s)
+{
+  colBit3 = s;
+}
+public string getColorBit3()
+{
+  return &quot;&quot;;
+}
+public setColorBit4(string s)
+{
+  colBit4 = s;
+}
+public string getColorBit4()
+{
+  return &quot;&quot;;
+}
+public setColorBit5(string s)
+{
+  colBit5 = s;
+}
+public string getColorBit5()
+{
+  return &quot;&quot;;
+}
+public setColorBit6(string s)
+{
+  colBit6 = s;
+}
+public string getColorBit6()
+{
+  return &quot;&quot;;
+}
+public setColorBit7(string s)
+{
+  colBit7 = s;
+}
+public string getColorBit7()
+{
+  return &quot;&quot;;
+}
+public setColorBitNAN(string s)
+{
+  colBitNan = s;
+}
+public string getColorBitNAN()
+{
+  return &quot;&quot;;
+}
+
+public setDescBit0(string s)
+{
+  descrBit0 = s;
+}
+public string getDescBit0()
+{
+  return &quot;&quot;;
+}
+public setDescBit1(string s)
+{
+  descrBit1 = s;
+}
+public string getDescBit1()
+{
+  return &quot;&quot;;
+}
+public setDescBit2(string s)
+{
+  descrBit2 = s;
+}
+public string getDescBit2()
+{
+  return &quot;&quot;;
+}
+public setDescBit3(string s)
+{
+  descrBit3 = s;
+}
+public string getDescBit3()
+{
+  return &quot;&quot;;
+}
+public setDescBit4(string s)
+{
+  descrBit4 = s;
+}
+public string getDescBit4()
+{
+  return &quot;&quot;;
+}
+public setDescBit5(string s)
+{
+  descrBit5 = s;
+}
+public string getDescBit5()
+{
+  return &quot;&quot;;
+}
+public setDescBit6(string s)
+{
+  descrBit6 = s;
+}
+public string getDescBit6()
+{
+  return &quot;&quot;;
+}
+public setDescBit7(string s)
+{
+  descrBit7 = s;
+}
+public string getDescBit7()
+{
+  return &quot;&quot;;
+}
+public setDescBitNAN(string s)
+{
+  descrBitNan = s;
+}
+public string getDescBitNAN()
+{
+  return &quot;&quot;;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[//    tf.editable(FALSE);
+main()
+{
+  EP_FieldInform();
+}
+
+void EP_FieldInform()
+{
+
+  dpConnect(&quot;EP_FieldInformOn&quot;, $sysName + dpe);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;tf_val&quot;, &quot;color&quot;, &quot;_dpdoesnotexist&quot;, &quot;editable&quot;, &quot;FALSE&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+}
+void EP_FieldInformOn(string dpe1, bit32 val)
+{
+  tf_val.editable(FALSE);
+
+  if(getBit(val, 7))
+  {
+    tf_val.backCol(colBit7);
+    tf_val.text(descrBit7);
+  }
+  else if(getBit(val, 6))
+  {
+    tf_val.backCol(colBit6);
+    tf_val.text(descrBit6);
+  }
+  else if(getBit(val, 5))
+  {
+    tf_val.backCol(colBit5);
+    tf_val.text(descrBit5);
+  }
+  else if(getBit(val, 4))
+  {
+    tf_val.backCol(colBit4);
+    tf_val.text(descrBit4);
+  }
+  else if(getBit(val, 3))
+  {
+    tf_val.backCol(colBit3);
+    tf_val.text(descrBit3);
+  }
+  else if(getBit(val, 2))
+  {
+    tf_val.backCol(colBit2);
+    tf_val.text(descrBit2);
+  }
+  else if(getBit(val, 1))
+  {
+    tf_val.backCol(colBit1);
+    tf_val.text(descrBit1);
+  }
+  else if(getBit(val, 0))
+  {
+    tf_val.backCol(colBit0);
+    tf_val.text(descrBit0);
+  }
+  else
+  {
+    tf_val.backCol(colBitNan);
+    tf_val.text(descrBitNan);
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="tf_val" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">White</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">1 1</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Preferred"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,20,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">0 0.2857648644050723</prop>
+    <prop name="Size">161 51</prop>
+    <prop name="BorderStyle">None</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignHCenter|AlignVCenter]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop idx="0" name="shapeSerial">1</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

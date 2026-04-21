@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">400 400</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#property int Width
+#property color ColorOff
+#property color ColorOn
+
+int borderWidth = 5;
+string colorOff = &quot;ASC_DarkGray&quot;;
+string colorOn = &quot;ASC_Green&quot;;
+
+public void setWidth(int width)
+{
+  borderWidth = width;
+  PIPE.border = &quot;[solid,oneColor,JoinBevel,CapProjecting,&quot; + width + &quot;]&quot;;
+}
+
+public int getWidth()
+{
+  return borderWidth;
+}
+
+public void setColorOff(string color)
+{
+  colorOff = color;
+  PIPE.foreCol = color;
+}
+
+public string getColorOff()
+{
+  return colorOff;
+}
+
+public void setColorOn(string color)
+{
+  colorOn = color;
+}
+
+public string getColorOn()
+{
+  return colorOn;
+}]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  dpConnect(&quot;updateColor&quot;, $sysName + $dpe);
+
+  if (isDollarDefined(&quot;$_dpeVisibility&quot;) &amp;&amp; $_dpeVisibility != &quot;&quot;)
+    dpConnect(&quot;changeVisibility&quot;, $sysName + $_dpeVisibility);
+}
+
+void updateColor(string dpName, bool isOn)
+{
+  PIPE.foreCol = isOn ? colorOn : colorOff;
+}
+
+void changeVisibility(string dpName, bool visible)
+{
+  PIPE.visible = visible;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="PIPE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">-28 -28</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_DarkGray</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,5]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">2 2</prop>
+    <prop name="End">272 2</prop>
+   </properties>
+  </shape>
+ </shapes>
+</panel>

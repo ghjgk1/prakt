@@ -1,0 +1,929 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8">RECIPE_TOOL_WINDOW</prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">600 462</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0.046875 0.00390625</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">RecipeToolWindow</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+  <prop name="connectorMargin">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string recipeDp = &quot;RECIPE&quot;;
+string plcRecipeDp = &quot;PLC_RECIPE&quot;;
+string recipeTableCreatingDp = &quot;RECIPE_TABLE_&quot; + $recipeType + &quot;.CREATING&quot;;
+
+string recipeTableSelectedDp = &quot;RECIPE_TABLE_&quot; + $recipeType + &quot;.SELECTED.Recipe&quot;;
+
+string recipeTableLoadedDp = &quot;RECIPE_TABLE_&quot; + $recipeType + &quot;.LOADED&quot;;
+
+dyn_string allDpes = dpNames(&quot;*.*.*.*&quot;, $recipeType + &quot;_RECIPE&quot;);
+
+string encodeDataToJson()
+{
+  mapping dpeToValue;
+
+  for (int i = 0; i &lt; dynlen(allDpes); i++)
+  {
+    string dpe = allDpes.at(i);
+    string value;
+    dpGet(dpe, value);
+    dpeToValue[dpe] = value;
+  }
+
+  string json = jsonEncode(dpeToValue);
+  return json;
+}
+
+string generateNewRecipeId()
+{
+  string newId = rand();
+
+  while (dpExists(recipeDp + &quot;_&quot; + $recipeType + &quot;_&quot; + newId))
+    newId = rand();
+
+  return newId;
+}
+
+mapping getDataForNewRecipeDp()
+{
+  mapping data;
+  data[&quot;Id&quot;] = generateNewRecipeId();
+  dpGet(recipeTableCreatingDp + &quot;.Name&quot;, data[&quot;Name&quot;]);
+  dpGet(recipeTableCreatingDp + &quot;.Comment&quot;, data[&quot;Comment&quot;]);
+  data[&quot;Json&quot;] = encodeDataToJson();
+  data[&quot;Date&quot;] = getCurrentTime();
+  return data;
+}
+
+void createRecipe(string newRecipeDp, string dpt, mapping data, bool isPlcDp = false)
+{
+  newRecipeDp += &quot;_&quot; + data[&quot;Id&quot;];
+  dpCreate(newRecipeDp, dpt);
+  newRecipeDp += isPlcDp ? &quot;.RECIPE&quot; : &quot;&quot;;
+
+  for (int i = 0; i &lt; mappinglen(data); i++)
+  {
+    string node = data.keyAt(i);
+    string value = data[node];
+    dpSet(newRecipeDp + &quot;.&quot; + node, value);
+  }
+}
+
+void clearCreatingFields()
+{
+  dpSet(recipeTableCreatingDp + &quot;.Name&quot;, &quot;&quot;);
+  dpSet(recipeTableCreatingDp + &quot;.Comment&quot;, &quot;&quot;);
+}
+
+void clearSelectedFields()
+{
+  dpSet(recipeTableSelectedDp + &quot;.Id&quot;, &quot;&quot;);
+  dpSet(recipeTableSelectedDp + &quot;.Name&quot;, &quot;&quot;);
+  dpSet(recipeTableSelectedDp + &quot;.Date&quot;, &quot;&quot;);
+  dpSet(recipeTableSelectedDp + &quot;.Json&quot;, &quot;&quot;);
+  dpSet(recipeTableSelectedDp + &quot;.Comment&quot;, &quot;&quot;);
+}
+
+void clearRecipePages()
+{
+  for (int i = 0; i &lt; dynlen(allDpes); i++)
+  {
+    string dpe = allDpes.at(i);
+    dpSet(dpe, &quot;&quot;);
+  }
+}
+
+void fillRecipePages(mapping data)
+{
+  for (int i = 0; i &lt; mappinglen(data); i++)
+  {
+    string dpe = data.keyAt(i);
+    anytype value = data[dpe];
+    dpSet(dpe, value);
+  }
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="RECIPE_TITLE" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">34</prop>
+    <prop name="Type">titleContentWindow</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue_Gradient_1</prop>
+    <prop name="BackColor">ASC_Blue_Gradient_0</prop>
+    <prop name="TabOrder">17</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,5]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[gradient,[linear,pad,-1.27,-0.482,-1.27,1.51,0,ASC_DarkGray_Gradient_1,0.99,ASC_DarkGray_Gradient_0]]</prop>
+    <prop name="Geometry">1.694444444444444 0 0 0.9750000000000001 0 2.664535259100376e-15</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">361 41</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="RECTANGLE_RECIPE" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">6</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 110</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{243,241,241}</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.4562992125984251 0 0 0.6183333333333333 -7.751968503936975 -28.01666666666666</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">40 110</prop>
+    <prop name="Size">1271 601</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="RECIPE_CLOSE_UP" referenceId="0">
+   <properties>
+    <prop name="FileName">ExitButton/CloseButton.xml</prop>
+    <prop name="Location">350 50</prop>
+    <prop name="Geometry">1 0 0 1 200 -50</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="COLOR" name="BackgroundColor">{102,102,102}</prop>
+     <prop type="COLOR" name="CrossColor">white</prop>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="RECIPE_TEXT" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 20</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">white</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.111111111111111 0 0 0.2585034013605443 -20.61111111111108 9.282312925170061</prop>
+    <prop name="Location">30 20</prop>
+    <prop name="Size">271 71</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,75,0,0,0,0,0,Полужирный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">ВЫБОР РЕЦЕПТОВ</prop>
+     <prop name="en_US.utf8">ВЫБОР РЕЦЕПТОВ</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="RECIPE_CLOSE_DOWN" referenceId="1">
+   <properties>
+    <prop name="FileName">Button/CloseWindowButton.xml</prop>
+    <prop name="Location">294.3749999999999 195</prop>
+    <prop name="Geometry">1 0 0 1 205.6250000000001 225</prop>
+    <prop name="TabOrder">18</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="PRIMITIVE_TEXT1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">62</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">26 59.65009503197656</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">36</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">26 59.65009503197656</prop>
+    <prop name="Size">131 21</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Выбор рецепта</prop>
+     <prop name="en_US.utf8">Выбор рецепта</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="2">
+   <properties>
+    <prop name="FileName">ComboBox/RecipesComboBox.xml</prop>
+    <prop name="Location">144 18.5</prop>
+    <prop name="Geometry">1 0 0 1 6 39.65009503197656</prop>
+    <prop name="TabOrder">33</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$recipeType</prop>
+      <prop name="Value">$recipeType</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="PRIMITIVE_TEXT2" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">64</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">26 108.7813687899707</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">37</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">26 108.7813687899707</prop>
+    <prop name="Size">131 21</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Название</prop>
+     <prop name="en_US.utf8">Название</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF3" referenceId="3">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">144 54</prop>
+    <prop name="Geometry">1.060975609756098 0 0 1 -2.780487804878057 51</prop>
+    <prop name="TabOrder">34</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">"RECIPE_TABLE_"+$recipeType+".SELECTED.Recipe.Name"</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="PRIMITIVE_TEXT3" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">67</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">25.125 153.4440113379354</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">38</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">25.125 153.4440113379354</prop>
+    <prop name="Size">131 21</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Комментарий</prop>
+     <prop name="en_US.utf8">Комментарий</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT4" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">68</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">26 196</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">39</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">26 196</prop>
+    <prop name="Size">131 21</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Дата время</prop>
+     <prop name="en_US.utf8">Дата время</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF5" referenceId="4">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">144 54</prop>
+    <prop name="Geometry">1.060975609756098 0 0 1 -2.780487804878057 138</prop>
+    <prop name="TabOrder">35</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">"RECIPE_TABLE_"+$recipeType+".SELECTED.Recipe.Date"</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="ENUM" name="textType">1</prop>
+    </extended>
+   </properties>
+  </reference>
+  <shape Name="FRAME1" shapeType="FRAME" layerId="0">
+   <properties>
+    <prop name="serialId">71</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">20 141</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">{0,0,0}</prop>
+    <prop name="TabOrder">40</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1 0 0 2.394927536231882 4 -103.9347826086954</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Создание нового рецепта</prop>
+     <prop name="en_US.utf8">Создание нового рецепта</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">20 141</prop>
+    <prop name="Size">311 70</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT5" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">72</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">33.5 266.7439638219474</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">41</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">33.5 266.7439638219474</prop>
+    <prop name="Size">131 21</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Название</prop>
+     <prop name="en_US.utf8">Название</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="PRIMITIVE_TEXT6" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">73</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">33.5 302.7500000000001</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">42</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">33.5 302.7500000000001</prop>
+    <prop name="Size">131 21</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Комментарий</prop>
+     <prop name="en_US.utf8">Комментарий</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">False</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="CREATE_BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">74</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">143.75 363.7500000000001</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">43</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">143.75 352.8503801279063</prop>
+    <prop name="Size">121 32</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Создать</prop>
+     <prop name="en_US.utf8">Создать</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  mapping dataForNewRecipeDp = getDataForNewRecipeDp();
+  createRecipe(recipeDp + &quot;_&quot; + $recipeType, recipeDp, dataForNewRecipeDp);
+  createRecipe(plcRecipeDp + &quot;_&quot; + $recipeType, plcRecipeDp, dataForNewRecipeDp, true);
+  clearCreatingFields();
+  PANEL_REF1.updateRecipesList();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="FRAME2" shapeType="FRAME" layerId="0">
+   <properties>
+    <prop name="serialId">75</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">20 141</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">{0,0,0}</prop>
+    <prop name="TabOrder">44</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.4935483870967743 0 0 2.615760180927708 395.1290322580645 -300.3096379948186</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Выбр. рецепт</prop>
+     <prop name="en_US.utf8">Выбр. рецепт</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">20 141</prop>
+    <prop name="Size">311 70</prop>
+   </properties>
+  </shape>
+  <shape Name="OPEN_BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">76</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">422 102.4623574520352</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">45</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">422 91.5627375799414</prop>
+    <prop name="Size">121 31</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Открыть</prop>
+     <prop name="en_US.utf8">Открыть</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  string json;
+  dpGet(recipeTableSelectedDp + &quot;.Json&quot;, json);
+  mapping data = jsonDecode(json);
+  fillRecipePages(data);
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="SAVE_BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">77</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">422 154.2625475159882</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">46</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">422 143.3629276438944</prop>
+    <prop name="Size">121 33</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Сохранить</prop>
+     <prop name="en_US.utf8">Сохранить</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  string json = encodeDataToJson();
+  string id;
+  dpGet(recipeTableSelectedDp + &quot;.Id&quot;, id);
+  string currentRecipeDP = recipeDp + &quot;_&quot; + $recipeType + &quot;_&quot; + id;
+  dpSet(currentRecipeDP + &quot;.Json&quot;, json);
+  dpSet(recipeTableSelectedDp + &quot;.Json&quot;, json);
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="DELETE_BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">78</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">422 206</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">47</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">422 195.1003801279061</prop>
+    <prop name="Size">121 33</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Удалить</prop>
+     <prop name="en_US.utf8">Удалить</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  string id;
+  dpGet(recipeTableSelectedDp + &quot;.Id&quot;, id);
+  string currentRecipeDP = recipeDp + &quot;_&quot; + $recipeType + &quot;_&quot; + id;
+  dpDelete(currentRecipeDP);
+  dpDelete(&quot;PLC_&quot; + currentRecipeDP);
+  clearSelectedFields();
+  PANEL_REF1.updateRecipesList();
+  clearRecipePages();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="FRAME3" shapeType="FRAME" layerId="0">
+   <properties>
+    <prop name="serialId">79</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">20 141</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">{0,0,0}</prop>
+    <prop name="TabOrder">48</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">0.4935483870967743 0 0 1.739130434782608 395.1290322580645 33.78260869565224</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">PLC</prop>
+     <prop name="en_US.utf8">PLC</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">20 141</prop>
+    <prop name="Size">311 70</prop>
+   </properties>
+  </shape>
+  <shape Name="UNLOAD_FROM_PLC_BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">80</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">422 320.2123574520352</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">49</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">422 309.3127375799415</prop>
+    <prop name="Size">121 32</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Выгрузить</prop>
+     <prop name="en_US.utf8">Выгрузить</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  string id;
+  dpGet(recipeTableSelectedDp + &quot;.Id&quot;, id);
+  string currentRecipeDP = recipeDp + &quot;_&quot; + $recipeType + &quot;_&quot; + id;
+  string currentPlcRecipeDp = &quot;PLC_&quot; + currentRecipeDP + &quot;.RECIPE&quot;;
+  string json;
+  dpGet(currentPlcRecipeDp + &quot;.Json&quot;, json);
+  mapping data = jsonDecode(json);
+  fillRecipePages(data);
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="LOAD_INTO_PLC_BUTTON" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">81</prop>
+    <prop name="Type">ASC_button</prop>
+    <prop name="RefPoint">422 369.1375475159882</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">50</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,16,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Location">422 358.2379276438944</prop>
+    <prop name="Size">121 32</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Загрузить</prop>
+     <prop name="en_US.utf8">Загрузить</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  string id;
+  dpGet(recipeTableSelectedDp + &quot;.Id&quot;, id);
+  string currentRecipeDP = recipeDp + &quot;_&quot; + $recipeType + &quot;_&quot; + id;
+  string currentPlcRecipeDp = &quot;PLC_&quot; + currentRecipeDP + &quot;.RECIPE&quot;;
+  string json;
+  dpGet(currentPlcRecipeDp + &quot;.Json&quot;, json);
+
+  string json = encodeDataToJson();
+  dpSet(currentPlcRecipeDp + &quot;.Json&quot;, json);
+
+  string name, comment;
+  time date = getCurrentTime();
+  dpGet(recipeTableSelectedDp + &quot;.Name&quot;, name);
+  dpGet(recipeTableSelectedDp + &quot;.Comment&quot;, comment);
+  dpSet(recipeTableLoadedDp + &quot;.Name&quot;, name);
+  dpSet(recipeTableLoadedDp + &quot;.Comment&quot;, comment);
+  dpSet(recipeTableLoadedDp + &quot;.Date&quot;, date);
+}
+]]></script>
+   </events>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF6" referenceId="5">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">135.9999999999999 263.8719819109737</prop>
+    <prop name="Geometry">1 0 0 1 8 0</prop>
+    <prop name="TabOrder">51</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">"RECIPE_TABLE_"+$recipeType+".CREATING.Name"</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF7" referenceId="6">
+   <properties>
+    <prop name="FileName">Field/StringInputField.xml</prop>
+    <prop name="Location">135.9999999999999 263.8719819109737</prop>
+    <prop name="Geometry">1 0 0 1 7.875000000000114 38.62801808902634</prop>
+    <prop name="TabOrder">52</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">"RECIPE_TABLE_"+$recipeType+".CREATING.Comment"</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="PANEL_REF8" referenceId="7">
+   <properties>
+    <prop name="FileName">Field/StringOutputField.xml</prop>
+    <prop name="Location">144 54</prop>
+    <prop name="Geometry">1.060975609756098 0 0 1 -3.905487804878056 93</prop>
+    <prop name="TabOrder">53</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">"RECIPE_TABLE_"+$recipeType+".SELECTED.Recipe.Comment"</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

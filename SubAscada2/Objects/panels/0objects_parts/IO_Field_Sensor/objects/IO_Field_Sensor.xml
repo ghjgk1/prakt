@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">235 38</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">VBox</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[enum dirMode {Output, Input};
+enum Decimal {null, one, two, three};
+#property dirMode Mode
+#property Decimal DecimalPoints
+#property font pointSize
+string mode,
+       format,
+       toolTip;
+
+public setPointSize(string s)
+{
+  IO_tf.font = s;
+}
+public string getPointSize()
+{
+  return IO_tf.font;
+}
+
+public string setMode(string text)
+{
+  mode = text;
+  return mode;
+}
+public string setDecimalPoints(string text)
+{
+  format = text;
+  return format;
+}
+
+public string getMode()
+{
+  return mode;
+}
+public string getDecimalPoints()
+{
+  return format;
+}
+
+string dp = $dpe;
+
+void enter_IO()
+{
+
+  dyn_errClass err;
+  string sTmp;
+  string sFormat, sDp;
+
+  getValue(&quot;IO_tf&quot;, &quot;text&quot;, sTmp);
+
+  sDp = $sysName + dp + &quot;.value&quot;;
+
+  if (strpos(sDp, &quot;.&quot;) &lt; 1)
+    sDp += &quot;.&quot;;
+
+  sFormat = dpGetFormat(sDp);
+
+  if (!checkStringFormat(sTmp, sFormat))
+  {
+    ChildPanelOnCentral(&quot;vision/MessageWarning&quot;,
+                        getCatStr(&quot;e_para&quot;, &quot;warning&quot;),
+                        makeDynString(getCatStr(&quot;e_para&quot;, &quot;wrongFormat&quot;)));
+    return;
+  }
+
+  dpSetWait(sDp + &quot;:_original.._value&quot;, sTmp);
+  err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+    errorDialog(err);
+
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[//    tf.editable(FALSE);
+main()
+{
+  EP_IO_Inform();
+}
+
+void EP_IO_Inform()
+{
+
+  dpConnect(&quot;EP_IO_InformOn&quot;, $sysName + dp + &quot;.value&quot;, $sysName + dp + &quot;.err&quot;, $sysName + dp + &quot;.wr&quot;);
+  dyn_errClass err = getLastError();
+
+  if (dynlen(err) &gt; 0)
+  {
+    DebugN(&quot;An error has occurred:&quot;, err);
+    setValue(&quot;pict&quot;, &quot;fill&quot;, &quot;[pattern,[fit,any,pictures/alarmnav.svg]]&quot;);
+    setValue(&quot;IO_tf&quot;, &quot;backCol&quot;, &quot;_dpdoesnotexist&quot;, &quot;editable&quot;, &quot;FALSE&quot;, &quot;toolTipText&quot;, &quot;точка данных не существует&quot;);
+  }
+
+// &quot;editable&quot;, &quot;FALSE&quot;
+}
+void EP_IO_InformOn(string dp1, string val,
+                    string dpe1, bool DpErr,
+                    string dpe2, bool DpWr)
+{
+  toolTip = dpGetDescription(dp1);
+  string IO_Mode = setMode(mode);
+  string tfFormat = setDecimalPoints(format);
+
+  if (IO_Mode == &quot;0&quot;)
+  {
+    IO_tf.borderStyle(0);
+    IO_tf.editable(FALSE);
+
+    if (DpErr == 0 &amp;&amp; DpWr == 0)
+    {
+      setValue(&quot;IO_tf&quot;, &quot;backCol&quot;, &quot;STD_led_On&quot;, &quot;toolTipText&quot;, &quot;Параметр в норме&quot;);
+//       setValue(&quot;IO_tf&quot;, &quot;backCol&quot;, &quot;ACH_green&quot;, &quot;toolTipText&quot;, &quot;Параметр в норме&quot;);
+    }
+    else if (DpErr == 1)
+    {
+      string descr = dpGetDescription(dp1) + &quot;. &quot; + dpGetDescription(dpe1);
+      setValue(&quot;IO_tf&quot;, &quot;backCol&quot;, &quot;ASC_Red&quot;, &quot;toolTipText&quot;, descr);
+//       setValue(&quot;IO_tf&quot;, &quot;backCol&quot;, &quot;ACH_red&quot;, &quot;toolTipText&quot;, descr);
+    }
+    else if (DpWr == 1)
+    {
+      string descr = dpGetDescription(dp1) + &quot;. &quot; + dpGetDescription(dpe2);
+      setValue(&quot;IO_tf&quot;, &quot;backCol&quot;, &quot;ASC_Yellow&quot;, &quot;toolTipText&quot;, descr);
+    }
+
+    if (tfFormat != &quot;&quot;)
+      IO_tf.format = &quot;%15.&quot; + tfFormat + &quot;f&quot;;
+    else
+    {
+      langString sFormat = dpGetFormat(dp1);
+      IO_tf.format = sFormat[1];
+    }
+
+    IO_tf.text = val;
+  }
+  else if (IO_Mode == &quot;1&quot;)
+  {
+//     Secur_SetShapeProperty::Enabled(
+// 			this
+// 			,Secur_Credentials::IO_Field
+// 			,Secur_Permissions::Open
+// 			);
+
+    IO_tf.borderStyle(1);
+    IO_tf.editable(TRUE);
+
+    if (tfFormat != &quot;&quot;)
+      IO_tf.format = &quot;%15.&quot; + tfFormat + &quot;f&quot;;
+    else
+    {
+      langString sFormat = dpGetFormat(dp1);
+      IO_tf.format = sFormat[1];
+    }
+
+    IO_tf.text = val;
+    setValue(&quot;IO_tf&quot;, &quot;foreCol&quot;, &quot;ASC_Blue&quot;);
+  }
+}
+//System1:IO_1.Status.Diam System1:IO_1.Status.Error System1:IO_1.Status.Wrong System1:IO_1.Faults.Fault_1
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="IO_tf" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type">UP_ach</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">White</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 30</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Preferred" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,27,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">18.0486235788268 20.46544544980249</prop>
+    <prop name="Size">159 45</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">True</prop>
+    <prop name="ClearButtonEnabled">False</prop>
+    <prop name="TextFormat">[0s,,,AlignRight|AlignVCenter]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+   <events>
+    <script name="Command" isEscaped="1"><![CDATA[main()
+{
+  enter_IO();
+}
+]]></script>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  string IO_Mode = setMode(mode);
+
+  if (IO_Mode == 0)
+  {
+    if (dp != &quot;&quot; &amp;&amp; dpExists(dp))
+    {
+      string title = dpGetComment($sysName + $dpe);
+      ChildPanelOnRelativ(&quot;FlyOut/FlyOutWithAlarmsAndTrends.xml&quot;, title, makeDynString(&quot;$title:&quot; + title, &quot;$sysName:&quot; + $sysName, &quot;$dpe:&quot; + $dpe, &quot;$moduleRoot:&quot; + myModuleName(), &quot;$conf:&quot; + &quot;AI&quot;), $offsetX, $offsetY);
+    }
+  }
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="pict" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">86.95137642117321 30</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="TransparentForMouse">True</prop>
+    <prop name="minimumSize">30 30</prop>
+    <prop name="maximumSize">30 30</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">76.02518607882681 16.26155858451039</prop>
+    <prop name="Size">55 55</prop>
+    <prop name="BorderStyle">None</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8">PUSH_BUTTON1</prop>
+    </prop>
+   </properties>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP1" serial="0">
+   <properties>
+    <prop name="shapeSerial" rowSpan="1" column="0" row="0" colSpan="3">5</prop>
+    <prop name="shapeSerial" rowSpan="1" column="1" row="0" colSpan="1">7</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">Grid</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

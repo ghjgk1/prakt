@@ -1,0 +1,1806 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">347 148</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;BarLine.ctl&quot;
+
+enum ReferenceLocation {Bottom, Top};
+enum ScaleLocation {Bottom, Top};
+
+#property font Font
+#property float MaxValue
+#property float MinValue
+#property string Unit
+#property ReferenceLocation referenceLocation
+#property color ColorActualBar
+#property color ColorReferenceBar
+#property color ColorBarsBackground
+#property bool Inverted
+#property ScaleLocation scaleLocation
+#property bool ScaleVisibility
+#property bool isThereWarningValue
+#property bool isThereAlertValue
+#property color ColorWarning
+#property color ColorAlert
+#property float MinWarningValue
+#property float MaxWarningValue
+#property float MinAlertValue
+#property float MaxAlertValue
+
+private const int DISTANCE = 8;
+private const string BOTTOM_PREFIX = &quot;BOTTOM_&quot;;
+private const string TOP_PREFIX = &quot;TOP_&quot;;
+
+private dyn_string scaleShapeNames = makeDynString(&quot;VALUE3_LINE2&quot;, &quot;VALUE3_LINE1&quot;, &quot;VALUE3_LINE&quot;, &quot;VALUE3&quot;, &quot;VALUE2_LINE2&quot;,
+                                     &quot;VALUE2_LINE1&quot;, &quot;VALUE2_LINE&quot;, &quot;VALUE2&quot;, &quot;VALUE1_LINE2&quot;, &quot;VALUE1_LINE1&quot;,
+                                     &quot;VALUE1_LINE&quot;, &quot;VALUE1&quot;, &quot;UNIT&quot;, &quot;SCALE_LINE&quot;, &quot;MIN_VALUE_LINE&quot;, &quot;MIN_VALUE&quot;,
+                                     &quot;MAX_VALUE_LINE2&quot;, &quot;MAX_VALUE_LINE1&quot;, &quot;MAX_VALUE_LINE&quot;, &quot;MAX_VALUE&quot;);
+
+ReferenceLocation refLocation = ReferenceLocation::Bottom;
+string actualColor = &quot;ASC_DarkGray&quot;;
+ScaleLocation scaleLocation = ScaleLocation::Bottom;
+float maxValue = 4500;
+float minValue = 0;
+bool inverted = false;
+bool isThereWarningValue = false;
+bool isThereAlertValue = false;
+string warningColor = &quot;ASC_Yellow&quot;;
+string alertColor = &quot;ASC_Red&quot;;
+float minWarningValue = nullptr;
+float maxWarningValue = nullptr;
+float minAlertValue = nullptr;
+float maxAlertValue = nullptr;
+
+public void setScaleLocation(ScaleLocation newLocation)
+{
+  if (scaleLocation == newLocation)
+    return;
+
+  scaleLocation = newLocation;
+  string prefix = newLocation == ScaleLocation::Bottom ? BOTTOM_PREFIX : TOP_PREFIX;
+  string prefixToHide = newLocation == ScaleLocation::Bottom ? TOP_PREFIX : BOTTOM_PREFIX;
+  changeScaleVisibility(prefix, true &amp;&amp; getScaleVisibility());
+  changeScaleVisibility(prefixToHide, false);
+}
+
+private void changeScaleVisibility(string prefix, bool visible)
+{
+  string color = visible ? &quot;Black&quot; : &quot;_Transparent&quot;;
+
+  for (int i = 0; i &lt; dynlen(scaleShapeNames); i++)
+    setValue(prefix + scaleShapeNames.at(i), &quot;foreCol&quot;, color);
+}
+
+public ScaleLocation getScaleLocation()
+{
+  return scaleLocation;
+}
+
+public void setScaleVisibility(bool visibility)
+{
+  string prefix = scaleLocation == ScaleLocation::Bottom ? BOTTOM_PREFIX : TOP_PREFIX;
+  string prefixToHide = scaleLocation == ScaleLocation::Bottom ? TOP_PREFIX : BOTTOM_PREFIX;
+  changeScaleVisibility(prefix, true &amp;&amp; visibility);
+  changeScaleVisibility(prefixToHide, false);
+}
+
+public bool getScaleVisibility()
+{
+  shape bottomScaleElement = getShape(BOTTOM_PREFIX + scaleShapeNames.at(0));
+  shape topScaleElement = getShape(TOP_PREFIX + scaleShapeNames.at(0));
+  return bottomScaleElement.foreCol != &quot;_Transparent&quot; || topScaleElement.foreCol != &quot;_Transparent&quot;;
+}
+
+public setFont(string font)
+{
+  dyn_string shapeNames = makeDynString(&quot;UNIT&quot;, &quot;MAX_VALUE&quot;, &quot;VALUE3&quot;, &quot;VALUE2&quot;, &quot;VALUE1&quot;, &quot;MIN_VALUE&quot;);
+
+  for (int i = 0; i &lt; dynlen(shapeNames); i++)
+  {
+    setValue(BOTTOM_PREFIX + shapeNames.at(i), &quot;font&quot;, font);
+    setValue(TOP_PREFIX + shapeNames.at(i), &quot;font&quot;, font);
+  }
+}
+
+public string getFont()
+{
+  return BOTTOM_UNIT.font;
+}
+
+public void setMaxValue(float value)
+{
+  maxValue = value;
+  BOTTOM_MAX_VALUE.text = maxValue;
+  TOP_MAX_VALUE.text = maxValue;
+  setValues(BOTTOM_PREFIX);
+  setValues(TOP_PREFIX);
+}
+
+public float getMaxValue()
+{
+  return maxValue;
+}
+
+public void setMinValue(float value)
+{
+  minValue = value;
+  BOTTOM_MIN_VALUE.text = minValue;
+  TOP_MIN_VALUE.text = minValue;
+  setValues(BOTTOM_PREFIX);
+  setValues(TOP_PREFIX);
+}
+
+public float getMinValue()
+{
+  return minValue;
+}
+
+private void setValues(string prefix)
+{
+  setValue(prefix + &quot;VALUE1&quot;, &quot;text&quot;, (int)(minValue + (maxValue - minValue) / 4));
+  setValue(prefix + &quot;VALUE2&quot;, &quot;text&quot;, (int)(minValue + 2 * (maxValue - minValue) / 4));
+  setValue(prefix + &quot;VALUE3&quot;, &quot;text&quot;, (int)(minValue + 3 * (maxValue - minValue) / 4));
+}
+
+public void setUnit(string unit)
+{
+  BOTTOM_UNIT.text = unit;
+  TOP_UNIT.text = unit;
+}
+
+public string getUnit()
+{
+  return BOTTOM_UNIT.text;
+}
+
+public void setReferenceLocation(ReferenceLocation newLocation)
+{
+  if (refLocation == newLocation)
+    return;
+
+  int x = ACTUAL.positionAsDyn[1];
+  refLocation = newLocation;
+  int refY, actY;
+
+  if (refLocation == ReferenceLocation::Top)
+  {
+    int topLineY = TOP_SCALE_LINE.positionAsDyn[2];
+    int bottomLineY = BOTTOM_SCALE_LINE.positionAsDyn[2];
+    refY = topLineY + DISTANCE;
+    actY = bottomLineY - DISTANCE - ACTUAL.sizeAsDyn[2];
+  }
+  else
+  {
+    int topLineY = TOP_SCALE_LINE.positionAsDyn[2];
+    int bottomLineY = BOTTOM_SCALE_LINE.positionAsDyn[2];
+    actY = topLineY + DISTANCE;
+    refY = bottomLineY - DISTANCE - REFERENCE.sizeAsDyn[2];
+  }
+
+  replaceBar(&quot;ACTUAL&quot;, x, actY);
+  replaceBar(&quot;REFERENCE&quot;, x, refY);
+}
+
+private void replaceBar(string barName, int x, int y)
+{
+  setValue(barName, &quot;position&quot;, x, y);
+  setValue(barName + &quot;_BACKGROUND&quot;, &quot;position&quot;, x, y);
+  setValue(barName + &quot;_INVERTED&quot;, &quot;position&quot;, x, y);
+}
+
+public ReferenceLocation getReferenceLocation()
+{
+  return refLocation;
+}
+
+public void setColorActualBar(string color)
+{
+  actualColor = color;
+  ACTUAL.backCol = color;
+  ACTUAL_INVERTED.backCol = color;
+}
+
+public string getColorActualBar()
+{
+  return ACTUAL.backCol;
+}
+
+public void setColorReferenceBar(string color)
+{
+  REFERENCE.backCol = color;
+  REFERENCE_INVERTED.backCol = color;
+}
+
+public string getColorReferenceBar()
+{
+  return REFERENCE.backCol;
+}
+
+public void setColorBarsBackground(string color)
+{
+  ACTUAL_BACKGROUND.backCol = color;
+  REFERENCE_BACKGROUND.backCol = color;
+}
+
+public string getColorBarsBackground()
+{
+  return ACTUAL_BACKGROUND.backCol;
+}
+
+public void setInverted(bool value)
+{
+  if (inverted == value)
+    return;
+
+  inverted = value;
+  swapScaleValues(BOTTOM_PREFIX);
+  swapScaleValues(TOP_PREFIX);
+}
+
+private void swapScaleValues(string prefix)
+{
+  string format = &quot;format&quot;;
+  string positionAsDyn = &quot;positionAsDyn&quot;;
+  string position = &quot;position&quot;;
+  // меняем формат текста (выравнивание) у максимального и минимального значений местами
+  string maxFormat, minFormat;
+  getValue(prefix + &quot;MAX_VALUE&quot;, format, maxFormat);
+  getValue(prefix + &quot;MIN_VALUE&quot;, format, minFormat);
+  setValue(prefix + &quot;MAX_VALUE&quot;, format, minFormat);
+  setValue(prefix + &quot;MIN_VALUE&quot;, format, maxFormat);
+  // находим координаты линий шкалы
+  dyn_int maxLine, val3Line, val1Line, minLine;
+  getValue(prefix + &quot;MAX_VALUE_LINE&quot;, positionAsDyn, maxLine);
+  getValue(prefix + &quot;VALUE3_LINE&quot;, positionAsDyn, val3Line);
+  getValue(prefix + &quot;VALUE1_LINE&quot;, positionAsDyn, val1Line);
+  getValue(prefix + &quot;MIN_VALUE_LINE&quot;, positionAsDyn, minLine);
+  // находим Y
+  dyn_int maxValue;
+  getValue(prefix + &quot;MAX_VALUE&quot;, positionAsDyn, maxValue);
+  int y = maxValue[2];
+  // меняем местоположение значений в зависимости от Inverted, отступая от линий шкалы на 3 пикселя
+  setValue(prefix + &quot;MAX_VALUE&quot;, position, !inverted ? maxLine[1] + 3 : minLine[1] - 3, y);
+  setValue(prefix + &quot;VALUE3&quot;, position, !inverted ? val3Line[1] + 3 : val1Line[1] + 3, y);
+  setValue(prefix + &quot;VALUE1&quot;, position, !inverted ? val1Line[1] + 3 : val3Line[1] + 3, y);
+  setValue(prefix + &quot;MIN_VALUE&quot;, position, !inverted ? minLine[1] - 3 : maxLine[1] + 3, y);
+}
+
+public bool getInverted()
+{
+  return inverted;
+}
+
+public void setIsThereWarningValue(bool value)
+{
+  isThereWarningValue = value;
+}
+
+public bool getIsThereWarningValue()
+{
+  return isThereWarningValue;
+}
+
+public void setIsThereAlertValue(bool value)
+{
+  isThereAlertValue = value;
+}
+
+public bool getIsThereAlertValue()
+{
+  return isThereAlertValue;
+}
+
+public void setColorWarning(string color)
+{
+  warningColor = color;
+}
+
+public string getColorWarning()
+{
+  return warningColor;
+}
+
+public void setColorAlert(string color)
+{
+  alertColor = color;
+}
+
+public string getColorAlert()
+{
+  return alertColor;
+}
+
+public void setMinWarningValue(float value)
+{
+  minWarningValue = value;
+}
+
+public float getMinWarningValue()
+{
+  return minWarningValue;
+}
+
+public void setMaxWarningValue(float value)
+{
+  maxWarningValue = value;
+}
+
+public float getMaxWarningValue()
+{
+  return maxWarningValue;
+}
+
+public void setMinAlertValue(float value)
+{
+  minAlertValue = value;
+}
+
+public float getMinAlertValue()
+{
+  return minAlertValue;
+}
+
+public void setMaxAlertValue(float value)
+{
+  maxAlertValue = value;
+}
+
+public float getMaxAlertValue()
+{
+  return maxAlertValue;
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  dpConnect(&quot;updateActualBar&quot;, $sysName + $dpeActual);
+  dpConnect(&quot;changeBecauseOfInvalidBit&quot;, $sysName + $dpeActual + &quot;:_online.._status&quot;);
+
+  if (isDollarDefined(&quot;$_dpeReference&quot;) &amp;&amp; $_dpeReference != &quot;&quot;)
+    dpConnect(&quot;updateReferenceBar&quot;, $sysName + $_dpeReference);
+  else
+  {
+    REFERENCE_BACKGROUND.visible = false;
+    REFERENCE.visible = false;
+    REFERENCE_INVERTED.visible = false;
+  }
+}
+
+void updateActualBar(string dpName, float dpValue)
+{
+  setValue(inverted ? &quot;ACTUAL_INVERTED&quot; : &quot;ACTUAL_BACKGROUND&quot;, &quot;scale&quot;, getBarLineScale(dpValue, maxValue, minValue, inverted), 1);
+  setValue(inverted ? &quot;ACTUAL_INVERTED&quot; : &quot;ACTUAL&quot;, &quot;backCol&quot;, actualColor);
+
+  if (isThereWarningValue &amp;&amp; (dpValue &gt;= maxWarningValue || dpValue &lt;= minWarningValue))
+    setValue(inverted ? &quot;ACTUAL_INVERTED&quot; : &quot;ACTUAL&quot;, &quot;backCol&quot;, warningColor);
+
+  if (isThereAlertValue &amp;&amp; (dpValue &gt;= maxAlertValue || dpValue &lt;= minAlertValue))
+    setValue(inverted ? &quot;ACTUAL_INVERTED&quot; : &quot;ACTUAL&quot;, &quot;backCol&quot;, alertColor);
+}
+
+void updateReferenceBar(string dpName, float dpValue)
+{
+  setValue(inverted ? &quot;REFERENCE_INVERTED&quot; : &quot;REFERENCE_BACKGROUND&quot;, &quot;scale&quot;, getBarLineScale(dpValue, maxValue, minValue, inverted), 1);
+}
+
+private void changeBecauseOfInvalidBit(string dpName, bit32 bit)
+{
+  bool isInvalidBit = getBit(bit, 6) == 1;
+  INVALID_BIT1.fill = isInvalidBit ? &quot;[hatch,[cross,10,left]]&quot; : &quot;[outline]&quot;;
+  INVALID_BIT2.backCol = isInvalidBit ? &quot;ASC_Gray&quot; : &quot;_Transparent&quot;;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="BOTTOM_MAX_VALUE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">12</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">41.60714285714286 77.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">11</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.252329192546584 0 0 1 -49.46700310558987 42.94999999999992</prop>
+    <prop name="Location">41.60714285714286 77.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">4500</prop>
+     <prop name="en_US.utf8">4500</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_UNIT" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">13</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">54 19</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">2.1875 0 0 1.785714285714287 185.4193933007986 77.92142857142858</prop>
+    <prop name="Location">54 19</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Unit</prop>
+     <prop name="en_US.utf8">Unit</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignTop]</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_MIN_VALUE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">15</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">41.60714285714286 77.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">14</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">3.96128084606345 0 0 1 131.3551703877793 42.85000000000002</prop>
+    <prop name="Location">41.60714285714286 77.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">0</prop>
+     <prop name="en_US.utf8">4500</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignRight]</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_VALUE2" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">16</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">41.60714285714286 77.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">15</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.252329192546584 0 0 1 100.8176935448094 42.9499999999999</prop>
+    <prop name="Location">41.60714285714286 77.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">2250</prop>
+     <prop name="en_US.utf8">4500</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_VALUE3" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">22</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">41.60714285714286 77.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">21</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.252329192546584 0 0 1 25.0176935448095 42.9499999999999</prop>
+    <prop name="Location">41.60714285714286 77.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">3375</prop>
+     <prop name="en_US.utf8">4500</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_VALUE1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">23</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">41.60714285714286 77.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">22</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.252329192546584 0 0 1 175.991528948536 42.94999999999999</prop>
+    <prop name="Location">41.60714285714286 77.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">1125</prop>
+     <prop name="en_US.utf8">4500</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_SCALE_LINE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">61</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.1693933007986175 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">57</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">0.1693933007986175 109.75</prop>
+    <prop name="End">299.1693933007986 109.75</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_MAX_VALUE_LINE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">62</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.1693933007986175 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">58</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">0.1693933007986175 109.75</prop>
+    <prop name="End">0.1693933007986175 138.95</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_MIN_VALUE_LINE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">63</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">299.1693933007986 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">59</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">299.1693933007986 109.75</prop>
+    <prop name="End">299.1693933007986 138.95</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_VALUE2_LINE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">64</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">149.5 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">60</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">149.5 109.75</prop>
+    <prop name="End">149.5 138.95</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_VALUE3_LINE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">66</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">74.08469665039934 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">62</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">74.08469665039934 109.75</prop>
+    <prop name="End">74.08469665039934 138.95</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_VALUE1_LINE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">67</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">225.0846966503993 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">63</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">225.0846966503993 109.75</prop>
+    <prop name="End">225.0846966503993 138.95</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_MAX_VALUE_LINE2" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">68</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">24.6846966503993 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">64</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">24.6846966503993 109.75</prop>
+    <prop name="End">24.6846966503993 118.8120689655172</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_MAX_VALUE_LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">69</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">50.48469665039931 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">65</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">50.48469665039931 109.75</prop>
+    <prop name="End">50.48469665039931 118.8120689655172</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_VALUE3_LINE2" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">70</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">98.16939330079862 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">66</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">98.16939330079862 109.75</prop>
+    <prop name="End">98.16939330079862 118.8120689655172</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_VALUE3_LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">71</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">124.9693933007986 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">67</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">124.9693933007986 109.75</prop>
+    <prop name="End">124.9693933007986 118.8120689655172</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_VALUE2_LINE2" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">72</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">173.9693933007986 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">68</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">173.9693933007986 109.75</prop>
+    <prop name="End">173.9693933007986 118.8120689655173</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_VALUE2_LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">73</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">200.7693933007986 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">69</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">200.7693933007986 109.75</prop>
+    <prop name="End">200.7693933007986 118.8120689655173</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_VALUE1_LINE2" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">74</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">249.9693933007986 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">70</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">249.9693933007986 109.75</prop>
+    <prop name="End">249.9693933007986 118.8120689655173</prop>
+   </properties>
+  </shape>
+  <shape Name="BOTTOM_VALUE1_LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">75</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">276.7693933007985 109.75</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">71</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">276.7693933007985 109.75</prop>
+    <prop name="End">276.7693933007985 118.8120689655173</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_MAX_VALUE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">77</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">41.60714285714286 77.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">72</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.252329192546584 0 0 1 -49.46700310558987 -71.59999999999974</prop>
+    <prop name="Location">41.60714285714286 77.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">4500</prop>
+     <prop name="en_US.utf8">4500</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_MIN_VALUE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">78</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">41.60714285714286 77.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">73</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.252329192546584 0 0 1 244.0669088287486 -71.49999999999983</prop>
+    <prop name="Location">41.60714285714286 77.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">0</prop>
+     <prop name="en_US.utf8">4500</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignRight]</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_VALUE2" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">79</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">41.60714285714286 77.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">74</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.252329192546584 0 0 1 100.8176935448093 -71.59999999999974</prop>
+    <prop name="Location">41.60714285714286 77.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">2250</prop>
+     <prop name="en_US.utf8">4500</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_VALUE3" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">80</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">41.60714285714286 77.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">75</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.252329192546584 0 0 1 25.01769354480945 -71.59999999999974</prop>
+    <prop name="Location">41.60714285714286 77.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">3375</prop>
+     <prop name="en_US.utf8">4500</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_VALUE1" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">81</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">41.60714285714286 77.5</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">76</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.252329192546584 0 0 1 175.9915289485359 -71.5999999999998</prop>
+    <prop name="Location">41.60714285714286 77.5</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">1125</prop>
+     <prop name="en_US.utf8">4500</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_SCALE_LINE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">82</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">77</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">0.1693933007986175 31.10000000000014</prop>
+    <prop name="End">299.1693933007986 31.10000000000014</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_MAX_VALUE_LINE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">83</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">78</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">0.1693933007986175 31.10000000000014</prop>
+    <prop name="End">0.1693933007986175 1.900000000000148</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_MIN_VALUE_LINE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">84</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">299.1693933007986 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">79</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">299.1693933007986 31.10000000000014</prop>
+    <prop name="End">299.1693933007986 1.900000000000148</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_VALUE2_LINE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">85</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">149.5 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">80</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">149.5 31.10000000000014</prop>
+    <prop name="End">149.5 1.900000000000148</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_VALUE3_LINE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">86</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">74.08469665039934 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">81</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">74.08469665039934 31.10000000000014</prop>
+    <prop name="End">74.08469665039934 1.900000000000148</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_VALUE1_LINE" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">87</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">225.0846966503993 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">82</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">225.0846966503993 31.10000000000014</prop>
+    <prop name="End">225.0846966503993 1.900000000000148</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_MAX_VALUE_LINE2" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">88</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">24.6846966503993 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">83</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">24.6846966503993 31.10000000000014</prop>
+    <prop name="End">24.6846966503993 22.03793103448294</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_MAX_VALUE_LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">89</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">50.48469665039931 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">84</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">50.48469665039931 31.10000000000014</prop>
+    <prop name="End">50.48469665039931 22.03793103448294</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_VALUE3_LINE2" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">90</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">98.16939330079862 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">85</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">98.16939330079862 31.10000000000014</prop>
+    <prop name="End">98.16939330079862 22.03793103448294</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_VALUE3_LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">91</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">124.9693933007986 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">86</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">124.9693933007986 31.10000000000014</prop>
+    <prop name="End">124.9693933007986 22.03793103448294</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_VALUE2_LINE2" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">92</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">173.9693933007986 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">87</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">173.9693933007986 31.10000000000014</prop>
+    <prop name="End">173.9693933007986 22.03793103448282</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_VALUE2_LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">93</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">200.7693933007986 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">88</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">200.7693933007986 31.10000000000014</prop>
+    <prop name="End">200.7693933007986 22.03793103448282</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_VALUE1_LINE2" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">94</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">249.9693933007986 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">89</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">249.9693933007986 31.10000000000014</prop>
+    <prop name="End">249.9693933007986 22.03793103448282</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_VALUE1_LINE1" shapeType="LINE" layerId="0">
+   <properties>
+    <prop name="serialId">95</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">276.7693933007985 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">{255,255,255}</prop>
+    <prop name="TabOrder">90</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="Start">276.7693933007985 31.10000000000014</prop>
+    <prop name="End">276.7693933007985 22.03793103448282</prop>
+   </properties>
+  </shape>
+  <shape Name="TOP_UNIT" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">96</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">54 19</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">91</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">2.1875 0 0 1.785714285714286 185.4193933007986 -5.278571428571325</prop>
+    <prop name="Location">54 19</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,12,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Arial,-1,19,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Unit</prop>
+     <prop name="en_US.utf8">Unit</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft|AlignBottom]</prop>
+   </properties>
+  </shape>
+  <shape Name="ACTUAL" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">100</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">94</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 0.7959183673469388 0 14.3265306122449</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Size">300.8306066992014 49.89999999999986</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="REFERENCE" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">101</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_Blue</prop>
+    <prop name="TabOrder">95</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 0.2857142857142857 -2.775557561562891e-17 77.11428571428567</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Size">300.8306066992014 49.89999999999986</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="ACTUAL_BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">106</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_Gray</prop>
+    <prop name="TabOrder">100</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 0.7959183673469388 0 14.3265306122449</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Size">300.8306066992014 49.89999999999986</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="REFERENCE_BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">107</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_Gray</prop>
+    <prop name="TabOrder">101</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 0.2857142857142857 0.1693933007985797 77.11428571428569</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Size">300.8306066992014 49.89999999999986</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="REFERENCE_INVERTED" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">108</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_Blue</prop>
+    <prop name="TabOrder">102</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1.003344481605351 0 0 0.2857142857142857 -0.5866521575912707 77.11428571428567</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Size">300.8306066992014 49.89999999999986</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.visible = inverted;
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="ACTUAL_INVERTED" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">109</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">103</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 0.7959183673469388 -1.77635683940025e-14 14.32653061224491</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0.1693933007986175 31.10000000000014</prop>
+    <prop name="Size">300.8306066992014 49.89999999999986</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  this.visible = inverted;
+}]]></script>
+   </events>
+  </shape>
+  <shape Name="INVALID_BIT2" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">112</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">300 100</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">105</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">300 100</prop>
+    <prop name="Size">-300.8306066992014 -61.92040816326518</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="INVALID_BIT1" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">111</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">0.1693933007985997 39.07959183673482</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">Black</prop>
+    <prop name="TabOrder">104</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0.1693933007985997 39.07959183673482</prop>
+    <prop name="Size">300.8306066992014 61.92040816326518</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF1" referenceId="0">
+   <properties>
+    <prop name="FileName">InvalidBitIcon/InvalidBitIcon.xml</prop>
+    <prop name="Location">101.5 39.07959183673482</prop>
+    <prop name="Geometry">3.072426470588235 0 0 3.046020408163259 -199.330422875672 -79.95764244064975</prop>
+    <prop name="TabOrder">106</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpeActual</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">281 433</prop>
+  <prop name="BackColor">black</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">96</prop>
+  <prop name="layoutType">Grid</prop>
+  <prop name="layoutLeftMargin">0</prop>
+  <prop name="layoutRightMargin">0</prop>
+  <prop name="layoutTopMargin">0</prop>
+  <prop name="layoutBottomMargin">0</prop>
+  <prop name="layoutSpacing">0</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#uses &quot;classes/DM_cnsTreeBase&quot;
+#uses &quot;classes/Secur_cnsTreeView&quot;
+shape cnsTree;
+string selectNode;
+mapping accordingNameDps;
+shared_ptr&lt;Secur_cnsTreeView&gt; cnsTreeView;
+shape shpTree = getShape(&quot;shpTree&quot;);
+shape panel = this;
+void FillCboxPanelTopology()
+{
+	cbox_Views.deleteAllItems();
+	dyn_string dpsPanelTopology = dpNames(&quot;*&quot;, &quot;_UP_PanelTopology&quot;);
+	for (int i = 1; i &lt;= dynlen(dpsPanelTopology); i++)
+	{
+		string displayNamePanelTopology = dpGetDescription(dpsPanelTopology[i] + &quot;.&quot;, -2);
+		accordingNameDps[displayNamePanelTopology] = dpsPanelTopology[i];
+		cbox_Views.appendItem(displayNamePanelTopology);
+	}
+	InitTree();
+}
+
+public shared_ptr&lt;Secur_cnsTreeView&gt; GetInstance()
+{
+	return cnsTreeView;
+}
+
+void InitTree()
+{
+	cnsTreeView = new Secur_cnsTreeView(
+		shpTree
+		,accordingNameDps[cbox_Views.selectedText()]
+		,$moduleNameForPanels, $panelNameForPanels
+	);
+	cnsTreeView.FillTree(TRUE);
+}
+
+]]></script>
+  <script name="Terminate" isEscaped="1"><![CDATA[main()
+{
+	cnsTreeView = nullptr;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="cbox_Views" shapeType="COMBO_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type">UP_menu</prop>
+    <prop name="RefPoint">82 -3.622185591562967</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">-1 24</prop>
+    <prop name="maximumSize">-1 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Expanding"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">177.6106428571428 53.95026811214074</prop>
+    <prop name="Size">181 29</prop>
+    <prop name="Listitems"/>
+    <prop name="Editable">False</prop>
+   </properties>
+   <events>
+    <script name="Changed" isEscaped="1"><![CDATA[main()
+{
+	InitTree();
+}
+]]></script>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+	FillCboxPanelTopology();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="shpTree" shapeType="TREE" layerId="0">
+   <properties>
+    <prop name="serialId">0</prop>
+    <prop name="Type">UP_tmk</prop>
+    <prop name="RefPoint">0 45.42743331839402</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">90 96</prop>
+    <prop name="Size">280 560</prop>
+    <extended>
+     <prop type="BOOL" name="headerHidden">True</prop>
+     <script name="clicked" isEscaped="1"><![CDATA[clicked(string id, int column)
+{
+	selectNode = id;
+	if(selectNode != &quot;&quot;)
+	{
+		cnsTreeView.ChangeStatus(selectNode, 1);
+		cnsTreeView.SwitchPanel();
+	}
+}
+]]></script>
+     <script name="expanded" isEscaped="1"><![CDATA[expanded(string id)
+{
+	cnsTreeView.ChangeStatus(id, 2);
+}
+]]></script>
+     <script name="collapsed" isEscaped="1"><![CDATA[collapsed(string id)
+{
+	cnsTreeView.ChangeStatus(id, 3);
+}
+]]></script>
+    </extended>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+	this.addColumn(&quot;Список&quot;);
+	this.addColumn(&quot;Заметка&quot;);
+}
+]]></script>
+   </events>
+  </shape>
+  <reference parentSerial="13" Name="PANEL_REF1" referenceId="12">
+   <properties>
+    <prop name="FileName">userInterface/objects_parts/UP_lineHorizontal.xml</prop>
+    <prop name="Location">94 34</prop>
+    <prop name="Geometry">7.39743589743589 0 0 1 -610.1089743589737 55.5</prop>
+    <prop name="TabOrder">11</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <shape Name="btn_update" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">15</prop>
+    <prop name="Type">UP_upd</prop>
+    <prop name="RefPoint">-150 12</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">black</prop>
+    <prop name="BackColor">black</prop>
+    <prop name="TabOrder">12</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="minimumSize">24 24</prop>
+    <prop name="maximumSize">24 24</prop>
+    <prop name="sizePolicy">
+     <sizePolicy vertical="Fixed" horizontal="Fixed"/>
+    </prop>
+    <prop name="layoutAlignment">AlignVCenter</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">112.5046673591651 53.70026811214075</prop>
+    <prop name="Size">29 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+	cnsTreeView.cnsPanelTopology.DpGetTopology();
+	cnsTreeView.FillTree();
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+ <groups>
+  <layout parentSerial="13" Name="LAYOUT_GROUP2" serial="7">
+   <properties>
+    <prop idx="1" name="shapeSerial">7</prop>
+    <prop idx="0" name="shapeSerial">15</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">HBox</prop>
+    <prop name="layoutLeftMargin">7</prop>
+    <prop name="layoutRightMargin">7</prop>
+    <prop name="layoutTopMargin">14</prop>
+    <prop name="layoutBottomMargin">14</prop>
+    <prop name="layoutSpacing">7</prop>
+   </properties>
+  </layout>
+  <layout parentSerial="-1" Name="LAYOUT_GROUP3" serial="13">
+   <properties>
+    <prop idx="2" name="shapeSerial">0</prop>
+    <prop idx="1" name="groupSerial">12</prop>
+    <prop idx="0" name="groupSerial">7</prop>
+    <prop name="isContainerShape">False</prop>
+    <prop name="layoutType">VBox</prop>
+    <prop name="layoutSpacing">0</prop>
+   </properties>
+  </layout>
+ </groups>
+</panel>

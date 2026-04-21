@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">100 100</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[#event Click()
+#property bool ToggleState
+
+private bool toggleState = false;
+
+private string currentShapeName = &quot;RIGHT&quot;;
+
+public void sendClick()
+{
+  triggerEvent(&quot;Click&quot;);
+  currentShapeName = currentShapeName == &quot;RIGHT&quot; ? &quot;LEFT&quot; : &quot;RIGHT&quot;;
+  setValue(currentShapeName, &quot;visible&quot;, true);
+  setValue(currentShapeName == &quot;RIGHT&quot; ? &quot;LEFT&quot; : &quot;RIGHT&quot;, &quot;visible&quot;, false);
+  setToggleState(!toggleState);
+}
+
+private void setToggleState(bool value)
+{
+  toggleState = value;
+}
+
+public bool getToggleState()
+{
+  return toggleState;
+}]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  LEFT.foreCol = &quot;White&quot;;
+  LEFT.backCol = &quot;White&quot;;
+  LEFT.visible = false;
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">2.842170943040401e-14 -8.289665250534503e-15</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">Black</prop>
+    <prop name="BackColor">ASC_DarkGray</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">1 0 0 1 -1.4210854715202e-14 -1.184237892933499e-15</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">2.842170943040401e-14 -8.289665250534503e-15</prop>
+    <prop name="Size">40.99999999999997 41.00000000000001</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="LEFT" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 299</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">-8.923305822932976e-18 0.1457286432160804 0.1457286432160804 8.923305822932976e-18 -9.999999999999993 -0.3291457286432271</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">40 299</prop>
+     <prop name="Location">40 199.5</prop>
+     <prop name="Location">139.5 100</prop>
+     <prop name="Location">239 199.5</prop>
+     <prop name="Location">239 299</prop>
+     <prop name="Location">140 200</prop>
+     <prop name="Location">139.5 199.5</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="RIGHT" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 299</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">White</prop>
+    <prop name="BackColor">White</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">8.923305822932976e-18 0.1457286432160804 -0.1457286432160804 8.923305822932976e-18 49.14572864321609 -0.4020100502512669</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">40 299</prop>
+     <prop name="Location">40 199.5</prop>
+     <prop name="Location">139.5 100</prop>
+     <prop name="Location">239 199.5</prop>
+     <prop name="Location">239 299</prop>
+     <prop name="Location">140 200</prop>
+     <prop name="Location">139.5 199.5</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="CLICKABLE" shapeType="RECTANGLE" layerId="1">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">39.99999999999999 40</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_Transparent</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">39.99999999999999 40</prop>
+    <prop name="Size">-40.99999999999999 -41</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  self.sendClick();
+}]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>

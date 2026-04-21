@@ -1,0 +1,174 @@
+/**
+ * ConveyorLogger.ctl
+ * Модуль логирования событий конвейеров — проект Sklad
+ *
+ * Уровни:
+ *   LOG_INFO  (0) — штатные события (пуск, стоп, сброс)
+ *   LOG_WARN  (1) — предупреждения
+ *   LOG_ERROR (2) — ошибки и аварии
+ *
+ * Лог пишется в:
+ *   C:\WinCC_OA_Proj\Sklad\log\conveyor.log
+ *
+ * Хранится: последние LOG_MAX_LINES строк (старые обрезаются при старте).
+ * Глобальная очередь g_logEntries доступна панели через dpGet-free чтение.
+ */
+
+// ── Настройки ────────────────────────────────────────────────────────────────
+const int    LOG_INFO  = 0;
+const int    LOG_WARN  = 1;
+const int    LOG_ERROR = 2;
+
+const string LOG_FILE      = PROJ_PATH + "log\\conveyor.log";
+const int    LOG_MAX_LINES = 500;   // максимум строк в файле на диске
+const int    LOG_DP_SIZE   = 100;   // последних записей хранится в DP
+
+// ── Глобальный буфер (читается панелью через dpConnect) ──────────────────────
+global dyn_string g_logEntries;     // последние LOG_DP_SIZE строк (новые сверху)
+
+// ── Точки данных для уведомления панели ─────────────────────────────────────
+// Панель подписывается на "System1:ConveyorLog.lastEntry" и обновляет таблицу
+const string LOG_DP = "System1:ConveyorLog";
+
+// ── Инициализация ────────────────────────────────────────────────────────────
+void logInit()
+{
+  // Проверяем/создаём директорию log
+  string dir = PROJ_PATH + "log";
+  if (!isdir(dir))
+  {
+    DebugTN("ConveyorLogger: создаю директорию", dir);
+    mkdir(dir);
+  }
+
+  // Обрезаем файл если он больше LOG_MAX_LINES
+  _logTrimFile();
+
+  logWrite(LOG_INFO, "СИСТЕМА", "Логгер запущен. Файл: " + LOG_FILE);
+  DebugTN("ConveyorLogger: инициализирован, лог →", LOG_FILE);
+}
+
+// ── Главная функция записи лога ──────────────────────────────────────────────
+/**
+ * @param level   LOG_INFO / LOG_WARN / LOG_ERROR
+ * @param source  строка-источник, например "К1" или "К2" или "СИСТЕМА"
+ * @param msg     текст сообщения
+ */
+void logWrite(int level, string source, string msg)
+{
+  string lvlStr;
+  switch (level)
+  {
+    case LOG_INFO:  lvlStr = "INFO "; break;
+    case LOG_WARN:  lvlStr = "WARN "; break;
+    case LOG_ERROR: lvlStr = "ERROR"; break;
+    default:        lvlStr = "?????"; break;
+  }
+
+  // Форматируем строку: "2024-01-15 14:32:01 | ERROR | К1    | Застревание товара на секции 3"
+  time   now = getCurrentTime();
+  string ts;
+  formatTime("%Y-%m-%d %H:%M:%S", now, ts);
+
+  string srcPad = source;
+  while (strlen(srcPad) < 7) srcPad += " ";   // выравниваем по 7 символов
+
+  string line = ts + " | " + lvlStr + " | " + srcPad + " | " + msg;
+
+  // 1. Пишем в файл
+  _logAppendFile(line);
+
+  // 2. Добавляем в глобальный буфер (новые записи сверху)
+  dynInsert(g_logEntries, line, 1);
+  if (dynlen(g_logEntries) > LOG_DP_SIZE)
+    dynRemove(g_logEntries, LOG_DP_SIZE + 1);
+
+  // 3. Дублируем в стандартный вывод WinCC OA (виден в LogViewer)
+  if (level == LOG_ERROR)
+    DebugTN("ConveyorLog [ERROR]", source, msg);
+  else if (level == LOG_WARN)
+    DebugTN("ConveyorLog [WARN] ", source, msg);
+  // INFO не дублируем чтобы не засорять системный лог
+}
+
+// ── Вспомогательные функции ──────────────────────────────────────────────────
+
+void _logAppendFile(string line)
+{
+  file f;
+  int  rc = fopen(f, LOG_FILE, "a");    // "a" — дозапись в конец файла
+  if (rc != 0)
+  {
+    DebugTN("ConveyorLogger: не удалось открыть файл для записи:", LOG_FILE, "код:", rc);
+    return;
+  }
+  fputs(line + "\n", f);
+  fclose(f);
+}
+
+void _logTrimFile()
+{
+  if (!isfile(LOG_FILE)) return;
+
+  // Читаем все строки
+  file f;
+  int  rc = fopen(f, LOG_FILE, "r");
+  if (rc != 0) return;
+
+  dyn_string lines;
+  string     buf;
+  while (!feof(f))
+  {
+    fgets(buf, 512, f);
+    strrtrim(buf, "\n\r");
+    if (strlen(buf) > 0)
+      dynAppend(lines, buf);
+  }
+  fclose(f);
+
+  int total = dynlen(lines);
+  if (total <= LOG_MAX_LINES) return;
+
+  // Оставляем последние LOG_MAX_LINES строк
+  dyn_string trimmed;
+  for (int i = total - LOG_MAX_LINES + 1; i <= total; i++)
+    dynAppend(trimmed, lines[i]);
+
+  // Перезаписываем файл
+  rc = fopen(f, LOG_FILE, "w");
+  if (rc != 0) return;
+  for (int i = 1; i <= dynlen(trimmed); i++)
+    fputs(trimmed[i] + "\n", f);
+  fclose(f);
+
+  DebugTN("ConveyorLogger: файл обрезан,", total - LOG_MAX_LINES, "старых строк удалено");
+}
+
+// ── Загрузка последних записей из файла в буфер при старте ──────────────────
+void logLoadFromFile()
+{
+  if (!isfile(LOG_FILE)) return;
+
+  file f;
+  int  rc = fopen(f, LOG_FILE, "r");
+  if (rc != 0) return;
+
+  dyn_string allLines;
+  string     buf;
+  while (!feof(f))
+  {
+    fgets(buf, 512, f);
+    strrtrim(buf, "\n\r");
+    if (strlen(buf) > 0)
+      dynAppend(allLines, buf);
+  }
+  fclose(f);
+
+  // Берём последние LOG_DP_SIZE строк и переворачиваем (новые сверху)
+  int start = dynlen(allLines) - LOG_DP_SIZE + 1;
+  if (start < 1) start = 1;
+  for (int i = dynlen(allLines); i >= start; i--)
+    dynAppend(g_logEntries, allLines[i]);
+
+  DebugTN("ConveyorLogger: загружено", dynlen(g_logEntries), "записей из файла");
+}

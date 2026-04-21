@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">400 290</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 -2.664535259100376e-15</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="Type">RecipeToolWindow</prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">141.5847518580676</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[int width = (int)$width;
+int height = (int)$height + 50;
+
+int windowWidth = width + 20;
+int windowHeight = height + 90;
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  TITLE.text = $title;
+  TITLE_BACKGROUND.size(width + 20, 40);
+  CONTENT_BACKGROUND.size(width, height);
+  this.size(windowWidth, windowHeight);
+  EXPAND_HIDE_BUTTON.position(windowWidth - 50, 0);
+  CLOSE_BUTTON.position(windowWidth - 100, windowHeight - 40);
+
+  addSymbol(myModuleName(), myPanelName(), $contentPath, &quot;CONTENT&quot;, makeDynString(&quot;$dpe:&quot; + $dpe), 10, 40);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="TITLE_BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type">titleContentWindow</prop>
+    <prop name="RefPoint">0 0</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">ASC_Blue_Gradient_1</prop>
+    <prop name="BackColor">ASC_Blue_Gradient_0</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[none,oneColor,JoinBevel,CapProjecting,5]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[gradient,[linear,pad,-1.27,-0.482,-1.27,1.51,0,ASC_DarkGray_Gradient_1,0.99,ASC_DarkGray_Gradient_0]]</prop>
+    <prop name="Geometry">1.108333333333333 0 0 0.9750000000000001 0 -2.664535259100376e-15</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">0 0</prop>
+    <prop name="Size">361 41</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <shape Name="TITLE" shapeType="PRIMITIVE_TEXT" layerId="0">
+   <properties>
+    <prop name="serialId">7</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">10 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">White</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Location">10 10</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,16,5,75,0,0,0,0,0,Полужирный</prop>
+     <prop name="en_US.utf8">Arial,-1,15,5,50,0,0,0,0,0,Обычный</prop>
+    </prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Title</prop>
+     <prop name="en_US.utf8">Title</prop>
+    </prop>
+    <prop name="Distance">2</prop>
+    <prop name="BorderOffset">2</prop>
+    <prop name="Bordered">False</prop>
+    <prop name="Fit">True</prop>
+    <prop name="Transformable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+   </properties>
+  </shape>
+  <shape Name="CONTENT_BACKGROUND" shapeType="RECTANGLE" layerId="0">
+   <properties>
+    <prop name="serialId">8</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 110</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">{243,241,241}</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.2986829042742714 0 0 0.3316666666666667 -2.110960385133302 3.516666666666659</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Location">40 110</prop>
+    <prop name="Size">1271 601</prop>
+    <prop name="CornerRadius">0</prop>
+    <prop name="Transformable">True</prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="CLOSE_BUTTON" referenceId="1">
+   <properties>
+    <prop name="FileName">Button/CloseWindowButton.xml</prop>
+    <prop name="Location">294.3749999999999 195</prop>
+    <prop name="Geometry">0.9673913043478261 0 0 0.9354838709677419 15.22418478260882 67.58064516129033</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+  <reference parentSerial="-1" Name="EXPAND_HIDE_BUTTON" referenceId="2">
+   <properties>
+    <prop name="FileName">Button/ExpandHideButton.xml</prop>
+    <prop name="Location">349.1636442141623 0</prop>
+    <prop name="Geometry">1 0 0 1 -5.684341886080801e-14 0</prop>
+    <prop name="TabOrder">11</prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <extended>
+     <prop type="BOOL" name="ToggleState">False</prop>
+     <script name="Click" isEscaped="1"><![CDATA[void Click()
+{
+  int extraDataWidth = 500;
+  int extraDataHeight = windowHeight - 90;
+
+  bool toggleState = this.getToggleState();
+  self.size(toggleState ? windowWidth + extraDataWidth + 20 : windowWidth, windowHeight);
+  TITLE_BACKGROUND.size(toggleState ? windowWidth + extraDataWidth + 20  : windowWidth, 40);
+
+  if (toggleState)
+    addSymbol(myModuleName(), myPanelName(), &quot;SecondaryWindow/DrivesContent/ExtraData.xml&quot;, &quot;EXTRA_DATA&quot;, makeDynString(&quot;$width:&quot; + extraDataWidth, &quot;$height:&quot; + extraDataHeight), windowWidth, 0);
+  else
+    removeSymbol(myModuleName(), myPanelName(), &quot;EXTRA_DATA&quot;);
+}]]></script>
+    </extended>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

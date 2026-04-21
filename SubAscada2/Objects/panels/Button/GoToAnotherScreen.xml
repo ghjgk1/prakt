@@ -1,0 +1,116 @@
+V 14
+1
+LANG:10027 0 
+PANEL,-1 -1 206 50 N "_3DFace" 1
+"$screenId"
+E E E E E 1 -1 -1 0  0 0
+""0  1
+E "#property font Font
+#property string Text
+
+public void setFont(string font)
+{
+  BACKGROUND.font = font;
+}
+
+public string getFont()
+{
+  return BACKGROUND.font;
+}
+
+public void setText(string text)
+{
+  BACKGROUND.text = text;
+}
+
+public string getText()
+{
+  return BACKGROUND.text;
+}
+" 0
+ 4
+"CBRef" "1"
+"EClose" E
+"dpi" "96"
+"pdpi" "141.585"
+0 0 0
+""
+DISPLAY_LAYER, 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0
+LAYER, 0 
+1
+LANG:10027 0 
+26 2
+"BACKGROUND"
+"go_to_button"
+1 0 0 E E E 0 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+1 0 0 0 0 0
+E E E
+0
+1
+LANG:10027 0 
+
+1
+"layoutAlignment" "AlignNone"
+1
+LANG:10027 41 Arial,-1,15,5,50,0,0,0,0,0,Обычный
+0  -2 -2 172 31
+ 0 1
+LANG:10027 0 
+"" 0 0 0 0 0
+ 0 E E0 
+0
+LAYER, 1 
+1
+LANG:10027 0 
+0
+LAYER, 2 
+1
+LANG:10027 0 
+0
+LAYER, 3 
+1
+LANG:10027 0 
+0
+LAYER, 4 
+1
+LANG:10027 0 
+0
+LAYER, 5 
+1
+LANG:10027 0 
+0
+LAYER, 6 
+1
+LANG:10027 0 
+0
+LAYER, 7 
+1
+LANG:10027 0 
+13 3
+"CLICKABLE"
+"invisible"
+1 0 10 E E E 1 E 1 E N "_ButtonText" E N "_Button" E E
+ E E
+2 0 0 0 0 0
+E E E
+8
+1
+LANG:10027 0 
+
+1
+"layoutAlignment" "AlignNone"
+1
+LANG:10027 41 Arial,-1,19,5,50,0,0,0,0,0,Обычный
+0  -2 -2 172 31
+
+T 
+1
+LANG:10027 0 
+"main(mapping event)
+{
+  invokeMethod(\"PROCESS.Process:\", \"showPanel\", $screenId);
+}" 0
+ E E E
+0
+0

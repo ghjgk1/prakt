@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">48 50</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">0 0</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="PDPI">128.0934579439252</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  if ($dpe)
+  {
+    dpConnect(&quot;changeColor&quot;, $dpe);
+    dpConnect(&quot;changeBecauseOfInvalidBit&quot;, $dpe + &quot;:_online.._status&quot;);
+  }
+}
+
+void changeBecauseOfInvalidBit(string dpName, bit32 bit)
+{
+  if (getBit(bit, 6) == 1)
+  {
+    POLYGON4.backCol(&quot;_Transparent&quot;);
+    POLYGON5.backCol(&quot;_Transparent&quot;);
+    POLYGON6.backCol(&quot;_Transparent&quot;);
+    POLYGON7.backCol(&quot;_Transparent&quot;);
+  }
+}
+
+void changeColor(string dpName, bool dpValue)
+{
+  POLYGON4.backCol(dpValue ? &quot;ASC_Green&quot; : &quot;ASC_Gray&quot;);
+  POLYGON5.backCol(dpValue ? &quot;ASC_Green&quot; : &quot;ASC_Gray&quot;);
+  POLYGON6.backCol(dpValue ? &quot;ASC_Green&quot; : &quot;ASC_Gray&quot;);
+  POLYGON7.backCol(dpValue ? &quot;ASC_Green&quot; : &quot;ASC_Gray&quot;);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="POLYGON4" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">66</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">59</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">0.7 0 0 0.7666666666666667 -5.499999999999998 -5.666666666666667</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">40 10</prop>
+     <prop name="Location">40 40</prop>
+     <prop name="Location">10 40</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="POLYGON5" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">67</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">60</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">4.286263797015736e-17 -0.7666666666666667 0.7 4.694479396731521e-17 -5.5 55.66666666666666</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">40 10</prop>
+     <prop name="Location">40 40</prop>
+     <prop name="Location">10 40</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="POLYGON6" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">68</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">61</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">-0.6956250000000007 -9.388958793463043e-17 8.518949296568783e-17 -0.7666666666666669 50.45625 55.66666666666668</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">40 10</prop>
+     <prop name="Location">40 40</prop>
+     <prop name="Location">10 40</prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="POLYGON7" shapeType="POLYGON" layerId="0">
+   <properties>
+    <prop name="serialId">69</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 10</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">{0,0,0}</prop>
+    <prop name="BackColor">_Transparent</prop>
+    <prop name="TabOrder">62</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">True</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[solid]</prop>
+    <prop name="Geometry">-1.277842394485317e-16 0.7541666666666668 -0.6956250000000002 -1.385381691535443e-16 50.45625 -5.16666666666667</prop>
+    <prop name="Closed">True</prop>
+    <prop name="Points">
+     <prop name="Location">40 10</prop>
+     <prop name="Location">40 40</prop>
+     <prop name="Location">10 40</prop>
+    </prop>
+   </properties>
+  </shape>
+  <reference parentSerial="-1" Name="PANEL_REF123" referenceId="0">
+   <properties>
+    <prop name="FileName">InvalidBitIcon/InvalidBitIcon.xml</prop>
+    <prop name="Location">10.22826086956537 10.68749999999999</prop>
+    <prop name="Geometry">1 0 0 1 1.771739130434639 4.312499999999993</prop>
+    <prop name="TabOrder">63</prop>
+    <prop name="dollarParameters">
+     <prop name="dollarParameter">
+      <prop name="Dollar">$dpe</prop>
+      <prop name="Value">$dpe</prop>
+     </prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+   </properties>
+  </reference>
+ </shapes>
+</panel>

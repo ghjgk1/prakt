@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<panel version="14">
+ <properties>
+  <prop name="Name">
+   <prop name="ru_RU.utf8"></prop>
+   <prop name="en_US.utf8"></prop>
+  </prop>
+  <prop name="Size">425 169</prop>
+  <prop name="BackColor">_3DFace</prop>
+  <prop name="RefPoint">30 17</prop>
+  <prop name="InitAndTermRef">True</prop>
+  <prop name="SendClick">False</prop>
+  <prop name="RefFileName"></prop>
+  <prop name="DPI">96</prop>
+  <prop name="layoutType">None</prop>
+ </properties>
+ <events>
+  <script name="ScopeLib" isEscaped="1"><![CDATA[string path;
+int position;
+string moduleNameBoard = $moduleNameBoard;
+string panelNameBoard = $panelNameBoard;
+
+void ClosePanel()
+{
+	if(isEvConnOpen())
+		PanelOff();
+	else
+		panelOff();
+}
+
+void SaveTrend()
+{
+  shape trd = getShape(moduleNameBoard, panelNameBoard, &quot;TREND_1&quot;);
+  string pathToSave;
+  getValue(&quot;txt_pathToSave&quot;, &quot;text&quot;, pathToSave);
+  switch(position)
+  {
+    // png
+    case 0:
+      setValue(trd, &quot;imageToFile&quot;, pathToSave);
+    break;
+    case 1:
+      dpSetWait(&quot;_Ui_&quot; + myManNum() + &quot;.Print.PrinterName:_original.._value&quot;, &quot;file:///&quot; + pathToSave,// &quot;Microsoft Print to PDF&quot;,
+                &quot;_Ui_&quot; + myManNum() + &quot;.Print.Landscape:_original.._value&quot;,   1,
+                &quot;_Ui_&quot; + myManNum() + &quot;.Print.Background:_original.._value&quot;,  1,
+                &quot;_Ui_&quot; + myManNum() + &quot;.Print.FitToPage:_original.._value&quot;,   1,
+                &quot;_Ui_&quot; + myManNum() + &quot;.Print.Scale:_original.._value&quot;,       1);
+      printPanel(moduleNameBoard, panelNameBoard, &quot;panelOnly&quot;, PPO_NO_DIALOGS );
+    break;
+    default:
+      DebugN(&quot;Ошибка сохранения, не могу понять выбранный формат&quot;);
+    break;
+  }
+}
+]]></script>
+  <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+  setWindowTitle(myModuleName(), myPanelName(), &quot;Сохранение&quot;);
+  windowStyle(myModuleName(), myPanelName(), 0, 0);
+  stayOnTop(1);
+}
+]]></script>
+ </events>
+ <shapes>
+  <shape Name="txt_pathToSave" shapeType="TEXT_FIELD" layerId="0">
+   <properties>
+    <prop name="serialId">0</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">30 12.47619047619047</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">_Window</prop>
+    <prop name="TabOrder">0</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">30 10</prop>
+    <prop name="Size">296 30</prop>
+    <prop name="BorderStyle">Normal</prop>
+    <prop name="Editable">False</prop>
+    <prop name="TextFormat">[0s,,,AlignLeft]</prop>
+    <prop name="ulcClientSideWidget">False</prop>
+   </properties>
+   <events>
+    <script name="Initialize" isEscaped="1"><![CDATA[main()
+{
+   path = getenv(&quot;USERPROFILE&quot;) + &quot;/Desktop/PIMS/Графики&quot;;
+   strreplace(path, &quot;\\&quot;, &quot;/&quot;);
+   this.text(path);
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="btn_fileSelector" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">1</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">325 15</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">1</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">330 10</prop>
+    <prop name="Size">30 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Image" SharedPixmap="1">
+     <prop name="BackgroundPixmap">StandardIcons/Open_20.png</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  string settingsId;
+  string pathWithName = &quot;&quot;;
+  dyn_string ds;
+  getValue(&quot;box_formatFile&quot;, &quot;number&quot;, position);
+  if(!isdir(path))
+    mkdir(path);
+  switch(position)
+  {
+    // png
+    case 0:
+      fileSelector(pathWithName, path, false, &quot;*.png&quot;, false, settingsId);
+      if (pathWithName != &quot;&quot;)
+      {
+        setValue(&quot;txt_pathToSave&quot;, &quot;text&quot;, pathWithName + &quot;.png&quot;);
+        btn_ok.enabled(true);
+      }
+    break;
+    // pdf
+    case 1:
+      fileSelector(pathWithName, path, false, &quot;*.pdf&quot;, false, settingsId);
+      if (pathWithName != &quot;&quot;)
+      {
+        setValue(&quot;txt_pathToSave&quot;, &quot;text&quot;, pathWithName + &quot;.pdf&quot;);
+        btn_ok.enabled(true);
+      }
+    break;
+    //else
+    default:
+      setValue(&quot;txt_pathToSave&quot;, &quot;text&quot;, &quot;&quot;);
+    break;
+
+   }
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="box_formatFile" shapeType="RADIO_BOX" layerId="0">
+   <properties>
+    <prop name="serialId">2</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">40 95</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_3DText</prop>
+    <prop name="BackColor">_3DFace</prop>
+    <prop name="TabOrder">2</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Arial,-1,13,5,50,0,0,0,0,0,Обычный</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">40 95</prop>
+    <prop name="Size">86 41</prop>
+    <prop name="Listitems">
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">png</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">True</prop>
+     </prop>
+     <prop name="Item">
+      <prop name="Text">
+       <prop name="ru_RU.utf8">pdf</prop>
+       <prop name="en_US.utf8">???</prop>
+      </prop>
+      <prop name="Select">False</prop>
+     </prop>
+    </prop>
+   </properties>
+  </shape>
+  <shape Name="FRAME1" shapeType="FRAME" layerId="0">
+   <properties>
+    <prop name="serialId">3</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">35 49</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_WindowText</prop>
+    <prop name="BackColor">{0,0,0}</prop>
+    <prop name="TabOrder">3</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="DashBackColor">_Transparent</prop>
+    <prop name="AntiAliased">False</prop>
+    <prop name="LineType">[solid,oneColor,JoinBevel,CapProjecting,1]</prop>
+    <prop name="BorderZoomable">False</prop>
+    <prop name="FillType">[outline]</prop>
+    <prop name="Geometry">1.043478260869565 0 0 1.049382716049383 -11.52173913043478 13.58024691358025</prop>
+    <prop name="BorderStyle">3D</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Расширение</prop>
+     <prop name="en_US.utf8">Расширение</prop>
+    </prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">35 49</prop>
+    <prop name="Size">116 82</prop>
+   </properties>
+  </shape>
+  <shape Name="btn_ok" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">4</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">195 120</prop>
+    <prop name="Enable">False</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">4</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">195 120</prop>
+    <prop name="Size">100 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">ОК</prop>
+     <prop name="en_US.utf8">ОК</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  SaveTrend();
+  ClosePanel();
+}
+]]></script>
+   </events>
+  </shape>
+  <shape Name="btn_cancel" shapeType="PUSH_BUTTON" layerId="0">
+   <properties>
+    <prop name="serialId">5</prop>
+    <prop name="Type"></prop>
+    <prop name="RefPoint">305 120</prop>
+    <prop name="Enable">True</prop>
+    <prop name="Visible">True</prop>
+    <prop name="ForeColor">_ButtonText</prop>
+    <prop name="BackColor">_Button</prop>
+    <prop name="TabOrder">5</prop>
+    <prop name="ToolTipText">
+     <prop name="ru_RU.utf8"></prop>
+     <prop name="en_US.utf8"></prop>
+    </prop>
+    <prop name="layoutAlignment">AlignNone</prop>
+    <prop name="snapMode">Point</prop>
+    <prop name="Font">
+     <prop name="ru_RU.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+     <prop name="en_US.utf8">Noto Sans,-1,16,5,50,0,0,0,0,0</prop>
+    </prop>
+    <prop name="Location">305 120</prop>
+    <prop name="Size">100 30</prop>
+    <prop name="BorderStyle">Styled</prop>
+    <prop name="Text">
+     <prop name="ru_RU.utf8">Отмена</prop>
+     <prop name="en_US.utf8">Отмена</prop>
+    </prop>
+   </properties>
+   <events>
+    <script name="Clicked" isEscaped="1"><![CDATA[main(mapping event)
+{
+  ClosePanel();
+}
+]]></script>
+   </events>
+  </shape>
+ </shapes>
+</panel>
